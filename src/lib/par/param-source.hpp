@@ -44,11 +44,17 @@
 #include "lib/par/param-type.hpp"
 #include "lib/time/timevalue.hpp"
 
+#include <concepts>
+#include <utility>
+
 
 namespace lib {
 namespace par {
   
   using time::Time;
+  using std::invocable;
+  using std::move;
+  
   
   
   
@@ -60,13 +66,22 @@ namespace par {
    *     - find a way to describe the embedding of the source
    *     - turn this into an implementation template with suitable template parameters
    */
+  template<invocable<Time> ADA>
   class ParamSource
     : public Provision
     {
+      ADA adaptor_;
+      
     public:
-      template<class FUN>
-      static ParamSource
-      create (FUN&& automation);
+      void pullAt (Time, ValBuff& output)  const override;
+      
+    private:
+      ParamSource (ADA adaptor)
+        : adaptor_{move (adaptor)}
+        { }
+      
+      template<invocable<Time> FUN>
+      friend auto wrap (FUN&&);
     };
   
   
@@ -76,12 +91,25 @@ namespace par {
    * and create a ParamSource as adaptor to use this function as automation
    * for the parameter.
    */
-  template<class FUN>
-  ParamSource
-  ParamSource::create (FUN&& automation)
+  template<invocable<Time> FUN>
+  inline auto
+  wrap (FUN&& automation)
   {
-    UNIMPLEMENTED ("wrap the automation functor and build a Provision");
+    return ParamSource{[dataSrc = std::forward<FUN> (automation)]
+                       (Time t)
+                        {
+                          return dataSrc(t);
+                        }};
   }
+  
+  
+  template<invocable<Time> ADA>
+  inline void
+  ParamSource<ADA>::pullAt (Time, ValBuff& output)  const
+  {
+    UNIMPLEMENTED ("evaluate the functor and join the result");
+  }
+
   
   
 }} // namespace lib::par

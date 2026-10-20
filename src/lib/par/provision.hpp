@@ -107,7 +107,7 @@ namespace par {
       virtual void retrieveInto (ValBuff&)  const { /*NOP*/ }
       virtual void pullAt (Time, ValBuff&)  const { /*NOP*/ }
       virtual void setValFrom (ValBuff const&)    { /*NOP*/ }
-      virtual void connect (Provision&)           { /*NOP*/ }
+      virtual bool connect (Provision&)           { return false; }
       virtual void disconnnect()                  { /*NOP*/ }
     };
   

@@ -38,9 +38,10 @@ namespace test{
   
 //  using lumiera::error::LUMIERA_ERROR_LOGIC;
   using lib::time::Time;
+  using lib::time::TimeVar;
+  using lib::time::FSecs;
   
   namespace {//Test fixture....
-    
     
   }//(End)Test fixture
   
@@ -73,20 +74,24 @@ namespace test{
       void
       simpleUsage()
         {
-          auto fun = [](int x){ return x/2; };
-          auto src = ParamSource::create (fun);
+          // a real automation function must use a proper time grid, which depends on the
+          // Placement of the automation. This test circumvents this problem, using a "backdoor"
+          auto seconds = [](TimeVar tv){ return boost::rational_cast<int>(FSecs(tv)); };
+          
+          auto fun = [&](Time t){ return seconds(t) / 2; };
+          auto src = wrap (fun);
           
           Parameter param = Parameter::forValue(1).build();
-          CHECK ( 1 == param.pullAt<int> (Time{0,2}));
+          CHECK ( 1 == param.pullAt<int> (Time{FSecs(4)}));
           
           param.connect(src);
-          CHECK (-1 == param.pullAt<int> (Time{0,2}));
-          CHECK (-2 == param.pullAt<int> (Time{0,3}));
+          CHECK (-1 == param.pullAt<int> (Time{FSecs(4)}));
+          CHECK (-2 == param.pullAt<int> (Time{FSecs(6)}));
           CHECK ( 1 == param.getVal<int>());
           
           param.disconnect();
-          CHECK ( 1 == param.pullAt<int> (Time{0,2}));
-          CHECK ( 1 == param.pullAt<int> (Time{0,3}));
+          CHECK ( 1 == param.pullAt<int> (Time{FSecs(4)}));
+          CHECK ( 1 == param.pullAt<int> (Time{FSecs(6)}));
           CHECK ( 1 == param.getVal<int>());
         }
       

@@ -88650,21 +88650,16 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792537510724" TEXT="es br&#xe4;uchte dann nur eine erweiterte pullAt()-Methode">
+<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792627721162" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
     <p>
-      diese m&#252;&#223;te tats&#228;chlich zwei ValBuff&amp; nehmen:
+      denn zur Auswertung mu&#223; die Scale-join()-Operation stattfinden, also <i>beide Scales</i>&#160;gegeben sein.
     </p>
-    <ul>
-      <li>
-        eine f&#252;r den Basiswert
-      </li>
-      <li>
-        eine f&#252;r den generierten Ausgabewert
-      </li>
-    </ul>
+    <p>
+      Also mu&#223; die Quell-Provision gePULLt werden &#10230; das Ergebnis in einen kompatiblen <b>Ausgabe</b>-Puffer schreiben. Nat&#252;rlich bietet dann das Parameter-front-End eine pullAt()-Funktion mit vertrauter Syntax und Semantik
+    </p>
   </body>
 </html></richcontent>
 </node>
@@ -88738,6 +88733,10 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792600972939" ID="ID_1784264843" MODIFIED="1792600994156" TEXT="es wird ein ParamType exponiert">
 <icon BUILTIN="forward"/>
+<node CREATED="1792626290771" ID="ID_417489369" MODIFIED="1792626329928" TEXT="dieser tr&#xe4;gt die BaseTypeID"/>
+<node CREATED="1792626331028" ID="ID_1291965460" MODIFIED="1792626357584" TEXT="und erlaubt Zugriff auf die Scale bzw ScaleID">
+<linktarget COLOR="#536878" DESTINATION="ID_1291965460" ENDARROW="Default" ENDINCLINATION="177;12;" ID="Arrow_ID_1271589445" SOURCE="ID_1598753144" STARTARROW="None" STARTINCLINATION="574;0;"/>
+</node>
 </node>
 <node CREATED="1792601104622" ID="ID_867612433" MODIFIED="1792602583374" TEXT="dadurch ist indirekt die Compsability wiederhergstellt">
 <richcontent TYPE="NOTE"><html>
@@ -88811,8 +88810,171 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792604169586" ID="ID_1310179813" MODIFIED="1792604179604" TEXT="wirft aber weitere Fragen auf?">
 <icon BUILTIN="help"/>
-<node CREATED="1792604183504" ID="ID_1336406521" MODIFIED="1792604194730" TEXT="das &#xbb;Parameter-Wert&#xab;-Verhalten"/>
-<node CREATED="1792604198045" ID="ID_1970356121" MODIFIED="1792604220415" TEXT="das Anh&#xe4;ngen einer weiteren Quelle"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792604198045" ID="ID_1970356121" MODIFIED="1792625275210" TEXT="das Anh&#xe4;ngen einer weiteren Quelle">
+<icon BUILTIN="flag-yellow"/>
+<node CREATED="1792627872080" ID="ID_1512664367" MODIFIED="1792627913166" TEXT="das w&#xe4;re das Aufmixen einer weiteren Funktion"/>
+<node CREATED="1792627921157" ID="ID_778402877" MODIFIED="1792627952360" TEXT="das Resultat der kaskadierten join()-Operation wird der neue &#xbb;Funktionswert&#xab;"/>
+<node CREATED="1792627961716" ID="ID_1500377712" MODIFIED="1792628022879" TEXT="also pull(t) &#x2254; Par.val join ( f1(t) join f2(t) )"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792604183504" ID="ID_1336406521" MODIFIED="1792628101794" TEXT="das &#xbb;Parameter-Wert&#xab;-Verhalten">
+<icon BUILTIN="flag-yellow"/>
+<node CREATED="1792628104577" ID="ID_1758743435" MODIFIED="1792628129369" TEXT="das w&#xe4;re logisch klar &#x2014; aber problematisch in der Praxis"/>
+<node CREATED="1792628130730" ID="ID_692055724" MODIFIED="1792628172795" TEXT="man m&#xfc;&#xdf;te n&#xe4;mlich einen Value-Buffer mitschleppen und stets einen Join darauf machen"/>
+<node COLOR="#5b280f" CREATED="1792628174023" ID="ID_1690070987" MODIFIED="1792628222249">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      und das f&#252;r ein Feature welches <i>erwartungsgem&#228;&#223;</i>&#160; niemals gebraucht wird
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="stop-sign"/>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792628226395" ID="ID_1725374911" MODIFIED="1792628241296" TEXT="was tun ???">
+<icon BUILTIN="help"/>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1792625166561" ID="ID_1035972011" MODIFIED="1792625254379" TEXT="Typ-Handhabung und Kompatibilit&#xe4;t">
+<linktarget COLOR="#fd1e42" DESTINATION="ID_1035972011" ENDARROW="Default" ENDINCLINATION="-893;64;" ID="Arrow_ID_1039932043" SOURCE="ID_343492893" STARTARROW="None" STARTINCLINATION="478;23;"/>
+<node CREATED="1792625310886" ID="ID_1080549531" MODIFIED="1792625426826" TEXT="ben&#xf6;tigter Template-Parameter">
+<node CREATED="1792625331131" ID="ID_1572300702" MODIFIED="1792625345079" TEXT="es handelt sich um einen generischen Wrapper"/>
+<node CREATED="1792625350705" ID="ID_294634587" MODIFIED="1792625372417" TEXT="insofern gen&#xfc;gt der Objekt-Typ des eingebetteten Invocable"/>
+<node CREATED="1792625379547" ID="ID_1037262680" MODIFIED="1792625410636" TEXT="der Wert-Typ kann daraus (zur compile-time) abgeleitet werden"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792631193486" ID="ID_1352578222" MODIFIED="1792631210701" TEXT="Verwende das concept invocable&lt;Time&gt;">
+<icon BUILTIN="idea"/>
+<node CREATED="1792631212956" ID="ID_1793972552" MODIFIED="1792631223550" TEXT="ooops ... Test-Aufbau ben&#xf6;tigt"/>
+<node COLOR="#017362" CREATED="1792631224802" ID="ID_543585644" LINK="#ID_1295659864" MODIFIED="1792631373478" TEXT="Hilfe ... Frame-Quantisierung &#x27f6; die &#x201e;armen Tester&#x201c;">
+<icon BUILTIN="smiley-oh"/>
+</node>
+<node COLOR="#5b280f" CREATED="1792631525762" ID="ID_1214488042" MODIFIED="1792631587620" TEXT="geht nicht ... Layer-Linkage &#x27f9; asset::TimeGrid in Libray nicht zug&#xe4;nglich">
+<icon BUILTIN="closed"/>
+<icon BUILTIN="smily_bad"/>
+</node>
+<node CREATED="1792631589415" ID="ID_1579772272" MODIFIED="1792632416625" TEXT="dann eben mit Gewalt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      verwende mal wieder die FSecs(t) als &#187;Hintert&#252;r&#171; um einen numerischen Zeitwert in die Hand zu bekommen
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#e9122c" DESTINATION="ID_1579772272" ENDARROW="Default" ENDINCLINATION="645;0;" ID="Arrow_ID_1408661958" SOURCE="ID_1242941742" STARTARROW="None" STARTINCLINATION="419;17;"/>
+<icon BUILTIN="smiley-angry"/>
+</node>
+</node>
+</node>
+<node CREATED="1792625443068" ID="ID_1587937254" MODIFIED="1792625465826" TEXT="Kompatibilt&#xe4;t wird letztlich beim Aufschalten gepr&#xfc;ft">
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1792625467440" ID="ID_765212782" MODIFIED="1792625499250" TEXT="Invariante: eine im Parameter vermerkte overlay-Provision ist stets kompatibel">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1792625503197" ID="ID_1236184000" MODIFIED="1792625584452">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <b>kompatibel ist</b>&#160;jede Provision, die mit <i>vorhandener Storage direkt ausgewertet</i>&#160;werden kann
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792625591232" ID="ID_1073644396" MODIFIED="1792626417064" TEXT="die beruht also auf einem Match der baseTypeID + ScaleID">
+<arrowlink COLOR="#4e6578" DESTINATION="ID_501663043" ENDARROW="Default" ENDINCLINATION="135;0;" ID="Arrow_ID_1697628646" STARTARROW="None" STARTINCLINATION="202;10;"/>
+</node>
+<node CREATED="1792625719404" ID="ID_716467474" MODIFIED="1792625783715" TEXT="eine inkompatible Verbindung wird per bool-R&#xfc;ckgabe signalisiert"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792625818282" ID="ID_210486636" MODIFIED="1792625858108" TEXT="sinnvollerweise gibt es daf&#xfc;r aber auch ein Pr&#xe4;dikat als pure-function">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node CREATED="1792625949684" ID="ID_1698364432" MODIFIED="1792625966706" TEXT="Handhabung der Scale">
+<node CREATED="1792626068149" ID="ID_1076237671" MODIFIED="1792626083011" TEXT="beide Scales sind f&#xfc;r die join-Operation erforderlich"/>
+<node CREATED="1792626083895" ID="ID_1813055243" MODIFIED="1792626114402" TEXT="&#x27f9; also m&#xfc;ssen beide Scales bereits bei der Konstruktion der ParamSource gegeben sein"/>
+<node CREATED="1792626144311" ID="ID_501663043" MODIFIED="1792626408329" TEXT="beim Herstellen der Verbindung mu&#xdf; die ausgabeseitige Scale verifiziert werden">
+<linktarget COLOR="#4e6578" DESTINATION="ID_501663043" ENDARROW="Default" ENDINCLINATION="135;0;" ID="Arrow_ID_1697628646" SOURCE="ID_1073644396" STARTARROW="None" STARTINCLINATION="202;10;"/>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1792626225459" ID="ID_1598753144" MODIFIED="1792626365079" TEXT="daher ist diese Scale im ParamType der overlay-provision anzuzeigen">
+<arrowlink COLOR="#536878" DESTINATION="ID_1291965460" ENDARROW="Default" ENDINCLINATION="177;12;" ID="Arrow_ID_1271589445" STARTARROW="None" STARTINCLINATION="574;0;"/>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1792626434087" ID="ID_1410304237" MODIFIED="1792626511245" TEXT="ScaleID &#x2261; 0 markiert da&#xdf; auf einer oder beiden Seiten keine Scale notwendig ist"/>
+</node>
+</node>
+<node CREATED="1792626532535" ID="ID_1565754755" MODIFIED="1792626555147" TEXT="Adaptieren und Scale-Transformation">
+<node CREATED="1792627177563" ID="ID_322428896" MODIFIED="1792627206404" TEXT="Scales richtig definiert &#x27f9; join()-Operationen k&#xf6;nnen verkettet werden"/>
+<node CREATED="1792627209424" ID="ID_178251312" MODIFIED="1792627231529" TEXT="damit wird jede Adaptierung zur Funktions-Komposition"/>
+<node CREATED="1792627271582" ID="ID_1258287452" MODIFIED="1792627313214" TEXT="das konkrete ParamSource-Objekt kann eine destruktive Builder-Funktion daf&#xfc;r bereitstellen"/>
+<node CREATED="1792628277498" ID="ID_447707326" MODIFIED="1792628297155" TEXT="diese verschiebt den Original-Funktor nach innen"/>
+</node>
+<node CREATED="1792629397328" ID="ID_766605572" MODIFIED="1792629406816" TEXT="Factory-Funktionen">
+<node CREATED="1792629408266" ID="ID_833236449" MODIFIED="1792629522913" TEXT="w&#xe4;hle nun doch frei stehende Funktionen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...da ParamSource nun ein Template wird, macht die statische Notation keinen Sinn mehr. Zudem erwarte ich, da&#223; die Implementierung darauf hinausl&#228;uft, Hilfsfunktionen in ein Lambda zu packen.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792629543624" ID="ID_1354719127" MODIFIED="1792629551554" TEXT="Name: lib::par::wrap">
+<icon BUILTIN="yes"/>
+<node CREATED="1792629564663" ID="ID_970749149" MODIFIED="1792629571162" TEXT="verschiedene &#xfc;berladene Varianten"/>
+<node CREATED="1792631108389" ID="ID_1884362499" MODIFIED="1792631130170" TEXT="baut jeweils eine ParamSource um ein Lambda herum">
+<node CREATED="1792631132701" ID="ID_703390415" MODIFIED="1792631150680" TEXT="l&#xe4;&#xdf;t sich das in C++ coden?"/>
+<node CREATED="1792631151619" ID="ID_1773464343" MODIFIED="1792631173940" TEXT="mu&#xdf; die wrap()-Funktion mit auto-Deduktion schreiben"/>
+</node>
+</node>
+</node>
+<node CREATED="1792631924285" ID="ID_979107237" MODIFIED="1792631932057" TEXT="Automations-Quellen">
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792631934131" ID="ID_645811166" MODIFIED="1792631954569" TEXT="wie kann man eine Automations-Funktion definieren?">
+<font NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="help"/>
+<node CREATED="1792631956841" ID="ID_1077343084" MODIFIED="1792631981001" TEXT="es mu&#xdf; &#xbb;eine Funktion des Zeitpunkts&#xab; sein"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792631982251" ID="ID_1826556882" MODIFIED="1792632034447" TEXT="hiermit stellt sich wieder das Problem des Time-Grids">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1792632454037" ID="ID_609462210" MODIFIED="1792632470720" TEXT="die Automations-Funktion mu&#xdf; typischerweise eine numerische Interpolation machen"/>
+<node CREATED="1792632471654" ID="ID_1585964440" MODIFIED="1792632489037" TEXT="und dazu braucht sie eine Metrik der &#xbb;nominal time&#xab;"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792632035718" ID="ID_174930586" MODIFIED="1792632531729" TEXT="die Automations-Funktion mu&#xdf; ihr Grid kennen">
+<icon BUILTIN="clanbomber"/>
+<node CREATED="1792632535640" ID="ID_1117986968" MODIFIED="1792632548581" TEXT="und dieses Grid h&#xe4;ngt vom Placement ab"/>
+<node CREATED="1792632551009" ID="ID_140000814" MODIFIED="1792632565771" TEXT="es wird also jewils erst im Builder konstituiert"/>
+</node>
+<node CREATED="1792632059195" ID="ID_1907720479" MODIFIED="1792632071732" TEXT="das Problem verschiebt sich &#xbb;auf sp&#xe4;ter&#xab;">
+<icon BUILTIN="idea"/>
+<node CREATED="1792632075865" ID="ID_247354865" MODIFIED="1792632089858" TEXT="hier interessiert nur der Ergebnis-Wert-Typ des Funktors"/>
+<node CREATED="1792632090793" ID="ID_1614770649" MODIFIED="1792632112584" TEXT="also mu&#xdf; die konkrete Automations-Definition diesen Bezug zum Grid bereits gel&#xf6;st haben"/>
+<node CREATED="1792632115180" ID="ID_1242941742" MODIFIED="1792632168099">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      f&#252;r den Test kann ich im Moment den <i>schimmeligen Workaround machen</i>
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#e9122c" DESTINATION="ID_1579772272" ENDARROW="Default" ENDINCLINATION="645;0;" ID="Arrow_ID_1408661958" STARTARROW="None" STARTINCLINATION="419;17;"/>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792632177591" HGAP="41" ID="ID_1970318604" MODIFIED="1792632205709" TEXT="das ist aber ein schlechtes Vorbild" VSHIFT="18">
+<icon BUILTIN="broken-line"/>
+<node CREATED="1792632208519" ID="ID_1367271855" MODIFIED="1792632333250" TEXT="wenn schon die &#xbb;armen Tester&#xab; pausenlos die Regeln brechen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Aktuell findet man in der Codebasis von Lumiera vermutlich mehr schlechte Beispiel mit einem gewaltsamen Direktzugriff auf die eingebettete &#181;-Scale, als richtige Aufl&#246;sungen per Quantisierung und Grid.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792632236620" ID="ID_149579830" MODIFIED="1792632258485" TEXT="was sollen dann die armen Applikations-Entwickler sp&#xe4;ter mal machen....."/>
+</node>
+</node>
+</node>
 </node>
 </node>
 </node>
@@ -89501,7 +89663,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1792624646798" ID="ID_259063960" MODIFIED="1792624657273" TEXT="gegeben ein beliebiger Funktor..."/>
 <node CREATED="1792624659561" ID="ID_850793869" MODIFIED="1792624673918" TEXT="dann l&#xe4;&#xdf;t sich daraus eine ParamSource bauen"/>
-<node CREATED="1792624674827" ID="ID_343492893" MODIFIED="1792624691205" TEXT="diese kann man auf einen kompatiblen Parameter aufschalten"/>
+<node CREATED="1792624674827" ID="ID_343492893" MODIFIED="1792625260223" TEXT="diese kann man auf einen kompatiblen Parameter aufschalten">
+<arrowlink COLOR="#fd1e42" DESTINATION="ID_1035972011" ENDARROW="Default" ENDINCLINATION="-893;64;" ID="Arrow_ID_1039932043" STARTARROW="None" STARTINCLINATION="478;23;"/>
+</node>
 <node CREATED="1792624692105" ID="ID_292953616" MODIFIED="1792624711562" TEXT="und damit bekommt dieser einen zeitabh&#xe4;ngigen Overlay"/>
 </node>
 </node>
