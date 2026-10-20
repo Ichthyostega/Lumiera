@@ -84310,7 +84310,7 @@
 <icon BUILTIN="idea"/>
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1792351757549" ID="ID_628911314" MODIFIED="1792351865487" TEXT="theoretisch w&#xe4;re auch Klon-Kopie mit Typ-Wechsel denkbar">
-<linktarget COLOR="#fee5de" DESTINATION="ID_628911314" ENDARROW="Default" ENDINCLINATION="-584;28;" ID="Arrow_ID_1845637963" SOURCE="ID_1129780588" STARTARROW="None" STARTINCLINATION="278;16;"/>
+<linktarget COLOR="#fee5de" DESTINATION="ID_628911314" ENDARROW="Default" ENDINCLINATION="-585;29;" ID="Arrow_ID_1845637963" SOURCE="ID_1129780588" STARTARROW="None" STARTINCLINATION="277;17;"/>
 <icon BUILTIN="hourglass"/>
 <node CREATED="1792351870470" ID="ID_496943607" MODIFIED="1792351888767" TEXT="bisher gibts nur eine Assertion um Zuweisung an einen anderen Impl-Typ zu unterbinden"/>
 <node CREATED="1792351889699" ID="ID_919262815" MODIFIED="1792351909884" TEXT="aber es w&#xe4;re auch m&#xf6;glich daf&#xfc;r ein spezielles API auf der Implementierung aufzugreifen"/>
@@ -84753,8 +84753,9 @@
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1788217133940" ID="ID_1963209378" MODIFIED="1788897121624" TEXT="das k&#xf6;nnte das Basis-Interface f&#xfc;r alles werden">
+<node CREATED="1788217133940" ID="ID_1963209378" MODIFIED="1792526570415" TEXT="das k&#xf6;nnte das Basis-Interface f&#xfc;r alles werden">
 <linktarget COLOR="#fdfdbe" DESTINATION="ID_1963209378" ENDARROW="Default" ENDINCLINATION="-519;-30;" ID="Arrow_ID_1285406437" SOURCE="ID_1066486545" STARTARROW="None" STARTINCLINATION="1049;46;"/>
+<linktarget COLOR="#f1d9fe" DESTINATION="ID_1963209378" ENDARROW="Default" ENDINCLINATION="-1321;81;" ID="Arrow_ID_648968048" SOURCE="ID_1146292975" STARTARROW="None" STARTINCLINATION="-345;-1922;"/>
 <icon BUILTIN="idea"/>
 <node CREATED="1788217155932" ID="ID_1701900965" MODIFIED="1788217167793" TEXT="es ist &#xbb;a parameter in a nutshell&#xab;">
 <node CREATED="1788217177034" ID="ID_63305825" MODIFIED="1788217183394" TEXT="kann Wert lesen / setzen"/>
@@ -84770,6 +84771,12 @@
     </p>
   </body>
 </html></richcontent>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792527052924" ID="ID_667914518" MODIFIED="1792527101708" TEXT="Vorsicht: das gilt nur wenn jede Provision &#xbb;insgeheim&#xab; als Parameter konzeptualisiert w&#xe4;re">
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f52" CREATED="1792527104163" ID="ID_1329082773" MODIFIED="1792527135305" TEXT="aber ein echtes Interface sagt nur was es bietet">
+<font NAME="SansSerif" SIZE="11"/>
+</node>
 </node>
 </node>
 <node CREATED="1788221594093" ID="ID_579519208" MODIFIED="1788279294776" TEXT="es mu&#xdf; aber per default als NOP implementiert sein">
@@ -85426,8 +85433,8 @@
 </node>
 </node>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792351451582" ID="ID_764735460" MODIFIED="1792351572350" TEXT="&#xbb;Identity&#xab; eines Parameters ist schwer zu bestimmen">
-<linktarget COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" SOURCE="ID_1944912553" STARTARROW="None" STARTINCLINATION="367;15;"/>
 <linktarget COLOR="#a80441" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-334;14;" ID="Arrow_ID_465475214" SOURCE="ID_1868507905" STARTARROW="None" STARTINCLINATION="221;-16;"/>
+<linktarget COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" SOURCE="ID_1944912553" STARTARROW="None" STARTINCLINATION="367;15;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792351593107" ID="ID_381001258" MODIFIED="1792351643668" TEXT="ist es rein die einzelnen Instanz?">
 <icon BUILTIN="help"/>
@@ -88300,6 +88307,406 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792525076110" ID="ID_533181530" MODIFIED="1792525350550" TEXT="M&#xf6;glichkeit einer Parameter-Quelle ausloten">
+<linktarget COLOR="#8c2f47" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-314;177;" ID="Arrow_ID_112527707" SOURCE="ID_467601123" STARTARROW="None" STARTINCLINATION="121;8;"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1792525368701" ID="ID_648899873" MODIFIED="1792525381576" TEXT="Bedeutung">
+<node CREATED="1792525384791" ID="ID_1587957473" MODIFIED="1792525425739">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      ich m&#246;chte &#187;Automation&#171; als <i>Funktion</i>&#160;konzipieren
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und nicht als &#8222;Bezier-Kurve&#8220;
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792525475177" ID="ID_1417898359" MODIFIED="1792526844295" TEXT="von dieser Funktion bezieht man zeitgebundene Werte">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      bereits das elementarste Interface im Parameter, die Provision, enth&#228;lt eine Operation um einen <i>zeitgebundenen Wert</i>&#160;zu bekommen, der von dem <i>Basiswert des Parameters</i>&#160;selber unterschieden wird:
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#7f004c"><b>&#160;void</b></font><font color="#3a1f18">&#160;</font><font color="#632d2d"><b>Provision::pullAt</b></font><font color="#3a1f18">&#160;</font><font color="#11123a">(</font><font color="#635e96"><b>Time</b></font><font color="#65533c">,</font><font color="#3a1f18">&#160; </font><font color="#635e96"><b>ValBuff</b></font><font color="#65533c">&amp;</font><font color="#11123a">)</font><font color="#3a1f18">&#160;</font><font color="#4a1a65"><b>const</b></font>
+        </p>
+      </div>
+    </div>
+    <p>
+      
+    </p>
+    <p>
+      Auf dem Parameter kann man nur den Basiswert setzen, aber nicht diese &#252;berlagernde Funktion kontrollieren.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792525505396" ID="ID_1436386974" MODIFIED="1792526896116" TEXT="diese Werte sollen den Basiswert im Parameter &#xfc;berlagern">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      der Mechanismus dazu wurde in der Scale angesiedelt:
+    </p>
+    <p>
+      
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65"><b>template</b></font><font color="#65533c">&lt;</font><font color="#4a1a65"><b>typename</b></font><font color="#3a1f18">&#160;</font><font color="#a34649"><b><u>VAL</u></b></font><font color="#65533c">&gt;</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65"><b>template</b></font><font color="#65533c">&lt;</font><font color="#4a1a65"><b>typename</b></font><font color="#3a1f18">&#160;</font><font color="#a34649"><b><u>SRC</u></b></font><font color="#65533c">&gt;</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65"><b>inline</b></font><font color="#3a1f18">&#160;</font><font color="#a34649"><b><u>VAL</u></b></font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#632d2d"><b>Scale&lt;VAL&gt;::join</b></font><font color="#3a1f18">&#160;</font><font color="#11123a">(</font><font color="#a34649"><b><u>VAL</u></b></font><font color="#3a1f18">&#160; </font><font color="#4a1a65"><b>const</b></font><font color="#65533c">&amp;</font><font color="#3a1f18">&#160;value</font><font color="#65533c">,</font><font color="#3a1f18">&#160;</font><font color="#a34649"><b><u>SRC</u></b></font><font color="#3a1f18">&#160; </font><font color="#4a1a65"><b>const</b></font><font color="#65533c">&amp;</font><font color="#3a1f18">&#160;srcFeed</font><font color="#65533c">,</font><font color="#3a1f18">&#160;</font><font color="#635e96"><b>Scale</b></font><font color="#65533c">&lt;</font><font color="#a34649"><b><u>SRC</u></b></font><font color="#65533c">&gt;</font><font color="#3a1f18">&#160; </font><font color="#4a1a65"><b>const</b></font><font color="#65533c">&amp;</font><font color="#3a1f18">&#160;feedScale</font><font color="#11123a">)</font><font color="#3a1f18">&#160;</font><font color="#4a1a65"><b>const</b></font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792525995463" ID="ID_17020984" MODIFIED="1792526372818">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      das implizitert da&#223; Automation zur <b>abstrahierten Quelle</b>&#160;wird
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Tja ... um ehrlich zu sein &#8212; das ist wohl <i>nur f&#252;r mich</i>&#160;&#160;die offensichtliche Konsequenz; denn viel naheliegender w&#228;re der naive Ansatz (jeder macht das so). Die Automation <i>schreibt einen Wert</i>&#160;in den Parameter. Im Extremfall w&#252;rde die Automation &#252;ber einen setter &#187;reinspazieren&#171;; eine etwas differenziertere Variante w&#252;rde zumindest die Automation als Komponente verdrahten, und ihr ein internes Interface geben.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Die Richtung die ich also hier eingeschlagen habe (bereits in der Anfangsphase des Projekts, und ohne viel nachzudenken), l&#228;uft auf <b>Inversion of Control</b>&#160;hinaus: der Nutz-Kontext eines Parameters bestimmt dar&#252;ber, ob und wie die Automation ausgewertet wird; das Thema &#187;Automation&#171; ist somit weitgehend vom Parameter selber entkoppelt
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1792526387048" ID="ID_550541199" MODIFIED="1792526407035" TEXT="bereits w&#xe4;hrend dem Aufbau des Designs ist mir die Selbst&#xe4;hnlichkeit aufgefallen...">
+<node CREATED="1792526409483" ID="ID_1146292975" MODIFIED="1792526570415" TEXT="etwa an dem Punkt als ich Provision zum Basis-Interface gemacht habe">
+<arrowlink COLOR="#f1d9fe" DESTINATION="ID_1963209378" ENDARROW="Default" ENDINCLINATION="-1321;81;" ID="Arrow_ID_648968048" STARTARROW="None" STARTINCLINATION="-345;-1922;"/>
+</node>
+<node CREATED="1792526597507" ID="ID_128969712" MODIFIED="1792526637611" TEXT="a &#xbb;Parameter in a Nutshell&#xab; k&#xf6;nnte selbst wiederum eine solche Parameter-Quelle sein"/>
+<node CREATED="1792526684884" ID="ID_285658110" MODIFIED="1792526939378" TEXT="und er k&#xf6;nnte seinerseits wieder an eine Quelle angeschlossen werden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65"><b>virtual</b></font><font color="#3a1f18">&#160;</font><font color="#7f004c"><b>void</b></font><font color="#3a1f18">&#160;</font><font color="#632d2d"><b>connect</b></font><font color="#3a1f18">&#160; </font><font color="#11123a">(</font><font color="#635e96"><b>Provision</b></font><font color="#65533c">&amp;</font><font color="#11123a">)</font><font color="#3a1f18">&#160;</font><font color="#11123a">{</font><font color="#3a1f18">&#160;</font><font color="#b59674">/*NOP*/</font><font color="#3a1f18">&#160; </font><font color="#11123a">}</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65"><b>virtual</b></font><font color="#3a1f18">&#160;</font><font color="#7f004c"><b>void</b></font><font color="#3a1f18">&#160;</font><font color="#632d2d"><b>disconnnect</b></font><font color="#11123a">()</font><font color="#3a1f18">&#160; &#160;&#160;&#160;&#160;&#160;&#160; </font><font color="#11123a">{</font><font color="#3a1f18">&#160;</font><font color="#b59674">/*NOP*/</font><font color="#3a1f18">&#160;</font><font color="#11123a">}</font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1792526962690" ID="ID_1593130459" MODIFIED="1792526989085" TEXT="somit &#x27f9; die Frage an das Design: geht das?">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792527159916" ID="ID_958720782" MODIFIED="1792527191943" TEXT="was braucht der nun bestehende Aufbau tats&#xe4;chlich?">
+<icon BUILTIN="help"/>
+<node CREATED="1792527208085" ID="ID_397290796" MODIFIED="1792527213837" TEXT="zur Auswertung">
+<node CREATED="1792527542185" ID="ID_1536166105" MODIFIED="1792527549044" TEXT="sehe zwei M&#xf6;glichkeiten">
+<node CREATED="1792527558115" ID="ID_42929611" MODIFIED="1792528227528" TEXT="die andere Provision mu&#xdf; &#xbb;100% kompatibel&#xab; sein"/>
+<node CREATED="1792527663321" ID="ID_27517577" MODIFIED="1792528198917" TEXT="man br&#xe4;uchte einen double-dispatch um beide Scales in die Hand zu bekommen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      denn die tats&#228;chliche join()-Operation braucht zwei explizit getypte Werte, und zu beiden Werten auch die unterliegende Scale (und damit implizit auch die Domain)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1792527849056" ID="ID_646084547" MODIFIED="1792530716143" TEXT="beide laufen aber letztlich darauf hinaus, zwei konkrete Parameter-Typen zu verlangen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <i>Denn andernfalls</i>&#160;w&#252;rden wir unser Design hintergehen, indem eben doch Werte zusammengef&#252;hrt werden, ohne da&#223; eine Scale involviert ist.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      ...aber es tut sich die interessante Variation auf, den double-dispatch zum Zeitpunkt der Verdrahtung zu machen; dann w&#228;re das Resultat ein Funktor, der intern die komplette Typinformation aufbewahrt hat
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#fad1a8" COLOR="#690f5f" CREATED="1792530213957" ID="ID_488589739" MODIFIED="1792530294963" TEXT="Einsicht: irdendwo mu&#xdf; ein double-dispatch stattfinden">
+<icon BUILTIN="forward"/>
+<node CREATED="1792530531162" ID="ID_576152179" MODIFIED="1792530568174" TEXT="sinnvollerweise ist eine H&#xe4;lfte davon f&#xfc;r die Verbindung bereits festgelegt">
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+<node CREATED="1792530569541" ID="ID_1417369272" MODIFIED="1792530637187" TEXT="voll dynamischer double-dispatch w&#xe4;re akzeptabel wenn dadurch auf einen Adapter verzichtet werden kann">
+<font NAME="SansSerif" SIZE="10"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f3e2b4" COLOR="#6e0506" CREATED="1792530445046" ID="ID_1650571652" MODIFIED="1792530491838" TEXT="der Partner mu&#xdf; eine stabile Adresse haben">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
+<node CREATED="1792527196423" ID="ID_397849925" MODIFIED="1792527206506" TEXT="zum Verbinden">
+<node CREATED="1792530155695" ID="ID_886476485" MODIFIED="1792530171438" TEXT="brauche einen Zugang zum vollen Parameter-Typ"/>
+<node CREATED="1792531204790" ID="ID_1846367814" MODIFIED="1792531208252" TEXT="Adapter-L&#xf6;sung">
+<node CREATED="1792531411925" ID="ID_1070323375" MODIFIED="1792531446498" TEXT="mu&#xdf; einen explizit getypten join()-Aufruf einkapseln">
+<node CREATED="1792531515726" ID="ID_1022644646" MODIFIED="1792531559216" TEXT="und reduzieren auf ein join(ValBuff&amp; ValBuff const&amp;"/>
+<node CREATED="1792531576615" ID="ID_1166729556" MODIFIED="1792531598604" TEXT="oder alternativ join(ValBuff&amp;, Provision const&amp;)"/>
+</node>
+<node CREATED="1792531688928" ID="ID_675078173" MODIFIED="1792531726295" TEXT="mu&#xdf; au&#xdf;erdem auf beiden Seiten die Scale referenzieren"/>
+<node CREATED="1792531780867" ID="ID_652481896" MODIFIED="1792531800860">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      erfordert <i>zwingend</i>&#160;<b>zus&#228;tzliche Storage</b>
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1792531817215" ID="ID_1148031725" MODIFIED="1792531844239" TEXT="ist selber ein Funktionspointer oder eine virtuelle Methode"/>
+<node CREATED="1792531869191" ID="ID_527101643" MODIFIED="1792531877977" TEXT="braucht zwei Scale&amp;"/>
+<node CREATED="1792531885856" ID="ID_641710603" MODIFIED="1792531901569" TEXT="plus die Quell-Funktion">
+<node CREATED="1792531910250" ID="ID_1369781669" MODIFIED="1792531928420" TEXT="entweder als Provision const&amp; &#x27f6; virtual call"/>
+<node CREATED="1792531934887" ID="ID_841808216" MODIFIED="1792531968342" TEXT="oder als ein weiterer Funktor mit Closure oder this*"/>
+</node>
+</node>
+<node CREATED="1792532425902" ID="ID_1162571167" MODIFIED="1792532443333" TEXT="entweder pro Connection &#x2014; oder pro gemischtem Typ">
+<node CREATED="1792532451141" ID="ID_1807022735" MODIFIED="1792532503195" TEXT="pro Connection wenn die Quell-Instanz mit eingebettet wird"/>
+<node CREATED="1792532504373" ID="ID_1512372716" MODIFIED="1792532555764" TEXT="pro Typ-Fall wenn die Quelle als Argument gegeben ist"/>
+<node CREATED="1792532588424" ID="ID_928509887" MODIFIED="1792532801931" TEXT="die Zahl der Indirektionen ist in beiden F&#xe4;llen gleich">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das erscheint zun&#228;chst &#252;berraschend; der Grund ist da&#223; die Quelle selber stateful ist und deshalb entweder eine Closure oder ein Quellobjekt braucht; zudem wird auch in jedem Fall der Quelle ein Pointer auf den Ausgabe-Puffer gegeben, da wir im Design explizit <i>nicht unterstellen wollen, da&#223; eine Quelle intern einen &#187;Buffer&#171; hat.</i>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1792531192943" ID="ID_802213334" MODIFIED="1792531203125" TEXT="Aufruf und Indirektionen">
+<node CREATED="1792532858212" ID="ID_761858300" MODIFIED="1792532883029" TEXT="auf dem front-End wollen wir nur einen erweiterten Getter: pullAt(Time)">
+<node CREATED="1792532907341" ID="ID_1418007872" MODIFIED="1792532921150" TEXT="hier passiert also ganz am Ende wieder ein typ-basierter Dispatch"/>
+<node CREATED="1792532922601" ID="ID_1376920292" MODIFIED="1792532941462" TEXT="was bedeutet, da&#xdf; der Client das Resultat in einem Typ seiner Wahl bekomme"/>
+</node>
+<node CREATED="1792532974009" ID="ID_528970394" MODIFIED="1792532994006" TEXT="das Provision-Interface (wie jetzt designed)">
+<node CREATED="1792532997412" ID="ID_1799486925" MODIFIED="1792533196587">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      hat bereits eine <b>virtuelle</b>&#160;Methode <font color="#632d2d" face="DejaVu Sans Mono"><b>pullAt</b></font><font color="#11123a" face="DejaVu Sans Mono">(</font><font color="#635e96" face="DejaVu Sans Mono"><b>Time</b></font><font color="#65533c" face="DejaVu Sans Mono">,</font><font color="#3a1f18" face="DejaVu Sans Mono">&#160;</font><font color="#635e96" face="DejaVu Sans Mono"><b>ValBuff</b></font><font color="#65533c" face="DejaVu Sans Mono">&amp; output</font><font color="#11123a" face="DejaVu Sans Mono">)</font>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792533821548" ID="ID_933236618" MODIFIED="1792533838852" TEXT="diese w&#xfc;rde dann in einen Adaptor-Funktor springen"/>
+<node CREATED="1792533841897" ID="ID_1203605659" MODIFIED="1792533852776" TEXT="welcher seinerseits per Indirektion die Quelle aktiviert"/>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792533918625" ID="ID_775803108" MODIFIED="1792533976069" TEXT="das sind zu viele Indirektionen">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1792534125683" ID="ID_939099738" MODIFIED="1792534264635" TEXT="die sich aber aus den bisher etablierten Design-Constraints ergeben">
+<node CREATED="1792534295709" ID="ID_22929586" MODIFIED="1792534319127" TEXT="Gr&#xf6;&#xdf;enbeschr&#xe4;nkung &#x27f9; Adaptor mu&#xdf; separat liegen"/>
+<node CREATED="1792534359620" ID="ID_1574288378" MODIFIED="1792534368902" TEXT="Composability &#x27f9; Abstraktion der Quelle"/>
+</node>
+<node CREATED="1792534402318" ID="ID_867900940" MODIFIED="1792534427718" TEXT="minimale Indirektionen w&#xe4;ren m&#xf6;glich...">
+<node CREATED="1792534434206" ID="ID_1819973479" MODIFIED="1792534454947" TEXT="wenn bereits die Disposition eine Quelle exponiert"/>
+<node CREATED="1792534456154" ID="ID_1317213530" MODIFIED="1792534476154" TEXT="und wenn diese Quelle den Adaptor mit integrieren w&#xfc;rde"/>
+<node CREATED="1792534565784" ID="ID_111022109" MODIFIED="1792534589611" TEXT="dann w&#xfc;rde man nur den Parameter-Basiswert per ValBuff const&amp; mitgeben m&#xfc;ssen"/>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1792535497545" ID="ID_1724841804" MODIFIED="1792539282356" TEXT="es zeichnen sich mehrere Wege ab">
+<icon BUILTIN="idea"/>
+<node CREATED="1792535571346" ID="ID_1765867265" MODIFIED="1792535579405" TEXT="klassischer double-dispatch">
+<node CREATED="1792535618131" ID="ID_1182431791" MODIFIED="1792535628863" TEXT="die pullAt() ist der erste Schritt"/>
+<node CREATED="1792535637146" ID="ID_528833930" MODIFIED="1792535701402" TEXT="als zweiter Schritt m&#xfc;&#xdf;te ein Visitor-artiger konkreter Dispatch erfolgen">
+<node CREATED="1792535796333" ID="ID_648552025" MODIFIED="1792535846424" TEXT="d.h. bereits Provision m&#xfc;&#xdf;te eine Familie von join-into-Funktionen tragen"/>
+<node CREATED="1792535868135" ID="ID_1132205026" MODIFIED="1792535932514" TEXT="diese w&#xe4;ren ebenfalls virtuell, eine pro Ausgabe-Typ, mit passender Scale&lt;T&gt;&amp;"/>
+<node CREATED="1792535968382" ID="ID_1605631322" MODIFIED="1792536467265" TEXT="diese k&#xf6;nnte man auf dem Disposition-Interface &#xbb;verstecken&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      dann m&#252;&#223;te aber jede Provision auch eine Disposition sein. Das gilt dann auch f&#252;r jede Quelle, die kein Parameter ist
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#87405c" DESTINATION="ID_1605631322" ENDARROW="Default" ENDINCLINATION="-13;85;" ID="Arrow_ID_63342925" SOURCE="ID_1614232940" STARTARROW="None" STARTINCLINATION="105;4;"/>
+</node>
+</node>
+<node CREATED="1792535942313" ID="ID_1883582359" MODIFIED="1792535960491" TEXT="Vorteil: keine zus&#xe4;tzliche Storage notwendig; Design bleibt wie es ist"/>
+<node CREATED="1792536405712" ID="ID_1614232940" MODIFIED="1792536475960" TEXT="Nachteil: jede Auswertung ein double-Dispatch, und zwingend eine Disposition">
+<arrowlink COLOR="#87405c" DESTINATION="ID_1605631322" ENDARROW="Default" ENDINCLINATION="-13;85;" ID="Arrow_ID_63342925" STARTARROW="None" STARTINCLINATION="105;4;"/>
+</node>
+</node>
+<node CREATED="1792536159045" ID="ID_1121159747" MODIFIED="1792536165718" TEXT="frei stehende Adaptor-Objekte">
+<node CREATED="1792536175569" ID="ID_1502089661" MODIFIED="1792536187860" TEXT="man k&#xf6;nnte diese &#xbb;Connection&#xab; nennen"/>
+<node CREATED="1792536197561" ID="ID_1806317153" MODIFIED="1792536276094" TEXT="eine Verbindung ist aktiviert indem der Empf&#xe4;nge einen Connection* speichert">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      dieser w&#252;rde anstelle des bisher vorgesehenden Provision* in der Implementierung treten
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792536287801" ID="ID_827976888" MODIFIED="1792536318424" TEXT="das Herstellen einer Verbindung w&#xfc;rde einen solchen Connection(-Adaptor) generieren"/>
+<node CREATED="1792536337925" ID="ID_86779308" MODIFIED="1792536369806" TEXT="die eigentliche Quelle bliebe eine Provision, m&#xfc;&#xdf;te aber eine stabile Adresse haben"/>
+<node CREATED="1792536826644" ID="ID_836944776" MODIFIED="1792536937552" TEXT="eine neue Subklasse pro BasisTyp-Kombination">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Tats&#228;chlich nur pro Basistyp-Fall, da die Scales als Referenzen eingebettet werden, und ebenso die eigentliche Quelle
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792536383683" ID="ID_535706918" MODIFIED="1792536397792" TEXT="der Aufruf geht &#xfc;ber drei Indirektionen"/>
+<node CREATED="1792536531963" ID="ID_1612246668" MODIFIED="1792536824410" TEXT="relativ leicht daneben gebaut">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      diese Variante lie&#223;e sich mit geringem Aufand an den bestehenden Implementierungs-Prototypen <i>anbauen:</i>
+    </p>
+    <ul>
+      <li>
+        das Connection-Interface kommt neu hinzu
+      </li>
+      <li>
+        die connect()-Methode m&#252;&#223;te umgestaltet werden: sie br&#228;uchte nun eine Builder-Closure
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1792536960470" ID="ID_1772481801" MODIFIED="1792536971052" TEXT="frei stehende Quellen-Objekte">
+<node CREATED="1792536997545" ID="ID_1838314959" MODIFIED="1792537100327" TEXT="diese m&#xfc;&#xdf;ten durch eine Factory erstellt werden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Diese Factory bekommt als Argument
+    </p>
+    <ul>
+      <li>
+        den vollst&#228;ndigen Empf&#228;nger-Typ, incl. Scale
+      </li>
+      <li>
+        eine konkrete Spezifikation der Quelldefinition
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792537102575" ID="ID_1533336972" MODIFIED="1792537328653" TEXT="so eine Quelle k&#xf6;nnte wieder eine Provision sein">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      es fragt sich dann allerdings was das bringt, denn die direkte Composability ist nicht mehr gegeben; was bliebe, w&#228;re die M&#246;glichkeit, die Quelle ihrerseits mit einer weiteren Quelle zu verkn&#252;pfen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792537510724" TEXT="es br&#xe4;uchte dann nur eine erweiterte pullAt()-Methode">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      diese m&#252;&#223;te tats&#228;chlich zwei ValBuff&amp; nehmen:
+    </p>
+    <ul>
+      <li>
+        eine f&#252;r den Basiswert
+      </li>
+      <li>
+        eine f&#252;r den generierten Ausgabewert
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792537183194" ID="ID_1732119785" MODIFIED="1792537736166" TEXT="dies w&#xe4;re die einzige Indirektion">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      mit dieser L&#246;sung erreicht man also das theoretische Maximum an Effizienz, da die Quelle nicht mehr abstrahiert ist, und auch f&#252;r einen konkreten Parameter-Typ ma&#223;geschneidert (also BasisDom&#228;ne + Scale)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792537752135" ID="ID_226971568" MODIFIED="1792538073801" TEXT="Quellen nur bedingt teilbar">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <ul>
+      <li>
+        in der kompaktesten Form sind sogar die Scale-Aufrufe geinlined. Dann k&#246;nnte man also nur Empf&#228;nger-Parameter mit dieser Quelle verbinden, die exakt passen &#8212; in dieser limitierten Form allerdings <i>bleibt die Quelle ein reiner Funktor.</i>
+      </li>
+      <li>
+        man k&#246;nnte eine Stufe zur&#252;ckgehen, und die Empf&#228;nger-Scale als Referenz speichern; da die Scale nur ein Descriptor ist, w&#252;rden von dort ihre Settings bezogen, die Funktionen selber sind aber inlinebar
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1792538197766" ID="ID_1879319473" MODIFIED="1792538209080" TEXT="f&#xfc;r alle skizzierten Varianten gilt">
+<node CREATED="1792538224764" ID="ID_905384447" MODIFIED="1792538248889" TEXT="nur der empfangende Parameter ist value-artig"/>
+<node CREATED="1792538278626" ID="ID_254115761" MODIFIED="1792538296575" TEXT="die Quelle und ggfs. eine Connection m&#xfc;ssen stabil im Speicher sitzen"/>
+<node CREATED="1792538298928" ID="ID_1701658031" MODIFIED="1792538481887" TEXT="und ihre Lebensdauer mu&#xdf; unabh&#xe4;ngig gemanaged werden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das ist der Preis f&#252;r einen leichtgewichtigen und trotzdem beweglichen Parameter; d.h. das Design optimiert f&#252;r feste Wert-Parameter &#8212; und bedeutet eine zus&#228;tzliche Verpflichtung f&#252;r Automation und &#228;hnliche Quellen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
 <node CREATED="1788134884746" ID="ID_195532610" MODIFIED="1788134888546" TEXT="Builder-Notation">
 <node CREATED="1788134893182" ID="ID_1219540786" MODIFIED="1788134948392" TEXT="naheliegend: statischer Einsteieg vom Parameter-Frontend">
 <node CREATED="1788134968239" ID="ID_217011834" MODIFIED="1788134998930" TEXT="Parameter::from(prototype).build()"/>
@@ -88740,7 +89147,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 <node CREATED="1792351730457" HGAP="44" ID="ID_1129780588" MODIFIED="1792359245394" TEXT="wird aber von PolymorphicValue nicht unterst&#xfc;tzt">
-<arrowlink COLOR="#fee5de" DESTINATION="ID_628911314" ENDARROW="Default" ENDINCLINATION="-584;28;" ID="Arrow_ID_1845637963" STARTARROW="None" STARTINCLINATION="278;16;"/>
+<arrowlink COLOR="#fee5de" DESTINATION="ID_628911314" ENDARROW="Default" ENDINCLINATION="-585;29;" ID="Arrow_ID_1845637963" STARTARROW="None" STARTINCLINATION="277;17;"/>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1792358186470" ID="ID_1279370125" MODIFIED="1792359245394" TEXT="k&#xf6;nnte hier aber die Wert-Zuweisung zwischen opaque Parametern demonstrieren">
@@ -88946,6 +89353,23 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1790094336075" ID="ID_814063222" MODIFIED="1790094337810" TEXT="verify_NominalScale">
 <icon BUILTIN="hourglass"/>
+</node>
+</node>
+<node CREATED="1792524953793" ID="ID_458186376" MODIFIED="1792524969601" TEXT="Ansatzpunkt f&#xfc;r Automation festlegen">
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792524992185" ID="ID_467601123" MODIFIED="1792525350550" TEXT="was sagt das bisher aufgebaute Design?">
+<arrowlink COLOR="#8c2f47" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-314;177;" ID="Arrow_ID_112527707" STARTARROW="None" STARTINCLINATION="121;8;"/>
+<icon BUILTIN="help"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792539174728" ID="ID_1183233311" MODIFIED="1792539264568" TEXT="TODO was f&#xfc;r eine zus&#xe4;tzliche Komponente w&#xe4;re hier testbar?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      es zeichnen sich mehrere Design-Varianten ab. M&#246;glicherweise decken wir das bereits mit dem ParameterProvision_test ab &#8212; oder aber wir bekommen eine frei stehende &#187;Quelle&#171;, und dann w&#252;rde der Provision-Test sogar hinf&#228;llig
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="help"/>
 </node>
 </node>
 </node>

@@ -30,3 +30,8 @@ END
 TEST "Parameter type registry" TypeRegistry_test << END
 return: 0
 END
+
+
+PLANNED "Parameter type registry" Automation_test << END
+return: 0
+END
