@@ -64,8 +64,24 @@ namespace par {
     : public Provision
     {
     public:
+      template<class FUN>
+      static ParamSource
+      create (FUN&& automation);
     };
   
+  
+  
+  /**
+   * Builder: wrap an invocable (function of \ref time::Time)
+   * and create a ParamSource as adaptor to use this function as automation
+   * for the parameter.
+   */
+  template<class FUN>
+  ParamSource
+  ParamSource::create (FUN&& automation)
+  {
+    UNIMPLEMENTED ("wrap the automation functor and build a Provision");
+  }
   
   
 }} // namespace lib::par

@@ -21,6 +21,22 @@
  ** constitutes an identity -- and the parameter descriptor can be tagged
  ** with that identity.
  ** 
+ ** A parameter holds a _numeric value_ (or `bool`). This value can be set and retrieved
+ ** by passing any number from a [small collection](\ref lib::par::BaseTypes) of numeric
+ ** types, both integral and floating point. But any parameter is created for one specific
+ ** type, and can also define a \ref Scale to limit and qualify the value domain — for example
+ ** to mark its content as _decibel value_. And thus each access using a different type will
+ ** cause an indirection to perform the necessary conversions of value and scale.
+ ** @see Scale
+ ** @see Scale_test
+ ** 
+ ** Furthermore a function can be connected to the Parameter by virtue of building an adaptor,
+ ** that can then be [connected](\ref Parameter::connect) to the parameter as an _overlay_.
+ ** When the parameter is [pulled](\ref Parameter::pullAt) with a specific _nominal time_,
+ ** the function will be evaluated at this time point, and the result is [joined](\ref
+ ** Scale::join] with the basic value stored in the parameter
+ ** @see ParamSource_test
+ ** 
  ** @todo this is a draft and placeholder, as of 2026
  */
 
@@ -30,6 +46,7 @@
 
 
 #include "lib/error.hpp"
+#include "lib/time/timevalue.hpp"
 #include "lib/par/disposition.hpp"
 #include "lib/polymorphic-value.hpp"
 #include "lib/format-string.hpp"
@@ -69,6 +86,12 @@ namespace par {
       void setVal (VAL&&);
       
       Parameter& assignValueFrom (Parameter const&);
+      
+      void connect (Provision const&);
+      void disconnect();
+      
+      template<typename VAL>
+      VAL pullAt (time::Time) const;
       
       
       /* === Builder API === */
@@ -247,21 +270,29 @@ namespace par {
   template<typename VAL>
   inline VAL
   Parameter::getVal()  const
-    {
-      static_assert (isBaseType<VAL>, "only preconfigured parameter BaseTypes are supported");
-      
-      return unConst(this)->getPayload().extract<VAL>();
-    }
+  {
+    static_assert (isBaseType<VAL>, "only preconfigured parameter BaseTypes are supported");
+    
+    return unConst(this)->getPayload().extract<VAL>();
+  }
+  
+  
+  template<typename VAL>
+  inline VAL
+  Parameter::pullAt (time::Time)  const
+  {
+     UNIMPLEMENTED ("evaluate Automation");
+  }
   
   
   template<typename VAL>
   inline void
   Parameter::setVal (VAL&& changedVal)
-    {
-      static_assert (isBaseType<VAL>, "only preconfigured parameter BaseTypes are supported");
-      
-      getPayload().setVal (changedVal);
-    }
+  {
+    static_assert (isBaseType<VAL>, "only preconfigured parameter BaseTypes are supported");
+    
+    getPayload().setVal (changedVal);
+  }
   
   
   /** transfer value with type conversion between two opaque parameters.
@@ -270,8 +301,21 @@ namespace par {
   inline Parameter&
   Parameter::assignValueFrom (Parameter const& srcParam)
   {
-      unConst(srcParam).getPayload().assignValueTo (getPayload());
-      return *this;
+    unConst(srcParam).getPayload().assignValueTo (getPayload());
+    return *this;
+  }
+  
+  
+  inline void
+  Parameter::connect (Provision const& overlayProvision)
+  {
+    UNIMPLEMENTED ("connect the overlay source for use as parameter automation");
+  }
+  
+  inline void
+  Parameter::disconnect()
+  {
+    UNIMPLEMENTED ("disconnect any overlay/automation sources");
   }
 
   

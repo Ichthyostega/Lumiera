@@ -18,8 +18,10 @@
 
 #include "test/run.hpp"
 //#include "test/test-helper.hpp"
-#include "lib/par/provision.hpp"
-//#include "lib/format-cout.hpp"
+#include "lib/par/param-source.hpp"
+#include "lib/par/parameter.hpp"
+#include "lib/time/timevalue.hpp"
+#include "test/diagnostic-output.hpp"////////////////////TODO
 
 //#include <utility>
 //#include <string>
@@ -35,6 +37,7 @@ namespace par {
 namespace test{
   
 //  using lumiera::error::LUMIERA_ERROR_LOGIC;
+  using lib::time::Time;
   
   namespace {//Test fixture....
     
@@ -66,9 +69,25 @@ namespace test{
         }
       
       
+      /** @test synopsis: how to attach a function as overlay to a Parameter */
       void
       simpleUsage()
         {
+          auto fun = [](int x){ return x/2; };
+          auto src = ParamSource::create (fun);
+          
+          Parameter param = Parameter::forValue(1).build();
+          CHECK ( 1 == param.pullAt<int> (Time{0,2}));
+          
+          param.connect(src);
+          CHECK (-1 == param.pullAt<int> (Time{0,2}));
+          CHECK (-2 == param.pullAt<int> (Time{0,3}));
+          CHECK ( 1 == param.getVal<int>());
+          
+          param.disconnect();
+          CHECK ( 1 == param.pullAt<int> (Time{0,2}));
+          CHECK ( 1 == param.pullAt<int> (Time{0,3}));
+          CHECK ( 1 == param.getVal<int>());
         }
       
       
@@ -86,7 +105,7 @@ namespace test{
   
   
   /** Register this test class... */
-  LAUNCHER (Provision_test, "unit lib");
+  LAUNCHER (ParamSource_test, "unit lib");
   
   
   

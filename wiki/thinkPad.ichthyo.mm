@@ -89495,6 +89495,15 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602891485" ID="ID_1921658982" MODIFIED="1792602978580" TEXT="sollte nur die allgemeinen Eigenschaften demonstrieren">
 <icon BUILTIN="yes"/>
 </node>
+<node CREATED="1792621487898" ID="ID_1769572734" MODIFIED="1792621492662" TEXT="simpleUsage">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792624615779" ID="ID_1062281182" MODIFIED="1792624643635" TEXT="hiermit wird der intendierte Gebrauch definiert und demonstriert">
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1792624646798" ID="ID_259063960" MODIFIED="1792624657273" TEXT="gegeben ein beliebiger Funktor..."/>
+<node CREATED="1792624659561" ID="ID_850793869" MODIFIED="1792624673918" TEXT="dann l&#xe4;&#xdf;t sich daraus eine ParamSource bauen"/>
+<node CREATED="1792624674827" ID="ID_343492893" MODIFIED="1792624691205" TEXT="diese kann man auf einen kompatiblen Parameter aufschalten"/>
+<node CREATED="1792624692105" ID="ID_292953616" MODIFIED="1792624711562" TEXT="und damit bekommt dieser einen zeitabh&#xe4;ngigen Overlay"/>
+</node>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792602853961" ID="ID_528515630" MODIFIED="1792606523496" TEXT="ParamSource_test">
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602917359" ID="ID_1260306989" MODIFIED="1792602978581" TEXT="hier wird die Builder-Funktionalit&#xe4;t dargestellt">
