@@ -1,5 +1,5 @@
 /*
-  ParameterScale(Test)  -  verify parameter value scales
+  Scale(Test)  -  verify parameter value scales
 
    Copyright (C)
      2026,            Hermann Vosseler <Ichthyostega@web.de>
@@ -11,15 +11,14 @@
 
 * *****************************************************************/
 
-/** @file parameter-test.cpp
- ** unit test \ref ParameterScale_test
+/** @file scale-test.cpp
+ ** unit test \ref Scale_test
  */
 
 
 #include "test/run.hpp"
 #include "test/test-helper.hpp"
 #include "lib/par/scale.hpp"
-#include "test/diagnostic-output.hpp"/////////////TODO
 
 using test::roughEQ;
 
@@ -58,7 +57,7 @@ namespace test{
    *     - values defined on different scales can be _joined_ (numerically combined)
    *     - scales can be defined to be logarithmic, and work together with linear scales. 
    */
-  class ParameterScale_test : public Test
+  class Scale_test : public Test
     {
       
       virtual void
@@ -358,7 +357,7 @@ namespace test{
   
   
   /** Register this test class... */
-  LAUNCHER (ParameterScale_test, "unit lib");
+  LAUNCHER (Scale_test, "unit lib");
   
   
   

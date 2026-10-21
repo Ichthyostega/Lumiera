@@ -15,9 +15,13 @@
 /** @file provision.hpp
  ** Provide access to a parameter's value, either directly or by automation.
  ** Each parameter has a _base value_ and a time-based current value. The latter
- ** is retrieved by evaluating an automation function.
+ ** is retrieved by evaluating an automation function. Additionally, a connection
+ ** can be made to another Provision, which is how Automation gets attached.
+ ** Together, Provision thus defines the fundamental concept of »a Parameter«
  ** 
- ** @todo WIP-WIP-WIP can be considered an initial draft and placeholder, as of 2026
+ ** @see Provision_test
+ ** 
+ ** @todo WIP-WIP can be considered an initial draft and placeholder, as of 2026
  */
 
 

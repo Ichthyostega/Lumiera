@@ -1,5 +1,5 @@
 /*
-  ParameterProvision(Test)  -  verify parameter value provision and automation
+  ParamSource(Test)  -  verify connection to a parameter data/automation source
 
    Copyright (C)
      2026,            Hermann Vosseler <Ichthyostega@web.de>
@@ -11,14 +11,14 @@
 
 * *****************************************************************/
 
-/** @file parameter-provision-test.cpp
- ** unit test \ref ParameterProvision_test
+/** @file param-source-test.cpp
+ ** unit test \ref ParamSource_test
  */
 
 
 #include "test/run.hpp"
 //#include "test/test-helper.hpp"
-#include "lib/par/parameter.hpp"
+#include "lib/par/provision.hpp"
 //#include "lib/format-cout.hpp"
 
 //#include <utility>
@@ -50,9 +50,11 @@ namespace test{
   
   
   /**************************************************************************//**
-   * @test document behaviour of parameter value provision and automation.
+   * @test verify generation of (Automation)sources as attached to a consumer,
+   *       which is itself a \ref Provision, either from a Parameter proper,
+   *       or by itself a ParamSource:
    */
-  class ParameterProvision_test : public Test
+  class ParamSource_test : public Test
     {
       
       virtual void
@@ -84,7 +86,7 @@ namespace test{
   
   
   /** Register this test class... */
-  LAUNCHER (ParameterProvision_test, "unit lib");
+  LAUNCHER (Provision_test, "unit lib");
   
   
   

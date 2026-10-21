@@ -17,15 +17,28 @@
  ** The implementation of parameters is built up in layers, starting from the generic
  ** interfaces \ref Provision, which describes the fundamental capabilities of a
  ** parameter as conceptualised here) and \ref Domain to support type conversions.
+ ** Layered on top is the interface \ref Disposition that represents the complete
+ ** _implementation service_ of the internal machinery packaged as \ref Parameter.
+ ** This includes storage to capture type properties and allow for an ID registration.
+ ** In addition, the concrete value type is tagged, marking the allowed value range,
+ ** clipping behaviour and specifics of the scale (discrete, stepping, continuous, logarithmic...).
  ** 
  ** All extensions beyond this point can be considered implementation-level services.
- ** The BaseDomain layer provides the actual type conversion services, based on internal
- ** knowledge of the concrete data type handled by this parameter.
+ ** The BaseDomain layer — defined in this header — provides the actual type conversion services,
+ ** based on internal knowledge of the concrete data type handled by this parameter. Indeed, starting
+ ** at this layer, the parameter implementation stack is generic, templated to the base type used
+ ** to represent the _parameter value_.
  ** 
- ** A \ref TypedEntity descriptor adds storage to capture type properties and allow
- ** for an ID registration. In addition, the concrete value type is tagged, marking
- ** the allowed value range, clipping behaviour and specifics of the scale (discrete,
- ** stepping, continuous, logarithmic...).
+ ** A \ref TypedEntity descriptor adds management of the _parameter type_ as a whole, including
+ ** the above mentioned \ref Scale — which is _interned_ into a static registry, keyed per base type
+ ** and an internal (dynamically allocated) `ScaleID`. Each instance of the `TypedEntity<VAL,IFA>`
+ ** thus serves as anchor scope for registration of Scales (TODO and also for parameter-IDs??)
+ ** @see Scale
+ ** @see Scale_test
+ ** 
+ ** @todo 10/2026 due to limitations of the existing (and quite dated) implementation of PolymorphicValue,
+ **       an additional template parameter \a IFA had to be introduced, to allow injection of the
+ **       _CopySupport_ API for Polymorphic value. This adds significant complexity /////////////////////////TICKET #1197 : resolve limitations of PolymorphicValue and get rid of that complexity
  ** 
  ** @todo WIP-WIP-WIP can be considered an initial draft and placeholder, as of 2026
  */
@@ -117,7 +130,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   /** @todo 10/2026 this API-function turned out to be merely a demonstration,
    *        since the same double-dispatch scheme was then implemented directly
    *        as Disposition::assignValueTo (Disposition&)
-   *  @see ParameterDomain_test::verify_opaqueAssign()
+   *  @see Domain_test::verify_opaqueAssign()
    */
   template<typename VAL, class IFA>
   inline void
@@ -143,9 +156,11 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
     : public BaseDomain<VAL,IFA>
     {
       using ScaleReg = TypeRegistry<Scale<VAL>>;
-      using ScaleID  = ScaleReg::ID;
       
       static ScaleReg scaleRegistry_;
+      
+    public:
+      using ScaleID  = ScaleReg::ID;
       
     protected:
       VAL

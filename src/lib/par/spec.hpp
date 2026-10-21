@@ -86,7 +86,7 @@ namespace par {
     {
       uint baseTypeID :_BASE_TYPE_BITS  = 0;
       uint scaleID    :_SCALES_BITS     = 0;
-      uint paramIDID  :_PARAM_ID_BITS   = 0;
+      uint paramID    :_PARAM_ID_BITS   = 0;
     };
   
   

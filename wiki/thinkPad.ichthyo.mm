@@ -88551,7 +88551,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1792535497545" ID="ID_1724841804" MODIFIED="1792539282356" TEXT="es zeichnen sich mehrere Wege ab">
 <icon BUILTIN="idea"/>
-<node CREATED="1792535571346" ID="ID_1765867265" MODIFIED="1792535579405" TEXT="klassischer double-dispatch">
+<node CREATED="1792535571346" ID="ID_1765867265" MODIFIED="1792597316298" TEXT="klassischer double-dispatch">
+<icon BUILTIN="full-1"/>
 <node CREATED="1792535618131" ID="ID_1182431791" MODIFIED="1792535628863" TEXT="die pullAt() ist der erste Schritt"/>
 <node CREATED="1792535637146" ID="ID_528833930" MODIFIED="1792535701402" TEXT="als zweiter Schritt m&#xfc;&#xdf;te ein Visitor-artiger konkreter Dispatch erfolgen">
 <node CREATED="1792535796333" ID="ID_648552025" MODIFIED="1792535846424" TEXT="d.h. bereits Provision m&#xfc;&#xdf;te eine Familie von join-into-Funktionen tragen"/>
@@ -88573,7 +88574,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#87405c" DESTINATION="ID_1605631322" ENDARROW="Default" ENDINCLINATION="-13;85;" ID="Arrow_ID_63342925" STARTARROW="None" STARTINCLINATION="105;4;"/>
 </node>
 </node>
-<node CREATED="1792536159045" ID="ID_1121159747" MODIFIED="1792536165718" TEXT="frei stehende Adaptor-Objekte">
+<node CREATED="1792536159045" ID="ID_1121159747" MODIFIED="1792597319832" TEXT="frei stehende Adaptor-Objekte">
+<icon BUILTIN="full-2"/>
 <node CREATED="1792536175569" ID="ID_1502089661" MODIFIED="1792536187860" TEXT="man k&#xf6;nnte diese &#xbb;Connection&#xab; nennen"/>
 <node CREATED="1792536197561" ID="ID_1806317153" MODIFIED="1792536276094" TEXT="eine Verbindung ist aktiviert indem der Empf&#xe4;nge einen Connection* speichert">
 <richcontent TYPE="NOTE"><html>
@@ -88617,7 +88619,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 </node>
-<node CREATED="1792536960470" ID="ID_1772481801" MODIFIED="1792536971052" TEXT="frei stehende Quellen-Objekte">
+<node CREATED="1792536960470" ID="ID_1772481801" MODIFIED="1792599024780" TEXT="frei stehende Quellen-Objekte">
+<arrowlink COLOR="#94300b" DESTINATION="ID_1162891793" ENDARROW="Default" ENDINCLINATION="-150;-157;" ID="Arrow_ID_1544968480" STARTARROW="None" STARTINCLINATION="-105;9;"/>
+<icon BUILTIN="full-3"/>
 <node CREATED="1792536997545" ID="ID_1838314959" MODIFIED="1792537100327" TEXT="diese m&#xfc;&#xdf;ten durch eine Factory erstellt werden">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -88704,6 +88708,112 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792596936133" ID="ID_1104316464" MODIFIED="1792596980565" TEXT="Composability von Provisions ist nicht (direkt) realisierbar">
+<icon BUILTIN="closed"/>
+<node CREATED="1792596996009" ID="ID_1314121823" MODIFIED="1792597004060" TEXT="das ist sschade">
+<icon BUILTIN="smily_bad"/>
+</node>
+<node CREATED="1792597006178" ID="ID_1443201471" MODIFIED="1792597273139" TEXT="Grund: man mu&#xdf; den Typ der Quelle herausfinden k&#xf6;nnen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das Provision-Interface ist so gebaut, da&#223; ein Typ (incl. Scale) <i>implizit als gegeben angenommen wird,</i>&#160;dieser jedoch nirgends auf dem API sichtbar wird. Allerdings kann man <i>rein praktisch</i>&#160;mit &#187;einer Provision&#171; nichts anfangen, <b>ohne diesen Typ zu kennen</b>. Der Grund ist, am Ende m&#246;chte man ja etwas mit dem Inhalt des <font face="Monospaced" color="#4b2929">ValBuff</font>&#160; anfangen...
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792600011418" ID="ID_406538601" MODIFIED="1792600037077" TEXT="Erg&#xe4;nzung des Provision-Interfaces hierf&#xfc;r">
+<icon BUILTIN="yes"/>
+<node CREATED="1792600543564" ID="ID_44483379" MODIFIED="1792600969516" TEXT="und zwar ohne Kapriolen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      wie diese Analyse zeigt, das sind Informationen, die f&#252;r eine generische Behandlung notwendig sind. Zwar vertrete ich grunds&#228;tzlich den Standpunkt, da&#223; der User dieses Frameworks den Typ bereits wissen soll &#8212; und ohnehin kennen wird, insofern daran die tats&#228;chliche Verwendung h&#228;ngt. Jedoch wird <i>generischer Code</i>, bedingt durch die dynamische Natur des Parameter-Typs, einen Pattern-Match oder Visitor einsetzen, um an einen beliebig gegebenen Parameter &#187;anbinden&#171; zu k&#246;nnen. Und eine solche Struktur wird dann letztlich von der bekannten, und fest vorgegebenen Liste der Basis-Typen getrieben, und ben&#246;tigt daf&#252;r letztlich einen direkten Match auf eine Typ-ID.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792600972939" ID="ID_1784264843" MODIFIED="1792600994156" TEXT="es wird ein ParamType exponiert">
+<icon BUILTIN="forward"/>
+</node>
+<node CREATED="1792601104622" ID="ID_867612433" MODIFIED="1792602583374" TEXT="dadurch ist indirekt die Compsability wiederhergstellt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      allerdings auf dem Umweg &#252;ber eine ParamSource, und die Factory hierf&#252;r &#8212; welche nun eine Provision akzeptieren k&#246;nnte, um ein passendes Quellobjekt daf&#252;r zu generieren. Eine solche Verbindung w&#252;rde dann allerdings stets noch eine Indirektion erfordern; zus&#228;tzlich k&#246;nnte man auf Parameter-Ebene ein API bieten, das einen anderen Parameter tats&#228;chlich <i>in eine neue Quelle als Kopie integriert.</i>
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="idea"/>
+</node>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1792597328863" ID="ID_1162891793" MODIFIED="1792599024780" TEXT="Entscheidung: Quellen-Objekte verwenden">
+<linktarget COLOR="#94300b" DESTINATION="ID_1162891793" ENDARROW="Default" ENDINCLINATION="-150;-157;" ID="Arrow_ID_1544968480" SOURCE="ID_1772481801" STARTARROW="None" STARTINCLINATION="-105;9;"/>
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1792597399653" ID="ID_1075361769" MODIFIED="1792598660523" TEXT="auf lange Sicht die einzige vertretbare L&#xf6;sung">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das ergibt sich nicht aus einer Performance-Berachtung allein. Automation wird (fast) immer nur auf &#187;control-rate&#171; ausgewertet, also auf einer Zeitskala auf der eine Indirektion eigentlich keine Rolle mehr spielt. Aber eine Indirektion bedeutet auch, da&#223; etwas entkoppelt wird, um ein Problem zu l&#246;sen und Flexibilit&#228;t zu gewinnen. Was hier geschieht verm&#246;ge der Verbindung diverser Scales. Und das ist <i>ein</i>&#160; Freiheitsgrad und rechtfertigt nicht die Komplexit&#228;t von zwei oder drei Indirektionen. Letzteres w&#228;re nur zu vertreten, wenn dadurch ein besonders einfacher oder eleganter Code zu erlangen w&#228;re, oder eine Symmetrie auf einer anderen Ebene (z.B. freie Composability).
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792597447904" ID="ID_10173662" MODIFIED="1792598991391" TEXT="aber auch aus Design-Sicht der beste Ansatz">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Wofern man den Grad der Komplexit&#228;t, wie in diesem Design-Entwurf dargelegt, akzeptiert, erscheint diese L&#246;sung als gradlininig: sie braucht kein verstecktes double-dispatch-Interface, und sie stellt die &#187;Parameter-Quelle&#171; als eine <i>konkrete</i>&#160;Provision dar, w&#228;hrend die <i>eigentliche Datenquelle</i>&#160;auf die Ebene typisierter Programmierung gehoben wird: es ist ein invocable&lt;time&gt;, oder ein Datenwert, oder was immer der Builder unterst&#252;tzt.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792604257842" ID="ID_1394723068" MODIFIED="1792604359132" TEXT="dieses Design macht einen guten Eindruck">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Nachdem ich eine Nacht dar&#252;ber geschlafen habe, ergibt sich <i>sofort eine Kette von Weiterungen.</i>&#160;Das bedeutet, dieses Design hat eine ordnende und leitende Kraft.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="ksmiletris"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1792603110726" ID="ID_1934519444" MODIFIED="1792603156862" TEXT="Design einer ParamSource kl&#xe4;ren">
+<icon BUILTIN="pencil"/>
+<node CREATED="1792603182810" ID="ID_189013853" MODIFIED="1792603196041" TEXT="ich will da&#xdf; ParamSource eine Provision ist">
+<node CREATED="1792603259283" ID="ID_117917037" MODIFIED="1792603274461" TEXT="das sollte dann als Interface auch bereits gen&#xfc;gen"/>
+<node CREATED="1792603275678" ID="ID_276154766" MODIFIED="1792603330814" TEXT="insofern dann die connect(Provision) scheitern kann"/>
+<node CREATED="1792603355752" ID="ID_1520644809" MODIFIED="1792604110612" TEXT="das impliziert einen Algorithmus f&#xfc;r generische Verschaltung">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <ol>
+      <li>
+        man versucht direkt &#252;ber das Provition-Interface eine Verkn&#252;pfung
+      </li>
+      <li>
+        wenn das scheitert, alloziert man eine Adapter-Quelle und verdrahtet auf diese
+      </li>
+    </ol>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792604169586" ID="ID_1310179813" MODIFIED="1792604179604" TEXT="wirft aber weitere Fragen auf?">
+<icon BUILTIN="help"/>
+<node CREATED="1792604183504" ID="ID_1336406521" MODIFIED="1792604194730" TEXT="das &#xbb;Parameter-Wert&#xab;-Verhalten"/>
+<node CREATED="1792604198045" ID="ID_1970356121" MODIFIED="1792604220415" TEXT="das Anh&#xe4;ngen einer weiteren Quelle"/>
+</node>
 </node>
 </node>
 </node>
@@ -89355,21 +89465,47 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="hourglass"/>
 </node>
 </node>
-<node CREATED="1792524953793" ID="ID_458186376" MODIFIED="1792524969601" TEXT="Ansatzpunkt f&#xfc;r Automation festlegen">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1792524953793" ID="ID_458186376" MODIFIED="1792607331838" TEXT="Ansatzpunkt f&#xfc;r Automation festlegen">
+<icon BUILTIN="pencil"/>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792524992185" ID="ID_467601123" MODIFIED="1792525350550" TEXT="was sagt das bisher aufgebaute Design?">
 <arrowlink COLOR="#8c2f47" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-314;177;" ID="Arrow_ID_112527707" STARTARROW="None" STARTINCLINATION="121;8;"/>
 <icon BUILTIN="help"/>
+<node CREATED="1792602639152" HGAP="39" ID="ID_1392962903" MODIFIED="1792602659168" TEXT="Verbindung l&#xe4;uft &#xfc;ber eine frei stehende ParamSource" VSHIFT="17">
+<node CREATED="1792602663871" ID="ID_555529823" MODIFIED="1792602674084" TEXT="diese wird per Factory erzeugt"/>
+<node CREATED="1792602675719" ID="ID_1713671900" MODIFIED="1792602688107" TEXT="mu&#xdf; anderweitig &#xbb;gemanaged&#xab; werden"/>
+<node CREATED="1792602689297" ID="ID_736276541" MODIFIED="1792602702177" TEXT="implementiert ihererseits das Provision-Interface"/>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792539174728" ID="ID_1183233311" MODIFIED="1792539264568" TEXT="TODO was f&#xfc;r eine zus&#xe4;tzliche Komponente w&#xe4;re hier testbar?">
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792539174728" ID="ID_1183233311" MODIFIED="1792603073270" TEXT="testgetriebener Aufbau">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
     <p>
-      es zeichnen sich mehrere Design-Varianten ab. M&#246;glicherweise decken wir das bereits mit dem ParameterProvision_test ab &#8212; oder aber wir bekommen eine frei stehende &#187;Quelle&#171;, und dann w&#252;rde der Provision-Test sogar hinf&#228;llig
+      <u>Achtung</u>: Ziel ist immer noch ein Design-Prototyp &#8212; also k&#246;nnen komplexere Weiterungen auf sp&#228;ter verschoben werden!
     </p>
   </body>
 </html></richcontent>
-<icon BUILTIN="help"/>
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602799029" ID="ID_721433207" MODIFIED="1792602851464" TEXT="Test-Namen &#xbb;begradigen&#xab;">
+<icon BUILTIN="flag-yellow"/>
+<node CREATED="1792602807959" ID="ID_1234856011" MODIFIED="1792602825789" TEXT="alles steht in einem Namespace &quot;par&quot;"/>
+<node CREATED="1792602829084" ID="ID_1257339964" MODIFIED="1792602849494" TEXT="also kann das &quot;Parameter*&quot;-Pr&#xe4;fix weg"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792602877230" ID="ID_1211052699" MODIFIED="1792602991312" TEXT="Provision_test">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602891485" ID="ID_1921658982" MODIFIED="1792602978580" TEXT="sollte nur die allgemeinen Eigenschaften demonstrieren">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792602853961" ID="ID_528515630" MODIFIED="1792606523496" TEXT="ParamSource_test">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602917359" ID="ID_1260306989" MODIFIED="1792602978581" TEXT="hier wird die Builder-Funktionalit&#xe4;t dargestellt">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792602882626" ID="ID_938278741" MODIFIED="1792602991311" TEXT="Automation_test">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602935495" ID="ID_689487301" MODIFIED="1792602978581" TEXT="dieser Test soll konkret werden (vielleicht erst sp&#xe4;ter...)">
+<icon BUILTIN="yes"/>
+</node>
+</node>
 </node>
 </node>
 </node>

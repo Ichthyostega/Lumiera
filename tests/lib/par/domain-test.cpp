@@ -1,5 +1,5 @@
 /*
-  ParameterDomain(Test)  -  document the handling of parameter type domain
+  Domain(Test)  -  document the handling of parameter type domain
 
    Copyright (C)
      2026,            Hermann Vosseler <Ichthyostega@web.de>
@@ -11,8 +11,8 @@
 
 * *****************************************************************/
 
-/** @file parameter-domain-test.cpp
- ** unit test \ref ParameterDomain_test
+/** @file domain-test.cpp
+ ** unit test \ref Domain_test
  */
 
 
@@ -63,7 +63,7 @@ namespace test{
   /**************************************************************************//**
    * @test cover properties of generic parameter containers.
    */
-  class ParameterDomain_test : public Test
+  class Domain_test : public Test
     {
       
       virtual void
@@ -79,6 +79,7 @@ namespace test{
         }
       
       
+      /** @todo 10/2026 is there a _fundamental idea_ that can be demonstrated succinctly? */
       void
       basics()
         {
@@ -287,7 +288,7 @@ namespace test{
   
   
   /** Register this test class... */
-  LAUNCHER (ParameterDomain_test, "unit lib");
+  LAUNCHER (Domain_test, "unit lib");
   
   
   
