@@ -88650,18 +88650,38 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792627721162" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
+<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792635306642" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
 <richcontent TYPE="NOTE"><html>
-  <head/>
+  <head>
+    
+  </head>
   <body>
     <p>
       denn zur Auswertung mu&#223; die Scale-join()-Operation stattfinden, also <i>beide Scales</i>&#160;gegeben sein.
     </p>
     <p>
-      Also mu&#223; die Quell-Provision gePULLt werden &#10230; das Ergebnis in einen kompatiblen <b>Ausgabe</b>-Puffer schreiben. Nat&#252;rlich bietet dann das Parameter-front-End eine pullAt()-Funktion mit vertrauter Syntax und Semantik
+      Also mu&#223; die Quell-Provision gePULLt werden und per Scale::join() mit dem Parameter-Wert des Ziel-Parameters verkn&#252;pft werden &#10230; das Ergebnis wird einen kompatiblen <b>Ausgabe</b>-Puffer geschrieben. Demnach sind drei Werte involviert, von denen <i>zwei als Parameter gegeben sein m&#252;ssen:</i>
+    </p>
+    <ul>
+      <li>
+        der Quell-Wert ist das Funktionsergebnis und liegt jeweils intern vor
+      </li>
+      <li>
+        angewendet wird das auf den Parameter-Wert; dieser ist ein weiteres Argument
+      </li>
+      <li>
+        das Ausgabeziel ist dann das 3.Argument
+      </li>
+    </ul>
+    <p>
+      
+    </p>
+    <p>
+      Nat&#252;rlich bietet dann das Parameter-front-End eine pullAt()-Funktion mit vertrauter Syntax und Semantik
     </p>
   </body>
-</html></richcontent>
+</html>
+</richcontent>
 </node>
 <node CREATED="1792537183194" ID="ID_1732119785" MODIFIED="1792537736166" TEXT="dies w&#xe4;re die einzige Indirektion">
 <richcontent TYPE="NOTE"><html>

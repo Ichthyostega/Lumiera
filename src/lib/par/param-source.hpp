@@ -40,10 +40,13 @@
 #define LIB_PAR_PARAM_SOURCE_H
 
 
+#include "lib/time/timevalue.hpp"
+#include "lib/meta/function.hpp"
 #include "lib/par/provision.hpp"
 #include "lib/par/param-type.hpp"
-#include "lib/time/timevalue.hpp"
+#include "lib/par/scale.hpp"
 
+#include <type_traits>
 #include <concepts>
 #include <utility>
 
@@ -53,6 +56,7 @@ namespace par {
   
   using time::Time;
   using std::invocable;
+  using std::decay_t;
   using std::move;
   
   
@@ -70,14 +74,22 @@ namespace par {
   class ParamSource
     : public Provision
     {
+      using Ret = meta::_Fun<ADA>::Ret;
+      using Val = decay_t<Ret>;
+      
       ADA adaptor_;
+      //////////////////////////////////////////////////////////////OOO need to refer to the scale registry rather, instead of embedding them literally here
+      Scale<Val> inScale_;
+      Scale<Val> outScale_;
       
     public:
-      void pullAt (Time, ValBuff& output)  const override;
+      void pullAt (Time, ValBuff const& baseVal, ValBuff& output)  const override;
       
     private:
       ParamSource (ADA adaptor)
         : adaptor_{move (adaptor)}
+        , inScale_{}
+        , outScale_{}
         { }
       
       template<invocable<Time> FUN>
@@ -105,9 +117,10 @@ namespace par {
   
   template<invocable<Time> ADA>
   inline void
-  ParamSource<ADA>::pullAt (Time, ValBuff& output)  const
+  ParamSource<ADA>::pullAt (Time t, ValBuff const& baseVal, ValBuff& output)  const
   {
-    UNIMPLEMENTED ("evaluate the functor and join the result");
+    Val result = adaptor_(t);
+    asValue<Val>(output) = outScale_.join (asValue<Val>(baseVal), result, inScale_);
   }
 
   
