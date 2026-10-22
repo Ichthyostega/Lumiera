@@ -87,7 +87,7 @@ namespace par {
       
       Parameter& assignValueFrom (Parameter const&);
       
-      void connect (Provision const&);
+      bool connect (Provision const&);
       void disconnect();
       
       template<typename VAL>
@@ -279,9 +279,9 @@ namespace par {
   
   template<typename VAL>
   inline VAL
-  Parameter::pullAt (time::Time)  const
+  Parameter::pullAt (Time nominalTime)  const
   {
-     UNIMPLEMENTED ("evaluate Automation");
+    return unConst(this)->getPayload().pullAt<VAL> (nominalTime);
   }
   
   
@@ -306,16 +306,16 @@ namespace par {
   }
   
   
-  inline void
+  inline bool
   Parameter::connect (Provision const& overlayProvision)
   {
-    UNIMPLEMENTED ("connect the overlay source for use as parameter automation");
+    return getPayload().connect (overlayProvision);
   }
   
   inline void
   Parameter::disconnect()
   {
-    UNIMPLEMENTED ("disconnect any overlay/automation sources");
+    return getPayload().disconnect();
   }
 
   

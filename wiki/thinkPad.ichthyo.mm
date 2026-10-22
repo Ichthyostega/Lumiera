@@ -88650,7 +88650,7 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792635306642" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
+<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792639406073" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
 <richcontent TYPE="NOTE"><html>
   <head>
     
@@ -88950,6 +88950,77 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
+<node CREATED="1792639459989" ID="ID_1302875616" MODIFIED="1792639469806" TEXT="Aufruf und Delegation">
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792639510112" ID="ID_1240583003" MODIFIED="1792639542315" TEXT="kann man &#xfc;berhaupt an die Automation delegieren ohne weitere Indirektion?">
+<icon BUILTIN="broken-line"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792639620741" ID="ID_1747483924" MODIFIED="1792642364372" TEXT="Problem ist: der Zugang erfolgt &#xfc;ber das Disposition-Interface">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792639645369" ID="ID_1979599842" MODIFIED="1792642393233" TEXT="und dieses Interface kommt nicht ohne Indirektion an die die Overlay-Provision ran"/>
+<node COLOR="#338800" CREATED="1792641841495" ID="ID_728501698" MODIFIED="1792642444549" TEXT="Versuch: mit Gewalt durchpr&#xfc;geln...">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1792641897119" ID="ID_549491617" MODIFIED="1792641921736" TEXT="getemplated Disposition::pullAt(Time)">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792641923113" ID="ID_1176129067" MODIFIED="1792641942077" TEXT="verdeckt die Methode aus Provision">
+<icon BUILTIN="messagebox_warning"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792641945524" ID="ID_742715527" MODIFIED="1792641954879" TEXT="ungl&#xfc;cklicher Name...">
+<icon BUILTIN="flag-yellow"/>
+</node>
+</node>
+<node CREATED="1792641959447" ID="ID_917193718" MODIFIED="1792641969871" TEXT="ansonsten... angelegt nach dem Muster des Getters"/>
+<node CREATED="1792641970702" ID="ID_1977227439" MODIFIED="1792641996512" TEXT="noch ohne jedwede Konvertierung in den Ergebniswert">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      sollte in diesem Testfall trotzdem &quot;zuf&#228;llig&quot; funktionieren
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642015076" ID="ID_1761597391" MODIFIED="1792642058889" TEXT="force-Cast auf SimpleData&lt;X&gt;">
+<icon BUILTIN="messagebox_warning"/>
+<node COLOR="#5b280f" CREATED="1792642060463" ID="ID_461770627" MODIFIED="1792642073612" TEXT="geht nicht im allgemeinen Fall">
+<icon BUILTIN="closed"/>
+</node>
+<node CREATED="1792642075639" ID="ID_1580851684" MODIFIED="1792642095641" TEXT="wir kennen den Value-Typ im Container nicht"/>
+</node>
+<node CREATED="1792642036317" ID="ID_978720968" MODIFIED="1792642158373" TEXT="dann direkter Durchgriff auf die overlayProvision">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642101403" ID="ID_1406130094" MODIFIED="1792642117775" TEXT="das unterstellt da&#xdf; es den als Value gibt">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1792642121049" ID="ID_336513818" MODIFIED="1792642131260" TEXT="naja ... man kann einen Setter einf&#xfc;hren"/>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792642132240" ID="ID_515030226" MODIFIED="1792642142415" TEXT="das eigentliche Problem ist der force-Cast">
+<icon BUILTIN="broken-line"/>
+<node CREATED="1792642144089" ID="ID_1363076447" MODIFIED="1792642152625" TEXT="denn sonst h&#xe4;tten wir hier bereits eine Indirektion"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642166147" ID="ID_1515946791" MODIFIED="1792642193483" TEXT="mu&#xdf; dann unseren lokalen Param-Wert als ValBuff&amp; bekommen">
+<icon BUILTIN="messagebox_warning"/>
+<node COLOR="#5b280f" CREATED="1792642195072" ID="ID_540272430" MODIFIED="1792642211348" TEXT="wieder das bekannte Design-Problem">
+<icon BUILTIN="stop-sign"/>
+</node>
+<node CREATED="1792642213643" ID="ID_1728820537" MODIFIED="1792642230777" TEXT="ich wollte nicht implizieren, da&#xdf; es &#xbb;den Buffer&#xab; gibt"/>
+</node>
+<node COLOR="#338800" CREATED="1792642239840" ID="ID_866200297" MODIFIED="1792642269701" TEXT="dann Aufruf der overlayProvision-&gt;pullAt(Time, baseVal, output)">
+<icon BUILTIN="button_ok"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1792642271357" ID="ID_580266624" MODIFIED="1792642299106" TEXT="das funktioniert wie gew&#xfc;nscht">
+<icon BUILTIN="ksmiletris"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792642280332" ID="ID_1570282789" MODIFIED="1792642307653" TEXT="das w&#xe4;re die einzige erlaubte Indirektion">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1792642314790" ID="ID_497684992" MODIFIED="1792642840967" TEXT="Test l&#xe4;uft dann Gr&#xfc;n">
+<linktarget COLOR="#02e10f" DESTINATION="ID_497684992" ENDARROW="Default" ENDINCLINATION="-706;83;" ID="Arrow_ID_621682977" SOURCE="ID_387057538" STARTARROW="None" STARTINCLINATION="347;32;"/>
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+</node>
+</node>
 <node CREATED="1792631924285" ID="ID_979107237" MODIFIED="1792631932057" TEXT="Automations-Quellen">
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792631934131" ID="ID_645811166" MODIFIED="1792631954569" TEXT="wie kann man eine Automations-Funktion definieren?">
 <font NAME="SansSerif" SIZE="12"/>
@@ -88962,7 +89033,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792632035718" ID="ID_174930586" MODIFIED="1792632531729" TEXT="die Automations-Funktion mu&#xdf; ihr Grid kennen">
 <icon BUILTIN="clanbomber"/>
-<node CREATED="1792632535640" ID="ID_1117986968" MODIFIED="1792632548581" TEXT="und dieses Grid h&#xe4;ngt vom Placement ab"/>
+<node CREATED="1792632535640" ID="ID_1117986968" MODIFIED="1792642547299" TEXT="und dieses Grid h&#xe4;ngt vom Placement ab"/>
 <node CREATED="1792632551009" ID="ID_140000814" MODIFIED="1792632565771" TEXT="es wird also jewils erst im Builder konstituiert"/>
 </node>
 <node CREATED="1792632059195" ID="ID_1907720479" MODIFIED="1792632071732" TEXT="das Problem verschiebt sich &#xbb;auf sp&#xe4;ter&#xab;">
@@ -89687,6 +89758,44 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#fd1e42" DESTINATION="ID_1035972011" ENDARROW="Default" ENDINCLINATION="-893;64;" ID="Arrow_ID_1039932043" STARTARROW="None" STARTINCLINATION="478;23;"/>
 </node>
 <node CREATED="1792624692105" ID="ID_292953616" MODIFIED="1792624711562" TEXT="und damit bekommt dieser einen zeitabh&#xe4;ngigen Overlay"/>
+<node CREATED="1792642501694" ID="ID_1439735179" MODIFIED="1792642822089" TEXT="rudiment&#xe4;re Implementierung">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      schrittweise herantasten, da das jetzt ein mehrfach geschachteltes <font color="#870101">&#955;-Unget&#252;m</font>&#160;wird
+    </p>
+    <ul>
+      <li>
+        erst einmal zwei leere Scales &#8222;huckepack&#8220; nehem
+      </li>
+      <li>
+        blind die generische join()-Variante aufrufen &#10233; funktioniert
+      </li>
+    </ul>
+  </body>
+</html>
+</richcontent>
+<node COLOR="#338800" CREATED="1792642513365" ID="ID_387057538" MODIFIED="1792642840967" TEXT="Gewalt-L&#xf6;sung: funktioniert ">
+<arrowlink COLOR="#02e10f" DESTINATION="ID_497684992" ENDARROW="Default" ENDINCLINATION="-706;83;" ID="Arrow_ID_621682977" STARTARROW="None" STARTINCLINATION="347;32;"/>
+<icon BUILTIN="button_ok"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792642606440" HGAP="63" ID="ID_425779213" MODIFIED="1792642678034" TEXT="kein Grund zum Jubeln...." VSHIFT="6">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...irgendwo hab ich einen Design-Mismatch, so da&#223; ich die Implementierung nur dann mit nur einer einzigen Indirektion hinbekomme, wenn ich gewaltsam durch die Encapsulation breche
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792602853961" ID="ID_528515630" MODIFIED="1792606523496" TEXT="ParamSource_test">

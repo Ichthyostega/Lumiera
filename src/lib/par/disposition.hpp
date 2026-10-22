@@ -53,10 +53,14 @@ namespace par {
       
     public:
       template<typename X>
+      void setVal (X);
+      
+      template<typename X>
       X extract()  const;
       
       template<typename X>
-      void setVal (X);
+      X pullAt (Time)  const;
+      using Provision::pullAt;   //////////////////OOO hack
       
       uint
       getScaleID()  const
@@ -104,7 +108,7 @@ namespace par {
     : public TypedEntity<VAL, IFA>
     {
       VAL val_;
-      Provision* src_;
+      Provision const* src_;
       
     public:
       ParamData (VAL const& initVal, Scale<VAL> scale)
@@ -125,10 +129,14 @@ namespace par {
         }
       
       /* === Provision Interface === */
-      void retrieveInto (ValBuff&)  const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation 
+      void retrieveInto (ValBuff&)  const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
       void setValFrom (ValBuff const&)    override final;
+      bool connect (Provision const&)     override;
+      void disconnect()                   override;
       
       void assignValueTo (Disposition&)   const override;
+      ////////////////////////////////////////////////////////////////////OOO Hack for ParamSource prototyping
+      Provision const* getOverlayProvision() const { return src_;}
     };
   
   template<typename X>
@@ -152,6 +160,23 @@ namespace par {
   {
     val_ = this->conformScale (asValue<VAL> (newVal));
   }
+  
+  template<typename VAL, class IFA>
+  inline bool
+  ParamData<VAL, IFA>::connect (Provision const& overlayProvision)
+  {
+    //////////////////////////////////////////////////////////OOO need to check compatibility here
+    src_ = & overlayProvision;
+    return true;
+  }
+  
+  template<typename VAL, class IFA>
+  inline void
+  ParamData<VAL, IFA>::disconnect()
+  {
+    src_ = nullptr;
+  }
+  
   
   /** @internal part of a double dispatch to transfer a value
    *            between two opaque parameter containers.   */
@@ -192,6 +217,29 @@ namespace par {
         this->retrieveInto (valueBuffer);
         this->extractAs (result, valueBuffer);
       }
+    return result;
+  }
+  
+  
+  template<typename X>
+  inline X
+  Disposition::pullAt (Time nominalTime)  const
+  {
+    X result; // RVO
+    
+    ////////////////////////////////////////////OOO use full dispatch to manage desired value type
+        auto& paramData = * static_cast<SimpleData<X> const *> (this);
+        Provision const* overlayProvision = paramData.getOverlayProvision();  ///////////OOO hack for prototyping
+        if (overlayProvision)
+          {
+            ValStorage valueBuffer;
+            paramData.SimpleData<X>::retrieveInto (valueBuffer);
+            overlayProvision->pullAt (nominalTime, valueBuffer, asValBuff(result));
+          }
+        else
+          { // no overlay defined => just return this param value
+            paramData.SimpleData<X>::retrieveInto (asValBuff(result));
+          }
     return result;
   }
   

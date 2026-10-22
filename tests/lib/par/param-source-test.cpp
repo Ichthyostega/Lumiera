@@ -78,7 +78,7 @@ namespace test{
           // Placement of the automation. This test circumvents this problem, using a "backdoor"
           auto seconds = [](TimeVar tv){ return boost::rational_cast<int>(FSecs(tv)); };
           
-          auto fun = [&](Time t){ return seconds(t) / 2; };
+          auto fun = [&](Time t){ return -seconds(t) / 2; };
           auto src = wrap (fun);
           
           Parameter param = Parameter::forValue(1).build();
