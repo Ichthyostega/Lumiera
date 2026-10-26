@@ -99,6 +99,9 @@ namespace par {
           
           idr_.scaleID = scaleID;
         }
+      
+      ValBuff      & exposeBuffer();
+      ValBuff const& exposeBuffer() const;
     };
   
   
@@ -112,7 +115,8 @@ namespace par {
   class ParamData
     : public TypedEntity<VAL, IFA>
     {
-      VAL val_;
+      alignas(int64_t)
+        VAL val_;
       
     public:
       ParamData (VAL const& initVal, Scale<VAL> scale)
@@ -135,6 +139,8 @@ namespace par {
       void setValFrom (ValBuff const&)    override final;
       
       void assignValueTo (Disposition&)   const override;
+      
+      ValBuff& exposeBuffer(){ return asValBuff(val_); }
     };
   
   template<typename X>
@@ -158,6 +164,32 @@ namespace par {
   {
     val_ = this->conformScale (asValue<VAL> (newVal));
   }
+  
+  
+  /**
+   * @internal _backdoor_ to expose the storage buffer for API usage
+   * @remark this is a performance optimisation to avoid an unnecessary
+   *   VTable indirection — the Disposition service interface can assume
+   *   that there is a storage buffer for a number-like parameter value,
+   *   and overall a size limit is imposed on the parameter implementation.
+   * @warning this function must not be used other then to pass the reference
+   *   to another API function which is explicitly known to ensure proper typing.
+   */
+  inline ValBuff&
+  Disposition::exposeBuffer()
+  {
+    static_assert (BASETYPE_MAX_SIZ <= sizeof(int64_t));
+    auto& paramData = * static_cast<SimpleData<int64_t>*> (this);
+    return paramData.exposeBuffer();
+  }
+  
+  inline ValBuff const&
+  Disposition::exposeBuffer()  const
+  {
+    return util::unConst(this)->exposeBuffer();
+  }
+  
+  
   
   
   inline bool
@@ -225,9 +257,7 @@ namespace par {
       }
     else
       { // run full type-conversion dispatch
-        ValStorage valueBuffer;
-        this->retrieveInto (valueBuffer);
-        this->extractAs (result, valueBuffer);
+        this->extractAs (result, exposeBuffer());
       }
     return result;
   }
@@ -241,33 +271,27 @@ namespace par {
     
     if (isBaseDomainMatch<X>())
       { // short-circuit by direct force-cast, bypassing virtual dispatch
-        auto& paramData = * static_cast<SimpleData<X> const *> (this);
         if (overlay_)
           {
-            ValStorage valueBuffer;
-            paramData.SimpleData<X>::retrieveInto (valueBuffer);
-            overlay_->joinAt (nominalTime, valueBuffer, asValBuff(result));
+            overlay_->joinAt (nominalTime, exposeBuffer(), asValBuff(result));
           }
         else
           { // no overlay defined => just return this param value
+            auto& paramData = * static_cast<SimpleData<X> const *> (this);
             paramData.SimpleData<X>::retrieveInto (asValBuff(result));
           }
       }
     else
-      {
+      { // chain a full type-conversion dispatch before returning the result
         if (overlay_)
           {
-            ValStorage valueBuffer;
             ValStorage resultBuffer;
-            this->retrieveInto (valueBuffer);
-            overlay_->joinAt (nominalTime, valueBuffer, resultBuffer);
+            overlay_->joinAt (nominalTime, exposeBuffer(), resultBuffer);
             this->extractAs (result, resultBuffer);
           }
         else
           { // no overlay defined => just return this param value
-            ValStorage resultBuffer;
-            this->retrieveInto (resultBuffer);
-            this->extractAs (result, resultBuffer);
+            this->extractAs (result, exposeBuffer());
           }
       }
     return result;

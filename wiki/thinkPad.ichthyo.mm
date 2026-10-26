@@ -84449,16 +84449,13 @@
 <node CREATED="1788043583590" HGAP="53" ID="ID_1222624811" MODIFIED="1788043602032" TEXT="wertet zeitbasierte Datenquelle aus" VSHIFT="2">
 <node CREATED="1793057570674" HGAP="27" ID="ID_1938772645" MODIFIED="1793059651754" TEXT="Name und Bedeutung rejustiert" VSHIFT="4">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       hei&#223;t nun &#10230; <font face="Monospaced" color="#613434">joinAt(Time, valBuff, outBuff)</font>&#160;) und ist ein Dispatch-Schritt in die jeweils vorkonfigurierte <font color="#1526cc">Scale</font>-Instanz.
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <linktarget COLOR="#4221c3" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="184;346;" ID="Arrow_ID_500271720" SOURCE="ID_622444318" STARTARROW="None" STARTINCLINATION="488;22;"/>
 <linktarget COLOR="#314962" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="-1236;116;" ID="Arrow_ID_943792355" SOURCE="ID_1564867087" STARTARROW="None" STARTINCLINATION="1862;0;"/>
 </node>
@@ -88632,9 +88629,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <node CREATED="1793058182193" HGAP="54" ID="ID_1947073706" LINK="#ID_622444318" MODIFIED="1793058240881" VSHIFT="5">
 <richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       (&#10230; umbenannt in <font color="#4b2929" face="Monospaced">joinAt(Time, valBuff, outBuff)</font>&#160;)
@@ -88764,9 +88759,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1793057990485" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       denn zur Auswertung mu&#223; die Scale-join()-Operation stattfinden, also <i>beide Scales</i>&#160;gegeben sein.
@@ -88792,8 +88785,7 @@ Prop.1: dist%3       1  2  0  1  2  0
       Nat&#252;rlich bietet dann das Parameter-front-End eine pullAt()-Funktion mit vertrauter Syntax und Semantik, wohingegen diese Basis-API-Funktion eigentlich eine abstrakte join()-Operation geworden ist (&#10230; umbenannt in <font face="Monospaced" color="#4b2929">joinAt(Time, valBuff, outBuff)</font>&#160;)
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <arrowlink COLOR="#314962" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="-1236;116;" ID="Arrow_ID_943792355" STARTARROW="None" STARTINCLINATION="1862;0;"/>
 </node>
 <node CREATED="1792537183194" ID="ID_1732119785" MODIFIED="1792537736166" TEXT="dies w&#xe4;re die einzige Indirektion">
@@ -89098,16 +89090,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1793057506223" ID="ID_622444318" MODIFIED="1793059664282">
 <richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       &#228;ndere den Namen in <font face="Monospaced" color="#473131">Provision::</font><font face="Monospaced" color="#671212"><b>joinAt</b></font><font face="Monospaced" color="#473131">(Time, inVal, outVal)</font>
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <arrowlink COLOR="#4221c3" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="184;346;" ID="Arrow_ID_500271720" STARTARROW="None" STARTINCLINATION="488;22;"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1793057832542" HGAP="38" ID="ID_1367489516" MODIFIED="1793058140539" TEXT="damit kann das invocation-front-End weiterhin pullAt(Time) lauten" VSHIFT="11">
@@ -89119,44 +89108,73 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1792641959447" ID="ID_917193718" MODIFIED="1792641969871" TEXT="ansonsten... angelegt nach dem Muster des Getters"/>
 <node CREATED="1792641970702" ID="ID_1977227439" MODIFIED="1793058314526" TEXT="noch ohne jedwede Konvertierung in den Ergebniswert">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       sollte in diesem Testfall trotzdem &quot;zuf&#228;llig&quot; funktionieren
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642015076" ID="ID_1761597391" MODIFIED="1793056363247" TEXT="force-Cast auf SimpleData&lt;X&gt;">
+<node COLOR="#5b280f" CREATED="1792642015076" ID="ID_1761597391" MODIFIED="1793065022417" TEXT="force-Cast auf SimpleData&lt;X&gt;">
 <arrowlink COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_293750" STARTARROW="None" STARTINCLINATION="-312;26;"/>
 <icon BUILTIN="messagebox_warning"/>
+<icon BUILTIN="button_cancel"/>
 <node COLOR="#5b280f" CREATED="1792642060463" ID="ID_461770627" MODIFIED="1792642073612" TEXT="geht nicht im allgemeinen Fall">
 <icon BUILTIN="closed"/>
 </node>
 <node CREATED="1792642075639" ID="ID_1580851684" MODIFIED="1792642095641" TEXT="wir kennen den Value-Typ im Container nicht"/>
+<node CREATED="1793064732727" ID="ID_941108081" MODIFIED="1793065017914" TEXT="aber tats&#xe4;chlich wird nicht der konkrete Typ gebraucht &#x2014; nur eine ValBuff&amp;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...weil das ganze System um das Provision-API auf die Existenz eines solchen &#187;opaque buffers&#171; aufbaut &#8212; und die Typ-Sicherheit beim Aufbau der Closures gepr&#252;ft und garantiert wird; deshalb m&#252;ssen wir nur eine Referenz auf die Storage-Location mitgeben, und diese ist f&#252;r alle Typen gleich <font color="#671212">&#10230; ich f&#252;ge, sicherheitshalber, noch ein alignas(int64_t) ein</font>
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="idea"/>
+</node>
 </node>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792642036317" ID="ID_978720968" MODIFIED="1793055295697" TEXT="dann direkter Durchgriff auf die overlayProvision">
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642101403" ID="ID_1406130094" MODIFIED="1793055350918" TEXT="das unterstellt da&#xdf; es den als Value gibt">
+<node COLOR="#435e98" CREATED="1792642101403" ID="ID_1406130094" MODIFIED="1793061737348" TEXT="das unterstellt da&#xdf; es den als Value gibt">
 <arrowlink COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_1455233253" STARTARROW="None" STARTINCLINATION="-553;35;"/>
+<linktarget COLOR="#dbe6fd" DESTINATION="ID_1406130094" ENDARROW="Default" ENDINCLINATION="238;17;" ID="Arrow_ID_1234175390" SOURCE="ID_265379914" STARTARROW="None" STARTINCLINATION="-53;-16;"/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
 <node CREATED="1792642121049" ID="ID_336513818" MODIFIED="1792642131260" TEXT="naja ... man kann einen Setter einf&#xfc;hren"/>
-<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792642132240" ID="ID_515030226" MODIFIED="1792642142415" TEXT="das eigentliche Problem ist der force-Cast">
+<node COLOR="#435e98" CREATED="1792642132240" ID="ID_515030226" MODIFIED="1793061639184" TEXT="das eigentliche Problem ist der force-Cast">
 <icon BUILTIN="broken-line"/>
 <node CREATED="1792642144089" ID="ID_1363076447" MODIFIED="1792642152625" TEXT="denn sonst h&#xe4;tten wir hier bereits eine Indirektion"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1793061644707" ID="ID_265379914" MODIFIED="1793061752788" TEXT="explizit als gegeben annehmen &#x27f9; die overlay-Provision zieht auf Disposition-Level hoch">
+<arrowlink COLOR="#dbe6fd" DESTINATION="ID_1406130094" ENDARROW="Default" ENDINCLINATION="238;17;" ID="Arrow_ID_1234175390" STARTARROW="None" STARTINCLINATION="-53;-16;"/>
+<icon BUILTIN="yes"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642166147" ID="ID_1515946791" MODIFIED="1793056352385" TEXT="mu&#xdf; dann unseren lokalen Param-Wert als ValBuff&amp; bekommen">
+</node>
+<node COLOR="#435e98" CREATED="1792642166147" ID="ID_1515946791" MODIFIED="1793065522984" TEXT="mu&#xdf; dann unseren lokalen Param-Wert als ValBuff&amp; bekommen">
 <arrowlink COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_290602801" STARTARROW="None" STARTINCLINATION="-71;3;"/>
 <icon BUILTIN="messagebox_warning"/>
+<icon BUILTIN="button_ok"/>
 <node COLOR="#5b280f" CREATED="1792642195072" ID="ID_540272430" MODIFIED="1792642211348" TEXT="wieder das bekannte Design-Problem">
 <icon BUILTIN="stop-sign"/>
 </node>
 <node CREATED="1792642213643" ID="ID_1728820537" MODIFIED="1792642230777" TEXT="ich wollte nicht implizieren, da&#xdf; es &#xbb;den Buffer&#xab; gibt"/>
+<node BACKGROUND_COLOR="#eed29a" COLOR="#690f14" CREATED="1793065054016" ID="ID_1098135842" MODIFIED="1793065085350" TEXT="habe mich nun dazu durchgerungen, diese Implikation zu akzeptieren">
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1793065092328" ID="ID_881136021" MODIFIED="1793065495864">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      damit kann ich nun sogar <i>eine (halb)schimmelige Abk&#252;rzung zulassen hier</i>
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#2242d6" DESTINATION="ID_301364191" ENDARROW="Default" ENDINCLINATION="604;0;" ID="Arrow_ID_32186463" STARTARROW="None" STARTINCLINATION="225;9;"/>
+</node>
 </node>
 <node COLOR="#338800" CREATED="1792642239840" ID="ID_866200297" MODIFIED="1792642269701" TEXT="dann Aufruf der overlayProvision-&gt;pullAt(Time, baseVal, output)">
 <icon BUILTIN="button_ok"/>
@@ -89168,16 +89186,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1793058092512" ID="ID_1243135152" MODIFIED="1793058140539">
 <richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       (&#10230; umbenannt in <font color="#4b2929" face="Monospaced">joinAt(Time, valBuff, outBuff)</font>&#160;)
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <arrowlink COLOR="#825f64" DESTINATION="ID_1367489516" ENDARROW="Default" ENDINCLINATION="21;216;" ID="Arrow_ID_1455359014" STARTARROW="None" STARTINCLINATION="208;10;"/>
 <font NAME="SansSerif" SIZE="11"/>
 </node>
@@ -89283,8 +89298,26 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 </node>
-<node CREATED="1793052023802" ID="ID_1338923201" MODIFIED="1793052040163" TEXT="damit k&#xf6;nnen die Getter/Setter-Zugriffsmechanismen vereinfacht werden"/>
-<node CREATED="1793052045072" ID="ID_1202327283" MODIFIED="1793052136700" TEXT="und die overlayProvision wandert unmittelbar auf Service-Ebene">
+<node COLOR="#338800" CREATED="1793052023802" ID="ID_1338923201" MODIFIED="1793065534430" TEXT="damit k&#xf6;nnen die Getter/Setter-Zugriffsmechanismen vereinfacht werden">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1793065138698" ID="ID_1285041281" MODIFIED="1793065157457" TEXT="kann nun einen Direktzugriff als ValBuff zulassen"/>
+<node CREATED="1793065158537" ID="ID_628473686" MODIFIED="1793065174992" TEXT="dazu gen&#xfc;gt ein Cast auf irgendeinen Typ (hilfsweise 64-bit)"/>
+<node CREATED="1793065183348" ID="ID_301364191" MODIFIED="1793065489160" TEXT="das ist akzeptabel, sofern das eine interne Abk&#xfc;rzung zur Performance-Optimierung bleibt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Und zwar, weil ich das ganze Provision-Interface auf die Idee eines solchen &#187;opaque-buffer&#171; aufgebaut habe, so da&#223; sich die Typ-Unterschiede auf API-Ebene leveln lassen (und de-facto in einen run-time Check einer Typ-ID verwandelt werden). Nachdem (nun) grunds&#228;tzlich akzeptiert ist, da&#223; wir einen &#187;number-like value&#171; in einem Buffer halten, und dieser Buffer als opaque sogar &#252;ber das Basis-API weitergegeben wird, ist ein force-Cast an dieser stelle in der Service-Implementierung nicht mehr &#187;unsauber&#171; als das ganze Konzept. Mehr noch, eine Indirektion &#252;ber die VTable w&#228;re komplett unn&#252;tz, alle Implementierungen w&#228;ren exakt gleich.
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#2242d6" DESTINATION="ID_301364191" ENDARROW="Default" ENDINCLINATION="604;0;" ID="Arrow_ID_32186463" SOURCE="ID_881136021" STARTARROW="None" STARTINCLINATION="225;9;"/>
+</node>
+<node CREATED="1793065406686" ID="ID_1786480872" MODIFIED="1793065459583" TEXT="kann nun aus allen front-End getter/setter/pullAt() die Kopie-in-Zwischenpuffer entfernen">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1793052045072" ID="ID_1202327283" MODIFIED="1793065544397" TEXT="und die overlayProvision wandert unmittelbar auf Service-Ebene">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -89293,6 +89326,7 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 </node>
