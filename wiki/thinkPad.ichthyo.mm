@@ -77955,7 +77955,7 @@
 </node>
 </node>
 <node CREATED="1776202406458" ID="ID_1592585058" MODIFIED="1776203851816" TEXT="Verbindung zwischen StreamType-ImplType und Buffer-typeID zeichnet sich ab">
-<arrowlink COLOR="#d75c58" DESTINATION="ID_817437949" ENDARROW="Default" ENDINCLINATION="594;-20;" ID="Arrow_ID_1233499517" STARTARROW="None" STARTINCLINATION="629;24;"/>
+<arrowlink COLOR="#d75c58" DESTINATION="ID_817437949" ENDARROW="Default" ENDINCLINATION="653;-22;" ID="Arrow_ID_1233499517" STARTARROW="None" STARTINCLINATION="688;22;"/>
 <arrowlink COLOR="#eb5e70" DESTINATION="ID_967352308" ENDARROW="Default" ENDINCLINATION="1756;0;" ID="Arrow_ID_273064285" STARTARROW="None" STARTINCLINATION="604;22;"/>
 <arrowlink COLOR="#d05b84" DESTINATION="ID_493181849" ENDARROW="Default" ENDINCLINATION="999;0;" ID="Arrow_ID_1009980554" STARTARROW="None" STARTINCLINATION="459;17;"/>
 <node CREATED="1776203007056" ID="ID_155729424" MODIFIED="1776203019574" TEXT="hier entsteht Layering der Bestimmungen">
@@ -84309,7 +84309,7 @@
 </html></richcontent>
 <icon BUILTIN="idea"/>
 </node>
-<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1792351757549" ID="ID_628911314" MODIFIED="1792351865487" TEXT="theoretisch w&#xe4;re auch Klon-Kopie mit Typ-Wechsel denkbar">
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1792351757549" ID="ID_628911314" MODIFIED="1792351757549" TEXT="theoretisch w&#xe4;re auch Klon-Kopie mit Typ-Wechsel denkbar">
 <linktarget COLOR="#fee5de" DESTINATION="ID_628911314" ENDARROW="Default" ENDINCLINATION="-585;29;" ID="Arrow_ID_1845637963" SOURCE="ID_1129780588" STARTARROW="None" STARTINCLINATION="277;17;"/>
 <icon BUILTIN="hourglass"/>
 <node CREATED="1792351870470" ID="ID_496943607" MODIFIED="1792351888767" TEXT="bisher gibts nur eine Assertion um Zuweisung an einen anderen Impl-Typ zu unterbinden"/>
@@ -84792,7 +84792,8 @@
 </node>
 </node>
 </node>
-<node COLOR="#435e98" CREATED="1788222498625" ID="ID_1110945916" MODIFIED="1788570368541" TEXT="Disposition wird dann der Knotenpunkt auf dem die Implementierung aufbaut">
+<node COLOR="#435e98" CREATED="1788222498625" ID="ID_1110945916" MODIFIED="1793052444656" TEXT="Disposition wird dann der Knotenpunkt auf dem die Implementierung aufbaut">
+<arrowlink COLOR="#fbfdd6" DESTINATION="ID_1366608290" ENDARROW="Default" ENDINCLINATION="-462;-27;" ID="Arrow_ID_373907577" STARTARROW="None" STARTINCLINATION="-77;118;"/>
 <icon BUILTIN="idea"/>
 <node CREATED="1788222535392" ID="ID_1282201343" MODIFIED="1788222543419" TEXT="Disposition ist immer noch ein Interface"/>
 <node CREATED="1788222544142" ID="ID_1947215779" MODIFIED="1788222568288" TEXT="es wird per PolymorphicValue auf das Parameter-Objekt exponiert"/>
@@ -85265,7 +85266,7 @@
 </node>
 </node>
 <node COLOR="#435e98" CREATED="1788313267301" ID="ID_697595338" MODIFIED="1788313294222" TEXT="Provision: Zugriff auf den Value-Buffer  &#x27f6; cast und Assignment"/>
-<node CREATED="1788404121292" ID="ID_630136540" MODIFIED="1788404194186">
+<node CREATED="1788404121292" ID="ID_630136540" MODIFIED="1793052360085">
 <richcontent TYPE="NODE"><html>
   <head/>
   <body>
@@ -85274,6 +85275,7 @@
     </p>
   </body>
 </html></richcontent>
+<arrowlink COLOR="#4495f4" DESTINATION="ID_1366608290" ENDARROW="Default" ENDINCLINATION="22;-39;" ID="Arrow_ID_41147595" STARTARROW="None" STARTINCLINATION="-113;5;"/>
 <icon BUILTIN="forward"/>
 <node COLOR="#338800" CREATED="1788404196803" ID="ID_569414817" MODIFIED="1792343545645" TEXT="baue statische Type-Spec auf">
 <arrowlink COLOR="#578fd2" DESTINATION="ID_1609007571" ENDARROW="Default" ENDINCLINATION="53;-180;" ID="Arrow_ID_486335926" STARTARROW="None" STARTINCLINATION="-29;106;"/>
@@ -85281,6 +85283,87 @@
 <node CREATED="1788404287935" ID="ID_959512138" MODIFIED="1788404297298" TEXT="Basis-Typ-ID wird generisch erzeugt"/>
 <node CREATED="1788404298134" ID="ID_770813391" MODIFIED="1788404312059" TEXT="Storage-Buffer-Size wird automatisch begrenzt"/>
 </node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793052184800" ID="ID_1366608290" MODIFIED="1793052444656" TEXT="Schlu&#xdf;folgerung: Implementierungs-Service">
+<linktarget COLOR="#fbfdd6" DESTINATION="ID_1366608290" ENDARROW="Default" ENDINCLINATION="-462;-27;" ID="Arrow_ID_373907577" SOURCE="ID_1110945916" STARTARROW="None" STARTINCLINATION="-77;118;"/>
+<linktarget COLOR="#4495f4" DESTINATION="ID_1366608290" ENDARROW="Default" ENDINCLINATION="22;-39;" ID="Arrow_ID_41147595" SOURCE="ID_630136540" STARTARROW="None" STARTINCLINATION="-113;5;"/>
+<linktarget COLOR="#2067a2" DESTINATION="ID_1366608290" ENDARROW="Default" ENDINCLINATION="-1955;120;" ID="Arrow_ID_1118779964" SOURCE="ID_1517242538" STARTARROW="None" STARTINCLINATION="-547;30;"/>
+<icon BUILTIN="pencil"/>
+<node CREATED="1793052367669" ID="ID_1882347270" MODIFIED="1793052668572" TEXT="&#xbb;Implementierungs-Service&#xab; : was der Parameter im Container explizit ben&#xf6;tigt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Dieses Funktionalit&#228;ts-Paket besteht...
+    </p>
+    <ul>
+      <li>
+        aus der Implementierung des Provision-Interfaces (der Kern was ein &#187;Parameter&#171; ist)
+      </li>
+      <li>
+        der Implementierung des Domain-Interfaces mit konkreten Typkonvertern
+      </li>
+      <li>
+        einer TypedEntity mit laufzeit-pr&#252;fbaren Typ- und Subkomponenten-IDs
+      </li>
+      <li>
+        sowie einem opaque-explizitem Datenlayout
+      </li>
+    </ul>
+    <p>
+      Dieser Disposition-Service bietet weitere Methoden, die zum Teil sogar getemplated sind, und all die vom Parameter exponierte Funktionalit&#228;t fertig nutzbar bereitstellen. Dabei bleibt der konkrete Typ weiterhin opaque
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793053662003" ID="ID_245867526" MODIFIED="1793053674703" TEXT="der Service ist aus zwei Schichten aufgebaut">
+<node CREATED="1793053676271" ID="ID_527108080" MODIFIED="1793053681420" TEXT="generische Zugangsebene"/>
+<node CREATED="1793053682150" ID="ID_1712798032" MODIFIED="1793053689685" TEXT="explizit getypter Container"/>
+</node>
+<node CREATED="1793053704123" ID="ID_1471183810" MODIFIED="1793053711701" TEXT="Design-Fragen">
+<node CREATED="1793053712930" ID="ID_1914102314" MODIFIED="1793053732932" TEXT="habe mich lange dagegen gewehrt diesen Service inhaltlich festzulegen"/>
+<node CREATED="1793053736810" ID="ID_51692996" MODIFIED="1793053894809" TEXT="aber nun ist sein Umfang abgesteckt &#x2014; und kleiner als erwartet">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      sowohl das Automations-Thema, alsauch die Ausweitung auf allgemeine strukturierte Daten ist nun (10/2026) nicht mehr hier vorgesehen, sondern passiert in anderen, dedizierten Strukturen.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793053896448" ID="ID_1426887682" MODIFIED="1793054133254" TEXT="aber Zusammenlegung mit weiteren Themen w&#xe4;re (sp&#xe4;ter) denkbar">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Jenachdem, wie sich diese ausgekoppelten Themen entwickeln, k&#246;nnten sich Kongruenzen zeigen, so da&#223; man ihre Implementierungs-Strukturen doch noch hierher zur&#252;ckbringen m&#246;chte. Dann allerdings m&#252;&#223;te es einen weiteren ID-Selector geben, der zur Laufzeit die konkrete Variante adressiert. Die volle Offenheit wird es also definitiv hier nicht (mehr) geben.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Bei dieser Frage kommt es auf eine Abw&#228;gung an: l&#228;&#223;t man die weiteren Themen separat stehen, so ist deren Container auch statisch getypt, man gewinnt weitere Ansatzpunkte zur generischen Programmierung, und einen maximal effizienten Durchgriff auf die Implementierung &#8212; verliert aber im Gegenzug die Komplette Abstraktion auf der Komponenten-Ebene
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1793054154928" ID="ID_101793131" MODIFIED="1793054370533" TEXT="bekannte Eigenschaften">
+<icon BUILTIN="info"/>
+<node CREATED="1793054161799" ID="ID_818731824" MODIFIED="1793054211508" TEXT="es gibt eine Typ/Varianten-ID (IDRecord) in einem 64bit-Datenwort"/>
+<node CREATED="1793054256698" ID="ID_1956776543" MODIFIED="1793054299342">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      Verkettung erfolgt &#252;ber einen direkt gehaltenen <font face="Monospaced" color="#050b94">Provision*</font>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793054329517" ID="ID_930808000" MODIFIED="1793054362400" TEXT="es gibt einen (zahlenartigen) &#xbb;Wert&#xab; der als ValBuff&amp; zug&#xe4;nglich ist"/>
 </node>
 </node>
 </node>
@@ -85432,8 +85515,8 @@
 <icon BUILTIN="forward"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792351451582" ID="ID_764735460" MODIFIED="1792351572350" TEXT="&#xbb;Identity&#xab; eines Parameters ist schwer zu bestimmen">
-<linktarget COLOR="#a80441" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-334;14;" ID="Arrow_ID_465475214" SOURCE="ID_1868507905" STARTARROW="None" STARTINCLINATION="221;-16;"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792351451582" ID="ID_764735460" MODIFIED="1792351451582" TEXT="&#xbb;Identity&#xab; eines Parameters ist schwer zu bestimmen">
+<linktarget COLOR="#a80441" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-367;16;" ID="Arrow_ID_465475214" SOURCE="ID_1868507905" STARTARROW="None" STARTINCLINATION="188;-14;"/>
 <linktarget COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" SOURCE="ID_1944912553" STARTARROW="None" STARTINCLINATION="367;15;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792351593107" ID="ID_381001258" MODIFIED="1792351643668" TEXT="ist es rein die einzelnen Instanz?">
@@ -85550,7 +85633,7 @@
 <node CREATED="1788904412352" ID="ID_1436845505" MODIFIED="1788904424447" TEXT="ein &#xe4;hnliches Verdikt gilt f&#xfc;r zyklische Werte"/>
 </node>
 <node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1788912980176" ID="ID_320664672" MODIFIED="1789160197623" TEXT="Beschlu&#xdf;: gel&#xe4;ufige Sonderf&#xe4;lle explizit mit aufnehmen">
-<linktarget COLOR="#852a28" DESTINATION="ID_320664672" ENDARROW="Default" ENDINCLINATION="-765;515;" ID="Arrow_ID_1819779589" SOURCE="ID_1480074646" STARTARROW="None" STARTINCLINATION="199;8;"/>
+<linktarget COLOR="#852a28" DESTINATION="ID_320664672" ENDARROW="Default" ENDINCLINATION="-828;514;" ID="Arrow_ID_1819779589" SOURCE="ID_1480074646" STARTARROW="None" STARTINCLINATION="136;7;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1788913085119" ID="ID_321653591" MODIFIED="1788913092162" TEXT="Zahlenwert-artige Skalen"/>
@@ -88519,7 +88602,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1792531192943" ID="ID_802213334" MODIFIED="1792531203125" TEXT="Aufruf und Indirektionen">
 <node CREATED="1792532858212" ID="ID_761858300" MODIFIED="1792532883029" TEXT="auf dem front-End wollen wir nur einen erweiterten Getter: pullAt(Time)">
 <node CREATED="1792532907341" ID="ID_1418007872" MODIFIED="1792532921150" TEXT="hier passiert also ganz am Ende wieder ein typ-basierter Dispatch"/>
-<node CREATED="1792532922601" ID="ID_1376920292" MODIFIED="1792532941462" TEXT="was bedeutet, da&#xdf; der Client das Resultat in einem Typ seiner Wahl bekomme"/>
+<node CREATED="1792532922601" ID="ID_1376920292" MODIFIED="1792532922601" TEXT="was bedeutet, da&#xdf; der Client das Resultat in einem Typ seiner Wahl bekommt"/>
 </node>
 <node CREATED="1792532974009" ID="ID_528970394" MODIFIED="1792532994006" TEXT="das Provision-Interface (wie jetzt designed)">
 <node CREATED="1792532997412" ID="ID_1799486925" MODIFIED="1792533196587">
@@ -88620,7 +88703,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node CREATED="1792536960470" ID="ID_1772481801" MODIFIED="1792599024780" TEXT="frei stehende Quellen-Objekte">
-<arrowlink COLOR="#94300b" DESTINATION="ID_1162891793" ENDARROW="Default" ENDINCLINATION="-150;-157;" ID="Arrow_ID_1544968480" STARTARROW="None" STARTINCLINATION="-105;9;"/>
+<arrowlink COLOR="#94300b" DESTINATION="ID_1162891793" ENDARROW="Default" ENDINCLINATION="-190;-297;" ID="Arrow_ID_1544968480" STARTARROW="None" STARTINCLINATION="-105;9;"/>
 <icon BUILTIN="full-3"/>
 <node CREATED="1792536997545" ID="ID_1838314959" MODIFIED="1792537100327" TEXT="diese m&#xfc;&#xdf;ten durch eine Factory erstellt werden">
 <richcontent TYPE="NOTE"><html>
@@ -88652,9 +88735,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792639406073" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       denn zur Auswertung mu&#223; die Scale-join()-Operation stattfinden, also <i>beide Scales</i>&#160;gegeben sein.
@@ -88680,8 +88761,7 @@ Prop.1: dist%3       1  2  0  1  2  0
       Nat&#252;rlich bietet dann das Parameter-front-End eine pullAt()-Funktion mit vertrauter Syntax und Semantik
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 <node CREATED="1792537183194" ID="ID_1732119785" MODIFIED="1792537736166" TEXT="dies w&#xe4;re die einzige Indirektion">
 <richcontent TYPE="NOTE"><html>
@@ -88772,8 +88852,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1792597328863" ID="ID_1162891793" MODIFIED="1792599024780" TEXT="Entscheidung: Quellen-Objekte verwenden">
-<linktarget COLOR="#94300b" DESTINATION="ID_1162891793" ENDARROW="Default" ENDINCLINATION="-150;-157;" ID="Arrow_ID_1544968480" SOURCE="ID_1772481801" STARTARROW="None" STARTINCLINATION="-105;9;"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1792597328863" ID="ID_1162891793" MODIFIED="1792880678332" TEXT="Entscheidung: Quellen-Objekte verwenden">
+<linktarget COLOR="#94300b" DESTINATION="ID_1162891793" ENDARROW="Default" ENDINCLINATION="-190;-297;" ID="Arrow_ID_1544968480" SOURCE="ID_1772481801" STARTARROW="None" STARTINCLINATION="-105;9;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1792597399653" ID="ID_1075361769" MODIFIED="1792598660523" TEXT="auf lange Sicht die einzige vertretbare L&#xf6;sung">
@@ -88853,6 +88933,20 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792628226395" ID="ID_1725374911" MODIFIED="1792628241296" TEXT="was tun ???">
 <icon BUILTIN="help"/>
+<node CREATED="1792884045630" ID="ID_1501125962" MODIFIED="1792884078958" TEXT="eine L&#xf6;sung w&#xe4;re ein optionaler Wert"/>
+<node CREATED="1792884080745" ID="ID_635168569" MODIFIED="1792884102371" TEXT="oder aber man w&#xfc;rde den Wert &#xbb;upstream pushen&#xab;">
+<node CREATED="1792884147345" ID="ID_1549639852" MODIFIED="1792884153732" TEXT="das w&#xe4;re sehr elegant"/>
+<node CREATED="1792884154448" ID="ID_826029803" MODIFIED="1792884360177" TEXT="aber erzeugt N:1 - Concurrency">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...da grunds&#228;tzlich N consumer an einer Quelle h&#228;ngen k&#246;nnen, ohne sich wechselseitig zu sehen. Solange die Quelle eine reinge Funktionsauswertung ist, also (pure), macht sich das tats&#228;chlich nicht bemerkbar. Sobald jedoch einer der Consumer etwas &#187;nach oben geben kann&#171;, stellt sich die Frage, wie diese Manipulation mit gleichzeitig parallel laufenden Requests zusammenspielt
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
 </node>
 </node>
 </node>
@@ -88959,8 +89053,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792639645369" ID="ID_1979599842" MODIFIED="1792642393233" TEXT="und dieses Interface kommt nicht ohne Indirektion an die die Overlay-Provision ran"/>
 <node COLOR="#338800" CREATED="1792641841495" ID="ID_728501698" MODIFIED="1792642444549" TEXT="Versuch: mit Gewalt durchpr&#xfc;geln...">
 <icon BUILTIN="button_ok"/>
-<node CREATED="1792641897119" ID="ID_549491617" MODIFIED="1792641921736" TEXT="getemplated Disposition::pullAt(Time)">
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792641923113" ID="ID_1176129067" MODIFIED="1792641942077" TEXT="verdeckt die Methode aus Provision">
+<node CREATED="1792641897119" ID="ID_549491617" MODIFIED="1793049801117" TEXT="template-Funktion: Disposition::pullAt(Time)">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792641923113" ID="ID_1176129067" MODIFIED="1793056381837" TEXT="verdeckt die Methode aus Provision">
+<arrowlink COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="-13;-374;" ID="Arrow_ID_1567376471" STARTARROW="None" STARTINCLINATION="-596;43;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792641945524" ID="ID_742715527" MODIFIED="1792641954879" TEXT="ungl&#xfc;cklicher Name...">
 <icon BUILTIN="flag-yellow"/>
@@ -88969,27 +89064,26 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1792641959447" ID="ID_917193718" MODIFIED="1792641969871" TEXT="ansonsten... angelegt nach dem Muster des Getters"/>
 <node CREATED="1792641970702" ID="ID_1977227439" MODIFIED="1792641996512" TEXT="noch ohne jedwede Konvertierung in den Ergebniswert">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       sollte in diesem Testfall trotzdem &quot;zuf&#228;llig&quot; funktionieren
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642015076" ID="ID_1761597391" MODIFIED="1792642058889" TEXT="force-Cast auf SimpleData&lt;X&gt;">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642015076" ID="ID_1761597391" MODIFIED="1793056363247" TEXT="force-Cast auf SimpleData&lt;X&gt;">
+<arrowlink COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_293750" STARTARROW="None" STARTINCLINATION="-312;26;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node COLOR="#5b280f" CREATED="1792642060463" ID="ID_461770627" MODIFIED="1792642073612" TEXT="geht nicht im allgemeinen Fall">
 <icon BUILTIN="closed"/>
 </node>
 <node CREATED="1792642075639" ID="ID_1580851684" MODIFIED="1792642095641" TEXT="wir kennen den Value-Typ im Container nicht"/>
 </node>
-<node CREATED="1792642036317" ID="ID_978720968" MODIFIED="1792642158373" TEXT="dann direkter Durchgriff auf die overlayProvision">
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642101403" ID="ID_1406130094" MODIFIED="1792642117775" TEXT="das unterstellt da&#xdf; es den als Value gibt">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792642036317" ID="ID_978720968" MODIFIED="1793055295697" TEXT="dann direkter Durchgriff auf die overlayProvision">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642101403" ID="ID_1406130094" MODIFIED="1793055350918" TEXT="das unterstellt da&#xdf; es den als Value gibt">
+<arrowlink COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_1455233253" STARTARROW="None" STARTINCLINATION="-553;35;"/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
 <node CREATED="1792642121049" ID="ID_336513818" MODIFIED="1792642131260" TEXT="naja ... man kann einen Setter einf&#xfc;hren"/>
@@ -88998,7 +89092,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1792642144089" ID="ID_1363076447" MODIFIED="1792642152625" TEXT="denn sonst h&#xe4;tten wir hier bereits eine Indirektion"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642166147" ID="ID_1515946791" MODIFIED="1792642193483" TEXT="mu&#xdf; dann unseren lokalen Param-Wert als ValBuff&amp; bekommen">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642166147" ID="ID_1515946791" MODIFIED="1793056352385" TEXT="mu&#xdf; dann unseren lokalen Param-Wert als ValBuff&amp; bekommen">
+<arrowlink COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_290602801" STARTARROW="None" STARTINCLINATION="-71;3;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node COLOR="#5b280f" CREATED="1792642195072" ID="ID_540272430" MODIFIED="1792642211348" TEXT="wieder das bekannte Design-Problem">
 <icon BUILTIN="stop-sign"/>
@@ -89019,6 +89114,113 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
+<node CREATED="1792886837628" HGAP="35" ID="ID_1832043899" MODIFIED="1793051418772" TEXT="Schlu&#xdf;folgerungen" VSHIFT="12">
+<icon BUILTIN="yes"/>
+<node CREATED="1792886847138" ID="ID_1721340892" MODIFIED="1792886878386" TEXT="Probleme erscheinen praktisch und damit sekund&#xe4;r"/>
+<node CREATED="1792886880246" ID="ID_703810858" MODIFIED="1792886901159" TEXT="l&#xe4;uft auf einen Zielkonflikt hinaus">
+<node CREATED="1792886913938" ID="ID_1433719457" MODIFIED="1792887369890" TEXT="Effizienz der join()-Operation">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Diese Operation soll unmittelbar als numerische Berechnung ablaufen k&#246;nnen, komplett ge-inlined, und ohne weitere &#187;Daten-Beschaffungs-Schleifen&#171;; ihre zwei Inputs sind direkt als Werte gegeben, und das Ergebnis per RVO irgendwohin abgestellt
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1792887048044" ID="ID_151907505" MODIFIED="1792887501918" TEXT="versus Integrit&#xe4;t der Abstraktion">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      die Pull-Operation ist abstrakt und soll nicht eine konkrete Implementierung implizieren
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1792887503104" ID="ID_217652496" MODIFIED="1792887556632" TEXT="ein solcher Konflikt wird nicht gel&#xf6;st &#x2014; sondern entschieden oder rekonfiguriert"/>
+<node CREATED="1792887838271" ID="ID_861582670" MODIFIED="1792888106192" TEXT="der Ort des Konfliktes ist der Parameter-Implementierungs-Service">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Der pull()-Aufruf geht stehts an einen Endpunkt &#8212; im bisher entworfenen Design ist das (nur) ein Parameter-Container. Dieser reicht ihn weiter an den Implementierungs-Service, soll aber diesen Service (mit seiner Indirektion) gar nicht wirklich in Anspruch nehmen, sondern an einen anderen Service weiterleiten, der in der Quelle sitzt.
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1792888137367" ID="ID_188932148" MODIFIED="1792888153393" TEXT="mithin tritt eine Differenzierung auf"/>
+<node CREATED="1792888154165" ID="ID_1050883436" MODIFIED="1792888171751" TEXT="entweder der Service-Zugang differenziert bereits"/>
+<node BACKGROUND_COLOR="#eddbb1" COLOR="#453318" CREATED="1792888172898" ID="ID_524072319" MODIFIED="1793056336003" TEXT="oder der Implementierungs-Service differenziert sich in zwei Ebenen">
+<arrowlink COLOR="#fde9ad" DESTINATION="ID_1517242538" ENDARROW="Default" ENDINCLINATION="118;-145;" ID="Arrow_ID_1307015483" STARTARROW="None" STARTINCLINATION="-421;15;"/>
+<icon BUILTIN="forward"/>
+</node>
+</node>
+<node CREATED="1792888108442" ID="ID_1170381368" MODIFIED="1792888129772" TEXT="insofern ist dieses Problem tangential zum Design der Automations-Auswertung"/>
+</node>
+</node>
+<node CREATED="1793051348162" ID="ID_704728683" MODIFIED="1793051356332" TEXT="Umbau Implementierungs-Service">
+<node CREATED="1793055236248" ID="ID_1056915856" MODIFIED="1793056381837" TEXT="Probleml&#xf6;sung...">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...durch Reorientierung
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="-13;-374;" ID="Arrow_ID_1567376471" SOURCE="ID_1176129067" STARTARROW="None" STARTINCLINATION="-596;43;"/>
+<linktarget COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_293750" SOURCE="ID_1761597391" STARTARROW="None" STARTINCLINATION="-312;26;"/>
+<linktarget COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_1455233253" SOURCE="ID_1406130094" STARTARROW="None" STARTINCLINATION="-553;35;"/>
+<linktarget COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="1;-309;" ID="Arrow_ID_290602801" SOURCE="ID_1515946791" STARTARROW="None" STARTINCLINATION="-71;3;"/>
+</node>
+<node CREATED="1793051434012" ID="ID_1517242538" MODIFIED="1793056336003" TEXT="akzeptiere nun (doch): er hat eine bestimmte Form">
+<arrowlink COLOR="#2067a2" DESTINATION="ID_1366608290" ENDARROW="Default" ENDINCLINATION="-1955;120;" ID="Arrow_ID_1118779964" STARTARROW="None" STARTINCLINATION="-547;30;"/>
+<linktarget COLOR="#fde9ad" DESTINATION="ID_1517242538" ENDARROW="Default" ENDINCLINATION="118;-145;" ID="Arrow_ID_1307015483" SOURCE="ID_524072319" STARTARROW="None" STARTINCLINATION="-421;15;"/>
+<node CREATED="1793051459054" ID="ID_801915385" MODIFIED="1793051704029" TEXT="er tr&#xe4;gt nur einen Verweis auf eine overlayProvision">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das Aufrufen und Verbinden mit einer solche ParamSource wird nicht (mehr) vom Implementierungs-Service geleistet, sondern per Indirektion in der ParamSource bewerkstelligt (Gewinn dadurch: nur eine einzige Indirektion im besten Fall bei passendem Ergebnistyp)
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1793051721394" ID="ID_1104202696" MODIFIED="1793051745156" TEXT="es gibt einen Getter der den Pointer liefert (was NULL sein kann)"/>
+<node CREATED="1793051746093" ID="ID_1929600042" MODIFIED="1793051782799" TEXT="aber eine neue overlay-Provision kann nur per Indirektion (mit Type-Check) gesetzt werden"/>
+</node>
+<node CREATED="1793051496631" ID="ID_761845938" MODIFIED="1793052014902" TEXT="er hat inline-Storage f&#xfc;r den &#xbb;Wert&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Es ist tats&#228;chlich ein Buffer, der einen Zahl-artigen Wert lokal gespeichert hat. Dagegen habe ich mich lange gewehrt, aber &#8212; per Ziealabw&#228;gung &#8212; ist das nun als ein <i>pragmatischer Fakt</i>&#160;akzeptiert. Was zur Konsequenz hat, da&#223; nun (doch) dieser Buffer unmittelbar als ValBuff&amp; exponiert ist (wenngleich auch nur in der Service-Implementierung)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793051516679" ID="ID_931482278" MODIFIED="1793051950979" TEXT="Abstieg per force-Cast m&#xf6;glich">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Wenn man den richtigen Datentyp kennt, kann die Service-Implementierung ohne weitere Indirektion in die explizit getypte Subklasse absteigen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1793052023802" ID="ID_1338923201" MODIFIED="1793052040163" TEXT="damit k&#xf6;nnen die Getter/Setter-Zugriffsmechanismen vereinfacht werden"/>
+<node CREATED="1793052045072" ID="ID_1202327283" MODIFIED="1793052136700" TEXT="und die overlayProvision wandert unmittelbar auf Service-Ebene">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      da sie ja nun nicht mehr explizit vom Typ abh&#228;ngt (sondern nur indirekt, insofern ein Typ-Check passieren mu&#223;, bevor eine solche parameter-Quelle akzeptiert wird)
+    </p>
+  </body>
+</html></richcontent>
+</node>
 </node>
 </node>
 <node CREATED="1792631924285" ID="ID_979107237" MODIFIED="1792631932057" TEXT="Automations-Quellen">
@@ -89029,12 +89231,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792631982251" ID="ID_1826556882" MODIFIED="1792632034447" TEXT="hiermit stellt sich wieder das Problem des Time-Grids">
 <icon BUILTIN="messagebox_warning"/>
 <node CREATED="1792632454037" ID="ID_609462210" MODIFIED="1792632470720" TEXT="die Automations-Funktion mu&#xdf; typischerweise eine numerische Interpolation machen"/>
-<node CREATED="1792632471654" ID="ID_1585964440" MODIFIED="1792632489037" TEXT="und dazu braucht sie eine Metrik der &#xbb;nominal time&#xab;"/>
+<node CREATED="1792632471654" ID="ID_1585964440" MODIFIED="1792886678300" TEXT="und dazu braucht sie Bezugspunkte in einer Metrik der &#xbb;nominal time&#xab;"/>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792632035718" ID="ID_174930586" MODIFIED="1792632531729" TEXT="die Automations-Funktion mu&#xdf; ihr Grid kennen">
 <icon BUILTIN="clanbomber"/>
 <node CREATED="1792632535640" ID="ID_1117986968" MODIFIED="1792642547299" TEXT="und dieses Grid h&#xe4;ngt vom Placement ab"/>
 <node CREATED="1792632551009" ID="ID_140000814" MODIFIED="1792632565771" TEXT="es wird also jewils erst im Builder konstituiert"/>
+<node CREATED="1792886758958" ID="ID_157249819" MODIFIED="1792886772840" TEXT="mithin als weitere Adaptierung nach innnen genommen"/>
 </node>
 <node CREATED="1792632059195" ID="ID_1907720479" MODIFIED="1792632071732" TEXT="das Problem verschiebt sich &#xbb;auf sp&#xe4;ter&#xab;">
 <icon BUILTIN="idea"/>
@@ -89052,12 +89255,12 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#e9122c" DESTINATION="ID_1579772272" ENDARROW="Default" ENDINCLINATION="645;0;" ID="Arrow_ID_1408661958" STARTARROW="None" STARTINCLINATION="419;17;"/>
 <node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792632177591" HGAP="41" ID="ID_1970318604" MODIFIED="1792632205709" TEXT="das ist aber ein schlechtes Vorbild" VSHIFT="18">
 <icon BUILTIN="broken-line"/>
-<node CREATED="1792632208519" ID="ID_1367271855" MODIFIED="1792632333250" TEXT="wenn schon die &#xbb;armen Tester&#xab; pausenlos die Regeln brechen">
+<node CREATED="1792632208519" ID="ID_1367271855" MODIFIED="1792632208519" TEXT="wenn schon die &#xbb;armen Tester&#xab; pausenlos die Regeln brechen">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
     <p>
-      Aktuell findet man in der Codebasis von Lumiera vermutlich mehr schlechte Beispiel mit einem gewaltsamen Direktzugriff auf die eingebettete &#181;-Scale, als richtige Aufl&#246;sungen per Quantisierung und Grid.
+      Aktuell findet man in der Codebasis von Lumiera vermutlich mehr schlechte Beispiele mit einem gewaltsamen Direktzugriff auf die eingebettete &#181;-Scale, als richtige Aufl&#246;sungen per Quantisierung und Grid.
     </p>
   </body>
 </html></richcontent>
@@ -89475,8 +89678,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 <node CREATED="1792350575809" ID="ID_1624240212" MODIFIED="1792350583762" TEXT="zeige Klon und Zuweisung"/>
 <node CREATED="1792350584342" ID="ID_1718110381" MODIFIED="1792350594685" TEXT="zeige da&#xdf; beide Instanzen unabh&#xe4;ngig sind"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792350595356" ID="ID_1868507905" MODIFIED="1792359245394" TEXT="TODO: das Konzept &#xbb;Identity&#xab; genauer fassen">
-<arrowlink COLOR="#a80441" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-334;14;" ID="Arrow_ID_465475214" STARTARROW="None" STARTINCLINATION="221;-16;"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792350595356" ID="ID_1868507905" MODIFIED="1792880752211" TEXT="TODO: das Konzept &#xbb;Identity&#xab; genauer fassen">
+<arrowlink COLOR="#a80441" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-367;16;" ID="Arrow_ID_465475214" STARTARROW="None" STARTINCLINATION="188;-14;"/>
 <icon BUILTIN="flag-yellow"/>
 <node CREATED="1792350614840" ID="ID_802758372" MODIFIED="1792359245394" TEXT="ist herausfordernd bei PolymorphicValue">
 <richcontent TYPE="NOTE"><html>
@@ -89509,7 +89712,7 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1792351730457" HGAP="44" ID="ID_1129780588" MODIFIED="1792359245394" TEXT="wird aber von PolymorphicValue nicht unterst&#xfc;tzt">
+<node CREATED="1792351730457" HGAP="44" ID="ID_1129780588" MODIFIED="1793052132485" TEXT="wird aber von PolymorphicValue nicht unterst&#xfc;tzt">
 <arrowlink COLOR="#fee5de" DESTINATION="ID_628911314" ENDARROW="Default" ENDINCLINATION="-585;29;" ID="Arrow_ID_1845637963" STARTARROW="None" STARTINCLINATION="277;17;"/>
 </node>
 </node>
@@ -89533,7 +89736,7 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
-<arrowlink COLOR="#852a28" DESTINATION="ID_320664672" ENDARROW="Default" ENDINCLINATION="-765;515;" ID="Arrow_ID_1819779589" STARTARROW="None" STARTINCLINATION="199;8;"/>
+<arrowlink COLOR="#852a28" DESTINATION="ID_320664672" ENDARROW="Default" ENDINCLINATION="-828;514;" ID="Arrow_ID_1819779589" STARTARROW="None" STARTINCLINATION="136;7;"/>
 <icon BUILTIN="idea"/>
 </node>
 <node COLOR="#338800" CREATED="1789170043605" ID="ID_53749582" MODIFIED="1789172024556" TEXT="simpleUsage">
@@ -89760,9 +89963,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1792624692105" ID="ID_292953616" MODIFIED="1792624711562" TEXT="und damit bekommt dieser einen zeitabh&#xe4;ngigen Overlay"/>
 <node CREATED="1792642501694" ID="ID_1439735179" MODIFIED="1792642822089" TEXT="rudiment&#xe4;re Implementierung">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       schrittweise herantasten, da das jetzt ein mehrfach geschachteltes <font color="#870101">&#955;-Unget&#252;m</font>&#160;wird
@@ -89776,23 +89977,19 @@ Prop.1: dist%3       1  2  0  1  2  0
       </li>
     </ul>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <node COLOR="#338800" CREATED="1792642513365" ID="ID_387057538" MODIFIED="1792642840967" TEXT="Gewalt-L&#xf6;sung: funktioniert ">
 <arrowlink COLOR="#02e10f" DESTINATION="ID_497684992" ENDARROW="Default" ENDINCLINATION="-706;83;" ID="Arrow_ID_621682977" STARTARROW="None" STARTINCLINATION="347;32;"/>
 <icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792642606440" HGAP="63" ID="ID_425779213" MODIFIED="1792642678034" TEXT="kein Grund zum Jubeln...." VSHIFT="6">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...irgendwo hab ich einen Design-Mismatch, so da&#223; ich die Implementierung nur dann mit nur einer einzigen Indirektion hinbekomme, wenn ich gewaltsam durch die Encapsulation breche
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 </node>
@@ -101094,7 +101291,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1715177649235" ID="ID_732364224" MODIFIED="1715177654639" TEXT="StreamType-*"/>
 </node>
 <node BACKGROUND_COLOR="#d3c798" COLOR="#990000" CREATED="1715177776654" ID="ID_817437949" MODIFIED="1736107728590" TEXT="Verbindung zwischen StreamType (ImplFacade) und konkreten Buffer-Layout">
-<linktarget COLOR="#d75c58" DESTINATION="ID_817437949" ENDARROW="Default" ENDINCLINATION="594;-20;" ID="Arrow_ID_1233499517" SOURCE="ID_1592585058" STARTARROW="None" STARTINCLINATION="629;24;"/>
+<linktarget COLOR="#d75c58" DESTINATION="ID_817437949" ENDARROW="Default" ENDINCLINATION="653;-22;" ID="Arrow_ID_1233499517" SOURCE="ID_1592585058" STARTARROW="None" STARTINCLINATION="688;22;"/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
 </node>

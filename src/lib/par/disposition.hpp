@@ -49,7 +49,8 @@ namespace par {
   class Disposition
     : public Domain
     {
-      IDRecord idr_;
+      IDRecord idr_{};
+      Provision const* overlay_{nullptr};
       
     public:
       template<typename X>
@@ -67,6 +68,9 @@ namespace par {
         {
           return idr_.scaleID;
         }
+      
+      bool connect (Provision const&) override;
+      void disconnect()               override;
       
       virtual void assignValueTo (Disposition&)  const =0;
       
@@ -108,12 +112,10 @@ namespace par {
     : public TypedEntity<VAL, IFA>
     {
       VAL val_;
-      Provision const* src_;
       
     public:
       ParamData (VAL const& initVal, Scale<VAL> scale)
         : val_{scale.conform(initVal)}
-        , src_{nullptr}
         {
           Disposition::markBaseDomain<VAL>();
           TypedEntity<VAL,IFA>::registerScale (std::move (scale));
@@ -121,7 +123,6 @@ namespace par {
       
       ParamData (VAL const& initVal, uint scaleID)
         : val_{}
-        , src_{nullptr}
         {
           Disposition::markBaseDomain<VAL>();
           Disposition::activateScale (scaleID);
@@ -131,12 +132,8 @@ namespace par {
       /* === Provision Interface === */
       void retrieveInto (ValBuff&)  const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
       void setValFrom (ValBuff const&)    override final;
-      bool connect (Provision const&)     override;
-      void disconnect()                   override;
       
       void assignValueTo (Disposition&)   const override;
-      ////////////////////////////////////////////////////////////////////OOO Hack for ParamSource prototyping
-      Provision const* getOverlayProvision() const { return src_;}
     };
   
   template<typename X>
@@ -161,20 +158,19 @@ namespace par {
     val_ = this->conformScale (asValue<VAL> (newVal));
   }
   
-  template<typename VAL, class IFA>
+  
   inline bool
-  ParamData<VAL, IFA>::connect (Provision const& overlayProvision)
+  Disposition::connect (Provision const& overlayProvision)
   {
     //////////////////////////////////////////////////////////OOO need to check compatibility here
-    src_ = & overlayProvision;
+    overlay_ = & overlayProvision;
     return true;
   }
   
-  template<typename VAL, class IFA>
   inline void
-  ParamData<VAL, IFA>::disconnect()
+  Disposition::disconnect()
   {
-    src_ = nullptr;
+    overlay_ = nullptr;
   }
   
   
@@ -229,12 +225,11 @@ namespace par {
     
     ////////////////////////////////////////////OOO use full dispatch to manage desired value type
         auto& paramData = * static_cast<SimpleData<X> const *> (this);
-        Provision const* overlayProvision = paramData.getOverlayProvision();  ///////////OOO hack for prototyping
-        if (overlayProvision)
+        if (overlay_)
           {
             ValStorage valueBuffer;
             paramData.SimpleData<X>::retrieveInto (valueBuffer);
-            overlayProvision->pullAt (nominalTime, valueBuffer, asValBuff(result));
+            overlay_->pullAt (nominalTime, valueBuffer, asValBuff(result));
           }
         else
           { // no overlay defined => just return this param value

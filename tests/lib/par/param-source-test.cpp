@@ -79,7 +79,7 @@ namespace test{
           auto seconds = [](TimeVar tv){ return boost::rational_cast<int>(FSecs(tv)); };
           
           auto fun = [&](Time t){ return -seconds(t) / 2; };
-          auto src = wrap (fun);
+          auto src = wrapSource (fun);
           
           Parameter param = Parameter::forValue(1).build();
           CHECK ( 1 == param.pullAt<int> (Time{FSecs(4)}));

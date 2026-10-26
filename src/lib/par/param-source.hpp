@@ -93,7 +93,7 @@ namespace par {
         { }
       
       template<invocable<Time> FUN>
-      friend auto wrap (FUN&&);
+      friend auto wrapSource (FUN&&);
     };
   
   
@@ -105,7 +105,7 @@ namespace par {
    */
   template<invocable<Time> FUN>
   inline auto
-  wrap (FUN&& automation)
+  wrapSource (FUN&& automation)
   {
     return ParamSource{[dataSrc = std::forward<FUN> (automation)]
                        (Time t)
