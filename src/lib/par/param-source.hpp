@@ -83,7 +83,7 @@ namespace par {
       Scale<Val> outScale_;
       
     public:
-      void pullAt (Time, ValBuff const& baseVal, ValBuff& output)  const override;
+      void joinAt (Time, ValBuff const& baseVal, ValBuff& output)  const override;
       
     private:
       ParamSource (ADA adaptor)
@@ -117,7 +117,7 @@ namespace par {
   
   template<invocable<Time> ADA>
   inline void
-  ParamSource<ADA>::pullAt (Time t, ValBuff const& baseVal, ValBuff& output)  const
+  ParamSource<ADA>::joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const
   {
     Val result = adaptor_(t);
     asValue<Val>(output) = outScale_.join (asValue<Val>(baseVal), result, inScale_);

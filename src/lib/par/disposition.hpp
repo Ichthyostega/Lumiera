@@ -61,7 +61,6 @@ namespace par {
       
       template<typename X>
       X pullAt (Time)  const;
-      using Provision::pullAt;   //////////////////OOO hack
       
       uint
       getScaleID()  const
@@ -69,8 +68,10 @@ namespace par {
           return idr_.scaleID;
         }
       
-      bool connect (Provision const&) override;
-      void disconnect()               override;
+      /* === Provision Interface === */
+      void joinAt (Time, ValBuff const&, ValBuff&) const override;
+      bool connect (Provision const&)                    override;
+      void disconnect()                                  override;
       
       virtual void assignValueTo (Disposition&)  const =0;
       
@@ -173,6 +174,21 @@ namespace par {
     overlay_ = nullptr;
   }
   
+  /** (possibly) delegating implementation of overlay evaluation
+   * @remark this implementation is provided for sake of consistency;
+   *   usually you'd access this operation rather directly as #pullAt,
+   *   without the additional indirection that is incurred by
+   *   invoking this operation through the VTable...
+   */
+  inline void
+  Disposition::joinAt (Time nominalTime, ValBuff const& baseVal, ValBuff& result)  const
+  {
+    if (overlay_)
+      overlay_->joinAt(nominalTime, baseVal, result);
+    else
+      UNIMPLEMENTED ("get at the opaque ValBuff");
+  }
+
   
   /** @internal part of a double dispatch to transfer a value
    *            between two opaque parameter containers.   */
@@ -229,7 +245,7 @@ namespace par {
           {
             ValStorage valueBuffer;
             paramData.SimpleData<X>::retrieveInto (valueBuffer);
-            overlay_->pullAt (nominalTime, valueBuffer, asValBuff(result));
+            overlay_->joinAt (nominalTime, valueBuffer, asValBuff(result));
           }
         else
           { // no overlay defined => just return this param value

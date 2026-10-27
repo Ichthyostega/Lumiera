@@ -84446,7 +84446,23 @@
 </node>
 </node>
 <node CREATED="1788042682309" ID="ID_1652700935" MODIFIED="1788042723833" TEXT="pullAt (Time, valBuff&amp;) ">
-<node CREATED="1788043583590" HGAP="53" ID="ID_1222624811" MODIFIED="1788043602032" TEXT="wertet zeitbasierte Datenquelle aus" VSHIFT="2"/>
+<node CREATED="1788043583590" HGAP="53" ID="ID_1222624811" MODIFIED="1788043602032" TEXT="wertet zeitbasierte Datenquelle aus" VSHIFT="2">
+<node CREATED="1793057570674" HGAP="27" ID="ID_1938772645" MODIFIED="1793059651754" TEXT="Name und Bedeutung rejustiert" VSHIFT="4">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      hei&#223;t nun &#10230; <font face="Monospaced" color="#613434">joinAt(Time, valBuff, outBuff)</font>&#160;) und ist ein Dispatch-Schritt in die jeweils vorkonfigurierte <font color="#1526cc">Scale</font>-Instanz.
+    </p>
+  </body>
+</html>
+</richcontent>
+<linktarget COLOR="#4221c3" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="184;346;" ID="Arrow_ID_500271720" SOURCE="ID_622444318" STARTARROW="None" STARTINCLINATION="488;22;"/>
+<linktarget COLOR="#314962" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="-1236;116;" ID="Arrow_ID_943792355" SOURCE="ID_1564867087" STARTARROW="None" STARTINCLINATION="1862;0;"/>
+</node>
+</node>
 </node>
 <node CREATED="1788043898418" ID="ID_689257489" MODIFIED="1788043954080" TEXT="connect (Provision&amp;)"/>
 <node CREATED="1788043962843" ID="ID_518209677" MODIFIED="1788043966310" TEXT="disconnnect();"/>
@@ -88614,6 +88630,19 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
+<node CREATED="1793058182193" HGAP="54" ID="ID_1947073706" LINK="#ID_622444318" MODIFIED="1793058240881" VSHIFT="5">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      (&#10230; umbenannt in <font color="#4b2929" face="Monospaced">joinAt(Time, valBuff, outBuff)</font>&#160;)
+    </p>
+  </body>
+</html></richcontent>
+<font NAME="SansSerif" SIZE="9"/>
+</node>
 </node>
 <node CREATED="1792533821548" ID="ID_933236618" MODIFIED="1792533838852" TEXT="diese w&#xfc;rde dann in einen Adaptor-Funktor springen"/>
 <node CREATED="1792533841897" ID="ID_1203605659" MODIFIED="1792533852776" TEXT="welcher seinerseits per Indirektion die Quelle aktiviert"/>
@@ -88733,9 +88762,11 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1792639406073" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
+<node CREATED="1792537157703" ID="ID_1564867087" MODIFIED="1793057990485" TEXT="es br&#xe4;uchte dann eine anders wirkende pullAt()-Methode">
 <richcontent TYPE="NOTE"><html>
-  <head/>
+  <head>
+    
+  </head>
   <body>
     <p>
       denn zur Auswertung mu&#223; die Scale-join()-Operation stattfinden, also <i>beide Scales</i>&#160;gegeben sein.
@@ -88758,10 +88789,12 @@ Prop.1: dist%3       1  2  0  1  2  0
       
     </p>
     <p>
-      Nat&#252;rlich bietet dann das Parameter-front-End eine pullAt()-Funktion mit vertrauter Syntax und Semantik
+      Nat&#252;rlich bietet dann das Parameter-front-End eine pullAt()-Funktion mit vertrauter Syntax und Semantik, wohingegen diese Basis-API-Funktion eigentlich eine abstrakte join()-Operation geworden ist (&#10230; umbenannt in <font face="Monospaced" color="#4b2929">joinAt(Time, valBuff, outBuff)</font>&#160;)
     </p>
   </body>
-</html></richcontent>
+</html>
+</richcontent>
+<arrowlink COLOR="#314962" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="-1236;116;" ID="Arrow_ID_943792355" STARTARROW="None" STARTINCLINATION="1862;0;"/>
 </node>
 <node CREATED="1792537183194" ID="ID_1732119785" MODIFIED="1792537736166" TEXT="dies w&#xe4;re die einzige Indirektion">
 <richcontent TYPE="NOTE"><html>
@@ -89054,23 +89087,48 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node COLOR="#338800" CREATED="1792641841495" ID="ID_728501698" MODIFIED="1792642444549" TEXT="Versuch: mit Gewalt durchpr&#xfc;geln...">
 <icon BUILTIN="button_ok"/>
 <node CREATED="1792641897119" ID="ID_549491617" MODIFIED="1793049801117" TEXT="template-Funktion: Disposition::pullAt(Time)">
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792641923113" ID="ID_1176129067" MODIFIED="1793056381837" TEXT="verdeckt die Methode aus Provision">
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1792641923113" ID="ID_1176129067" MODIFIED="1793059601446" TEXT="verdeckt die Methode aus Provision">
 <arrowlink COLOR="#fedddd" DESTINATION="ID_1056915856" ENDARROW="Default" ENDINCLINATION="-13;-374;" ID="Arrow_ID_1567376471" STARTARROW="None" STARTINCLINATION="-596;43;"/>
 <icon BUILTIN="messagebox_warning"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792641945524" ID="ID_742715527" MODIFIED="1792641954879" TEXT="ungl&#xfc;cklicher Name...">
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#5b280f" CREATED="1792641945524" ID="ID_742715527" MODIFIED="1793057812746" TEXT="ungl&#xfc;cklicher Name...">
+<icon BUILTIN="button_cancel"/>
+</node>
+<node COLOR="#5b280f" CREATED="1793057489042" ID="ID_761105218" MODIFIED="1793059615859" TEXT="die Operations-Signatur pa&#xdf;t auch nicht mehr so wirklich dazu">
+<icon BUILTIN="broken-line"/>
+</node>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1793057506223" ID="ID_622444318" MODIFIED="1793059664282">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      &#228;ndere den Namen in <font face="Monospaced" color="#473131">Provision::</font><font face="Monospaced" color="#671212"><b>joinAt</b></font><font face="Monospaced" color="#473131">(Time, inVal, outVal)</font>
+    </p>
+  </body>
+</html>
+</richcontent>
+<arrowlink COLOR="#4221c3" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="184;346;" ID="Arrow_ID_500271720" STARTARROW="None" STARTINCLINATION="488;22;"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1793057832542" HGAP="38" ID="ID_1367489516" MODIFIED="1793058140539" TEXT="damit kann das invocation-front-End weiterhin pullAt(Time) lauten" VSHIFT="11">
+<linktarget COLOR="#825f64" DESTINATION="ID_1367489516" ENDARROW="Default" ENDINCLINATION="21;216;" ID="Arrow_ID_1455359014" SOURCE="ID_1243135152" STARTARROW="None" STARTINCLINATION="208;10;"/>
+<icon BUILTIN="idea"/>
+</node>
 </node>
 </node>
 <node CREATED="1792641959447" ID="ID_917193718" MODIFIED="1792641969871" TEXT="ansonsten... angelegt nach dem Muster des Getters"/>
-<node CREATED="1792641970702" ID="ID_1977227439" MODIFIED="1792641996512" TEXT="noch ohne jedwede Konvertierung in den Ergebniswert">
+<node CREATED="1792641970702" ID="ID_1977227439" MODIFIED="1793058314526" TEXT="noch ohne jedwede Konvertierung in den Ergebniswert">
 <richcontent TYPE="NOTE"><html>
-  <head/>
+  <head>
+    
+  </head>
   <body>
     <p>
       sollte in diesem Testfall trotzdem &quot;zuf&#228;llig&quot; funktionieren
     </p>
   </body>
-</html></richcontent>
+</html>
+</richcontent>
 </node>
 </node>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792642015076" ID="ID_1761597391" MODIFIED="1793056363247" TEXT="force-Cast auf SimpleData&lt;X&gt;">
@@ -89107,6 +89165,21 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792642280332" ID="ID_1570282789" MODIFIED="1792642307653" TEXT="das w&#xe4;re die einzige erlaubte Indirektion">
 <icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1793058092512" ID="ID_1243135152" MODIFIED="1793058140539">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      (&#10230; umbenannt in <font color="#4b2929" face="Monospaced">joinAt(Time, valBuff, outBuff)</font>&#160;)
+    </p>
+  </body>
+</html>
+</richcontent>
+<arrowlink COLOR="#825f64" DESTINATION="ID_1367489516" ENDARROW="Default" ENDINCLINATION="21;216;" ID="Arrow_ID_1455359014" STARTARROW="None" STARTINCLINATION="208;10;"/>
+<font NAME="SansSerif" SIZE="11"/>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1792642314790" ID="ID_497684992" MODIFIED="1792642840967" TEXT="Test l&#xe4;uft dann Gr&#xfc;n">
