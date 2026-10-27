@@ -239,7 +239,8 @@ namespace par {
   {
     X result; // RVO
     
-    ////////////////////////////////////////////OOO use full dispatch to manage desired value type
+    if (isBaseDomainMatch<X>())
+      { // short-circuit by direct force-cast, bypassing virtual dispatch
         auto& paramData = * static_cast<SimpleData<X> const *> (this);
         if (overlay_)
           {
@@ -251,6 +252,24 @@ namespace par {
           { // no overlay defined => just return this param value
             paramData.SimpleData<X>::retrieveInto (asValBuff(result));
           }
+      }
+    else
+      {
+        if (overlay_)
+          {
+            ValStorage valueBuffer;
+            ValStorage resultBuffer;
+            this->retrieveInto (valueBuffer);
+            overlay_->joinAt (nominalTime, valueBuffer, resultBuffer);
+            this->extractAs (result, resultBuffer);
+          }
+        else
+          { // no overlay defined => just return this param value
+            ValStorage resultBuffer;
+            this->retrieveInto (resultBuffer);
+            this->extractAs (result, resultBuffer);
+          }
+      }
     return result;
   }
   
