@@ -42,7 +42,23 @@ namespace test{
   using lib::time::FSecs;
   
   namespace {//Test fixture....
-    
+    /**
+     * Helper to simplify writing dummy automation functions.
+     * In real usage, the automation function must use a proper time grid, which depends
+     * on the Placement of the automation. Thus the Builder must be involved in some way.
+     * This test circumvents this additional problem, by providing a "backdoor" to extract
+     * just some numeric value from a Lumiera time.
+     * @warning Please do not take this as an example of the proper use of Lumiera Time;
+     *   quite the opposite of what this code suggests, Time values are in fact designed
+     *   to be opaque and must be _quantised into a timecode format_ in order
+     *   to obtain any sort of "value".
+     */
+    template<par_basetype T>
+    inline T
+    seconds (TimeVar tv)
+    {
+      return boost::rational_cast<T>(FSecs(tv));
+    }
   }//(End)Test fixture
   
   
@@ -65,8 +81,11 @@ namespace test{
       run (Arg)
         {
           simpleUsage();
-          verify_Value();
-          verify_Function();
+          verify_Builder();
+          verify_Connection();
+          verify_TypeHandling();
+          verify_ScaleConversion();
+          verify_Provision_interface();
         }
       
       
@@ -74,16 +93,13 @@ namespace test{
       void
       simpleUsage()
         {
-          // a real automation function must use a proper time grid, which depends on the
-          // Placement of the automation. This test circumvents this problem, using a "backdoor"
-          auto seconds = [](TimeVar tv){ return boost::rational_cast<int>(FSecs(tv)); };
-          
-          auto fun = [&](Time t){ return -seconds(t) / 2; };
-          auto src = wrapSource (fun);
+          auto fun = [&](Time t){ return -seconds<int>(t) / 2; };
+          CHECK (-2 == fun(Time{FSecs(4)}));
           
           Parameter param = Parameter::forValue(1).build();
           CHECK ( 1 == param.pullAt<int> (Time{FSecs(4)}));
           
+          auto src = wrapSource (fun);
           param.connect(src);
           CHECK (-1 == param.pullAt<int> (Time{FSecs(4)}));
           CHECK (-2 == param.pullAt<int> (Time{FSecs(6)}));
@@ -96,14 +112,81 @@ namespace test{
         }
       
       
+      /** @test demonstrate variants how to build a ParamSource
+       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
+       */
       void
-      verify_Value()
+      verify_Builder()
+        {
+          // Helper to evaluate a ParamSource (given as Provision&) at some time
+          // and join the result with a base val, which must be of compatible type.
+          auto testEval = []<par_basetype T>
+                          (Provision const& src, Time t, T baseval) -> T
+                            {
+                              T result(0);
+                              src.joinAt (t, asValBuff(baseval), asValBuff(result));
+                              return result;
+                            };
+          auto time = [](int seconds){ return Time{FSecs(seconds)}; };
+          
+          
+           //------Case-1 : use a function as Automation / ParamSrc
+          //
+          auto fun = [&](Time t){ return seconds<int>(t); };
+          auto src = wrapSource (fun);
+          CHECK (6 == testEval (src, time( 2), 4));
+          CHECK (1 == testEval (src, time(-1), 2));
+          CHECK (2 == testEval (src, time( 0), 2));
+        }
+      
+      
+      /** @test verify connecting sources and parameters,
+       *        and how to chain and combine several ParamSoruce
+       * @todo WIP 10/26 🔁 define ⟶ implement
+       */
+      void
+      verify_Connection()
         {
         }
       
       
+      /** @test verify proper type handling and conversions when using ParamSource
+       * @todo WIP 10/26 🔁 define ⟶ implement
+       */
       void
-      verify_Function()
+      verify_TypeHandling()
+        {
+          auto f1 = [&](Time t){ return seconds<uint64_t>(t); };
+          auto f2 = [&](Time t){ return seconds<float>(t);    };
+          
+          Parameter p1 = Parameter::forValue(1).build();
+          Parameter p2 = Parameter::forValue(1.0f).build();
+          
+          auto s1 = wrapSource(f1);
+          auto s2 = wrapSource(f2);
+          
+          CHECK (not p1.connect(s1));
+          CHECK (not p1.connect(s2));
+          
+          CHECK (not p2.connect(s1));
+          CHECK (    p2.connect(s2));
+        }
+      
+      
+      /** @test verify that par::Scale conversions are applied in ParamSource evaluation
+       * @todo WIP 10/26 🔁 define ⟶ implement
+       */
+      void
+      verify_ScaleConversion()
+        {
+        }
+      
+      
+      /** @test ensure that all flavours of ParamSource indeed implement the Provision interface
+       * @todo WIP 10/26 🔁 define ⟶ implement
+       */
+      void
+      verify_Provision_interface()
         {
         }
     };

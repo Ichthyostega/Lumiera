@@ -84456,8 +84456,8 @@
     </p>
   </body>
 </html></richcontent>
-<linktarget COLOR="#4221c3" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="184;346;" ID="Arrow_ID_500271720" SOURCE="ID_622444318" STARTARROW="None" STARTINCLINATION="488;22;"/>
 <linktarget COLOR="#314962" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="-1236;116;" ID="Arrow_ID_943792355" SOURCE="ID_1564867087" STARTARROW="None" STARTINCLINATION="1862;0;"/>
+<linktarget COLOR="#4221c3" DESTINATION="ID_1938772645" ENDARROW="Default" ENDINCLINATION="184;346;" ID="Arrow_ID_500271720" SOURCE="ID_622444318" STARTARROW="None" STARTINCLINATION="488;22;"/>
 </node>
 </node>
 </node>
@@ -88974,6 +88974,99 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793127021847" ID="ID_1147914712" MODIFIED="1793127064988" TEXT="gemeinsames Problem: Das Interface pa&#xdf;t nur bedingt">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1793127082657" ID="ID_1811605306" MODIFIED="1793127092690" TEXT="es fordert zus&#xe4;tzliche Funktionalit&#xe4;t">
+<node CREATED="1793127095303" ID="ID_113574685" MODIFIED="1793127113874" TEXT="eben effektiv einen vollen Parameter (mit Ausnahme der Typ-Konvertierung)"/>
+<node CREATED="1793127118268" ID="ID_15713228" MODIFIED="1793127140331" TEXT="diese Funktionalit&#xe4;t w&#xe4;re ohne Weiteres implementierbar"/>
+</node>
+<node CREATED="1793127150261" ID="ID_1241572719" MODIFIED="1793127162362" TEXT="die zus&#xe4;tzliche Funktionalit&#xe4;t bedingt Overhead">
+<node CREATED="1793127180785" ID="ID_1629090595" MODIFIED="1793127191494" TEXT="Bereithalten eines Pointers f&#xfc;r die weitere Verkettung"/>
+<node CREATED="1793127193490" ID="ID_356813785" MODIFIED="1793127202989" TEXT="Bereithalten eines Wert-Puffers"/>
+</node>
+<node CREATED="1793127227942" ID="ID_1876984058" MODIFIED="1793127242743" TEXT="diese Features werden absehbar wenig gebraucht">
+<node CREATED="1793127244443" ID="ID_691003281" MODIFIED="1793127250894" TEXT="k&#xf6;nnten dann aber wichtig sein"/>
+<node CREATED="1793127343974" ID="ID_361977313" MODIFIED="1793127348052" TEXT="unterschiedlich...">
+<node CREATED="1793127349482" ID="ID_665482448" MODIFIED="1793127574150" TEXT="Verkettung halte ich f&#xfc;r essentiell">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      wenngleich auch die wenigsten bestehenden NLEs das k&#246;nnen &#8212; ehr schon die typischen Node-Editoren. Das Feature erm&#246;glicht die Verkn&#252;pfung mehrerer Automationsquellen / Spuren / Action-Sets
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793127576367" ID="ID_937025817" MODIFIED="1793127617205" TEXT="zus&#xe4;tzlicher Basiswert w&#xe4;re ein ungew&#xf6;hnliches neues Feature"/>
+<node CREATED="1793127618513" ID="ID_1137174345" MODIFIED="1793127778947" TEXT="und in den meisten praktischen F&#xe4;llen redundant">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      da wir als front-End stets einen Parameter haben, der ohnehin selber einen Wert-Puffer hat, und mithin diese Wert-Funktionalit&#228;t sogar okkupiert / verdeckt. Es w&#228;re nur sinnvoll, wenn man mehrere Parameter von der gleichen Funktion versorgt, und dann auf elle ein gemeinsames Trimming anwenden m&#246;chte
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793127780252" ID="ID_752334466" MODIFIED="1793127790219" TEXT="die Abw&#xe4;gung...">
+<icon BUILTIN="help"/>
+<node CREATED="1793127792417" ID="ID_987242177" MODIFIED="1793127811757" TEXT="zahlt man stets f&#xfc;r das Feature (per Storage)?"/>
+<node CREATED="1793127812768" ID="ID_568631013" MODIFIED="1793127857341" TEXT="akzeptiert man einen Bruch des Kontrakts?"/>
+<node CREATED="1793127878068" ID="ID_1422184040" MODIFIED="1793127883096" TEXT="Bewertung">
+<icon BUILTIN="forward"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1793127886882" ID="ID_326128724" MODIFIED="1793127901487" TEXT="&#xfc;ber die Verkettbarkeit mu&#xdf; man nicht lang diskutieren!">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1793128098802" ID="ID_771091412" MODIFIED="1793128213172" TEXT="das Provision-Interface hat ohnehin eine default-NOP-Implementierung">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      es gibt also bereits einen schlechten Pr&#228;zedenzfall als Basis, aus rein pragmatischen Gr&#252;nden w&#228;hrend dem Prototyping. Ohne das w&#228;ren n&#228;mlich die meisten Teilkomponenten abstrakt, und lie&#223;en sich nicht schrittweise entwickeln und testen.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793128217818" ID="ID_710461341" MODIFIED="1793128472465" TEXT="man k&#xf6;nnte das aber &#xbb;gradebiegen&#xab; durch optionales Verhalten">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Tats&#228;chlich hat die Connection diese Optionalit&#228;t, der Wert-Setter aber l&#228;uft einfach ins Leere. Man k&#246;nnte somit den Wert-Setter ebenfalls mit einem bool-R&#252;ckgabewert ausstatten (den dann aber absehbar niemand pr&#252;ft.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793128476400" ID="ID_1422578770" MODIFIED="1793128610001" TEXT="das wirft aber die Frage auf: m&#xf6;chte man &#xfc;berhaupt runtime-probing?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Gegen diesen Ansatz spricht, da&#223; die Optionalit&#228;t f&#252;r die Connection tats&#228;chlich runtime-dynamic ist &#8212; und es insofern einen Anreiz geben k&#246;nnte, diesen Check tats&#228;chlich zur Laufzeit zu machen: wenn man opaque-Parameter verschaltet. Ganz anders aber in den meisten F&#228;llen, in denen man wei&#223;, was man in der Hand hat, und dies auch anhand der Type-ID feststellen kann (und ja: hier ist noch eine Erweiterung des Provision-Interfaces geplant!)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793128679613" ID="ID_623724560" MODIFIED="1793128687151" TEXT="man k&#xf6;nnte...">
+<node CREATED="1793128688435" ID="ID_637433441" MODIFIED="1793128721267" TEXT="einfach die zus&#xe4;tzlichen zwei Speicher-Slots aktzeptieren und Ende-der-Diskussion"/>
+<node CREATED="1793128722407" ID="ID_716947551" MODIFIED="1793128770655" TEXT="alternativ beide Features als optional klassifizieren und per Chain-Builder zuschaltbar machen"/>
+</node>
+<node CREATED="1793129186705" ID="ID_593883321" MODIFIED="1793129467438" TEXT="die zweite L&#xf6;sung bedeutet &#xbb;policy-based-Design&#xab; und w&#xe4;re sauber (und sofort Mehraufwand)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das kaskadiert also sehr eindeutig: <i>Implementieren</i>&#160;mu&#223; ich die Verkettung auf jeden Fall, w&#228;hrend der Wert-Puffer optional w&#228;re, dann aber wieder n&#246;tig wird f&#252;r den Fall einer konstanten ParamSource. Letzteres k&#246;nne man weglassen und damit f&#252;r einen Fall <b>technische Schulden</b>&#160;eingehen. Die volle L&#246;sung kostet mich jetzt vielleicht einen Tag zus&#228;tzliche Arbeit und legt das Design gleich endg&#252;litg fest: sie schafft eine zus&#228;tzliche Bedingtheit, die man testen, und sp&#228;ter bei der Integration des Features ber&#252;cksichtigen mu&#223;
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1792625166561" ID="ID_1035972011" MODIFIED="1792625254379" TEXT="Typ-Handhabung und Kompatibilit&#xe4;t">
@@ -90039,7 +90132,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1792602689297" ID="ID_736276541" MODIFIED="1792602702177" TEXT="implementiert ihererseits das Provision-Interface"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792539174728" ID="ID_1183233311" MODIFIED="1792603073270" TEXT="testgetriebener Aufbau">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1792539174728" ID="ID_1183233311" MODIFIED="1793125500643" TEXT="testgetriebener Aufbau">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -90049,13 +90142,18 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 <icon BUILTIN="yes"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602799029" ID="ID_721433207" MODIFIED="1792602851464" TEXT="Test-Namen &#xbb;begradigen&#xab;">
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#338800" CREATED="1792602799029" ID="ID_721433207" MODIFIED="1793125493155" TEXT="Test-Namen &#xbb;begradigen&#xab;">
+<icon BUILTIN="yes"/>
 <node CREATED="1792602807959" ID="ID_1234856011" MODIFIED="1792602825789" TEXT="alles steht in einem Namespace &quot;par&quot;"/>
 <node CREATED="1792602829084" ID="ID_1257339964" MODIFIED="1792602849494" TEXT="also kann das &quot;Parameter*&quot;-Pr&#xe4;fix weg"/>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792602877230" ID="ID_1211052699" MODIFIED="1792602991312" TEXT="Provision_test">
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602891485" ID="ID_1921658982" MODIFIED="1792602978580" TEXT="sollte nur die allgemeinen Eigenschaften demonstrieren">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602891485" ID="ID_1921658982" MODIFIED="1793125476713" TEXT="sollte nur die allgemeinen Eigenschaften einer Provision demonstrieren">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1792602853961" ID="ID_528515630" MODIFIED="1793125530608" TEXT="ParamSource_test">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602917359" ID="ID_1260306989" MODIFIED="1793125461011" TEXT="hier wird Builder-Funktionalit&#xe4;t und der Verbindungs-Mechanismus dargestellt">
 <icon BUILTIN="yes"/>
 </node>
 <node CREATED="1792621487898" ID="ID_1769572734" MODIFIED="1792621492662" TEXT="simpleUsage">
@@ -90088,7 +90186,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node COLOR="#338800" CREATED="1792642513365" ID="ID_387057538" MODIFIED="1792642840967" TEXT="Gewalt-L&#xf6;sung: funktioniert ">
 <arrowlink COLOR="#02e10f" DESTINATION="ID_497684992" ENDARROW="Default" ENDINCLINATION="-706;83;" ID="Arrow_ID_621682977" STARTARROW="None" STARTINCLINATION="347;32;"/>
 <icon BUILTIN="button_ok"/>
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792642606440" HGAP="63" ID="ID_425779213" MODIFIED="1792642678034" TEXT="kein Grund zum Jubeln...." VSHIFT="6">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792642606440" HGAP="44" ID="ID_425779213" MODIFIED="1793124674374" TEXT="kein Grund zum Jubeln...." VSHIFT="23">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -90098,13 +90196,45 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
+<node COLOR="#434798" CREATED="1793124630729" HGAP="55" ID="ID_768139055" LINK="#ID_1517242538" MODIFIED="1793130400875" TEXT="ich glaub das hat sich jetzt gel&#xf6;st..." VSHIFT="-3">
+<font NAME="SansSerif" SIZE="8"/>
 </node>
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792602853961" ID="ID_528515630" MODIFIED="1792606523496" TEXT="ParamSource_test">
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602917359" ID="ID_1260306989" MODIFIED="1792602978581" TEXT="hier wird die Builder-Funktionalit&#xe4;t dargestellt">
+<node CREATED="1793125602692" ID="ID_787788782" MODIFIED="1793125719670" TEXT="verify_Builder">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793125736554" ID="ID_749785791" MODIFIED="1793126720757" TEXT="zeige alle Varianten einer ParamSource">
 <icon BUILTIN="yes"/>
+</node>
+</node>
+<node CREATED="1793125595277" ID="ID_1211836898" MODIFIED="1793125723034" TEXT="verify_Connection">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126260376" ID="ID_917082161" MODIFIED="1793126720758" TEXT="zeige Verbindungen">
+<icon BUILTIN="yes"/>
+<node CREATED="1793126282410" ID="ID_1881720057" MODIFIED="1793126292790" TEXT="Param &#x27f5; ParamSource"/>
+<node CREATED="1793126330169" ID="ID_1657956647" MODIFIED="1793126363542" TEXT="ParamSource chaining"/>
+</node>
+</node>
+<node CREATED="1793125574832" ID="ID_919655300" MODIFIED="1793125594424" TEXT="verify_TypeHandling">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126578222" ID="ID_43195435" MODIFIED="1793126720758" TEXT="zeige da&#xdf; nur kompatible Verbindungen zugelassen werden">
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793130577159" ID="ID_1338646849" MODIFIED="1793130599681" STYLE="fork" TEXT="zeige da&#xdf; ein eingebundener Adaptor auch tats&#xe4;chlich wirkt">
+<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node CREATED="1793130490205" ID="ID_1523704038" MODIFIED="1793130545982" TEXT="verify_ScaleConversion()">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126599745" ID="ID_749650547" MODIFIED="1793126720758" TEXT="zeige den Adaptor-Builder im Detail">
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126624528" ID="ID_1648440606" MODIFIED="1793126720758" TEXT="zeige da&#xdf; die Typ / Scale-Konvertierung eingebunden ist">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node CREATED="1793125627969" ID="ID_1113920631" MODIFIED="1793125662337" TEXT="verify_Provision_interface">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126648370" ID="ID_795687085" MODIFIED="1793126720758" TEXT="demonstriere da&#xdf; alle Varianten der ParamSource das volle Interface erf&#xfc;llen">
+<icon BUILTIN="yes"/>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792602882626" ID="ID_938278741" MODIFIED="1792602991311" TEXT="Automation_test">
