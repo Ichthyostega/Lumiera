@@ -88846,7 +88846,15 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792600011418" ID="ID_406538601" MODIFIED="1792600037077" TEXT="Erg&#xe4;nzung des Provision-Interfaces hierf&#xfc;r">
 <icon BUILTIN="yes"/>
-<node CREATED="1792600543564" ID="ID_44483379" MODIFIED="1792600969516" TEXT="und zwar ohne Kapriolen">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792600972939" ID="ID_1784264843" MODIFIED="1793149120998" TEXT="es wird ein ParamType exponiert">
+<linktarget COLOR="#8b435b" DESTINATION="ID_1784264843" ENDARROW="Default" ENDINCLINATION="-1257;102;" ID="Arrow_ID_460257136" SOURCE="ID_43195435" STARTARROW="None" STARTINCLINATION="610;30;"/>
+<icon BUILTIN="forward"/>
+<node CREATED="1792626290771" ID="ID_417489369" MODIFIED="1792626329928" TEXT="dieser tr&#xe4;gt die BaseTypeID"/>
+<node CREATED="1792626331028" ID="ID_1291965460" MODIFIED="1792626357584" TEXT="und erlaubt Zugriff auf die Scale bzw ScaleID">
+<linktarget COLOR="#536878" DESTINATION="ID_1291965460" ENDARROW="Default" ENDINCLINATION="177;12;" ID="Arrow_ID_1271589445" SOURCE="ID_1598753144" STARTARROW="None" STARTINCLINATION="574;0;"/>
+</node>
+</node>
+<node CREATED="1792600543564" ID="ID_44483379" MODIFIED="1793151201315" TEXT="und zwar ohne Kapriolen">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -88855,23 +88863,56 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
-</node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792600972939" ID="ID_1784264843" MODIFIED="1792600994156" TEXT="es wird ein ParamType exponiert">
-<icon BUILTIN="forward"/>
-<node CREATED="1792626290771" ID="ID_417489369" MODIFIED="1792626329928" TEXT="dieser tr&#xe4;gt die BaseTypeID"/>
-<node CREATED="1792626331028" ID="ID_1291965460" MODIFIED="1792626357584" TEXT="und erlaubt Zugriff auf die Scale bzw ScaleID">
-<linktarget COLOR="#536878" DESTINATION="ID_1291965460" ENDARROW="Default" ENDINCLINATION="177;12;" ID="Arrow_ID_1271589445" SOURCE="ID_1598753144" STARTARROW="None" STARTINCLINATION="574;0;"/>
-</node>
-</node>
-<node CREATED="1792601104622" ID="ID_867612433" MODIFIED="1792602583374" TEXT="dadurch ist indirekt die Compsability wiederhergstellt">
+<node BACKGROUND_COLOR="#e1d9b5" COLOR="#ad2b8f" CREATED="1793151040913" ID="ID_1412879918" MODIFIED="1793151189051" TEXT="echt jetzt ???">
 <richcontent TYPE="NOTE"><html>
-  <head/>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      einen internen ID-Record &#252;ber ein Basis-Interface einfach so offenlegen?
+    </p>
+    <p>
+      Das w&#228;re gradezu eine Einladung f&#252;r switch-on-Type !!
+    </p>
+  </body>
+</html>
+</richcontent>
+<font ITALIC="true" NAME="SansSerif" SIZE="12"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793150911387" ID="ID_80496458" MODIFIED="1793151033695" TEXT="Frage: Offenlegung?">
+<icon BUILTIN="help"/>
+<node CREATED="1793151424511" ID="ID_1500785723" MODIFIED="1793151487735">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      eigentlich ist &#187;der Typ&#171; <i>zweischichtig gemeint....</i>
+    </p>
+  </body>
+</html>
+</richcontent>
+<node CREATED="1793151447779" ID="ID_1178085007" MODIFIED="1793151458823" TEXT="nach Au&#xdf;en: es gibt hier eine Typisierung"/>
+<node CREATED="1793151459649" ID="ID_465584203" MODIFIED="1793151467062" TEXT="nach Innen: hier kannst Du dich einklinken"/>
+</node>
+<node CREATED="1793151549063" ID="ID_8847236" MODIFIED="1793151562904" TEXT="demnach sollte das eine opaque TypeID sein"/>
+<node CREATED="1793151996395" ID="ID_549107431" MODIFIED="1793152018332" TEXT="Verbindung zum IDRecord wird erst in param-type.hpp hergestellt"/>
+</node>
+</node>
+<node CREATED="1792601104622" ID="ID_867612433" MODIFIED="1793151037727" TEXT="dadurch ist indirekt die Compsability wiederhergstellt">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
   <body>
     <p>
       allerdings auf dem Umweg &#252;ber eine ParamSource, und die Factory hierf&#252;r &#8212; welche nun eine Provision akzeptieren k&#246;nnte, um ein passendes Quellobjekt daf&#252;r zu generieren. Eine solche Verbindung w&#252;rde dann allerdings stets noch eine Indirektion erfordern; zus&#228;tzlich k&#246;nnte man auf Parameter-Ebene ein API bieten, das einen anderen Parameter tats&#228;chlich <i>in eine neue Quelle als Kopie integriert.</i>
     </p>
   </body>
-</html></richcontent>
+</html>
+</richcontent>
 <icon BUILTIN="idea"/>
 </node>
 </node>
@@ -90215,7 +90256,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node CREATED="1793125574832" ID="ID_919655300" MODIFIED="1793125594424" TEXT="verify_TypeHandling">
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126578222" ID="ID_43195435" MODIFIED="1793126720758" TEXT="zeige da&#xdf; nur kompatible Verbindungen zugelassen werden">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126578222" ID="ID_43195435" MODIFIED="1793149120998" TEXT="zeige da&#xdf; nur kompatible Verbindungen zugelassen werden">
+<arrowlink COLOR="#8b435b" DESTINATION="ID_1784264843" ENDARROW="Default" ENDINCLINATION="-1257;102;" ID="Arrow_ID_460257136" STARTARROW="None" STARTINCLINATION="610;30;"/>
 <icon BUILTIN="yes"/>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793130577159" ID="ID_1338646849" MODIFIED="1793130599681" STYLE="fork" TEXT="zeige da&#xdf; ein eingebundener Adaptor auch tats&#xe4;chlich wirkt">

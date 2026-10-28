@@ -102,13 +102,16 @@ namespace par {
   class Provision
     {
     public:
-      virtual ~Provision();  ///< this is an interface
+      virtual ~Provision();                                                          ///< this is an interface
       
       virtual void retrieveInto (ValBuff&)                 const { /*NOP*/ }         ///< retrieve the _base value_ of this »parameter«
       virtual void joinAt (Time, ValBuff const&, ValBuff&) const { /*NOP*/ }         ///< join a time-based overlay evaluation on top of the given Value, output into Buffer
       virtual void setValFrom (ValBuff const&)                   { /*NOP*/ }         ///< set the _base value_ from the passed _opaque value_
-      virtual bool connect (Provision const&)                    { return false; }   ///< connect to another Provision that acts as _overlay_
-      virtual void disconnect()                                  { /*NOP*/ }         ///< disconnect from any overlay
+      virtual bool connect (Provision const&)                   =0;                  ///< connect to another Provision that acts as _overlay_
+      virtual void disconnect()                                 =0;                  ///< disconnect from any overlay
+       
+      class TypeID;                                                                  ///< @internal opaque value type and scale marker
+      virtual TypeID const& getType()  const                    =0;
     };
   
   

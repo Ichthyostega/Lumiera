@@ -83,7 +83,14 @@ namespace par {
       Scale<Val> outScale_;
       
     public:
+      /* ======== Provision interface ======== */
       void joinAt (Time, ValBuff const& baseVal, ValBuff& output)  const override;
+      
+      TypeID const& getType()       const override;
+      void retrieveInto (ValBuff&)  const override;
+      void setValFrom (ValBuff const&)    override;
+      bool connect (Provision const&)     override;
+      void disconnect()                   override;
       
     private:
       ParamSource (ADA adaptor)
@@ -121,6 +128,42 @@ namespace par {
   {
     Val result = adaptor_(t);
     asValue<Val>(output) = outScale_.join (asValue<Val>(baseVal), result, inScale_);
+  }
+  
+  
+  template<invocable<Time> ADA>
+  inline Provision::TypeID const&
+  ParamSource<ADA>::getType()  const
+  {
+    UNIMPLEMENTED ("establish an ID-Record based on the actual return data type");
+  }
+  
+  template<invocable<Time> ADA>
+  inline void
+  ParamSource<ADA>::retrieveInto (ValBuff&)  const
+  {
+    UNIMPLEMENTED ("find a suitable implementation solution for the value-getter functionality");
+  }
+  
+  template<invocable<Time> ADA>
+  inline void
+  ParamSource<ADA>::setValFrom (ValBuff const&)
+  {
+    UNIMPLEMENTED ("find a suitable (optional) implementation for the value-setter");
+  }
+  
+  template<invocable<Time> ADA>
+  inline bool
+  ParamSource<ADA>::connect (Provision const&)
+  {
+    UNIMPLEMENTED ("chain with another ParamSource");
+  }
+  
+  template<invocable<Time> ADA>
+  inline void
+  ParamSource<ADA>::disconnect()
+  {
+    UNIMPLEMENTED ("detach from chain");
   }
 
   

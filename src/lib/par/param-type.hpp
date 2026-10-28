@@ -90,6 +90,12 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
     public:
       void applyLimit (ValBuff&)  override;
       void transferTo (ValBuff const& source, Domain& targetDomain, ValBuff& target)  const override;
+    
+    protected: /* === base implementation of Provision functionality === */
+      bool connect (Provision const&) { return false; }
+      void disconnect()               { /* NOP */     }
+      
+      Provision::TypeID const& getType()  const;   // see below after TypedEntity...
     };
   
   
@@ -198,6 +204,30 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   template<typename VAL, class IFA>
   TypedEntity<VAL,IFA>::ScaleReg TypedEntity<VAL,IFA>::scaleRegistry_;
   
+  
+  /**
+   * Opaque type marker:
+   * implemented based on the IDRecord
+   */
+  class Provision::TypeID
+    {
+      IDRecord idr_;
+      
+    public:
+      TypeID() = default;
+      TypeID(uint baseType)      : idr_{.baseTypeID=baseType} { }
+      TypeID(IDRecord const& idr): idr_{idr}                  { }
+    };
+  
+  template<typename VAL, class IFA>
+  Provision::TypeID const&
+  BaseDomain<VAL,IFA>::getType()  const
+  {
+    static Provision::TypeID _baseTypeMarker{BaseTypeID<VAL>()};
+    return _baseTypeMarker;
+  }     // Note: this is a placeholder implementation (Meyers Singleton);
+       //        the actually relevant implementation is provided by class Disposition
+
   
   
 }} // namespace lib::par
