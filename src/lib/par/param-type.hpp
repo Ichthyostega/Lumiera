@@ -91,11 +91,8 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       void applyLimit (ValBuff&)  override;
       void transferTo (ValBuff const& source, Domain& targetDomain, ValBuff& target)  const override;
     
-    protected: /* === base implementation of Provision functionality === */
-      bool connect (Provision const&) { return false; }
-      void disconnect()               { /* NOP */     }
-      
-      Provision::TypeID const& getType()  const;   // see below after TypedEntity...
+    protected: /* === Provision::TypeID implementation === */
+      Provision::TypeID const& getType()  const override;  // see below after TypedEntity...
     };
   
   

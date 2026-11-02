@@ -84821,6 +84821,22 @@
 <node CREATED="1790473843121" ID="ID_289990682" MODIFIED="1790473853207" TEXT="dieser &#xbb;codiert&#xab; die Typ-Spielarten"/>
 </node>
 <node CREATED="1788293586698" ID="ID_1746668987" MODIFIED="1788293628728" TEXT="Inhaltlich geh&#xf6;rt es aber n&#xe4;her zum ParamData-Record"/>
+<node CREATED="1793581115020" ID="ID_665229744" MODIFIED="1793581493387" TEXT="(Okt.26) es impliziert nun einen solchen Record">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...das ergab sich aus den &#220;berlegungen zur ParamSource, und dem Wunsch, da&#223; diese allein &#252;ber das Provision-Interface verkettbar sein soll, und einen optimalen 1-stufigen Dispatch erm&#246;glichen kann &#8212; was mich dorthin gebracht hat, die v&#246;llige Abstraktion auf Ebene dieses Implementierungs-Serivces aufzugeben, und tats&#228;chlich das Vorhandensein eines solchen Wert-Storage-Buffers fest anzunehmen; es gibt dann mehre Implementierungs-Zug&#228;nge in dieses Service-Interface, welche am double-dispatch vorbei direkt auf den Buffer zugreifen, diesen allerdings nur als &#187;opaque&#171; exponieren.
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#7e4a67" DESTINATION="ID_665229744" ENDARROW="Default" ENDINCLINATION="-16;841;" ID="Arrow_ID_109221411" SOURCE="ID_616084215" STARTARROW="None" STARTINCLINATION="-1274;-103;"/>
+<node CREATED="1793581656298" ID="ID_1271142804" MODIFIED="1793581697105" TEXT="Implementierung darunter hat den konkreten Typ"/>
+<node CREATED="1793581701209" ID="ID_1610404089" MODIFIED="1793583012539" TEXT="es mu&#xdf; auch konret als ParamVal&lt;X&gt; erzeugt werden">
+<arrowlink COLOR="#456284" DESTINATION="ID_1712798032" ENDARROW="Default" ENDINCLINATION="638;67;" ID="Arrow_ID_1002723223" STARTARROW="None" STARTINCLINATION="246;468;"/>
+<arrowlink COLOR="#983750" DESTINATION="ID_1302803066" ENDARROW="Default" ENDINCLINATION="77;-313;" ID="Arrow_ID_534260919" STARTARROW="None" STARTINCLINATION="183;462;"/>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1788279465992" ID="ID_511934631" MODIFIED="1788307762955" TEXT="Insgesamt entsteht hier eine Konkretisierungs-Kette">
@@ -85244,7 +85260,7 @@
 <icon BUILTIN="button_cancel"/>
 <node CREATED="1792358657695" ID="ID_1254396924" MODIFIED="1792358659128" TEXT="da ich den internen Value-Buffer nicht &#xfc;ber das Service-API exponieren m&#xf6;chte"/>
 <node CREATED="1792358660981" ID="ID_142456245" MODIFIED="1792358677991" TEXT="denn damit w&#xfc;rde man sich daruf festlegen, da&#xdf; es einen &#xbb;Buffer&#xab; tats&#xe4;chlich gibt"/>
-<node CREATED="1792358678780" ID="ID_680314568" MODIFIED="1792358773451" TEXT="inzwischen habe ich alle high-level-APIs &quot;andersherum&quot; aufgezogen">
+<node COLOR="#5b280f" CREATED="1792358678780" ID="ID_680314568" MODIFIED="1793583255963" TEXT="inzwischen habe ich alle high-level-APIs &quot;andersherum&quot; aufgezogen">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -85253,7 +85269,9 @@
     </p>
   </body>
 </html></richcontent>
+<icon BUILTIN="button_cancel"/>
 </node>
+<node CREATED="1793583260171" ID="ID_623504394" MODIFIED="1793583297090" TEXT=".... noch sp&#xe4;ter: mu&#xdf;te mich nun festlegen da&#xdf; es &#xbb;einen Buffer&#xab; gibt"/>
 </node>
 <node COLOR="#338800" CREATED="1792358780766" ID="ID_908774000" MODIFIED="1792359031180" TEXT="also das gleiche Schema nochmal implementieren">
 <icon BUILTIN="button_ok"/>
@@ -85271,6 +85289,51 @@
 <node CREATED="1792358944967" ID="ID_101377796" MODIFIED="1792358967302" TEXT="d.h. nutze hier den generischen front-End-Setter"/>
 <node CREATED="1792358968420" ID="ID_1274258347" MODIFIED="1792358974832" TEXT="der macht intern den zweiten Dispatch"/>
 <node CREATED="1792358995012" ID="ID_1776466613" MODIFIED="1792359004475" TEXT="this-&gt;conform (valueBuffer, newVal);"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793582947516" ID="ID_1302803066" MODIFIED="1793583005075" TEXT="Wechselwirkung mit dem Schichtaufbau der Implementierung">
+<linktarget COLOR="#983750" DESTINATION="ID_1302803066" ENDARROW="Default" ENDINCLINATION="77;-313;" ID="Arrow_ID_534260919" SOURCE="ID_1610404089" STARTARROW="None" STARTINCLINATION="183;462;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1793583076891" ID="ID_1683892840" MODIFIED="1793583135351" TEXT="das hiermit eingef&#xfc;hrte API assignValueTo kreuzt die Implementierungs-Schichten"/>
+<node CREATED="1793586364566" ID="ID_389098650" MODIFIED="1793586503298" TEXT="sollte doch versuchen, das bestehende API auf Domain zu verwnden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <font color="#7f004c" face="DejaVu Sans Mono" size="2"><b>void</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#632d2d" face="DejaVu Sans Mono" size="2"><b>Domain::transferTo</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#11123a" face="DejaVu Sans Mono" size="2">(</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160; </font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;source</font><font color="#65533c" face="DejaVu Sans Mono" size="2">,</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>Domain</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160; targetDomain</font><font color="#65533c" face="DejaVu Sans Mono" size="2">,</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;target</font><font color="#11123a" face="DejaVu Sans Mono" size="2">)</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160; </font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font>
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1793586536736" ID="ID_1123878996" MODIFIED="1793590571432" TEXT="das API w&#xe4;re nun verwedbar &#xd83e;&#xdc32; exposeBuffer()">
+<node CREATED="1793590572469" ID="ID_896322422" MODIFIED="1793590583579" TEXT="m&#xfc;&#xdf;te dann allerdigs public gemacht werden"/>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793586584706" ID="ID_256296303" MODIFIED="1793586603569" TEXT="zus&#xe4;tzliche Komplikation: die Scale mu&#xdf; angewandt werden">
+<icon BUILTIN="messagebox_warning"/>
+<node BACKGROUND_COLOR="#ead9a2" COLOR="#6c1a96" CREATED="1793590523943" ID="ID_372492028" MODIFIED="1793590612268" TEXT="genau f&#xfc;r diesen Zweck war doch die Domain::applyLimit() gedacht">
+<icon BUILTIN="idea"/>
+</node>
+<node COLOR="#484398" CREATED="1793590624314" ID="ID_1037328490" MODIFIED="1793590663287" TEXT="diese L&#xf6;sung pa&#xdf;t nun sch&#xf6;n glatt auf alle Interfaces">
+<icon BUILTIN="ksmiletris"/>
+</node>
+<node COLOR="#8b0120" CREATED="1793590674083" ID="ID_930876670" MODIFIED="1793590776855" TEXT="Nachteil">
+<icon BUILTIN="messagebox_warning"/>
+<node COLOR="#500d45" CREATED="1793590683233" ID="ID_1766476893" MODIFIED="1793590733313" TEXT="zwei virtuelle API-Aufrufe">
+<icon BUILTIN="smiley-neutral"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793590694144" ID="ID_1430547626" MODIFIED="1793590716988" TEXT="kein Shortcut bei isDomainMatch">
+<icon BUILTIN="broken-line"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793590790269" ID="ID_271968328" MODIFIED="1793591080357" TEXT="Abw&#xe4;gung">
+<icon BUILTIN="pencil"/>
+<node CREATED="1793590807659" ID="ID_1729679923" MODIFIED="1793590860467" TEXT="damit w&#xe4;re ich das zus&#xe4;tzliche API Disposition::assignValueTo (Disposition&amp;) los"/>
+<node CREATED="1793590920161" ID="ID_1805160501" MODIFIED="1793590941907" TEXT="daf&#xfc;r aber verliere ich die Eleganz, die optimierte Setter-Funktion zu verwenden"/>
+<node CREATED="1793591017708" ID="ID_1160252830" MODIFIED="1793591038470" TEXT="diese allerdings braucht auch zwei virtuelle API-Aufrufe im nicht-optimierten Fall">
+<node CREATED="1793591053064" ID="ID_558837521" MODIFIED="1793591060482" TEXT="das erste ist ebenfalls conform"/>
+<node CREATED="1793591061423" ID="ID_737580414" MODIFIED="1793591075613" TEXT="das zweite ist der virtuell aufgerufene Setter (incl. Scale)"/>
+</node>
 </node>
 </node>
 </node>
@@ -85332,7 +85395,9 @@
 </node>
 <node CREATED="1793053662003" ID="ID_245867526" MODIFIED="1793053674703" TEXT="der Service ist aus zwei Schichten aufgebaut">
 <node CREATED="1793053676271" ID="ID_527108080" MODIFIED="1793053681420" TEXT="generische Zugangsebene"/>
-<node CREATED="1793053682150" ID="ID_1712798032" MODIFIED="1793053689685" TEXT="explizit getypter Container"/>
+<node CREATED="1793053682150" ID="ID_1712798032" MODIFIED="1793581964703" TEXT="explizit getypter Container">
+<linktarget COLOR="#456284" DESTINATION="ID_1712798032" ENDARROW="Default" ENDINCLINATION="638;67;" ID="Arrow_ID_1002723223" SOURCE="ID_1610404089" STARTARROW="None" STARTINCLINATION="246;468;"/>
+</node>
 </node>
 <node CREATED="1793053704123" ID="ID_1471183810" MODIFIED="1793053711701" TEXT="Design-Fragen">
 <node CREATED="1793053712930" ID="ID_1914102314" MODIFIED="1793053732932" TEXT="habe mich lange dagegen gewehrt diesen Service inhaltlich festzulegen"/>
@@ -85530,7 +85595,7 @@
 </node>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792351451582" ID="ID_764735460" MODIFIED="1792351451582" TEXT="&#xbb;Identity&#xab; eines Parameters ist schwer zu bestimmen">
 <linktarget COLOR="#a80441" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-367;16;" ID="Arrow_ID_465475214" SOURCE="ID_1868507905" STARTARROW="None" STARTINCLINATION="188;-14;"/>
-<linktarget COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" SOURCE="ID_1944912553" STARTARROW="None" STARTINCLINATION="367;15;"/>
+<linktarget COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" SOURCE="ID_1944912553" STARTARROW="None" STARTINCLINATION="401;15;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792351593107" ID="ID_381001258" MODIFIED="1792351643668" TEXT="ist es rein die einzelnen Instanz?">
 <icon BUILTIN="help"/>
@@ -85646,7 +85711,7 @@
 <node CREATED="1788904412352" ID="ID_1436845505" MODIFIED="1788904424447" TEXT="ein &#xe4;hnliches Verdikt gilt f&#xfc;r zyklische Werte"/>
 </node>
 <node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1788912980176" ID="ID_320664672" MODIFIED="1789160197623" TEXT="Beschlu&#xdf;: gel&#xe4;ufige Sonderf&#xe4;lle explizit mit aufnehmen">
-<linktarget COLOR="#852a28" DESTINATION="ID_320664672" ENDARROW="Default" ENDINCLINATION="-828;514;" ID="Arrow_ID_1819779589" SOURCE="ID_1480074646" STARTARROW="None" STARTINCLINATION="136;7;"/>
+<linktarget COLOR="#852a28" DESTINATION="ID_320664672" ENDARROW="Default" ENDINCLINATION="-828;514;" ID="Arrow_ID_1819779589" SOURCE="ID_1480074646" STARTARROW="None" STARTINCLINATION="303;12;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1788913085119" ID="ID_321653591" MODIFIED="1788913092162" TEXT="Zahlenwert-artige Skalen"/>
@@ -88865,9 +88930,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <node BACKGROUND_COLOR="#e1d9b5" COLOR="#ad2b8f" CREATED="1793151040913" ID="ID_1412879918" MODIFIED="1793151189051" TEXT="echt jetzt ???">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       einen internen ID-Record &#252;ber ein Basis-Interface einfach so offenlegen?
@@ -88876,43 +88939,58 @@ Prop.1: dist%3       1  2  0  1  2  0
       Das w&#228;re gradezu eine Einladung f&#252;r switch-on-Type !!
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <font ITALIC="true" NAME="SansSerif" SIZE="12"/>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793150911387" ID="ID_80496458" MODIFIED="1793151033695" TEXT="Frage: Offenlegung?">
 <icon BUILTIN="help"/>
 <node CREATED="1793151424511" ID="ID_1500785723" MODIFIED="1793151487735">
 <richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       eigentlich ist &#187;der Typ&#171; <i>zweischichtig gemeint....</i>
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <node CREATED="1793151447779" ID="ID_1178085007" MODIFIED="1793151458823" TEXT="nach Au&#xdf;en: es gibt hier eine Typisierung"/>
 <node CREATED="1793151459649" ID="ID_465584203" MODIFIED="1793151467062" TEXT="nach Innen: hier kannst Du dich einklinken"/>
 </node>
 <node CREATED="1793151549063" ID="ID_8847236" MODIFIED="1793151562904" TEXT="demnach sollte das eine opaque TypeID sein"/>
 <node CREATED="1793151996395" ID="ID_549107431" MODIFIED="1793152018332" TEXT="Verbindung zum IDRecord wird erst in param-type.hpp hergestellt"/>
+<node CREATED="1793581115020" ID="ID_917457648" MODIFIED="1793582345164" TEXT="(Okt.26) das erzwingt leider eine feste Implementierungs-Ordnung">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      der Aufbau der Implementierungs-Schichten ist nun (Okt.26) leider koh&#228;siv geworden
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#97026d" DESTINATION="ID_917457648" ENDARROW="Default" ENDINCLINATION="94;1112;" ID="Arrow_ID_424277609" SOURCE="ID_616084215" STARTARROW="None" STARTINCLINATION="270;24;"/>
+<node CREATED="1793582436308" ID="ID_866460017" MODIFIED="1793582451967" TEXT="kann nicht mehr einzelne Aspekte weglassen / offenlassen"/>
+<node CREATED="1793582453150" ID="ID_1742526417" MODIFIED="1793582543465" TEXT="Disposition-Interface ist nun eigentlich abgeschlossen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      es gibt nur noch Implementierungs-Subklassen, die jeweils ein zusammenh&#228;ngendes &#214;kosystem beisteuern, aber nicht mehr die M&#246;glichkeit der Polymorphie
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1792601104622" ID="ID_867612433" MODIFIED="1793151037727" TEXT="dadurch ist indirekt die Compsability wiederhergstellt">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       allerdings auf dem Umweg &#252;ber eine ParamSource, und die Factory hierf&#252;r &#8212; welche nun eine Provision akzeptieren k&#246;nnte, um ein passendes Quellobjekt daf&#252;r zu generieren. Eine solche Verbindung w&#252;rde dann allerdings stets noch eine Indirektion erfordern; zus&#228;tzlich k&#246;nnte man auf Parameter-Ebene ein API bieten, das einen anderen Parameter tats&#228;chlich <i>in eine neue Quelle als Kopie integriert.</i>
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="idea"/>
 </node>
 </node>
@@ -89431,6 +89509,18 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
+<node CREATED="1793580003222" ID="ID_616084215" MODIFIED="1793582345164" TEXT="das hat aber einen &#xbb;Haken&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Der Aufbau wird nun koh&#228;siv: es ist nicht mehr m&#246;glich (z.B. f&#252;r Tests oder zum Verst&#228;ndnis) nur einzelne Schichten zu betrachten, wie die TypedEntity &#8212; und im Besonderen die Implementierung der virtuellen Funktionen ist nun mehr verflochten als mir lieb ist. Im Moment sehe ich aber nur diesen Pfad, und mu&#223; ihn erst mal zu Ende ausschreiten, bevor diese Koh&#228;sion reflektiert werden kann.
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#7e4a67" DESTINATION="ID_665229744" ENDARROW="Default" ENDINCLINATION="-16;841;" ID="Arrow_ID_109221411" STARTARROW="None" STARTINCLINATION="-1274;-103;"/>
+<arrowlink COLOR="#97026d" DESTINATION="ID_917457648" ENDARROW="Default" ENDINCLINATION="94;1112;" ID="Arrow_ID_424277609" STARTARROW="None" STARTINCLINATION="270;24;"/>
+</node>
 </node>
 <node COLOR="#338800" CREATED="1793052023802" ID="ID_1338923201" MODIFIED="1793065534430" TEXT="damit k&#xf6;nnen die Getter/Setter-Zugriffsmechanismen vereinfacht werden">
 <icon BUILTIN="button_ok"/>
@@ -89941,7 +90031,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="help"/>
 </node>
 <node COLOR="#5b280f" CREATED="1792351426977" ID="ID_1944912553" MODIFIED="1792359245394" TEXT="weiteres Problem: Zuweisung von Parametern mit intern verschiedenem Typ">
-<arrowlink COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" STARTARROW="None" STARTINCLINATION="367;15;"/>
+<arrowlink COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" STARTARROW="None" STARTINCLINATION="401;15;"/>
 <icon BUILTIN="closed"/>
 <node CREATED="1792351714147" HGAP="43" ID="ID_1332779060" MODIFIED="1792359245394" TEXT="w&#xe4;re theoretisch machbar" VSHIFT="8">
 <richcontent TYPE="NOTE"><html>
@@ -89977,7 +90067,7 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
-<arrowlink COLOR="#852a28" DESTINATION="ID_320664672" ENDARROW="Default" ENDINCLINATION="-828;514;" ID="Arrow_ID_1819779589" STARTARROW="None" STARTINCLINATION="136;7;"/>
+<arrowlink COLOR="#852a28" DESTINATION="ID_320664672" ENDARROW="Default" ENDINCLINATION="-828;514;" ID="Arrow_ID_1819779589" STARTARROW="None" STARTINCLINATION="303;12;"/>
 <icon BUILTIN="idea"/>
 </node>
 <node COLOR="#338800" CREATED="1789170043605" ID="ID_53749582" MODIFIED="1789172024556" TEXT="simpleUsage">

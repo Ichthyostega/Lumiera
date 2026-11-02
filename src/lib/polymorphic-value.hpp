@@ -479,6 +479,12 @@ namespace lib {
           return accessEmbedded();
         }
       
+      Interface const&
+      getPayload()  const
+        {
+          return util::unConst(this)->accessEmbedded();
+        }
+      
       operator Interface& ()
         {
           return accessEmbedded();

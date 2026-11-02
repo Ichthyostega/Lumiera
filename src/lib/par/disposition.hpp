@@ -68,12 +68,14 @@ namespace par {
           return idr_.scaleID;
         }
       
+      ValBuff      & exposeBuffer();
+      ValBuff const& exposeBuffer() const;
+      
+      
       /* === Provision Interface === */
       void joinAt (Time, ValBuff const&, ValBuff&) const override;
       bool connect (Provision const&)                    override;
       void disconnect()                                  override;
-      
-      virtual void assignValueTo (Disposition&)  const =0;
       
     protected:
       template<typename X>
@@ -99,9 +101,6 @@ namespace par {
           
           idr_.scaleID = scaleID;
         }
-      
-      ValBuff      & exposeBuffer();
-      ValBuff const& exposeBuffer() const;
     };
   
   
@@ -137,8 +136,7 @@ namespace par {
       /* === Provision Interface === */
       void retrieveInto (ValBuff&)  const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
       void setValFrom (ValBuff const&)    override final;
-      
-      void assignValueTo (Disposition&)   const override;
+      void applyLimit (ValBuff&)          override final;
       
       ValBuff& exposeBuffer(){ return asValBuff(val_); }
     };
@@ -163,6 +161,14 @@ namespace par {
   ParamData<VAL, IFA>::setValFrom (ValBuff const& newVal)
   {
     val_ = this->conformScale (asValue<VAL> (newVal));
+  }
+  
+  template<typename VAL, class IFA>
+  inline void
+  ParamData<VAL,IFA>::applyLimit (ValBuff& valBuff)
+  {
+    VAL& val{asValue<VAL> (valBuff)};
+    val = this->conformScale (asValue<VAL> (valBuff));
   }
   
   
@@ -219,16 +225,6 @@ namespace par {
       overlay_->joinAt(nominalTime, baseVal, result);
     else
       UNIMPLEMENTED ("get at the opaque ValBuff");
-  }
-
-  
-  /** @internal part of a double dispatch to transfer a value
-   *            between two opaque parameter containers.   */
-  template<typename VAL, class IFA>
-  inline void
-  ParamData<VAL, IFA>::assignValueTo (Disposition& target)  const
-  {
-    target.setVal (val_);
   }
   
   

@@ -67,7 +67,6 @@ namespace par {
   }
   
   using util::_Fmt;
-  using util::unConst;
   
   
   
@@ -117,7 +116,7 @@ namespace par {
       from (Parameter const& prototype)
         {
           return {prototype.getVal<VAL>() // note: may convert value type
-                 ,unConst(prototype).getPayload().getScaleID()};
+                 ,prototype.getPayload().getScaleID()};
         }
       
     protected:
@@ -273,7 +272,7 @@ namespace par {
   {
     static_assert (isBaseType<VAL>, "only preconfigured parameter BaseTypes are supported");
     
-    return unConst(this)->getPayload().extract<VAL>();
+    return getPayload().extract<VAL>();
   }
   
   
@@ -281,7 +280,7 @@ namespace par {
   inline VAL
   Parameter::pullAt (Time nominalTime)  const
   {
-    return unConst(this)->getPayload().pullAt<VAL> (nominalTime);
+    return getPayload().pullAt<VAL> (nominalTime);
   }
   
   
@@ -301,7 +300,10 @@ namespace par {
   inline Parameter&
   Parameter::assignValueFrom (Parameter const& srcParam)
   {
-    unConst(srcParam).getPayload().assignValueTo (getPayload());
+    auto const& src{srcParam.getPayload()};
+    auto      & tar{this->getPayload()};
+    
+    src.transferTo (src.exposeBuffer(), tar, tar.exposeBuffer());
     return *this;
   }
   

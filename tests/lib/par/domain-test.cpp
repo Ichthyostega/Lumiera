@@ -20,6 +20,7 @@
 //#include "test/test-helper.hpp"
 #include "lib/par/domain.hpp"
 #include "lib/par/param-type.hpp"
+#include "lib/par/disposition.hpp"
 #include "test/diagnostic-output.hpp"////////////TODO
 
 //#include <utility>
@@ -171,7 +172,14 @@ namespace test{
       
       
       template<typename X>
-      using FullDomain = BaseDomain<X, Domain>;
+      class FullDomain    ///< @internal simplified implementation without par::Scale
+        : public BaseDomain<X, Domain>
+        {
+        public: /* == dummy implementation of Provision chaining == */
+          bool connect (Provision const&) override { return false; }
+          void disconnect()               override { /* NOP */     }
+        };
+      
       
       /** @test base function to access the contents of an opaque buffer
        *        with known type, and convert into another target type.
