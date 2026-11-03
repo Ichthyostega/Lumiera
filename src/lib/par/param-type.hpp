@@ -166,6 +166,13 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       TypeID() = default;
       TypeID(uint baseType) : idr_{.baseTypeID=baseType} { }
       TypeID(IDRecord idr)  : idr_{idr}                  { }
+      
+      bool
+      matches (TypeID const& o)  const
+        {
+          return idr_.baseTypeID == o.idr_.baseTypeID
+             and idr_.scaleID    == o.idr_.scaleID;
+        }
     };
   
   template<typename VAL>

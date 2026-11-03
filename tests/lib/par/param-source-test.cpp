@@ -151,7 +151,9 @@ namespace test{
       
       
       /** @test verify proper type handling and conversions when using ParamSource
-       * @todo WIP 10/26 🔁 define ⟶ implement
+       *      - only sources with matching value type (and Scale) can be connected
+       *      - the usual conversion machinery also works for the joined function results
+       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
        */
       void
       verify_TypeHandling()
@@ -170,6 +172,10 @@ namespace test{
           
           CHECK (not p2.connect(s1));
           CHECK (    p2.connect(s2));
+          CHECK (2.0 == p2.pullAt<double> (Time{FSecs(1)}));
+          CHECK (2.5 == p2.pullAt<double> (Time{FSecs(3,2)}));
+          CHECK (2   == p2.pullAt<uint>   (Time{FSecs(3,2)}));
+          CHECK (1   == p2.getVal<int>());
         }
       
       

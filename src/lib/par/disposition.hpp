@@ -207,7 +207,9 @@ namespace par {
   inline bool
   Disposition::connect (Provision const& overlayProvision)
   {
-    //////////////////////////////////////////////////////////OOO need to check compatibility here
+    if (not getType().matches (overlayProvision.getType()))
+      return false;
+    
     overlay_ = & overlayProvision;
     return true;
   }
