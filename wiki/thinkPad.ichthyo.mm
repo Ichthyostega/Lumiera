@@ -84151,8 +84151,8 @@
 <arrowlink COLOR="#813784" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="133;-336;" ID="Arrow_ID_1656229072" STARTARROW="None" STARTINCLINATION="477;17;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node BACKGROUND_COLOR="#e4c3a4" CREATED="1793674058939" HGAP="78" ID="ID_1990972052" MODIFIED="1793674388736" TEXT="2026-11 : ersetzt durch Disposition::assignTo (Disposition&amp; target)" VSHIFT="13">
-<linktarget COLOR="#fe5d2a" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="646;29;" ID="Arrow_ID_357652537" SOURCE="ID_45317678" STARTARROW="None" STARTINCLINATION="559;23;"/>
 <linktarget COLOR="#ff6e00" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="194;0;" ID="Arrow_ID_1862033697" SOURCE="ID_974192758" STARTARROW="None" STARTINCLINATION="146;4;"/>
+<linktarget COLOR="#fe5d2a" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="646;29;" ID="Arrow_ID_357652537" SOURCE="ID_45317678" STARTARROW="None" STARTINCLINATION="559;23;"/>
 </node>
 </node>
 </node>
@@ -89399,11 +89399,26 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <icon BUILTIN="idea"/>
 </node>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793674687002" ID="ID_519905261" MODIFIED="1793674837117" TEXT="Implementierungs-Twist: mu&#xdf; per Value geliefert werden">
+<node COLOR="#435e98" CREATED="1793674687002" ID="ID_519905261" MODIFIED="1793732289760" TEXT="Implementierungs-Twist: mu&#xdf; per Value geliefert werden">
 <linktarget COLOR="#6331c9" DESTINATION="ID_519905261" ENDARROW="Default" ENDINCLINATION="-688;34;" ID="Arrow_ID_66065314" SOURCE="ID_1890877168" STARTARROW="None" STARTINCLINATION="-488;21;"/>
 <icon BUILTIN="messagebox_warning"/>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793674856856" ID="ID_569256774" MODIFIED="1793674880974" TEXT="die eingebettete Typ-ID mu&#xdf; aber immutable sein">
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1793674856856" ID="ID_569256774" MODIFIED="1793732286500" TEXT="die eingebettete Typ-ID mu&#xdf; aber immutable sein">
 <icon BUILTIN="yes"/>
+</node>
+<node COLOR="#c01276" CREATED="1793732152095" ID="ID_895896461" MODIFIED="1793732280137" TEXT="ist jetzt aber kein wirkliches Problem...">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...wenn man eine Nacht dr&#252;ber schl&#228;ft! Das Ding ist eine 64bit-Zahl, was soll die Aufregung? und in der TypeID ist es eingekapselt, also mu&#223; die TypeID selber nicht const sein. &#8222;Interessant&#8220; ist, da&#223; ich das gestern nicht gesehen habe, obwohl ich mich noch ganz warch gef&#252;hlt habe...
+    </p>
+  </body>
+</html>
+</richcontent>
+<font ITALIC="true" NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="ksmiletris"/>
 </node>
 </node>
 </node>

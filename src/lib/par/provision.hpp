@@ -111,7 +111,7 @@ namespace par {
       virtual void disconnect()                                 =0;                  ///< disconnect from any overlay
        
       class TypeID;                                                                  ///< @internal opaque value type and scale marker
-      virtual TypeID const& getType()  const                    =0;
+      virtual TypeID getType()  const                           =0;
     };
   
   

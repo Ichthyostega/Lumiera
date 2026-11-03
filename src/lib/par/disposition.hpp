@@ -68,10 +68,10 @@ namespace par {
           return idr_.scaleID;
         }
       
-      Provision::TypeID const&
+      Provision::TypeID
       getType()  const override
         {
-          return {idr_};   /////////////OOO das geht nicht so: undefined ref to a temporary
+          return {idr_};
         }
       
       

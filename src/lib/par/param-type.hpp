@@ -89,10 +89,10 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
     {
     public:
       
-    protected: /* ==== Provision dummy implementation ==== */
-      Provision::TypeID const& getType()  const override;  // see below after TypedEntity...
-      bool connect (Provision const&)           override { return false; }
-      void disconnect()                         override { /* NOP */     }
+    protected: /* == Provision dummy implementation == */
+      Provision::TypeID getType()  const override;    // see below after TypedEntity...
+      bool connect (Provision const&)    override { return false; }
+      void disconnect()                  override { /* NOP */     }
     };
   
   
@@ -164,18 +164,16 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       
     public:
       TypeID() = default;
-      TypeID(uint baseType)      : idr_{.baseTypeID=baseType} { }
-      TypeID(IDRecord const& idr): idr_{idr}                  { }
+      TypeID(uint baseType) : idr_{.baseTypeID=baseType} { }
+      TypeID(IDRecord idr)  : idr_{idr}                  { }
     };
   
   template<typename VAL>
-  Provision::TypeID const&
+  Provision::TypeID
   FullDomain<VAL>::getType()  const
   {
-    static Provision::TypeID _baseTypeMarker{BaseTypeID<VAL>()};
-    return _baseTypeMarker;
-  }     // Note: this is a placeholder implementation (Meyer's Singleton);
-       //        the actually relevant implementation is provided by class Disposition
+    return {BaseTypeID<VAL>()};
+  }     // Note: a FullDomain marks only the base type
 
   
   

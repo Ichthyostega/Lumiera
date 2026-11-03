@@ -86,7 +86,7 @@ namespace par {
       /* ======== Provision interface ======== */
       void joinAt (Time, ValBuff const& baseVal, ValBuff& output)  const override;
       
-      TypeID const& getType()       const override;
+      TypeID getType()              const override;
       void retrieveInto (ValBuff&)  const override;
       void setValFrom (ValBuff const&)    override;
       bool connect (Provision const&)     override;
@@ -132,7 +132,7 @@ namespace par {
   
   
   template<invocable<Time> ADA>
-  inline Provision::TypeID const&
+  inline Provision::TypeID
   ParamSource<ADA>::getType()  const
   {
     UNIMPLEMENTED ("establish an ID-Record based on the actual return data type");
