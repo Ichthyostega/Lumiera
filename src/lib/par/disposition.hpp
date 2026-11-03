@@ -269,34 +269,22 @@ namespace par {
   inline X
   Disposition::pullAt (Time nominalTime)  const
   {
-    X result; // RVO
-    
-    if (isBaseDomainMatch<X>())
-      { // short-circuit by direct force-cast, bypassing virtual dispatch
-        if (overlay_)
-          {
+    if (overlay_)
+      {
+        X result; // RVO
+        if (isBaseDomainMatch<X>())        // bypass virtual dispatch
             overlay_->joinAt (nominalTime, exposeBuffer(), asValBuff(result));
-          }
         else
-          { // no overlay defined => just return this param value
-            auto& paramData = * static_cast<SimpleData<X> const *> (this);
-            paramData.SimpleData<X>::retrieveInto (asValBuff(result));
-          }
-      }
-    else
-      { // chain a full type-conversion dispatch before returning the result
-        if (overlay_)
           {
             ValStorage resultBuffer;
             overlay_->joinAt (nominalTime, exposeBuffer(), resultBuffer);
             this->extractAs (result, resultBuffer);
           }
-        else
-          { // no overlay defined => just return this param value
-            this->extractAs (result, exposeBuffer());
-          }
+        return result;
       }
-    return result;
+    else
+      // just get the paramValue without function evaluation
+      return Disposition::extract<X>();
   }
   
   
