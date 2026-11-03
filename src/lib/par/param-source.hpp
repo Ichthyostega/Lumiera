@@ -45,6 +45,7 @@
 #include "lib/par/provision.hpp"
 #include "lib/par/param-type.hpp"
 #include "lib/par/scale.hpp"
+#include "lib/nocopy.hpp"
 
 #include <type_traits>
 #include <concepts>
@@ -70,17 +71,16 @@ namespace par {
    *     - find a way to describe the embedding of the source
    *     - turn this into an implementation template with suitable template parameters
    */
-  template<invocable<Time> ADA>
+  template<invocable<Time> FUN>
   class ParamSource
     : public Provision
+    , util::Cloneable
     {
-      using Ret = meta::_Fun<ADA>::Ret;
+      using Ret = meta::_Fun<FUN>::Ret;
       using Val = decay_t<Ret>;
       
-      ADA adaptor_;
-      //////////////////////////////////////////////////////////////OOO need to refer to the scale registry rather, instead of embedding them literally here
-      Scale<Val> inScale_;
-      Scale<Val> outScale_;
+      FUN srcFun_;
+      IDRecord   idr_;
       
     public:
       /* ======== Provision interface ======== */
@@ -93,14 +93,13 @@ namespace par {
       void disconnect()                   override;
       
     private:
-      ParamSource (ADA adaptor)
-        : adaptor_{move (adaptor)}
-        , inScale_{}
-        , outScale_{}
+      ParamSource (FUN automation)
+        : srcFun_{move (automation)}
+        , idr_{.baseTypeID=BaseTypeID<Val>()}
         { }
       
-      template<invocable<Time> FUN>
-      friend auto wrapSource (FUN&&);
+      template<invocable<Time> FX>
+      friend auto wrapSource (FX&&);
     };
   
   
@@ -122,46 +121,49 @@ namespace par {
   }
   
   
-  template<invocable<Time> ADA>
+  template<invocable<Time> FUN>
   inline void
-  ParamSource<ADA>::joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const
+  ParamSource<FUN>::joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const
   {
-    Val result = adaptor_(t);
-    asValue<Val>(output) = outScale_.join (asValue<Val>(baseVal), result, inScale_);
+    Val result = srcFun_(t);
+    constexpr Scale<Val> joinScale{};
+    auto& feedScale = joinScale;
+    asValue<Val>(output) = joinScale.join (asValue<Val>(baseVal), result, feedScale);
   }
   
   
-  template<invocable<Time> ADA>
+  template<invocable<Time> FUN>
   inline Provision::TypeID
-  ParamSource<ADA>::getType()  const
+  ParamSource<FUN>::getType()  const
   {
-    UNIMPLEMENTED ("establish an ID-Record based on the actual return data type");
+    return {idr_};
   }
   
-  template<invocable<Time> ADA>
+  template<invocable<Time> FUN>
   inline void
-  ParamSource<ADA>::retrieveInto (ValBuff&)  const
+  ParamSource<FUN>::retrieveInto (ValBuff& target)  const
   {
-    UNIMPLEMENTED ("find a suitable implementation solution for the value-getter functionality");
+    constexpr Scale<Val> joinScale{};
+    asValue<Val>(target) = joinScale.getDefault();
   }
   
-  template<invocable<Time> ADA>
+  template<invocable<Time> FUN>
   inline void
-  ParamSource<ADA>::setValFrom (ValBuff const&)
+  ParamSource<FUN>::setValFrom (ValBuff const&)
   {
     UNIMPLEMENTED ("find a suitable (optional) implementation for the value-setter");
   }
   
-  template<invocable<Time> ADA>
+  template<invocable<Time> FUN>
   inline bool
-  ParamSource<ADA>::connect (Provision const&)
+  ParamSource<FUN>::connect (Provision const&)
   {
     UNIMPLEMENTED ("chain with another ParamSource");
   }
   
-  template<invocable<Time> ADA>
+  template<invocable<Time> FUN>
   inline void
-  ParamSource<ADA>::disconnect()
+  ParamSource<FUN>::disconnect()
   {
     UNIMPLEMENTED ("detach from chain");
   }
