@@ -300,10 +300,7 @@ namespace par {
   inline Parameter&
   Parameter::assignValueFrom (Parameter const& srcParam)
   {
-    auto const& src{srcParam.getPayload()};
-    auto      & tar{this->getPayload()};
-    
-    src.transferTo (src.exposeBuffer(), tar, tar.exposeBuffer());
+    srcParam.getPayload().assignTo (this->getPayload());
     return *this;
   }
   

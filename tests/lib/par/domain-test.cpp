@@ -76,7 +76,6 @@ namespace test{
           verify_valueLimits();
           verify_valueAccess();
           verify_valueSetting();
-          verify_opaqueAssign();
         }
       
       
@@ -171,15 +170,6 @@ namespace test{
       
       
       
-      template<typename X>
-      class FullDomain    ///< @internal simplified implementation without par::Scale
-        : public BaseDomain<X, Domain>
-        {
-        public: /* == dummy implementation of Provision chaining == */
-          bool connect (Provision const&) override { return false; }
-          void disconnect()               override { /* NOP */     }
-        };
-      
       
       /** @test base function to access the contents of an opaque buffer
        *        with known type, and convert into another target type.
@@ -253,44 +243,6 @@ namespace test{
           auto mini = _MIN<int64_t>;
           dom.conform (target, mini);
           CHECK (val_in_buff == _MIN<int>);
-        }
-      
-      
-      /** @test value transfer between opaque buffers with double-dispatch.
-       *      - use several typed values, yet access these only marked as `ValBuff`
-       *      - the call must be passed through _two virtual functions_, in order
-       *        to re-gain the fully typed context; this is the »visitor pattern«
-       * @remark the API might seem bewildering; this is due to passing both source
-       *        and target as reference to _some value buffer_, since this API describes
-       *        only a data type disposition, while the actual data storage is defined
-       *        as derived parameter data type.
-       * @todo 10/2026 it seems this was built only to explore the underlying mechanism.
-       */
-      void
-      verify_opaqueAssign()
-        {
-          double double_val = ranRange (2,100);
-          int64_t i64_val{0};
-          bool boo{false};
-          
-          FullDomain<double> ddom;
-          FullDomain<int64_t> idom;
-          FullDomain<bool> bdom;
-          
-          Domain& d1{ddom};
-          Domain& d3{bdom};
-          
-          CHECK (i64_val == 0);
-          d1.transferTo (asValBuff(double_val), idom, asValBuff(i64_val));
-          CHECK (i64_val == int64_t(floor (double_val)));
-          
-          CHECK (not boo);
-          d1.transferTo (asValBuff(double_val), bdom, asValBuff(boo));
-          CHECK (boo);
-          
-          CHECK (double_val != 1.0);
-          d3.transferTo (asValBuff(boo), ddom, asValBuff(double_val));
-          CHECK (double_val == 1.0);
         }
     };
   

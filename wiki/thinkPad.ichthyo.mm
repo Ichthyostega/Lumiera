@@ -65843,7 +65843,7 @@
 </node>
 <node COLOR="#338800" CREATED="1730904143330" FOLDED="true" ID="ID_25783469" MODIFIED="1731864866245" TEXT="#1378 controlled random seed for tests">
 <linktarget COLOR="#1a30c0" DESTINATION="ID_25783469" ENDARROW="Default" ENDINCLINATION="-284;-1132;" ID="Arrow_ID_1665212260" SOURCE="ID_31813522" STARTARROW="None" STARTINCLINATION="-287;22;"/>
-<linktarget COLOR="#1423c4" DESTINATION="ID_25783469" ENDARROW="Default" ENDINCLINATION="6546;452;" ID="Arrow_ID_1019579428" SOURCE="ID_1500320757" STARTARROW="None" STARTINCLINATION="1769;146;"/>
+<linktarget COLOR="#1423c4" DESTINATION="ID_25783469" ENDARROW="Default" ENDINCLINATION="5574;247;" ID="Arrow_ID_1019579428" SOURCE="ID_1500320757" STARTARROW="None" STARTINCLINATION="1769;146;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1730931170413" HGAP="34" ID="ID_480480032" MODIFIED="1731119671920" TEXT="diverse Zweifel &lt;random&gt; betreffend" VSHIFT="44">
 <arrowlink COLOR="#968bb0" DESTINATION="ID_607929754" ENDARROW="Default" ENDINCLINATION="-1401;152;" ID="Arrow_ID_682771755" STARTARROW="None" STARTINCLINATION="-1300;91;"/>
@@ -83903,7 +83903,7 @@
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1784588917160" FOLDED="true" ID="ID_174389664" MODIFIED="1785008698199" TEXT="Zuweisungs-Operationen auf die Basis-Operationen aufsetzen">
+<node COLOR="#338800" CREATED="1784588917160" FOLDED="true" ID="ID_174389664" MODIFIED="1793674227051" TEXT="Zuweisungs-Operationen auf die Basis-Operationen aufsetzen">
 <icon BUILTIN="button_ok"/>
 <node CREATED="1784589831498" HGAP="30" ID="ID_1748150865" MODIFIED="1784589831498" TEXT="denn auch beim Extrahieren kann eine Limitierung notwendig sein" VSHIFT="-6">
 <richcontent TYPE="NOTE"><html>
@@ -84098,20 +84098,32 @@
 </node>
 <node CREATED="1784913136921" ID="ID_726598996" MODIFIED="1784913145684" TEXT="Zuweisen">
 <node CREATED="1784913152480" ID="ID_909919602" MODIFIED="1784913160946" TEXT="habe zwei Parameter (implizit V und X)"/>
-<node CREATED="1784913609066" ID="ID_1077737786" MODIFIED="1785007563909" TEXT="Schritt-1 : auf Quell-Parameter transferTo(targetParam)">
+<node COLOR="#5b280f" CREATED="1784913609066" ID="ID_1077737786" MODIFIED="1793674613654" TEXT="Schritt-1 : auf Quell-Parameter transferTo(targetParam)">
 <linktarget COLOR="#5a7279" DESTINATION="ID_1077737786" ENDARROW="Default" ENDINCLINATION="-79;4;" ID="Arrow_ID_1710364310" SOURCE="ID_319245212" STARTARROW="None" STARTINCLINATION="9;-16;"/>
+<icon BUILTIN="button_cancel"/>
+<node CREATED="1793674466465" ID="ID_563439573" MODIFIED="1793674626705" TEXT="viel eleganter: auf dem Target den getypten Setter aufrufen">
+<richcontent TYPE="NOTE"><html>
+  <head>
+  <body>
+    <p>
+      das ist definitiv ein double-Dispatch &#8212; verwendet aber als 2.Dispatch-Schritt die bestehende Accessor-Mechanik; man braucht also nur noch den ersten Dispatch, um den konkreten Typ <i>der Quelle</i>&#160;zu erkennen, ruft von dort aber dann den getemplateten Setter auf dem Target auf, um die Typkonvertierung und Scale-Anwendung zu bekommen. Vorteil: wenn der Typ tas&#228;chlich gleich ist, bekommt man den letzten Schrit optimiert, ohne weiteren indirekten Dispatch
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink DESTINATION="ID_974192758" ENDARROW="Default" ENDINCLINATION="576;0;" ID="Arrow_ID_515242112" STARTARROW="None" STARTINCLINATION="56;136;"/>
+</node>
 </node>
 <node CREATED="1784913707877" ID="ID_291983090" MODIFIED="1784913760433" TEXT="Schritt-2 : dies implementiert als targetParam.conform (targetBuff, X const&amp; srcVal)"/>
 </node>
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1784914837935" ID="ID_756435674" MODIFIED="1784914922697" TEXT="umsetzen &#x27f9;">
+<node COLOR="#338800" CREATED="1784914837935" ID="ID_756435674" MODIFIED="1793674445066" TEXT="umsetzen &#x27f9;">
 <linktarget COLOR="#187381" DESTINATION="ID_756435674" ENDARROW="Default" ENDINCLINATION="31;-50;" ID="Arrow_ID_741860554" SOURCE="ID_807588033" STARTARROW="None" STARTINCLINATION="-204;13;"/>
 <icon BUILTIN="yes"/>
 <node COLOR="#435e98" CREATED="1784914866629" ID="ID_1966139685" MODIFIED="1784914938354" TEXT="weitgehend wieder zur&#xfc;ck zur zuerst entworfenen Struktur"/>
 <node COLOR="#435e98" CREATED="1784914869233" ID="ID_256578955" MODIFIED="1784914938355" TEXT="aber nun die high-level-Zuweisung als Visitor implementieren">
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1785007500546" ID="ID_319245212" MODIFIED="1785007698040" TEXT="Signatur mu&#xdf; operieren &#xbb;von uns&#xab; &#x27fc; target">
+<node COLOR="#5b280f" CREATED="1785007500546" ID="ID_319245212" MODIFIED="1793674453387" TEXT="Signatur mu&#xdf; operieren &#xbb;von uns&#xab; &#x27fc; target">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -84125,13 +84137,23 @@
 </html></richcontent>
 <arrowlink COLOR="#5a7279" DESTINATION="ID_1077737786" ENDARROW="Default" ENDINCLINATION="-79;4;" ID="Arrow_ID_1710364310" STARTARROW="None" STARTINCLINATION="9;-16;"/>
 <icon BUILTIN="messagebox_warning"/>
+<icon BUILTIN="button_cancel"/>
 </node>
+</node>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1793674309984" ID="ID_974192758" MODIFIED="1793674626705" TEXT="26-11: Visitor-Mechanik jetzt viel eleganter gel&#xf6;st durch Aufrufen des Setters auf dem Target">
+<arrowlink COLOR="#ff6e00" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="194;0;" ID="Arrow_ID_1862033697" STARTARROW="None" STARTINCLINATION="146;4;"/>
+<linktarget COLOR="#a9b4c1" DESTINATION="ID_974192758" ENDARROW="Default" ENDINCLINATION="576;0;" ID="Arrow_ID_515242112" SOURCE="ID_563439573" STARTARROW="None" STARTINCLINATION="56;136;"/>
+<icon BUILTIN="idea"/>
 </node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792358302734" ID="ID_142755827" MODIFIED="1792358553674" TEXT="die double-Dispatch-Operation Domain::transferTo() ist aber eine Demo geblieben">
 <arrowlink COLOR="#813784" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="133;-336;" ID="Arrow_ID_1656229072" STARTARROW="None" STARTINCLINATION="477;17;"/>
 <icon BUILTIN="messagebox_warning"/>
+<node BACKGROUND_COLOR="#e4c3a4" CREATED="1793674058939" HGAP="78" ID="ID_1990972052" MODIFIED="1793674388736" TEXT="2026-11 : ersetzt durch Disposition::assignTo (Disposition&amp; target)" VSHIFT="13">
+<linktarget COLOR="#fe5d2a" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="646;29;" ID="Arrow_ID_357652537" SOURCE="ID_45317678" STARTARROW="None" STARTINCLINATION="559;23;"/>
+<linktarget COLOR="#ff6e00" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="194;0;" ID="Arrow_ID_1862033697" SOURCE="ID_974192758" STARTARROW="None" STARTINCLINATION="146;4;"/>
+</node>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1785006078479" ID="ID_770448079" MODIFIED="1785008635920" TEXT="Testabdeckung: beide Basis-Zugriffe sowie die opaque-Zuweisung">
@@ -84332,7 +84354,12 @@
 <node CREATED="1788020256597" ID="ID_1943514908" MODIFIED="1788915158752" TEXT="applyLimit(valBuff&amp;) &#x27f5; zentral zur Anwendung der Scale">
 <arrowlink COLOR="#66299e" DESTINATION="ID_1913361537" ENDARROW="Default" ENDINCLINATION="-1137;-2314;" ID="Arrow_ID_1874303468" STARTARROW="None" STARTINCLINATION="-699;38;"/>
 </node>
-<node CREATED="1788020280703" ID="ID_1717784207" MODIFIED="1788020294892" TEXT="transferTo &#x27f5; generische Zuweisung"/>
+<node COLOR="#5b280f" CREATED="1788020280703" ID="ID_1717784207" MODIFIED="1793674055175" TEXT="transferTo &#x27f5; generische Zuweisung">
+<icon BUILTIN="button_cancel"/>
+<node BACKGROUND_COLOR="#e4c3a4" CREATED="1793674058939" ID="ID_1625466540" MODIFIED="1793674207504" TEXT="2026-11 : ersetzt durch Disposition::assignTo (Disposition&amp; target)">
+<linktarget COLOR="#fe5d2a" DESTINATION="ID_1625466540" ENDARROW="Default" ENDINCLINATION="646;29;" ID="Arrow_ID_62250207" SOURCE="ID_45317678" STARTARROW="None" STARTINCLINATION="559;23;"/>
+</node>
+</node>
 <node CREATED="1788020295960" ID="ID_903585085" MODIFIED="1788020320225" TEXT="TypeHandler&lt;TY&gt; &#x27f5; direkter Zugriff bei bekanntem Buffer_Typ"/>
 </node>
 <node CREATED="1788043980576" ID="ID_243895279" MODIFIED="1788190760691" TEXT="ParamType">
@@ -85326,13 +85353,360 @@
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793590790269" ID="ID_271968328" MODIFIED="1793591080357" TEXT="Abw&#xe4;gung">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793590790269" ID="ID_271968328" MODIFIED="1793627951010" TEXT="Abw&#xe4;gung">
+<arrowlink COLOR="#f92725" DESTINATION="ID_817569318" ENDARROW="Default" ENDINCLINATION="77;-169;" ID="Arrow_ID_510829500" STARTARROW="None" STARTINCLINATION="-25;5;"/>
 <icon BUILTIN="pencil"/>
 <node CREATED="1793590807659" ID="ID_1729679923" MODIFIED="1793590860467" TEXT="damit w&#xe4;re ich das zus&#xe4;tzliche API Disposition::assignValueTo (Disposition&amp;) los"/>
 <node CREATED="1793590920161" ID="ID_1805160501" MODIFIED="1793590941907" TEXT="daf&#xfc;r aber verliere ich die Eleganz, die optimierte Setter-Funktion zu verwenden"/>
 <node CREATED="1793591017708" ID="ID_1160252830" MODIFIED="1793591038470" TEXT="diese allerdings braucht auch zwei virtuelle API-Aufrufe im nicht-optimierten Fall">
 <node CREATED="1793591053064" ID="ID_558837521" MODIFIED="1793591060482" TEXT="das erste ist ebenfalls conform"/>
 <node CREATED="1793591061423" ID="ID_737580414" MODIFIED="1793591075613" TEXT="das zweite ist der virtuell aufgerufene Setter (incl. Scale)"/>
+</node>
+</node>
+</node>
+<node CREATED="1793624436800" ID="ID_817569318" MODIFIED="1793627951010" TEXT="hier zeigt sich eine innere Inkoh&#xe4;renz der APIs">
+<arrowlink COLOR="#fe1a68" DESTINATION="ID_1304748810" ENDARROW="Default" ENDINCLINATION="249;-373;" ID="Arrow_ID_1572872893" STARTARROW="None" STARTINCLINATION="-280;459;"/>
+<linktarget COLOR="#f92725" DESTINATION="ID_817569318" ENDARROW="Default" ENDINCLINATION="77;-169;" ID="Arrow_ID_510829500" SOURCE="ID_271968328" STARTARROW="None" STARTINCLINATION="-25;5;"/>
+<node CREATED="1793625451592" ID="ID_1835136938" MODIFIED="1793628086616" TEXT="was f&#xfc;r Zugriffe verwendet wird...">
+<node CREATED="1793625460307" ID="ID_296137241" MODIFIED="1793625481544" TEXT="API">
+<node CREATED="1793625487145" ID="ID_506791297" MODIFIED="1793627284157">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      <u>Getter</u>:
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" size="2">&amp; </font><font color="#814422" face="DejaVu Sans Mono" size="2">thisBuffer = </font><font color="#632d2d" size="2"><b>Disposition::exposeBuffer</b></font><font color="#11123a" size="2">()</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const </b></font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#a34649" face="DejaVu Sans Mono" size="2"><b><u>X</u></b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">targetVal</font><font color="#65533c" face="DejaVu Sans Mono" size="2">;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#977b75" face="DejaVu Sans Mono" size="2">// RVO</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>TypeHandler</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" size="2"><b>extractAs</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;targetVal</font><font color="#65533c" size="2">,</font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" size="2">&#160; </font><font color="#4a1a65" size="2"><b>const</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;thisBuffer</font><font color="#11123a" size="2">)</font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793625820857" ID="ID_702686501" MODIFIED="1793630106627">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      <u>Setter</u>:
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#8c505c" face="DejaVu Sans Mono" size="2"><b>ValStorage</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">valueBuffer</font><font color="#65533c" face="DejaVu Sans Mono" size="2">;</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>TypeHandler</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" size="2"><b>conform</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">valueBuffer</font><font color="#65533c" size="2">,</font><font color="#3a1f18" size="2">&#160;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;srcVal</font><font color="#11123a" size="2">) </font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>ParamData</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" size="2"><b>setValFrom</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font><font color="#65533c" size="2">&amp; </font><font color="#814422" face="DejaVu Sans Mono" size="2">valueBuffer</font><font color="#11123a" size="2">)</font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793626381318" ID="ID_1747771698" MODIFIED="1793630935149">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      <u>PullAt</u>:
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" size="2">&amp; </font><font color="#814422" face="DejaVu Sans Mono" size="2">thisBuffer = </font><font color="#632d2d" size="2"><b>Disposition::exposeBuffer</b></font><font color="#11123a" size="2">()</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const </b></font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#8c505c" face="DejaVu Sans Mono" size="2"><b>ValStorage</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">resultBuffer</font><font color="#65533c" face="DejaVu Sans Mono" size="2">; </font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#a34649" face="DejaVu Sans Mono" size="2"><b><u>X</u></b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">targetVal</font><font color="#65533c" face="DejaVu Sans Mono" size="2">;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#977b75" face="DejaVu Sans Mono" size="2">// RVO</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>Provision</b></font><font color="#65533c" size="2">::</font><font color="#632d2d" face="DejaVu Sans Mono" size="2"><b>joinAt</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#11123a" face="DejaVu Sans Mono" size="2">(</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>Time</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">,</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp; thisBuffer,</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp; resultBuffer</font><font color="#11123a" face="DejaVu Sans Mono" size="2">)</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>TypeHandler</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" size="2"><b>extractAs</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;targetVal</font><font color="#65533c" size="2">,</font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" size="2">&#160; </font><font color="#4a1a65" size="2"><b>const</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;resultBuffer</font><font color="#11123a" size="2">)</font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1793625482573" ID="ID_1750877187" MODIFIED="1793625485297" TEXT="shortcut">
+<node CREATED="1793627146043" ID="ID_683175157" MODIFIED="1793627329602">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      <u>Getter</u>:
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#a34649" face="DejaVu Sans Mono" size="2"><b><u>X</u></b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">targetVal</font><font color="#65533c" face="DejaVu Sans Mono" size="2">;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#977b75" face="DejaVu Sans Mono" size="2">// RVO</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#3a1f18" size="2">paramData</font><font color="#65533c" size="2">.</font><font color="#1a1ac4" size="2">SimpleData</font><font color="#65533c" size="2">&lt;</font><font color="#59253b" size="2">X</font><font color="#65533c" size="2">&gt;::</font><font color="#59253b" size="2">retrieveInto</font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#000000" size="2">asValBuff</font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#3a1f18" size="2">targetVal</font><font color="#11123a" size="2">))</font><font color="#65533c" size="2">;</font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793627347924" ID="ID_202432133" MODIFIED="1793627427928">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      <u>Setter</u>:
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#3a1f18" size="2">paramData</font><font color="#65533c" size="2">.</font><font color="#1a1ac4" size="2">SimpleData</font><font color="#65533c" size="2">&lt;</font><font color="#59253b" size="2">X</font><font color="#65533c" size="2">&gt;::</font><font color="#59253b" size="2">setValFrom</font><font color="#3a1f18" size="2">&#160; </font><font color="#11123a" size="2">(</font><font color="#000000" size="2">asValBuff</font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#3a1f18" size="2">srcVal</font><font color="#11123a" size="2">))</font><font color="#65533c" size="2">;</font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793626381318" ID="ID_145657551" MODIFIED="1793628016422">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      <u>PullAt</u>:
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#a34649" face="DejaVu Sans Mono" size="2"><b><u>X</u></b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">targetVal</font><font color="#65533c" face="DejaVu Sans Mono" size="2">;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#977b75" face="DejaVu Sans Mono" size="2">// RVO </font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>ValBuff</b></font><font color="#65533c" size="2">&amp; </font><font color="#814422" face="DejaVu Sans Mono" size="2">resultBuffer = </font><font color="#000000" size="2">asValBuff</font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#3a1f18" size="2">targetVal</font><font color="#11123a" size="2">) </font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" size="2">&amp; </font><font color="#814422" face="DejaVu Sans Mono" size="2">thisBuffer = </font><font color="#632d2d" size="2"><b>Disposition::exposeBuffer</b></font><font color="#11123a" size="2">()</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const </b></font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>Provision</b></font><font color="#65533c" size="2">::</font><font color="#632d2d" face="DejaVu Sans Mono" size="2"><b>joinAt</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#11123a" face="DejaVu Sans Mono" size="2">(</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>Time</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">,</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp; thisBuffer,</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp; resultBuffer</font><font color="#11123a" face="DejaVu Sans Mono" size="2">)</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+<node CREATED="1793628597220" ID="ID_1507883745" MODIFIED="1793628620327" TEXT="opaque-assign (double-dispatch)">
+<node CREATED="1793628630648" ID="ID_575657081" MODIFIED="1793629302455">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" size="2">&amp; src</font><font color="#814422" face="DejaVu Sans Mono" size="2">&#160;=&#160;&#160;&#160;src.</font><font color="#632d2d" size="2"><b>Disposition::exposeBuffer</b></font><font color="#11123a" size="2">()</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const </b></font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;&#160;&#160;&#160;&#160; </font><font color="#65533c" size="2">&amp; tar</font><font color="#814422" face="DejaVu Sans Mono" size="2">&#160;= this-&gt;</font><font color="#632d2d" size="2"><b>Disposition::exposeBuffer</b></font><font color="#11123a" size="2">() </font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>Domain</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;tDom = </font><font color="#814422" face="DejaVu Sans Mono" size="2">*this</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">src.</font><font color="#635e96" size="2"><b>BaseDomain</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>VAL</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" size="2"><b>transferTo</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;src</font><font color="#65533c" size="2">,</font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>Domain</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;tDom</font><font color="#65533c" size="2">,</font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;tar</font><font color="#11123a" size="2">)</font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+<icon BUILTIN="full-1"/>
+</node>
+<node CREATED="1793629310592" ID="ID_506967912" MODIFIED="1793630007649">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" size="2">&amp; </font><font color="#814422" face="DejaVu Sans Mono" size="2">srcBuff </font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;&#160;&#160;&#160;&#160; </font><font color="#65533c" size="2">&amp; </font><font color="#814422" face="DejaVu Sans Mono" size="2">tarBuff </font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#a34649" face="DejaVu Sans Mono" size="2"><b><u>X</u></b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">srcVal = </font><font color="#000000" face="DejaVu Sans Mono" size="2">asValue</font><font color="#65533c" face="DejaVu Sans Mono" size="2">&lt;</font><font color="#a34649" face="DejaVu Sans Mono" size="2"><b><u>X</u></b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&gt;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160; </font><font color="#11123a" face="DejaVu Sans Mono" size="2">(srcBuff)</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#635e96" face="DejaVu Sans Mono" size="2"><b>Domain</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;tDom</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">tDom</font><font size="2">.</font><font color="#635e96" size="2"><b>TypeHandler</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" size="2"><b>conform</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">valueBuffer</font><font color="#65533c" size="2">,</font><font color="#3a1f18" size="2">&#160;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;srcVal</font><font color="#11123a" size="2">)</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65" size="2"><b>virtual</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#7f004c" size="2"><b>void</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">tDom</font><font size="2">.</font><font color="#635e96" size="2"><b>ParamData</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" face="DejaVu Sans Mono" size="2"><b>applyLimit</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#11123a" face="DejaVu Sans Mono" size="2">(</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp;</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">valueBuffer</font><font color="#11123a" size="2">)</font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+<icon BUILTIN="full-2"/>
+</node>
+</node>
+<node CREATED="1793630184234" ID="ID_98098505" MODIFIED="1793630193997" TEXT="Beobachtungen...">
+<icon BUILTIN="forward"/>
+<node CREATED="1793630229997" ID="ID_699554760" MODIFIED="1793630245750" TEXT="es wird durchaus der TypeHandler verwendet"/>
+<node CREATED="1793630251062" ID="ID_8056238" MODIFIED="1793630273348" TEXT="der generische Setter arbeitet 2-stufig"/>
+<node CREATED="1793630415365" ID="ID_849701926" MODIFIED="1793630451635" TEXT="die Implementierung von transferTo macht effektiv das Gleiche wie der Setter">
+<icon BUILTIN="idea"/>
+<node CREATED="1793630481009" ID="ID_220399734" MODIFIED="1793630571732" TEXT="aber die Aufrufrichtung ist &#xbb;anders herum&#xab;">
+<icon BUILTIN="broken-line"/>
+</node>
+<node CREATED="1793630537337" ID="ID_386923768" MODIFIED="1793630571733" TEXT="und den Setter gibt es nicht als virtuelle Funktion">
+<icon BUILTIN="broken-line"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793630660111" ID="ID_1909503623" MODIFIED="1793631034380" TEXT="es gibt eine weitere Doppellung zwischen TypeHandler und Provision">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1793630720879" ID="ID_448350887" MODIFIED="1793631014148">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      <font color="#635e96" face="DejaVu Sans Mono" size="2"><b>Provision</b></font><font color="#11123a" face="DejaVu Sans Mono" size="2">::</font><font color="#632d2d" face="DejaVu Sans Mono" size="2"><b>setValFrom</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#11123a" face="DejaVu Sans Mono" size="2">(</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp;</font><font color="#11123a" face="DejaVu Sans Mono" size="2">)</font>
+    </p>
+    <p>
+      <font color="#635e96" face="DejaVu Sans Mono" size="2"><b>Provision</b></font><font color="#11123a" face="DejaVu Sans Mono" size="2">::</font><font color="#632d2d" face="DejaVu Sans Mono" size="2"><b>retrieveInto</b></font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#11123a" face="DejaVu Sans Mono" size="2">(</font><font color="#635e96" face="DejaVu Sans Mono" size="2"><b>ValBuff</b></font><font color="#65533c" face="DejaVu Sans Mono" size="2">&amp;</font><font color="#11123a" face="DejaVu Sans Mono" size="2">)</font><font color="#3a1f18" face="DejaVu Sans Mono" size="2">&#160;</font><font color="#4a1a65" face="DejaVu Sans Mono" size="2"><b>const</b></font>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793630851956" ID="ID_1211990693" MODIFIED="1793630944314">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      <font color="#635e96" size="2"><b>TypeHandler</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" size="2"><b>conform</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;</font><font color="#814422" face="DejaVu Sans Mono" size="2">valueBuffer</font><font color="#65533c" size="2">,</font><font color="#3a1f18" size="2">&#160;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;srcVal</font><font color="#11123a" size="2">) </font>
+    </p>
+    <p>
+      <font color="#635e96" size="2"><b>TypeHandler</b></font><font color="#65533c" size="2">&lt;</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&gt;::</font><font color="#632d2d" size="2"><b>extractAs</b></font><font color="#3a1f18" size="2">&#160;</font><font color="#11123a" size="2">(</font><font color="#a34649" size="2"><b><u>X</u></b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;targetVal</font><font color="#65533c" size="2">,</font><font color="#3a1f18" size="2">&#160;</font><font color="#635e96" size="2"><b>ValBuff</b></font><font color="#3a1f18" size="2">&#160; </font><font color="#4a1a65" size="2"><b>const</b></font><font color="#65533c" size="2">&amp;</font><font color="#3a1f18" size="2">&#160;resultBuffer</font><font color="#11123a" size="2">)</font><font color="#3a1f18" size="2">&#160;</font><font color="#4a1a65" size="2"><b>const</b></font>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793631619133" ID="ID_712334904" MODIFIED="1793631648077">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      die <i>eigent&#252;mliche Drehung</i>&#160;steckt im Getter auf dem Provision-Interface
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="help"/>
+<node CREATED="1793631788975" ID="ID_1867073269" MODIFIED="1793631806648" TEXT="diese hatte ich eingef&#xfc;hrt, weil ich nicht die Existenz eines Value-Buffers unterstellen wollte."/>
+<node CREATED="1793631822580" ID="ID_810544718" MODIFIED="1793631859395" TEXT="das w&#xe4;re sinnvoll falls &#xbb;Provision&#xab; was anderes ist als &#xbb;ein verpackter Parameter&#xab;"/>
+<node CREATED="1793631873349" ID="ID_477812040" MODIFIED="1793631903569" TEXT="andererseits sage ich andauernd &#xbb;Provision&#xab; &#x2259; a Parameter in a nutshell"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793631928829" ID="ID_1558370217" MODIFIED="1793631945152" TEXT="ist das ein Widerspruch ??">
+<node COLOR="#6a4398" CREATED="1793661690476" HGAP="79" ID="ID_643966019" MODIFIED="1793661740731" VSHIFT="7">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      l&#228;&#223;t sich nicht kl&#228;ren bis ich wei&#223; was Provision <i>sonst noch alles sein k&#246;nnte...</i>
+    </p>
+  </body>
+</html></richcontent>
+<font NAME="SansSerif" SIZE="10"/>
+</node>
+</node>
+<node CREATED="1793632143577" ID="ID_1528180122" MODIFIED="1793632347314">
+<richcontent TYPE="NODE"><html>
+  <head>
+  <body>
+    <p>
+      weiterhin: TypeHandler ist &#187;flexibel&#171; &#8212; und deshalb von der Instanz entkoppelt
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head>
+  <body>
+    <p>
+      ...und zwar auf zweifelhafte Weise, wie sich an dem transferTo()-API zeigt: <i>insgeheim</i>&#160;operiert n&#228;mlich der TypeHandler so, da&#223; der ValueBuffer eigentlich <i>sein ValueBuffer</i>&#160;ist, also implizit doch an *this gebunden
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793632578369" ID="ID_594051044" MODIFIED="1793666483046" TEXT="spielt das tats&#xe4;chlich eine Rolle?">
+<linktarget COLOR="#fe6391" DESTINATION="ID_594051044" ENDARROW="Default" ENDINCLINATION="-577;48;" ID="Arrow_ID_495502684" SOURCE="ID_614432891" STARTARROW="Default" STARTINCLINATION="562;-362;"/>
+<icon BUILTIN="help"/>
+<node CREATED="1793632592509" ID="ID_508008485" MODIFIED="1793632634452" TEXT="beim Getter nicht: der wird jetzt mit exposeBuffer verkettet"/>
+<node CREATED="1793632639857" ID="ID_628604118" MODIFIED="1793632677500" TEXT="beim Setter aber steckt im nachgeschalteten Provision-Setter die Scale::conform"/>
+<node CREATED="1793662679436" ID="ID_649963026" MODIFIED="1793662709499" TEXT="aber die join()-Operation ist darauf angewiesen einen &#xbb;anderen&#xab; Wert weiterzugeben"/>
+<node CREATED="1793659809170" ID="ID_667942742" MODIFIED="1793662666340" TEXT="diese API-Struktur ist zwingend, denn sonst m&#xfc;&#xdf;ten sie eine Subklasse von ParamData sein">
+<richcontent TYPE="NOTE"><html>
+  <head>
+  <body>
+    <p>
+      ...wenn beide Methoden wie ein Getter/Setter wirken, dann <i>w&#228;ren sie tats&#228;chlich alternative Getter/Setter</i>&#160;&#8212; und die Implementierung m&#252;&#223;te dann auf &#187;den Buffer zugreifen&#171; k&#246;nnen. Tats&#228;chlich kann sie das &#8212; verm&#246;ge der exposeBuffer &#8212; was ich jedoch lieber direkt im Umfeld der Disposition als lokale Optimierung belasse, und nicht als allgemeine Eigenschaft des Interfaces
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793659935820" ID="ID_536118685" MODIFIED="1793660249363" TEXT="insgesamt erscheint der TypeHandler bereits sinnvoll aufgebaut">
+<richcontent TYPE="NOTE"><html>
+  <head>
+  <body>
+    <p>
+      ...denn dadurch ist das Domain-Interface relativ unabh&#228;ngig (und nicht direkt an einen ValueBuffer gebunden). Au&#223;erdem erm&#246;glicht die Formulierung mit <i>zwei Accessoren</i>&#160;eine implizite Differenzierung auf lese/schreib-Pfad und die Methoden sind unmittelbar per Vererbung (und damit ohne zus&#228;tzlichen Overhead) verf&#252;gbar. Theoretisch k&#246;nnte man allein mit einer conform()-Methode (und einem exposeBuffer) auskommen, dann m&#252;&#223;te man jedoch f&#252;r jede ausgehende Konvertierung ein transientes Hilfs-Objekt konstruieren (und das w&#228;re (a) komplexer zu lesen und (b) nicht zuverl&#228;ssig optimiierbar)
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793632682128" ID="ID_1551120299" MODIFIED="1793632693988" TEXT="hier konkurrieren zwei conform()-Operationen">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1793659422552" ID="ID_157645719" MODIFIED="1793659528594" TEXT="nicht wirklich: sie tun Verschiedenes">
+<richcontent TYPE="NOTE"><html>
+  <head>
+  <body>
+    <p>
+      TypeHandler::conform() &#10229; macht die Datentyp-Konversion incl. Value-clamping
+    </p>
+    <p>
+      Scale::conform() &#10229; operiert bereits <i>in</i>&#160;einer Wertdom&#228;ne und schr&#228;nkt diese zus&#228;tzlich auf eine Scale ein
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793659565201" ID="ID_231394462" MODIFIED="1793659640700" TEXT="aber das API ist damit verunklart">
+<richcontent TYPE="NOTE"><html>
+  <head>
+  <body>
+    <p>
+      die eine conform() macht nur etwas sehr elementare, und eben nicht die ganze Aufgabe &#8212; w&#228;hrend die andere Scale::conform() <i>in dem Setter versteckt ist.</i>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
 </node>
 </node>
 </node>
@@ -85591,6 +85965,38 @@
 </node>
 <node COLOR="#435e98" CREATED="1788570165030" ID="ID_1256124092" MODIFIED="1788570223974" TEXT="konnte die Offenheit des Design erhalten &#x2014; und trotzdem den optimierten Codepfad realisieren">
 <icon BUILTIN="forward"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1793624524048" ID="ID_1304748810" MODIFIED="1793625004429" TEXT="den Value-Konversion-APIs fehlt die klare Orientierung">
+<linktarget COLOR="#fe1a68" DESTINATION="ID_1304748810" ENDARROW="Default" ENDINCLINATION="249;-373;" ID="Arrow_ID_1572872893" SOURCE="ID_817569318" STARTARROW="None" STARTINCLINATION="-280;459;"/>
+<linktarget COLOR="#d0065b" DESTINATION="ID_1304748810" ENDARROW="Default" ENDINCLINATION="-500;777;" ID="Arrow_ID_1822776983" SOURCE="ID_303736897" STARTARROW="Default" STARTINCLINATION="-176;-383;"/>
+<icon BUILTIN="clanbomber"/>
+<node CREATED="1793665795468" ID="ID_614432891" MODIFIED="1793666483046" TEXT="Analyse und &#xdc;berlegung der Optionen">
+<arrowlink COLOR="#fe6391" DESTINATION="ID_594051044" ENDARROW="Default" ENDINCLINATION="-577;48;" ID="Arrow_ID_495502684" STARTARROW="Default" STARTINCLINATION="562;-362;"/>
+<node CREATED="1793665867881" ID="ID_1255014592" MODIFIED="1793666055893" TEXT="die Struktur der Getter/Setter (Provision) sollte bleiben wie sie ist">
+<richcontent TYPE="NOTE"><html>
+  <head>
+  <body>
+    <p>
+      auch wenn ich inzwischen <i>auf Ebene der Service-Implementierung akzeptiert habe,</i>&#160;da&#223; diese nicht beliebig austauschbar ist (und mithin einen Buffer enth&#228;lt), ist es trotzdem gut, das nicht schon auf das Provision-Interface zu exponieren (denn das k&#246;nnte noch mehr abdecken als nur die Parameter-Implementierung)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793666061001" ID="ID_858924010" MODIFIED="1793666104277" TEXT="ABER die Redundanz und Unklarheit bez&#xfc;glich der &#xbb;conform&#xab; - Operation mu&#xdf; bereinigt werden"/>
+<node CREATED="1793666192653" ID="ID_496396996" MODIFIED="1793666240765" TEXT="diese zentrale Operation mu&#xdf; in einem einzigen Schritt laufen und klar auffindbar sein"/>
+<node CREATED="1793666127016" ID="ID_586737796" MODIFIED="1793666179764" TEXT="die opaque-Zuweisung sollte ein high-Level-API ohne technische Details werden"/>
+<node CREATED="1793666253912" ID="ID_1935997347" MODIFIED="1793666258152" TEXT="L&#xf6;sungs-Idee">
+<node CREATED="1793666261668" ID="ID_1406311344" MODIFIED="1793666276339" TEXT="Implementierungs-Hierarchie umschichten"/>
+<node CREATED="1793666277637" ID="ID_194913144" MODIFIED="1793666306134" TEXT="die eigentliche conform-Operation auf Policy-Based-design auslegen"/>
+<node CREATED="1793666307808" ID="ID_1775570449" MODIFIED="1793666347030" TEXT="die TypeHandler-Implementierung &#xfc;ber die TypedEntity legen">
+<node CREATED="1793666355200" ID="ID_1025962556" MODIFIED="1793666376627" TEXT="&#x27f9; damit kann letztere die Scale per Policy-Basefunktion einbinden"/>
+<node CREATED="1793666377883" ID="ID_549002672" MODIFIED="1793666393297" TEXT="die Base-Domain wird durch eine FullDomain ersetzt"/>
+<node CREATED="1793666394712" ID="ID_290572696" MODIFIED="1793666456630" TEXT="letztere erbt nicht von Disposition+TypedEntity, nur von Domain">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792351451582" ID="ID_764735460" MODIFIED="1792351451582" TEXT="&#xbb;Identity&#xab; eines Parameters ist schwer zu bestimmen">
@@ -88993,6 +89399,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <icon BUILTIN="idea"/>
 </node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793674687002" ID="ID_519905261" MODIFIED="1793674837117" TEXT="Implementierungs-Twist: mu&#xdf; per Value geliefert werden">
+<linktarget COLOR="#6331c9" DESTINATION="ID_519905261" ENDARROW="Default" ENDINCLINATION="-688;34;" ID="Arrow_ID_66065314" SOURCE="ID_1890877168" STARTARROW="None" STARTINCLINATION="-488;21;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793674856856" ID="ID_569256774" MODIFIED="1793674880974" TEXT="die eingebettete Typ-ID mu&#xdf; aber immutable sein">
+<icon BUILTIN="yes"/>
+</node>
+</node>
 </node>
 </node>
 </node>
@@ -89509,7 +89922,7 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1793580003222" ID="ID_616084215" MODIFIED="1793582345164" TEXT="das hat aber einen &#xbb;Haken&#xab;">
+<node CREATED="1793580003222" ID="ID_616084215" MODIFIED="1793624727524" TEXT="das hat aber einen &#xbb;Haken&#xab;">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -89520,6 +89933,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <arrowlink COLOR="#7e4a67" DESTINATION="ID_665229744" ENDARROW="Default" ENDINCLINATION="-16;841;" ID="Arrow_ID_109221411" STARTARROW="None" STARTINCLINATION="-1274;-103;"/>
 <arrowlink COLOR="#97026d" DESTINATION="ID_917457648" ENDARROW="Default" ENDINCLINATION="94;1112;" ID="Arrow_ID_424277609" STARTARROW="None" STARTINCLINATION="270;24;"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793624768216" HGAP="94" ID="ID_303736897" MODIFIED="1793668979135" TEXT="das enth&#xfc;llt unklare Orientierung der APIs" VSHIFT="9">
+<arrowlink COLOR="#d0065b" DESTINATION="ID_1304748810" ENDARROW="Default" ENDINCLINATION="-500;777;" ID="Arrow_ID_1822776983" STARTARROW="Default" STARTINCLINATION="-176;-383;"/>
+<arrowlink COLOR="#bd043c" DESTINATION="ID_1910170750" ENDARROW="Default" ENDINCLINATION="8;-139;" ID="Arrow_ID_1520805769" STARTARROW="None" STARTINCLINATION="-308;20;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1793624934453" ID="ID_690569346" MODIFIED="1793624953363" TEXT="habe mich bei der Implementierung vom Bedarf treiben lassen"/>
+<node CREATED="1793624954334" ID="ID_366128033" MODIFIED="1793624966856" TEXT="...und komme nicht da an, wohin die APIs weisen"/>
+</node>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1793052023802" ID="ID_1338923201" MODIFIED="1793065534430" TEXT="damit k&#xf6;nnen die Getter/Setter-Zugriffsmechanismen vereinfacht werden">
@@ -89551,6 +89971,34 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 <icon BUILTIN="button_ok"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793666525860" ID="ID_1910170750" MODIFIED="1793668972768" TEXT="Umbau der Implementierungs-Ordnung">
+<linktarget COLOR="#bd043c" DESTINATION="ID_1910170750" ENDARROW="Default" ENDINCLINATION="8;-139;" ID="Arrow_ID_1520805769" SOURCE="ID_303736897" STARTARROW="None" STARTINCLINATION="-308;20;"/>
+<icon BUILTIN="flag-pink"/>
+<node CREATED="1793666537731" ID="ID_1146998188" MODIFIED="1793666561183" TEXT="conformValue : Basis-Operation als Policy (in Domain)">
+<node CREATED="1793667276654" ID="ID_1907307319" MODIFIED="1793667291600" TEXT="die Scale wird nun hier&#xfc;ber eingebunden in TypedEntity"/>
+<node CREATED="1793667292756" ID="ID_1827726510" MODIFIED="1793667304721" TEXT="eine leere Implementierung wandert in das Domain-API"/>
+<node CREATED="1793667305881" ID="ID_849751624" MODIFIED="1793667321300" TEXT="applyLimit() f&#xe4;llt ersatzlos weg"/>
+</node>
+<node CREATED="1793666590903" ID="ID_1624792336" MODIFIED="1793666607092" TEXT="Typ-Handler-Implementierung umschichten">
+<node CREATED="1793667027591" ID="ID_1729516062" MODIFIED="1793667050000" TEXT="BaseDomain in der jetzigen Form wird zu TypeConverter (wandert nach unten)"/>
+<node CREATED="1793667051516" ID="ID_616353540" MODIFIED="1793667058405" TEXT="daneben FullDomain"/>
+</node>
+<node CREATED="1793666776409" ID="ID_1736109411" MODIFIED="1793666784132" TEXT="zwei Konfigurations-Varianten">
+<node CREATED="1793666785184" ID="ID_47714748" MODIFIED="1793666829309" TEXT="FullDomain : eine reine Domain-Implementierung mit einer NIL-Provision"/>
+<node CREATED="1793666831386" ID="ID_1431422934" MODIFIED="1793667012917" TEXT="ParamData : setzt auf TypeConverter + TypedEntity"/>
+</node>
+<node CREATED="1793673884965" ID="ID_1384012991" MODIFIED="1793673891513" TEXT="damit k&#xf6;nnte dann...">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793673892877" ID="ID_1890877168" MODIFIED="1793674845171" TEXT="die getType()-Implementierung direkt in Disposition realisiert werden">
+<arrowlink COLOR="#6331c9" DESTINATION="ID_519905261" ENDARROW="Default" ENDINCLINATION="-688;34;" ID="Arrow_ID_66065314" STARTARROW="None" STARTINCLINATION="-488;21;"/>
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node COLOR="#5b280f" CREATED="1793673916263" ID="ID_45317678" MODIFIED="1793674207504" TEXT="die bisherige transferTo()-Funktion auf Domain w&#xfc;rde dann wegfallen">
+<arrowlink COLOR="#fe5d2a" DESTINATION="ID_1625466540" ENDARROW="Default" ENDINCLINATION="646;29;" ID="Arrow_ID_62250207" STARTARROW="None" STARTINCLINATION="559;23;"/>
+<arrowlink COLOR="#fe5d2a" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="646;29;" ID="Arrow_ID_357652537" STARTARROW="None" STARTINCLINATION="559;23;"/>
+<icon BUILTIN="button_cancel"/>
+</node>
+</node>
 </node>
 </node>
 </node>
@@ -122540,7 +122988,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
     </p>
   </body>
 </html></richcontent>
-<arrowlink COLOR="#1423c4" DESTINATION="ID_25783469" ENDARROW="Default" ENDINCLINATION="6546;452;" ID="Arrow_ID_1019579428" STARTARROW="None" STARTINCLINATION="1769;146;"/>
+<arrowlink COLOR="#1423c4" DESTINATION="ID_25783469" ENDARROW="Default" ENDINCLINATION="5574;247;" ID="Arrow_ID_1019579428" STARTARROW="None" STARTINCLINATION="1769;146;"/>
 <icon BUILTIN="button_ok"/>
 <node COLOR="#474398" CREATED="1731890427683" HGAP="89" ID="ID_616909963" MODIFIED="1731890459593" TEXT="Seed f&#xfc;r Testf&#xe4;lle &#x27f9; defaultGen verwenden" VSHIFT="10"/>
 </node>

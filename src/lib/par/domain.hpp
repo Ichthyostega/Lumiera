@@ -90,10 +90,9 @@ namespace par {
     public:
       virtual ~Domain();  ///< this is an interface
       
-      virtual void applyLimit (ValBuff&)  =0;
-      virtual void transferTo (ValBuff const& source, Domain& targetDomain, ValBuff& target)  const  =0;
-      
-    protected:
+      /** policy/extension point: value conditioning. */
+      template<typename X>
+      X conformVal (X const& rawVal) { return rawVal; }
     };
   
   

@@ -83,65 +83,17 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   
   
-  template<typename VAL, class IFA>
-  class BaseDomain
-    : public DomainSetup<VAL, IFA>::TypeHandlerChain
+  template<typename VAL>
+  class FullDomain
+    : public DomainSetup<VAL, Domain>::TypeHandlerChain
     {
     public:
-      void applyLimit (ValBuff&)  override;
-      void transferTo (ValBuff const& source, Domain& targetDomain, ValBuff& target)  const override;
-    
-    protected: /* === Provision::TypeID implementation === */
+      
+    protected: /* ==== Provision dummy implementation ==== */
       Provision::TypeID const& getType()  const override;  // see below after TypedEntity...
+      bool connect (Provision const&)           override { return false; }
+      void disconnect()                         override { /* NOP */     }
     };
-  
-  
-  
-  
-  
-  /* ===== type conversion virtual dispatch ===== */
-  
-  template<typename VAL, class IFA>
-  template<typename X, class PAR>
-  inline void
-  DomainSetup<VAL,IFA>::TypeHandlerImpl<X,PAR>::extractAs (X& targetVal, ValBuff const& valBuff)  const
-  {
-    VAL const& srcVal = asValue<VAL> (valBuff);
-    assignConverted (targetVal, srcVal);
-  }
-  
-  
-  template<typename VAL, class IFA>
-  template<typename X, class PAR>
-  inline void
-  DomainSetup<VAL,IFA>::TypeHandlerImpl<X,PAR>::conform (ValBuff& targetBuff, X const& srcVal)
-  {
-    VAL& targetVal = asValue<VAL> (targetBuff);
-    assignConverted (targetVal, srcVal);
-  }
-  
-
-  template<typename VAL, class IFA>
-  inline void
-  BaseDomain<VAL,IFA>::applyLimit (ValBuff& valBuff)
-  {
-    VAL& val{asValue<VAL> (valBuff)};
-    val = preClamp<VAL> (val);
-  }
-  
-  
-  /** @todo 10/2026 this API-function turned out to be merely a demonstration,
-   *        since the same double-dispatch scheme was then implemented directly
-   *        as Disposition::assignValueTo (Disposition&)
-   *  @see Domain_test::verify_opaqueAssign()
-   */
-  template<typename VAL, class IFA>
-  inline void
-  BaseDomain<VAL,IFA>::transferTo (ValBuff const& source, Domain& targetDomain, ValBuff& target)  const
-  {
-    targetDomain.conform (target, asValue<VAL> (source));
-    targetDomain.applyLimit (target);
-  }
   
   
   
@@ -156,7 +108,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
    */
   template<typename VAL, class IFA>
   class TypedEntity
-    : public BaseDomain<VAL,IFA>
+    : public IFA
     {
       using ScaleReg = TypeRegistry<Scale<VAL>>;
       
@@ -216,15 +168,48 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       TypeID(IDRecord const& idr): idr_{idr}                  { }
     };
   
-  template<typename VAL, class IFA>
+  template<typename VAL>
   Provision::TypeID const&
-  BaseDomain<VAL,IFA>::getType()  const
+  FullDomain<VAL>::getType()  const
   {
     static Provision::TypeID _baseTypeMarker{BaseTypeID<VAL>()};
     return _baseTypeMarker;
-  }     // Note: this is a placeholder implementation (Meyers Singleton);
+  }     // Note: this is a placeholder implementation (Meyer's Singleton);
        //        the actually relevant implementation is provided by class Disposition
 
+  
+  
+  
+  
+  
+  template<typename VAL, class IFA>
+  class TypeConverter
+    : public DomainSetup<VAL, TypedEntity<VAL,IFA> >::TypeHandlerChain
+    { };
+  
+  
+  
+  /* ===== type conversion virtual dispatch ===== */
+  
+  template<typename VAL, class IFA>
+  template<typename X, class PAR>
+  inline void
+  DomainSetup<VAL,IFA>::TypeHandlerImpl<X,PAR>::extractAs (X& targetVal, ValBuff const& valBuff)  const
+  {
+    VAL const& srcVal = asValue<VAL> (valBuff);
+    assignConverted (targetVal, srcVal);
+  }
+  
+  
+  template<typename VAL, class IFA>
+  template<typename X, class PAR>
+  inline void
+  DomainSetup<VAL,IFA>::TypeHandlerImpl<X,PAR>::conform (ValBuff& targetBuff, X const& srcVal)
+  {
+    VAL& targetVal = asValue<VAL> (targetBuff);
+    assignConverted (targetVal, srcVal);
+  }
+  
   
   
 }} // namespace lib::par

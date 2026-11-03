@@ -68,6 +68,13 @@ namespace par {
           return idr_.scaleID;
         }
       
+      Provision::TypeID const&
+      getType()  const override
+        {
+          return {idr_};   /////////////OOO das geht nicht so: undefined ref to a temporary
+        }
+      
+      
       ValBuff      & exposeBuffer();
       ValBuff const& exposeBuffer() const;
       
@@ -76,6 +83,8 @@ namespace par {
       void joinAt (Time, ValBuff const&, ValBuff&) const override;
       bool connect (Provision const&)                    override;
       void disconnect()                                  override;
+      
+      virtual void assignTo (Disposition& target)  const =0;
       
     protected:
       template<typename X>
@@ -112,7 +121,7 @@ namespace par {
    */
   template<typename VAL, class IFA =Disposition>        /////////////////////////////////////////////////////TICKET #1197 : the second template argument is quite confusing and became necessary due to the limitations of PolymorphicValue
   class ParamData
-    : public TypedEntity<VAL, IFA>
+    : public TypeConverter<VAL, IFA>
     {
       alignas(int64_t)
         VAL val_;
@@ -136,13 +145,11 @@ namespace par {
       /* === Provision Interface === */
       void retrieveInto (ValBuff&)  const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
       void setValFrom (ValBuff const&)    override final;
-      void applyLimit (ValBuff&)          override final;
       
       ValBuff& exposeBuffer(){ return asValBuff(val_); }
+      void assignTo (Disposition& target) const override;
     };
   
-  template<typename X>
-  using FullDomain = BaseDomain<X, polyvalue::CopySupport<Disposition>>;   //////////////////////////////////TICKET #1197 : get rid of the need to inject the CopySupprt API
   
   template<typename X>
   using SimpleData = ParamData<X, polyvalue::CopySupport<Disposition>>;    //////////////////////////////////TICKET #1197 : get rid of the need to inject the CopySupprt API
@@ -165,10 +172,9 @@ namespace par {
   
   template<typename VAL, class IFA>
   inline void
-  ParamData<VAL,IFA>::applyLimit (ValBuff& valBuff)
+  ParamData<VAL,IFA>::assignTo (Disposition& target) const
   {
-    VAL& val{asValue<VAL> (valBuff)};
-    val = this->conformScale (asValue<VAL> (valBuff));
+    target.setVal (this->val_);
   }
   
   
