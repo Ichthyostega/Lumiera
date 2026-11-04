@@ -268,7 +268,7 @@ namespace par {
         }
     }
     
-    /** provide the adaptation factor from this logarithmic scale
+    /** provide the adaptation factor from one logarithmic scale
      *  to the given other logarithmic scale and target type \a VAL
      * @remarks
      *   - use the logarithm conversion formula logb(x) ≡ logb(k)·logk(x)

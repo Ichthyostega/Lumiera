@@ -145,6 +145,7 @@ namespace par {
       /* === Provision Interface === */
       void retrieveInto (ValBuff&)  const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
       void setValFrom (ValBuff const&)    override final;
+      bool canAdapt()               const override final;
       
       ValBuff& exposeBuffer(){ return asValBuff(val_); }
       void assignTo (Disposition& target) const override;
@@ -169,6 +170,11 @@ namespace par {
   {
     val_ = this->conformScale (asValue<VAL> (newVal));
   }
+  
+  template<typename VAL, class IFA>
+  inline bool
+  ParamData<VAL, IFA>::canAdapt()  const { return true; }
+  
   
   template<typename VAL, class IFA>
   inline void

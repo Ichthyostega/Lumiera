@@ -13,15 +13,26 @@
 
 
 /** @file provision.hpp
- ** Provide access to a parameter's value, either directly or by automation.
+ ** The fundamental and minimal representation of an opaque Parameter.
  ** Each parameter has a _base value_ and a time-based current value. The latter
  ** is retrieved by evaluating an automation function. Additionally, a connection
  ** can be made to another Provision, which is how Automation gets attached.
- ** Together, Provision thus defines the fundamental concept of »a Parameter«
+ ** While Provision thus outlines the fundamental concept of »a Parameter«,
+ ** it abstracts away essential traits, like the actual type and Scale
+ ** of values, or the ability of adjustments and connections.
+ ** 
+ ** Generally speaking, it is assumed that the client obtains specific knowledge
+ ** regarding the required functionality and data values; Parameter types should
+ ** be handled by defining _Prototypes_, while automation sources should be built
+ ** and wired, and then kept at a stable location as long as needed. The actual
+ ** management of the implementing entities reached beyond the scope of this
+ ** fundamental concept.
  ** 
  ** @see Provision_test
  ** 
- ** @todo WIP-WIP can be considered an initial draft and placeholder, as of 2026
+ ** @todo WIP as of 11/2026, the framework for parameters and automation
+ **       has been drafted, without validation by actual usage; it should be
+ **       considered a prototypical draft draft and feature placeholder.
  */
 
 
@@ -29,6 +40,7 @@
 #define LIB_PAR_PROVISION_H
 
 
+#include "lib/error.hpp"
 #include "lib/time/timevalue.hpp"
 
 
@@ -88,8 +100,11 @@ namespace par {
   /**
    * Interface: access to a parameter's value, to adjust or evaluate automation.
    * Conceptually, the value is decomposed into a _base value_ and possibly a
-   * time-controlled adjustment (automation). The base value can be retrieved
-   * and assigned, while the current time-based value is the result of evaluation.
+   * time-controlled adjustment (automation). The base value can be retrieved and
+   * (optionally) adjusted, while the current time-based value is the result of
+   * function evaluation. In some cases, this function is [attached](\ref #connect)
+   * as an _overlay Provision_ that can be rewired dynamically.
+   * 
    * Any parameter value is implicitly associated with a Type that defines the
    * underlying [value domain](\ref Domain) and possibly a \ref Scale that
    * defines range limits and metric constraints.
@@ -98,20 +113,53 @@ namespace par {
    *         an ValBuff for external access. The reason for this indirect
    *         formulation is that the »value« is assumed to comply to some data type,
    *         which however remains an opaque internal detail and is not disclosed.
+   * @note Provision is the minimal conceptualisation of several features,
+   *         and can be implemented in various ways, including some optional
+   *         features. A Provision thus marks an abstracted capability and
+   *         effectively requires that the user knows, at setup time, what
+   *         flavour of manipulation and interoperation is required.
    */
   class Provision
     {
     public:
-      virtual ~Provision();                                                          ///< this is an interface
+      virtual ~Provision(); ///< this is an interface
       
-      virtual void retrieveInto (ValBuff&)                 const { /*NOP*/ }         ///< retrieve the _base value_ of this »parameter«
-      virtual void joinAt (Time, ValBuff const&, ValBuff&) const { /*NOP*/ }         ///< join a time-based overlay evaluation on top of the given Value, output into Buffer
-      virtual void setValFrom (ValBuff const&)                   { /*NOP*/ }         ///< set the _base value_ from the passed _opaque value_
-      virtual bool connect (Provision const&)                   =0;                  ///< connect to another Provision that acts as _overlay_
-      virtual void disconnect()                                 =0;                  ///< disconnect from any overlay
+      /** retrieve the _base value_ of this »parameter« */
+      virtual void
+      retrieveInto (ValBuff&)  const
+        { /*NOP*/ }
+      
+      /** join a time-based overlay evaluation on top
+       *  of the given Value, output into Buffer */
+      virtual void
+      joinAt (Time, ValBuff const&, ValBuff&)  const
+        { /*NOP*/ }
+      
+      /** set the _base value_ from the passed _opaque value_
+       * @throw lumiera::error::Logic when not supported
+       */
+      virtual void
+      setValFrom (ValBuff const&)
+        {
+          throw lumiera::error::Logic{"Parameter not adjustable"};
+        }
+      
+      /** @return true when the base value can be adjusted */
+      virtual bool
+      canAdapt()  const
+        {
+          return false;
+        }
+      
+      /** connect to another Provision that acts as _overlay_ */
+      virtual bool connect (Provision const&)                =0;
+      
+      /** disconnect from any overlay */
+      virtual void disconnect()                              =0;
        
-      class TypeID;                                                                  ///< @internal opaque value type and scale marker
-      virtual TypeID getType()  const                           =0;
+      /** @internal opaque value type and scale marker*/
+      class TypeID;
+      virtual TypeID getType()  const                        =0;
     };
   
   

@@ -172,6 +172,7 @@ namespace test{
           
           CHECK (not p2.connect(s1));
           CHECK (    p2.connect(s2));
+          
           CHECK (2.0 == p2.pullAt<double> (Time{FSecs(1)}));
           CHECK (2.5 == p2.pullAt<double> (Time{FSecs(3,2)}));
           CHECK (2   == p2.pullAt<uint>   (Time{FSecs(3,2)}));
