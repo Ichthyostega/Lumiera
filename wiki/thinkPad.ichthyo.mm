@@ -88760,6 +88760,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1790469975638" ID="ID_1306037041" MODIFIED="1790469981295" TEXT="inwiefern?"/>
 <node CREATED="1790469982412" ID="ID_1297951248" MODIFIED="1790470003336" TEXT="hier ist mehr zu &#xbb;registrieren&#xab; als nur die Scale-Deskriptoren"/>
 <node CREATED="1790470019568" ID="ID_5893879" MODIFIED="1790470044739" TEXT="also gemeinsames Baumuster &#x2014; aber nicht universelle Generizit&#xe4;t"/>
+<node CREATED="1793842640250" ID="ID_630902981" MODIFIED="1793842944247" TEXT="2026-11 : mu&#xdf; einen rein Typ-basierten Accessor zur Registry bieten">
+<arrowlink COLOR="#77294c" DESTINATION="ID_1943798342" ENDARROW="Default" ENDINCLINATION="-241;-483;" ID="Arrow_ID_361245189" STARTARROW="None" STARTINCLINATION="248;266;"/>
+</node>
 </node>
 <node CREATED="1790473957382" ID="ID_747301753" MODIFIED="1790473972104" TEXT="was bedeutet hier Registrieren / Registry?">
 <node CREATED="1790474034779" ID="ID_670483363" MODIFIED="1790474067986" TEXT="ein spezieller Scale-Descriptor &#x27f9; identifiziert durch eine ID (numerisch)">
@@ -88870,10 +88873,28 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="messagebox_warning"/>
 </node>
 </node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793841904895" ID="ID_826203807" MODIFIED="1793843190661" TEXT="dieser Registry-Zugang mu&#xdf; nun aber auch &#xfc;ber die Provision::TypeID zug&#xe4;nglich sein">
+<arrowlink COLOR="#770ed2" DESTINATION="ID_1943798342" ENDARROW="Default" ENDINCLINATION="-34;-44;" ID="Arrow_ID_1311716435" STARTARROW="None" STARTINCLINATION="115;4;"/>
+<linktarget COLOR="#e71649" DESTINATION="ID_826203807" ENDARROW="Default" ENDINCLINATION="-1370;48;" ID="Arrow_ID_1907261836" SOURCE="ID_477221947" STARTARROW="None" STARTINCLINATION="-554;19;"/>
+<linktarget COLOR="#e71649" DESTINATION="ID_826203807" ENDARROW="Default" ENDINCLINATION="-1370;48;" ID="Arrow_ID_1398584077" SOURCE="ID_1883425567" STARTARROW="None" STARTINCLINATION="-149;-177;"/>
+<icon BUILTIN="messagebox_warning"/>
+</node>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792284936936" ID="ID_874155192" MODIFIED="1792344522507" TEXT="Konsequenz: die konkrete Scale-ID h&#xe4;ngt von der BaseType-ID ab">
 <linktarget COLOR="#ee4701" DESTINATION="ID_874155192" ENDARROW="Default" ENDINCLINATION="29;-68;" ID="Arrow_ID_340824222" SOURCE="ID_145892494" STARTARROW="None" STARTINCLINATION="-77;-3;"/>
 <icon BUILTIN="yes"/>
+<node CREATED="1793842492718" HGAP="57" ID="ID_1507414132" MODIFIED="1793842529894" TEXT="das ist effektiv global-statische Storage" VSHIFT="3">
+<icon BUILTIN="idea"/>
+<node CREATED="1793842538741" ID="ID_1943798342" MODIFIED="1793842934400" TEXT="die TypeRegistry selber braucht einen Accessor">
+<linktarget COLOR="#770ed2" DESTINATION="ID_1943798342" ENDARROW="Default" ENDINCLINATION="-34;-44;" ID="Arrow_ID_1311716435" SOURCE="ID_826203807" STARTARROW="None" STARTINCLINATION="115;4;"/>
+<linktarget COLOR="#77294c" DESTINATION="ID_1943798342" ENDARROW="Default" ENDINCLINATION="-241;-483;" ID="Arrow_ID_361245189" SOURCE="ID_630902981" STARTARROW="None" STARTINCLINATION="248;266;"/>
+</node>
+<node CREATED="1793901542510" ID="ID_1688705672" MODIFIED="1793901798407" TEXT="Zugang zur ScaleRegistry umbauen (&#x27f6; FunTrampoline)">
+<linktarget COLOR="#fd673b" DESTINATION="ID_1688705672" ENDARROW="Default" ENDINCLINATION="864;42;" ID="Arrow_ID_1394383133" SOURCE="ID_178938635" STARTARROW="None" STARTINCLINATION="661;26;"/>
+<linktarget COLOR="#a44d65" DESTINATION="ID_1688705672" ENDARROW="Default" ENDINCLINATION="543;27;" ID="Arrow_ID_753223105" SOURCE="ID_1662837909" STARTARROW="None" STARTINCLINATION="179;-173;"/>
+<icon BUILTIN="yes"/>
+</node>
+</node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="106" ID="ID_1513102925" MODIFIED="1792344503485" STYLE="bubble" TEXT="Schwierigkeit: Scale-ID ist typabh&#xe4;ngig" VSHIFT="26">
 <edge COLOR="#ff5d00" STYLE="sharp_linear"/>
 <arrowlink COLOR="#fe512a" DESTINATION="ID_1719134265" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_618389304" STARTARROW="None" STARTINCLINATION="-897;50;"/>
@@ -89395,13 +89416,17 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792600011418" ID="ID_406538601" MODIFIED="1792600037077" TEXT="Erg&#xe4;nzung des Provision-Interfaces hierf&#xfc;r">
 <icon BUILTIN="yes"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792600972939" ID="ID_1784264843" MODIFIED="1793822349987" TEXT="es wird ein ParamType exponiert">
-<linktarget COLOR="#8b435b" DESTINATION="ID_1784264843" ENDARROW="Default" ENDINCLINATION="-1257;102;" ID="Arrow_ID_460257136" SOURCE="ID_43195435" STARTARROW="None" STARTINCLINATION="610;30;"/>
 <linktarget COLOR="#3522d7" DESTINATION="ID_1784264843" ENDARROW="Default" ENDINCLINATION="-19;-1896;" ID="Arrow_ID_337374414" SOURCE="ID_1208794405" STARTARROW="None" STARTINCLINATION="-797;47;"/>
+<linktarget COLOR="#8b435b" DESTINATION="ID_1784264843" ENDARROW="Default" ENDINCLINATION="-1257;102;" ID="Arrow_ID_460257136" SOURCE="ID_43195435" STARTARROW="None" STARTINCLINATION="610;30;"/>
 <icon BUILTIN="forward"/>
 <node CREATED="1792626290771" ID="ID_417489369" MODIFIED="1792626329928" TEXT="dieser tr&#xe4;gt die BaseTypeID"/>
 <node CREATED="1792626331028" ID="ID_1291965460" MODIFIED="1793742785863" TEXT="und erlaubt Zugriff auf die Scale bzw ScaleID">
 <linktarget COLOR="#606c7a" DESTINATION="ID_1291965460" ENDARROW="Default" ENDINCLINATION="194;10;" ID="Arrow_ID_1344768377" SOURCE="ID_186203173" STARTARROW="None" STARTINCLINATION="-167;12;"/>
 <linktarget COLOR="#536878" DESTINATION="ID_1291965460" ENDARROW="Default" ENDINCLINATION="177;12;" ID="Arrow_ID_1271589445" SOURCE="ID_1598753144" STARTARROW="None" STARTINCLINATION="660;26;"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793841747798" HGAP="53" ID="ID_1883425567" MODIFIED="1793843388953" TEXT="mu&#xdf; statischen Zugang zur Scale schaffen" VSHIFT="-6">
+<arrowlink COLOR="#e71649" DESTINATION="ID_826203807" ENDARROW="Default" ENDINCLINATION="-1370;48;" ID="Arrow_ID_1398584077" STARTARROW="None" STARTINCLINATION="-149;-177;"/>
+<icon BUILTIN="flag-yellow"/>
+</node>
 </node>
 </node>
 <node CREATED="1792600543564" ID="ID_44483379" MODIFIED="1793151201315" TEXT="und zwar ohne Kapriolen">
@@ -89507,6 +89532,51 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="ksmiletris"/>
 </node>
 </node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1793913034191" ID="ID_672165475" MODIFIED="1793913053971" TEXT="Risiko: weiterer Nutzen dieses Interfaces ist nicht klar">
+<icon BUILTIN="broken-line"/>
+<node CREATED="1793913072993" ID="ID_1741655467" MODIFIED="1793913113008" TEXT="es wurde nun geschaffen um flexible ParamSource-Verbindungen zu erm&#xf6;glichen"/>
+<node CREATED="1793913121122" ID="ID_955853773" MODIFIED="1793913158102" TEXT="diese use-Case funktioniert nach dem &#xbb;Schl&#xfc;ssel &#x27f7; Schlo&#xdf;&#xab;-Prinzip"/>
+<node CREATED="1793913169976" ID="ID_1145790592" MODIFIED="1793913198125">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <i>eigentlich</i>&#160;wollte ich aber den Typ <b>komplett opaque</b>&#160; belassen....
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793913224298" ID="ID_1178233876" MODIFIED="1793913254364">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      es ist &#252;berhaupt nicht klar wozu dieses Interface allgemein <i>n&#252;tzlich sein k&#246;nnte</i>
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#9b010a" CREATED="1793913261436" ID="ID_654635597" MODIFIED="1793913450929" TEXT="denn &#xbb;eigentlich&#xab; sollte der Client wissen was f&#xfc;r einen Typ er erwartet">
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793913294682" ID="ID_1816535563" MODIFIED="1793913346582" TEXT="inwieweit es &#xfc;berhaupt komplett generische Parameter geben k&#xf6;nne, ist schwer absch&#xe4;tzbar">
+<font NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="help"/>
+</node>
+<node BACKGROUND_COLOR="#ccb1d0" COLOR="#870162" CREATED="1793913359681" ID="ID_169126390" MODIFIED="1793913898219" TEXT="ich habe Sorge da&#xdf; ich so etwas mit diesem API &#x201e;ermutige&#x201c;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...urspr&#252;nglich war ich davon ausgegangen, da&#223; ein Parameter <i>namentlich bekannt ist.</i>&#160;Und wer ihn kennt, mu&#223; auch wissen, was man damit anfangen kann. Der Parameter sollte eine geschlossene Box sein, zu der man den &#187;Schl&#252;ssel&#171; schon haben mu&#223;. Nun aber mache ich den Sarg auf, und man k&#246;nnte nun annehmen, da&#223; ein Parameter eine Laufzeit-getypte Variable ist. Als n&#228;chstes haben wir dann eine immer anwendbare String- und Bool-Konvertierung, und kurz drauf w&#252;rde sich zeigen, da&#223; man &#8222;eigentlich immer einen double nehmen&#8220; k&#246;nnte. Oh weh.
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#5824a0" DESTINATION="ID_1843314334" ENDARROW="Default" ENDINCLINATION="83;-110;" ID="Arrow_ID_1347855635" STARTARROW="None" STARTINCLINATION="264;12;"/>
+<icon BUILTIN="clanbomber"/>
+</node>
+</node>
+</node>
 </node>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793741752117" ID="ID_200702351" MODIFIED="1793741925668" TEXT="damit kann auch die ParamSource an das System der Scales angebunden werden">
 <linktarget COLOR="#4e5e82" DESTINATION="ID_200702351" ENDARROW="Default" ENDINCLINATION="-167;-426;" ID="Arrow_ID_577960952" SOURCE="ID_1151819108" STARTARROW="None" STARTINCLINATION="-469;28;"/>
@@ -89525,9 +89595,9 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1793742673301" ID="ID_186203173" MODIFIED="1793742869580" TEXT="braucht aber Zugriff auf die source-Scale">
+<node CREATED="1793742673301" ID="ID_186203173" MODIFIED="1793904137214" TEXT="braucht aber Zugriff auf die source-Scale">
 <arrowlink COLOR="#606c7a" DESTINATION="ID_1291965460" ENDARROW="Default" ENDINCLINATION="194;10;" ID="Arrow_ID_1344768377" STARTARROW="None" STARTINCLINATION="-167;12;"/>
-<arrowlink COLOR="#607481" DESTINATION="ID_501663043" ENDARROW="Default" ENDINCLINATION="1216;44;" ID="Arrow_ID_795515524" STARTARROW="None" STARTINCLINATION="698;47;"/>
+<arrowlink COLOR="#607481" DESTINATION="ID_501663043" ENDARROW="Default" ENDINCLINATION="1216;44;" ID="Arrow_ID_795515524" STARTARROW="None" STARTINCLINATION="1149;80;"/>
 </node>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793742903186" ID="ID_771852426" MODIFIED="1793743072926" TEXT="Twist: die source-Scale kann &#xbb;intern&#xab; sein">
 <richcontent TYPE="NOTE"><html>
@@ -89586,13 +89656,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="messagebox_warning"/>
 </node>
 </node>
-<node CREATED="1793743135193" ID="ID_1117198867" MODIFIED="1793743184870" TEXT="die Scales werden fest (per Referenz) in die ParamSource materialisiert">
+<node CREATED="1793743135193" ID="ID_1117198867" MODIFIED="1793841735120" TEXT="mu&#xdf; Scale und ScaleID dauerhaft &#xfc;ber die TypeID zug&#xe4;nglich machen">
 <icon BUILTIN="forward"/>
 <node CREATED="1793744630864" ID="ID_1943588437" MODIFIED="1793744732658" TEXT="da ParamSource als clonable definiert ist &#x27f9; Scales k&#xf6;nnen per Referenz genommen werden">
 <linktarget COLOR="#e9feb5" DESTINATION="ID_1943588437" ENDARROW="Default" ENDINCLINATION="732;23;" ID="Arrow_ID_1793250322" SOURCE="ID_518390452" STARTARROW="None" STARTINCLINATION="1294;0;"/>
 </node>
 <node CREATED="1793743190835" ID="ID_958747136" MODIFIED="1793743215944" TEXT="die &#xbb;feedScale&#xab; ergibt sich zun&#xe4;chst aus dem Funktor"/>
-<node CREATED="1793743815540" ID="ID_564092998" MODIFIED="1793743826323" TEXT="die &#xbb;joinScale&#xab; ist im ersten Schritt identisch"/>
+<node CREATED="1793743815540" ID="ID_564092998" MODIFIED="1793831058586" TEXT="die &#xbb;joinScale&#xab; ist (im ersten Schritt) identisch"/>
 <node CREATED="1793743857728" ID="ID_984712668" MODIFIED="1793744056877">
 <richcontent TYPE="NODE"><html>
   <head/>
@@ -89605,6 +89675,26 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#6831c9" DESTINATION="ID_42383256" ENDARROW="Default" ENDINCLINATION="-1192;75;" ID="Arrow_ID_1741300427" STARTARROW="None" STARTINCLINATION="-748;0;"/>
 <linktarget COLOR="#a9b4c1" DESTINATION="ID_984712668" ENDARROW="Default" ENDINCLINATION="-360;14;" ID="Arrow_ID_710563338" SOURCE="ID_1258287452" STARTARROW="None" STARTINCLINATION="566;18;"/>
 <icon BUILTIN="idea"/>
+</node>
+<node CREATED="1793831098051" ID="ID_1306404106" MODIFIED="1793831114178" TEXT="...und der resultierende Adaptor abstrahiert das letztlich weg!"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793841747798" ID="ID_477221947" MODIFIED="1793847952439" TEXT="aber nun braucht die TypeID einen Zugang zur passenden Scale-Registry">
+<arrowlink COLOR="#e71649" DESTINATION="ID_826203807" ENDARROW="Default" ENDINCLINATION="-1370;48;" ID="Arrow_ID_1907261836" STARTARROW="None" STARTINCLINATION="-554;19;"/>
+<linktarget COLOR="#834c6c" DESTINATION="ID_477221947" ENDARROW="Default" ENDINCLINATION="1013;39;" ID="Arrow_ID_211372677" SOURCE="ID_809116478" STARTARROW="None" STARTINCLINATION="407;14;"/>
+<icon BUILTIN="flag-yellow"/>
+<node CREATED="1793848261795" ID="ID_1662837909" MODIFIED="1793901786963" TEXT="static Trampoline">
+<arrowlink COLOR="#a44d65" DESTINATION="ID_1688705672" ENDARROW="Default" ENDINCLINATION="543;27;" ID="Arrow_ID_753223105" STARTARROW="None" STARTINCLINATION="179;-173;"/>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793904101561" HGAP="43" ID="ID_581897841" MODIFIED="1793904114061" TEXT="Problem API" VSHIFT="-19">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1793912405869" ID="ID_1843314334" MODIFIED="1793913887873" TEXT="einfach w&#xe4;re: der Benutzer mu&#xdf; den Typ liefern (und der mu&#xdf; passen!)">
+<linktarget COLOR="#5824a0" DESTINATION="ID_1843314334" ENDARROW="Default" ENDINCLINATION="83;-110;" ID="Arrow_ID_1347855635" SOURCE="ID_169126390" STARTARROW="None" STARTINCLINATION="264;12;"/>
+<icon BUILTIN="forward"/>
+</node>
+<node COLOR="#5b280f" CREATED="1793912425881" ID="ID_72924225" MODIFIED="1793913755479" TEXT="sauber w&#xe4;re: der Benutzer liefert ein generisches acceptor-&#x3bb;">
+<icon BUILTIN="button_cancel"/>
+<icon BUILTIN="hourglass"/>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1793746657241" ID="ID_1141446415" MODIFIED="1793746679458" TEXT="Konsequenz: abweichender Feed-Datatyp mu&#xdf; zur Compile-time bekannt sein">
@@ -89903,7 +89993,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1792625719404" ID="ID_716467474" MODIFIED="1792625783715" TEXT="eine inkompatible Verbindung wird per bool-R&#xfc;ckgabe signalisiert"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792625818282" ID="ID_210486636" MODIFIED="1793740670227" TEXT="sinnvollerweise gibt es daf&#xfc;r aber auch ein Pr&#xe4;dikat als pure-function">
-<linktarget COLOR="#a4011b" DESTINATION="ID_210486636" ENDARROW="Default" ENDINCLINATION="314;14;" ID="Arrow_ID_1838327063" SOURCE="ID_374946883" STARTARROW="None" STARTINCLINATION="-623;29;"/>
+<linktarget COLOR="#a4011b" DESTINATION="ID_210486636" ENDARROW="Default" ENDINCLINATION="314;14;" ID="Arrow_ID_1838327063" SOURCE="ID_374946883" STARTARROW="None" STARTINCLINATION="-598;24;"/>
 <icon BUILTIN="yes"/>
 </node>
 </node>
@@ -89912,7 +90002,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1792626068149" ID="ID_1076237671" MODIFIED="1792626083011" TEXT="beide Scales sind f&#xfc;r die join-Operation erforderlich"/>
 <node CREATED="1792626083895" ID="ID_1813055243" MODIFIED="1792626114402" TEXT="&#x27f9; also m&#xfc;ssen beide Scales bereits bei der Konstruktion der ParamSource gegeben sein"/>
 <node CREATED="1792626144311" ID="ID_501663043" MODIFIED="1793742869580" TEXT="beim Herstellen der Verbindung mu&#xdf; die ausgabeseitige Scale verifiziert werden">
-<linktarget COLOR="#607481" DESTINATION="ID_501663043" ENDARROW="Default" ENDINCLINATION="1216;44;" ID="Arrow_ID_795515524" SOURCE="ID_186203173" STARTARROW="None" STARTINCLINATION="698;47;"/>
+<linktarget COLOR="#607481" DESTINATION="ID_501663043" ENDARROW="Default" ENDINCLINATION="1216;44;" ID="Arrow_ID_795515524" SOURCE="ID_186203173" STARTARROW="None" STARTINCLINATION="1149;80;"/>
 <linktarget COLOR="#4e6578" DESTINATION="ID_501663043" ENDARROW="Default" ENDINCLINATION="135;0;" ID="Arrow_ID_1697628646" SOURCE="ID_1073644396" STARTARROW="None" STARTINCLINATION="202;10;"/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
@@ -90002,8 +90092,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793740397897" ID="ID_1154545488" MODIFIED="1793740429737" TEXT="gem&#xe4;&#xdf; Design soll diese Konvertierung bereits in der ParamSource erfolgen">
 <icon BUILTIN="yes"/>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793740432158" ID="ID_374946883" MODIFIED="1793740679050" TEXT="und das mu&#xdf; beim Verbinden mit einer Quelle auch gepr&#xfc;ft werden">
-<arrowlink COLOR="#a4011b" DESTINATION="ID_210486636" ENDARROW="Default" ENDINCLINATION="314;14;" ID="Arrow_ID_1838327063" STARTARROW="None" STARTINCLINATION="-623;29;"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793740432158" ID="ID_374946883" MODIFIED="1793843225008" TEXT="und das mu&#xdf; beim Verbinden mit einer Quelle auch gepr&#xfc;ft werden">
+<arrowlink COLOR="#a4011b" DESTINATION="ID_210486636" ENDARROW="Default" ENDINCLINATION="314;14;" ID="Arrow_ID_1838327063" STARTARROW="None" STARTINCLINATION="-598;24;"/>
 <icon BUILTIN="flag-pink"/>
 </node>
 </node>
@@ -90392,7 +90482,15 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node CREATED="1793821362231" ID="ID_375706579" MODIFIED="1793821369156" TEXT="Aufruf-Varianten">
-<node CREATED="1793821376511" ID="ID_170766705" MODIFIED="1793821411655" TEXT="forType&lt;T&gt;()"/>
+<node CREATED="1793821376511" ID="ID_170766705" MODIFIED="1793821411655" TEXT="forType&lt;T&gt;()">
+<node CREATED="1793839865592" ID="ID_1362627685" MODIFIED="1793839890865" TEXT="lediglich eine nachgeschaltete Type-Konversion"/>
+<node CREATED="1793839891779" ID="ID_622800873" MODIFIED="1793839919030" TEXT="falls die Quelle eine Scale hat, wird diese witerhin auf der Quelle angewandt"/>
+<node CREATED="1793839923104" ID="ID_1387365075" MODIFIED="1793839926898" TEXT="Implementierung...">
+<node CREATED="1793839928553" ID="ID_1668944349" MODIFIED="1793839942122" TEXT="mu&#xdf; eigentlich nur einen neuen Adaptor-Funktor bauen"/>
+<node CREATED="1793839942983" ID="ID_836911729" MODIFIED="1793839949972" TEXT="dieser enth&#xe4;lt eine join-Expression"/>
+<node CREATED="1793839968743" ID="ID_1338834970" MODIFIED="1793839987724" TEXT="f&#xfc;r eine leere full-Domain-Scale auf den neuen Typ"/>
+</node>
+</node>
 <node CREATED="1793821413847" ID="ID_1193997111" MODIFIED="1793821423421" TEXT="forType(Provision::TypeID)">
 <node CREATED="1793821741647" ID="ID_736758732" MODIFIED="1793822232611" TEXT="Hinweis: Typ-Adaptionen">
 <arrowlink COLOR="#4c2daa" DESTINATION="ID_1238839484" ENDARROW="Default" ENDINCLINATION="-521;1085;" ID="Arrow_ID_26034140" STARTARROW="None" STARTINCLINATION="278;-1083;"/>
@@ -90408,6 +90506,98 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 <node CREATED="1793822917098" ID="ID_314295451" MODIFIED="1793822934535" TEXT="&#x27f9; hier verbleibt lediglich das Adaptieren an einen gegebenen Typ"/>
+</node>
+<node CREATED="1793831432816" ID="ID_378382950" MODIFIED="1793831464320" TEXT="withBaseVal(X val)">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793831511640" ID="ID_1727120411" MODIFIED="1793831535583" TEXT="mehrere Fallen hier: der Typ kann vom Funktionsresultat abweichen">
+<icon BUILTIN="clanbomber"/>
+</node>
+<node CREATED="1793831715209" ID="ID_1192251863" MODIFIED="1793831751480" TEXT="l&#xe4;uft praktisch auf einen vorgeschalteten Parameter hinaus">
+<node CREATED="1793831771361" ID="ID_623602933" MODIFIED="1793831777646" TEXT="allerdings ohne das Overlay"/>
+<node CREATED="1793831778632" ID="ID_1582061429" MODIFIED="1793831795479" TEXT="und ohne das flexible front-End">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#fefc4e" COLOR="#351d75" CREATED="1793831835378" ID="ID_555393592" MODIFIED="1793831844587" TEXT="das ist richtungweisend">
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="idea"/>
+<node CREATED="1793831918350" ID="ID_466581655" MODIFIED="1793831943433" TEXT="die volle Flexibilit&#xe4;t und opaqueness gilt nur f&#xfc;r das Parameter-frontEnd">
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1793831945139" ID="ID_599201711" MODIFIED="1793831967396" TEXT="das System dahinter ist fest verdrahtet und extern gemanaged">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node CREATED="1793831857655" ID="ID_1783781287" MODIFIED="1793831872729" TEXT="Alternative: einen vollen Parameter als Source verwenden"/>
+</node>
+</node>
+</node>
+<node CREATED="1793831492349" ID="ID_1372208040" MODIFIED="1793831502785" TEXT="withOverlay(Provision&amp;)">
+<node CREATED="1793832071305" ID="ID_1896597829" MODIFIED="1793832153580" TEXT="das Overlay wird per reverse-join vorgeschaltet"/>
+<node CREATED="1793832282807" ID="ID_88852730" MODIFIED="1793832295837" TEXT="das konkrete Overlay bleibt austauschbar"/>
+<node CREATED="1793832272996" ID="ID_800817641" MODIFIED="1793832298491" TEXT="aber der Overlay-Type wird festgesetzt"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793846412212" ID="ID_1736772574" MODIFIED="1793846491922" TEXT="&#xdc;berlegungen zum Aufbau">
+<icon BUILTIN="pencil"/>
+<node CREATED="1793846428666" ID="ID_1617580259" MODIFIED="1793846440852" TEXT="vermutlich ist die eigentliche Funktionalit&#xe4;t generisch">
+<node CREATED="1793846446423" ID="ID_524369312" MODIFIED="1793846461201" TEXT="das l&#xe4;&#xdf;t sich aber erst durch einen Prototypen beurteilen"/>
+<node CREATED="1793846470523" ID="ID_563197746" MODIFIED="1793846483547" TEXT="daraus ergeben sich dann die eigentlichen Basis-Operationen"/>
+</node>
+<node CREATED="1793846705613" ID="ID_1447885678" MODIFIED="1793846711311" TEXT="Zugang zu den Scales">
+<node CREATED="1793846714867" ID="ID_1563454454" MODIFIED="1793846731965" TEXT="im allgemeinen Fall werden feedScale und joinScale ben&#xf6;tigt">
+<node CREATED="1793847215318" ID="ID_1606218774" MODIFIED="1793847232051" TEXT="konkret allerdings nur zur Erzeugung des Adaptor-Funktors"/>
+<node CREATED="1793847277881" ID="ID_89979551" MODIFIED="1793847422679" TEXT="dort verbleibt jedoch eine Laufzeit-Auswertung">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...denn weder die konkrete Scale-ID, noch die konkreten Werte in einer Scale stehen zur compile-Time fest. Also <b>mu&#223;</b>&#160;die Referenz <i>in den Funktor eingebettet</i>&#160;werden.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1793846748365" ID="ID_180836663" MODIFIED="1793847133599" TEXT="zur besseren Deduplikation vorzugsweise per Referenz">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das ist eine Zielabw&#228;gung, die ich sch&#246;n &#228;hnlich gelagert beim Aufbau der Parameter-Typen vorgenommen habe: Die Scales (und m&#246;glicherweise sp&#228;ter auch Nominal-Scales) implizieren eine erhebliche Anazahl an Konfigurations-Parametern. Es steht aber zu erwarten, da&#223; die meisten Verwendungen sich auf nur wenige Prototypen zur&#252;ckf&#252;hren lassen &#8212; aber in einer typischen Compositing-Anwendung d&#252;rfte eine erheblich gr&#246;&#223;ere Anzahl an konkreten Parameter auftreten. Daher erwarte ich einen signifikanten Hebel, welcher den zus&#228;tzlichen Aufwand f&#252;r Deduplikation rechtfertigt. Allerdings wird diese Entscheidung nicht ganz generisch getroffen, denn der Optimizer sieht eine konstante Scale und k&#246;nnte mithin durchaus die Konstanten direkt in die Berechnung inlinen.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1793847145259" ID="ID_294093396" MODIFIED="1793847562206" TEXT="wegen der Provision::TypeID wird aber grunds&#xe4;tzlich auch ein IDRecord ben&#xf6;tigt"/>
+<node CREATED="1793847572797" ID="ID_260060864" MODIFIED="1793847595708" TEXT="f&#xfc;r einen Chain-Builder brauchen wir wiederum die Referenz der bisherigen feedScale">
+<node CREATED="1793847603783" ID="ID_1900887224" MODIFIED="1793847635132" TEXT="entweder wir haben diese Referenz in der Vorl&#xe4;ufer-Source">
+<node CREATED="1793847727075" ID="ID_1610807706" MODIFIED="1793847750520" TEXT="dann m&#xfc;&#xdf;ten wir entweder direkt diese Referenz kopieren / capture"/>
+<node COLOR="#5b280f" CREATED="1793847752142" ID="ID_574451938" MODIFIED="1793847858454" TEXT="oder gleich die Vorl&#xe4;ufer-Source als Ganzes &#xbb;huckepack&#xab; nehmen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Keine gute Idee: das verschwendet die Storage f&#252;r den IDRecord einmal f&#252;r jeden Adaptierungs-Vorgang; man k&#246;nnte zwar vermuten, da&#223; der Optimizer das sieht, aber eine explizite L&#246;sung erscheint mir hier gradliniger
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="button_cancel"/>
+</node>
+</node>
+<node CREATED="1793847637530" ID="ID_1140688762" MODIFIED="1793847685922" TEXT="oder es gelingt ein Zugang &#xfc;ber einen Type-rediscovery-Visitor">
+<arrowlink COLOR="#ae2e57" DESTINATION="ID_23563278" ENDARROW="Default" ENDINCLINATION="392;0;" ID="Arrow_ID_752177838" STARTARROW="None" STARTINCLINATION="-279;14;"/>
+<node CREATED="1793847874976" ID="ID_809116478" MODIFIED="1793847952439" TEXT="in diesem Falle m&#xfc;&#xdf;te es dann einen Typ-basierten Zugang zur Scale-Registry geben">
+<arrowlink COLOR="#834c6c" DESTINATION="ID_477221947" ENDARROW="Default" ENDINCLINATION="1013;39;" ID="Arrow_ID_211372677" STARTARROW="None" STARTINCLINATION="407;14;"/>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793832319866" ID="ID_23563278" MODIFIED="1793847678419" TEXT="brauche einen Type-rediscovery-Visitor">
+<linktarget COLOR="#ae2e57" DESTINATION="ID_23563278" ENDARROW="Default" ENDINCLINATION="392;0;" ID="Arrow_ID_752177838" SOURCE="ID_1140688762" STARTARROW="None" STARTINCLINATION="-279;14;"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1793848036633" HGAP="40" ID="ID_773444390" MODIFIED="1793848061176" TEXT="das sieht nach einem generischen Trampolin aus" VSHIFT="18">
+<node CREATED="1793848077825" ID="ID_562319959" MODIFIED="1793848090542" TEXT="die Anzahl der Basis-Typen ist beschr&#xe4;nkt"/>
+<node CREATED="1793848261795" ID="ID_178938635" MODIFIED="1793901798407" TEXT="fun-trampoline instantiiert ein Funktor-Template &#xfc;ber eine Typ-Sequenz">
+<arrowlink COLOR="#fd673b" DESTINATION="ID_1688705672" ENDARROW="Default" ENDINCLINATION="864;42;" ID="Arrow_ID_1394383133" STARTARROW="None" STARTINCLINATION="661;26;"/>
+</node>
 </node>
 </node>
 </node>
@@ -91234,7 +91424,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126624528" ID="ID_1648440606" MODIFIED="1793126720758" TEXT="zeige da&#xdf; die Typ / Scale-Konvertierung eingebunden ist">
 <icon BUILTIN="yes"/>
-<node CREATED="1793817972327" ID="ID_1184188411" MODIFIED="1793818041200" TEXT="Einf&#xfc;hren einer Scale"/>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793817972327" ID="ID_1184188411" LINK="#ID_170766705" MODIFIED="1793833149296" TEXT="Aufschalten eines Type-Konverters">
+<icon BUILTIN="pencil"/>
+</node>
 <node CREATED="1793818410194" ID="ID_106511591" MODIFIED="1793818421901" TEXT="Aufschalten eines gegebenen Parameter-Typs"/>
 <node CREATED="1793819805848" ID="ID_215300427" MODIFIED="1793819984974" TEXT="Verkettung von Konversionen">
 <arrowlink COLOR="#624c88" DESTINATION="ID_1259403567" ENDARROW="Default" ENDINCLINATION="-509;44;" ID="Arrow_ID_1193189652" STARTARROW="None" STARTINCLINATION="340;32;"/>
@@ -91421,7 +91613,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <linktarget COLOR="#fe512a" DESTINATION="ID_1848612887" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1169133505" SOURCE="ID_1539001135" STARTARROW="None" STARTINCLINATION="-849;57;"/>
 <icon BUILTIN="bell"/>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_1719134265" MODIFIED="1792344499462" TEXT="Schwierigkeit: Registry-IDs h&#xe4;ngen sind abh&#xe4;ngig">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_1719134265" MODIFIED="1793841846033" TEXT="Schwierigkeit: Registry-IDs sind abh&#xe4;ngig vom Typ">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>

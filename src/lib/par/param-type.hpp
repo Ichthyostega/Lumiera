@@ -48,15 +48,18 @@
 #define LIB_PAR_PARAM_TYPE_H
 
 
+#include "lib/error.hpp"
 #include "lib/par/domain.hpp"
 #include "lib/par/scale.hpp"
 #include "lib/par/type-handler.hpp"
 #include "lib/par/type-registry.hpp"
 #include "lib/meta/generator.hpp"
+#include "lib/nocopy.hpp"
 
 
 namespace lib {
 namespace par {
+  namespace err = lumiera::error;
   
 // GCC > 13 warns at class definition when a new overload shadows an inherited virtual function.
 // While theoretically correct, in practice any call will be dispatched through the base interface,
@@ -97,6 +100,45 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   
   
+  
+  
+  /**
+   * A static registry for parameter scales, separated by value type.
+   * @tparam VAL
+   * @tparam IFA
+   */
+  class ScaleRegistry
+    : util::NoInstance
+    {
+      template<par_basetype VAL>
+      struct TypedReg
+        {
+          using Table = TypeRegistry<Scale<VAL>>;
+          static Table regTable;
+        };
+      
+    public:
+      template<par_basetype VAL>
+      using ID = TypedReg<VAL>::Table::ID;
+      
+      template<par_basetype VAL>
+      static ID<VAL>
+      registerScale (Scale<VAL> scaleID)
+        {
+          UNIMPLEMENTED("allocate a new registry slot");
+        }
+      
+      template<par_basetype VAL>
+      static Scale<VAL> const&
+      getScale (ID<VAL> scaleID)
+        {
+          UNIMPLEMENTED("fetch by dedicated ID");
+        }
+    };
+  
+  /** Static storage for the Scale registry table per type */
+  template<par_basetype VAL>
+  ScaleRegistry::TypedReg<VAL>::Table ScaleRegistry::TypedReg<VAL>::regTable;
   
   
   /**
@@ -174,11 +216,19 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
              and idr_.scaleID    == o.idr_.scaleID;
         }
       
+      /** access the Scale definition from a context where the
+       *  basic parameter value type is already established.
+       * @throws err::Logic on \a VAL type mismatch.
+       */
       template<par_basetype VAL>
       Scale<VAL> const&
       getScale()
         {
-          UNIMPLEMENTED ("I do not have the slightest idea how to implement that!!!");
+          if (BaseTypeID<VAL>() != idr_.baseTypeID)
+            throw err::Logic{"Accessing a Scale with a value type "
+                             "in contradiction to the underlying parameter type."};
+          
+          return ScaleRegistry::getScale<VAL> (idr_.scaleID);
         }
     };
   
