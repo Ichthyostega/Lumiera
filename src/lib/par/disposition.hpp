@@ -53,13 +53,13 @@ namespace par {
       Provision const* overlay_{nullptr};
       
     public:
-      template<typename X>
+      template<par_basetype X>
       void setVal (X);
       
-      template<typename X>
+      template<par_basetype X>
       X extract()  const;
       
-      template<typename X>
+      template<par_basetype X>
       X pullAt (Time)  const;
       
       uint
@@ -87,14 +87,14 @@ namespace par {
       virtual void assignTo (Disposition& target)  const =0;
       
     protected:
-      template<typename X>
+      template<par_basetype X>
       bool
       isBaseDomainMatch()  const
         {
           return idr_.baseTypeID == BaseTypeID<X>();
         }
       
-      template<typename X>
+      template<par_basetype X>
       void
       markBaseDomain()
         {
@@ -119,7 +119,7 @@ namespace par {
    * with domain and scale, and a value provision. Can be generated through a builder
    * notation and stored within the Parameter object (as a container).
    */
-  template<typename VAL, class IFA =Disposition>        /////////////////////////////////////////////////////TICKET #1197 : the second template argument is quite confusing and became necessary due to the limitations of PolymorphicValue
+  template<par_basetype VAL, class IFA =Disposition>        /////////////////////////////////////////////////TICKET #1197 : the second template argument is quite confusing and became necessary due to the limitations of PolymorphicValue
   class ParamData
     : public TypeConverter<VAL, IFA>
     {
@@ -157,26 +157,26 @@ namespace par {
   
   
   
-  template<typename VAL, class IFA>
+  template<par_basetype VAL, class IFA>
   inline void
   ParamData<VAL, IFA>::retrieveInto (ValBuff& target)  const
   {
     asValue<VAL>(target) = val_;
   }
   
-  template<typename VAL, class IFA>
+  template<par_basetype VAL, class IFA>
   inline void
   ParamData<VAL, IFA>::setValFrom (ValBuff const& newVal)
   {
     val_ = this->conformScale (asValue<VAL> (newVal));
   }
   
-  template<typename VAL, class IFA>
+  template<par_basetype VAL, class IFA>
   inline bool
   ParamData<VAL, IFA>::canAdapt()  const { return true; }
   
   
-  template<typename VAL, class IFA>
+  template<par_basetype VAL, class IFA>
   inline void
   ParamData<VAL,IFA>::assignTo (Disposition& target) const
   {
@@ -254,7 +254,7 @@ namespace par {
    *   #setValFrom is defined in the same source file, the optimiser will
    *   inline the call, resulting in a direct value access.
    */
-  template<typename X>
+  template<par_basetype X>
   inline X
   Disposition::extract()  const
   {
@@ -273,7 +273,7 @@ namespace par {
   }
   
   
-  template<typename X>
+  template<par_basetype X>
   inline X
   Disposition::pullAt (Time nominalTime)  const
   {
@@ -296,7 +296,7 @@ namespace par {
   }
   
   
-  template<typename X>
+  template<par_basetype X>
   inline void
   Disposition::setVal (X changedVal)
   {

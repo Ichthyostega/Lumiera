@@ -57,7 +57,7 @@ namespace par {
       void conform();
     };
   
-  template<typename X, class PAR>
+  template<par_basetype X, class PAR>
   class TypeHandler
     : public PAR
     {

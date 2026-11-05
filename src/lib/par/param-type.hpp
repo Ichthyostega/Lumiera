@@ -56,6 +56,7 @@
 #include "lib/meta/generator.hpp"
 #include "lib/nocopy.hpp"
 
+#include <utility>
 
 namespace lib {
 namespace par {
@@ -69,11 +70,11 @@ _Pragma("GCC diagnostic push") \
 _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   
-  template<typename VAL, class IFA>
+  template<par_basetype VAL, class IFA>
   struct DomainSetup
     {
       
-      template<typename X, class PAR>
+      template<par_basetype X, class PAR>
       class TypeHandlerImpl
         : public PAR
         {
@@ -86,7 +87,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   
   
-  template<typename VAL>
+  template<par_basetype VAL>
   class FullDomain
     : public DomainSetup<VAL, Domain>::TypeHandlerChain
     {
@@ -103,9 +104,13 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   
   /**
-   * A static registry for parameter scales, separated by value type.
-   * @tparam VAL
-   * @tparam IFA
+   * @internal static registry for parameter scales, separated by value type.
+   * @warning the handling and registration of par::Scale is considered an
+   *   internal detail of \ref TypedEntiry; notably the allocation of scale-IDs
+   *   is demand driven and thus generally not reproducible -- any scale-ID is
+   *   only valid when used for one specific parameter value-type \a VAL.
+   *   Even while the ScaleRegistry is globally visible, the scales and
+   *   parameter types must not be used outside of this closed eccosystem.
    */
   class ScaleRegistry
     : util::NoInstance
@@ -114,7 +119,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       struct TypedReg
         {
           using Table = TypeRegistry<Scale<VAL>>;
-          static Table regTable;
+          static Table regTable_;
         };
       
     public:
@@ -123,22 +128,29 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       
       template<par_basetype VAL>
       static ID<VAL>
-      registerScale (Scale<VAL> scaleID)
+      registerScale (Scale<VAL> scale)
         {
-          UNIMPLEMENTED("allocate a new registry slot");
+          auto& table{TypedReg<VAL>::regTable_};
+          ID<VAL> scaleID = table.makeSlot (std::move (scale));
+          if (not scaleID)
+            { // the first slot must mark an empty scale
+              scaleID = table.makeSlot (std::move (table[0]));
+              table[0] = Scale<VAL>{};
+            }
+          return scaleID;
         }
       
       template<par_basetype VAL>
       static Scale<VAL> const&
       getScale (ID<VAL> scaleID)
         {
-          UNIMPLEMENTED("fetch by dedicated ID");
+          return TypedReg<VAL>::regTable_[scaleID];
         }
     };
   
   /** Static storage for the Scale registry table per type */
   template<par_basetype VAL>
-  ScaleRegistry::TypedReg<VAL>::Table ScaleRegistry::TypedReg<VAL>::regTable;
+  ScaleRegistry::TypedReg<VAL>::Table ScaleRegistry::TypedReg<VAL>::regTable_;
   
   
   /**
@@ -148,52 +160,33 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
    * @todo RLY? registration??
    * Furthermore, the interface exposes allowed conversion and conforming operations.
    */
-  template<typename VAL, class IFA>
+  template<par_basetype VAL, class IFA>
   class TypedEntity
     : public IFA
     {
-      using ScaleReg = TypeRegistry<Scale<VAL>>;
-      
-      static ScaleReg scaleRegistry_;
-      
     public:
-      using ScaleID  = ScaleReg::ID;
+      using ScaleID  = ScaleRegistry::ID<VAL>;
       
     protected:
       VAL
       conformScale (VAL const& rawVal)
         {
           ScaleID scaleID = IFA::getScaleID();
-          return scaleID? getScale(scaleID).conform (rawVal)
+          return scaleID? ScaleRegistry::getScale<VAL>(scaleID).conform (rawVal)
                         : VAL(rawVal);
         }
       
       void
-      registerScale (Scale<VAL> scale)
+      registerScale (Scale<VAL>&& scale)
         {
           if (scale.isEmpty()) return;
           
-          ScaleID scaleID = scaleRegistry_.makeSlot (std::move (scale));
-          if (not scaleID)
-            { // the first slot must mark an empty scale
-              scaleID = scaleRegistry_.makeSlot (std::move (scaleRegistry_[0]));
-              scaleRegistry_[0] = Scale<VAL>{};
-            }
+          ScaleID scaleID = ScaleRegistry::registerScale (std::forward<Scale<VAL>> (scale));
           IFA::activateScale (scaleID);
-        }
-      
-    private:
-      Scale<VAL> const&
-      getScale (ScaleID scaleID)
-        {
-          return scaleRegistry_[scaleID];
         }
     };
   
   
-  /** Static storage for the Scale registry index table */
-  template<typename VAL, class IFA>
-  TypedEntity<VAL,IFA>::ScaleReg TypedEntity<VAL,IFA>::scaleRegistry_;
   
   
   /**
@@ -232,7 +225,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
         }
     };
   
-  template<typename VAL>
+  template<par_basetype VAL>
   Provision::TypeID
   FullDomain<VAL>::getType()  const
   {
@@ -244,7 +237,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   
   
-  template<typename VAL, class IFA>
+  template<par_basetype VAL, class IFA>
   class TypeConverter
     : public DomainSetup<VAL, TypedEntity<VAL,IFA> >::TypeHandlerChain
     { };
@@ -253,8 +246,8 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   /* ===== type conversion virtual dispatch ===== */
   
-  template<typename VAL, class IFA>
-  template<typename X, class PAR>
+  template<par_basetype VAL, class IFA>
+  template<par_basetype X, class PAR>
   inline void
   DomainSetup<VAL,IFA>::TypeHandlerImpl<X,PAR>::extractAs (X& targetVal, ValBuff const& valBuff)  const
   {
@@ -263,8 +256,8 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   }
   
   
-  template<typename VAL, class IFA>
-  template<typename X, class PAR>
+  template<par_basetype VAL, class IFA>
+  template<par_basetype X, class PAR>
   inline void
   DomainSetup<VAL,IFA>::TypeHandlerImpl<X,PAR>::conform (ValBuff& targetBuff, X const& srcVal)
   {
