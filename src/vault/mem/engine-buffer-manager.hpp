@@ -225,7 +225,7 @@ namespace mem {
         { }
       
       bool
-      isEmpty()
+      empty()
         {
           return globalPool_.empty();
         }

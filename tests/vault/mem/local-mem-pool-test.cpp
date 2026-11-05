@@ -115,16 +115,16 @@ namespace test  {
       verify_matchAlloc()
         {
           LocalMemPool pool;
-          CHECK (watch(pool).isEmpty());
+          CHECK (watch(pool).empty());
           
           // Feed new allocations through the in-queue...
           pool.supply (MEM1, SIZ10);
           CHECK (watch(pool).cnt(SIZ10) == 0);                 // new allotment not ingested yet,....
-          CHECK (not watch(pool).isEmpty());                   // however, there is an entry in the in-queue
+          CHECK (not watch(pool).empty());                     // however, there is an entry in the in-queue
           
           CHECK (pool.canServe(SIZ10));                        // query causes a scan and retrieval from the in-queue
           CHECK (watch(pool).cnt(SIZ10) == 1);
-          CHECK (not watch(pool).isEmpty());
+          CHECK (not watch(pool).empty());
           
           pool.supply (MEM2, SIZ20);
           pool.supply (MEM3, SIZ30);
@@ -186,7 +186,7 @@ namespace test  {
           cnt = pool.cleanup(1.0 ,returnAlloc);                // complete clean-up requested
           CHECK (cnt == 2);
           CHECK (join(returned) == "30, 20, 30, 10"_expect);
-          CHECK (watch(pool).isEmpty());
+          CHECK (watch(pool).empty());
         }
       
       

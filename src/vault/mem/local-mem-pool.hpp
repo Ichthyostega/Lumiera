@@ -522,7 +522,7 @@ namespace mem   {
         { }
       
       bool
-      isEmpty()
+      empty()
         {
           return memPool_.empty();
         }

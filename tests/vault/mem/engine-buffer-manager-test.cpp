@@ -118,7 +118,7 @@ namespace test  {
       verify_syncRequest()
         {
           EngineBufferManager manager;
-          CHECK (watch(manager).isEmpty());
+          CHECK (watch(manager).empty());
           
           Alloc alloc = manager.requestAllocation (555);
           CHECK (not alloc.empty());

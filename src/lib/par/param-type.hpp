@@ -179,7 +179,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       void
       registerScale (Scale<VAL>&& scale)
         {
-          if (scale.isEmpty()) return;
+          if (scale.empty()) return;
           
           ScaleID scaleID = ScaleRegistry::registerScale (std::forward<Scale<VAL>> (scale));
           IFA::activateScale (scaleID);

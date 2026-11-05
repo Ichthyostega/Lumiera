@@ -195,7 +195,7 @@ namespace test  {
                                 uint avail = storeAPI.prepareBuffers(TYPEID, 1, BUFFSIZ);
                                 CHECK (0 == avail);
                                 
-                                CHECK (watch(localStore).isEmpty());
+                                CHECK (watch(localStore).empty());
                                 
                                 // wait for being serviced...
                                 ++step;
@@ -203,7 +203,7 @@ namespace test  {
                                   sleep_for(1ms);
                                 
                                 // Step-3
-                                CHECK (not watch(localStore).isEmpty());
+                                CHECK (not watch(localStore).empty()   );
                                 CHECK (watch(localStore).canServe(BUFFSIZ));
                                 CHECK (watch(localStore).cntFree() == 1);
                                 CHECK (watch(localStore).size()    == 1);
@@ -285,14 +285,14 @@ namespace test  {
           Thread testWorker{[&] /* === Scenario: test subject requests allocation immediately === */
                               {
                                 // Step-1
-                                CHECK (watch(localStore).isEmpty());
+                                CHECK (watch(localStore).empty());
                                 
                                 BuffAlloc slot1 = storeAPI.provideBuffer (TYPEID, BUFFSIZ, 0,0);
                                 auto& [storage,buffSiz,_] = slot1;
                                 CHECK (storage);
                                 CHECK (BUFFSIZ <= buffSiz);
                                 
-                                CHECK (not watch(localStore).isEmpty());
+                                CHECK (not watch(localStore).empty()   );
                                 CHECK (watch(localStore).size()    == 1);
                                 CHECK (watch(localStore).cntFree() == 0);
 
@@ -376,7 +376,7 @@ namespace test  {
                                 // Step-1 : first round
                                 uint avail = storeAPI.prepareBuffers(TYPEID, 5, BUFFSIZ);
                                 CHECK (0 == avail);
-                                CHECK (watch(localStore).isEmpty());
+                                CHECK (watch(localStore).empty());
                                 
                                 BuffAlloc slot1 = storeAPI.provideBuffer (TYPEID, BUFFSIZ, 0,0);
                                 auto& [storage,buffSiz,_] = slot1;
