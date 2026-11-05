@@ -173,6 +173,13 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
           return idr_.baseTypeID == o.idr_.baseTypeID
              and idr_.scaleID    == o.idr_.scaleID;
         }
+      
+      template<par_basetype VAL>
+      Scale<VAL> const&
+      getScale()
+        {
+          UNIMPLEMENTED ("I do not have the slightest idea how to implement that!!!");
+        }
     };
   
   template<typename VAL>

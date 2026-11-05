@@ -62,6 +62,14 @@ namespace par {
   
   
   
+  template<class SRC>
+  concept par_src =
+    std::derived_from<SRC, Provision>
+    and requires
+          {
+            typename SRC::Yield;
+            requires par_basetype<typename SRC::Yield>;
+          };
   
   
   /**
@@ -83,6 +91,8 @@ namespace par {
       IDRecord   idr_;
       
     public:
+      using Yield = Val;
+      
       /* ======== Provision interface ======== */
       void joinAt (Time, ValBuff const& baseVal, ValBuff& output)  const override;
       
@@ -91,6 +101,11 @@ namespace par {
       void setValFrom (ValBuff const&)    override;
       bool connect (Provision const&)     override;
       void disconnect()                   override;
+      
+      /* ======== Adapter Builder ======== */
+      
+      template<par_basetype T>
+      auto forType();
       
     private:
       ParamSource (FUN automation)
@@ -118,6 +133,24 @@ namespace par {
                         {
                           return dataSrc(t);
                         }};
+  }
+  
+  
+  template<invocable<Time> FUN>
+  template<par_basetype T>
+  inline auto
+  ParamSource<FUN>::forType()
+  {
+    return wrapSource([dataSrc = std::move (srcFun_)
+                       ,&feedScale = getType().template getScale<Val>()
+                       ]
+                       (Time t)
+                        {
+                          Val rawResult = dataSrc(t);
+                          constexpr Scale<T> joinScale{};
+                          T baseVal{joinScale.getDefault()};
+                          return joinScale.join (baseVal, rawResult, feedScale);
+                        });
   }
   
   

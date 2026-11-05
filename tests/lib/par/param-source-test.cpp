@@ -21,12 +21,15 @@
 #include "lib/par/param-source.hpp"
 #include "lib/par/parameter.hpp"
 #include "lib/time/timevalue.hpp"
+#include "test/test-helper.hpp"
 #include "test/diagnostic-output.hpp"////////////////////TODO
 
 //#include <utility>
 //#include <string>
 //#include <vector>
+#include <limits>
 
+using test::showType;
 //using std::string;
 //using std::vector;
 //using std::swap;
@@ -42,6 +45,13 @@ namespace test{
   using lib::time::FSecs;
   
   namespace {//Test fixture....
+    
+    template<typename NUM>
+    constexpr NUM _MAX = std::numeric_limits<NUM>::max();
+    
+    template<typename NUM>
+    constexpr NUM _MIN = std::numeric_limits<NUM>::lowest();
+    
     /**
      * Helper to simplify writing dummy automation functions.
      * In real usage, the automation function must use a proper time grid, which depends
@@ -186,6 +196,26 @@ namespace test{
       void
       verify_ScaleConversion()
         {
+          auto f = [&](Time t){ return 2.5 * seconds<double>(t); };
+          
+          auto s1 = wrapSource(f);
+          auto s2 = wrapSource(f).forType<uint>();
+          
+          auto pullAt = []<par_src SRC>
+                          (SRC const& src, Time t)
+                          {
+                            using Res = SRC::Yield;
+                            Res res;
+                            src.joinAt (t, asValBuff(Res(0)), asValBuff(res));
+                            return res;
+                          };
+          auto type = [&](auto& src) { return showType<decltype( pullAt(src, Time::ZERO) )>(); };
+          auto time = [](int seconds){ return Time{FSecs(seconds)}; };
+          
+          CHECK (2.5 == pullAt (s1, time(1)));
+          CHECK (2u  == pullAt (s2, time(1)));
+SHOW_EXPR(type(s1))
+SHOW_EXPR(type(s2))
         }
       
       
