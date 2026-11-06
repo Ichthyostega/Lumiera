@@ -127,6 +127,8 @@ namespace meta{
       public:
         using Unit = BASE;
         using Next = Nil;
+        
+        using Unit::Unit;
       };
     
     
@@ -143,6 +145,8 @@ namespace meta{
       public:
         using Next = InstantiateChained<TYPES,_X_,BASE>;
         using Unit = _X_<TY,Next>;
+        
+        using Unit::Unit;
       };
     
     
