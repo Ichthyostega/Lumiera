@@ -115,7 +115,7 @@ namespace meta{
     template
       < class TYPES                      // List of Types
       , template<class,class> class _X_ //  your-template-goes-here
-      , class BASE = Nil          //   Base class at end of chain
+      , class BASE = Nil               //   Base class at end of chain
       >
     class InstantiateChained;
     

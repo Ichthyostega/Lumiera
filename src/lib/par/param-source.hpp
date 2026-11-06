@@ -42,6 +42,8 @@
 
 #include "lib/time/timevalue.hpp"
 #include "lib/meta/function.hpp"
+#include "lib/meta/typelist.hpp"
+#include "lib/meta/generator.hpp"
 #include "lib/par/provision.hpp"
 #include "lib/par/param-type.hpp"
 #include "lib/par/scale.hpp"
@@ -59,6 +61,7 @@ namespace par {
   using std::invocable;
   using std::decay_t;
   using std::move;
+  using meta::Types;
   
   
   
@@ -72,6 +75,23 @@ namespace par {
           };
   
   
+  template<typename X, class BAS>
+  class ParamSourceLayer
+    {
+      static_assert (!sizeof(X)
+                    , "This ParamSource Layer configuration is not supported");
+    };
+  
+  
+  template<typename...DEFS> 
+  class ParamSource_Config
+    : public meta::InstantiateChained<typename Types<DEFS...>::List
+                                     ,ParamSourceLayer
+                                     ,Provision>
+    {
+      
+    };
+  
   /**
    * A free-standing adaptor to connect to a data/automation source for Parameters.
    * @todo WIP 10/2026 need to...
@@ -79,15 +99,15 @@ namespace par {
    *     - find a way to describe the embedding of the source
    *     - turn this into an implementation template with suitable template parameters
    */
-  template<invocable<Time> FUN>
+  template<invocable<Time> ADA>
   class ParamSource
     : public Provision
     , util::Cloneable
     {
-      using Ret = meta::_Fun<FUN>::Ret;
+      using Ret = meta::_Fun<ADA>::Ret;
       using Val = decay_t<Ret>;
       
-      FUN srcFun_;
+      ADA srcFun_;
       IDRecord   idr_;
       
     public:
@@ -104,19 +124,85 @@ namespace par {
       
       /* ======== Adapter Builder ======== */
       
-      template<par_basetype T>
+      template<par_basetype TY>
       auto forType();
       
     private:
-      ParamSource (FUN automation)
+      template<invocable<Time> FUN>
+      ParamSource (FUN&& automation)
         : srcFun_{move (automation)}
         , idr_{.baseTypeID=BaseTypeID<Val>()}
         { }
       
-      template<invocable<Time> FX>
-      friend auto wrapSource (FX&&);
+      template<invocable<Time> FUN>
+      friend auto wrapSource (FUN&&);
     };
   
+  template<invocable<Time> FUN>
+  ParamSource(FUN&&) -> ParamSource<decay_t<FUN>>;
+  
+  
+  template<class BAS>
+  class ParamSourceLayer<Provision, BAS>
+    : public BAS
+    {
+      IDRecord chainType_;
+    };
+  
+  /**
+   * This Layer provides the core functionality of a ParamSource in the simplest form:
+   * Evaluate a data feed functor at the given time and joint the result with a baseVal
+   */
+  template<invocable<Time> ADA, class BAS>
+  class ParamSourceLayer<ADA, BAS>
+    : public BAS
+    {
+    protected:
+      using Ret = meta::_Fun<ADA>::Ret;
+      using Feed = decay_t<Ret>;
+      
+      ADA                  feedFun_;
+      Scale<Feed> const& feedScale_;
+      Provision::TypeID   joinType_;
+      
+      ParamSourceLayer (ADA&& feed, Provision::TypeID joinType =BaseTypeID<Feed>())
+        : BAS{}
+        , feedFun_{move(feed)}
+        , feedScale_{joinType.getScale<Feed>()}
+        , joinType_{joinType}
+        { }
+      
+    public: /* ======== Provision impl ======== */
+      
+      Provision::TypeID
+      getType()  const override
+        {
+          return {joinType_};
+        }
+      
+      void
+      joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const override
+        {
+          feedScale_.join (asValue<Feed>(baseVal), asValue<Feed>(output));
+        }
+      
+      using Yield = Feed;
+    };
+  
+  
+  template<par_basetype JOIN, class BAS>
+  class ParamSourceLayer<Scale<JOIN>, BAS>
+    : public BAS
+    {
+      Scale<JOIN> const& joinScale_;
+    };
+  
+  template<par_basetype VAL, class BAS>
+  class ParamSourceLayer<VAL, BAS>
+    : public BAS
+    {
+      VAL baseVal_{0};
+    };
   
   
   /**
@@ -128,35 +214,31 @@ namespace par {
   inline auto
   wrapSource (FUN&& automation)
   {
-    return ParamSource{[dataSrc = std::forward<FUN> (automation)]
-                       (Time t)
-                        {
-                          return dataSrc(t);
-                        }};
+    return ParamSource{std::forward<FUN> (automation)};
   }
   
   
-  template<invocable<Time> FUN>
-  template<par_basetype T>
+  template<invocable<Time> ADA>
+  template<par_basetype TY>
   inline auto
-  ParamSource<FUN>::forType()
+  ParamSource<ADA>::forType()
   {
     return wrapSource([dataSrc = std::move (srcFun_)
-                       ,&feedScale = getType().template getScale<Val>()
-                       ]
-                       (Time t)
+                      ,&feedScale = getType().template getScale<Val>()
+                      ]
+                       (Time t) -> TY
                         {
                           Val rawResult = dataSrc(t);
-                          constexpr Scale<T> joinScale{};
-                          T baseVal{joinScale.getDefault()};
+                          constexpr Scale<TY> joinScale{};
+                          TY baseVal{joinScale.getDefault()};
                           return joinScale.join (baseVal, rawResult, feedScale);
                         });
   }
   
   
-  template<invocable<Time> FUN>
+  template<invocable<Time> ADA>
   inline void
-  ParamSource<FUN>::joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const
+  ParamSource<ADA>::joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const
   {
     Val result = srcFun_(t);
     constexpr Scale<Val> joinScale{};
@@ -165,38 +247,38 @@ namespace par {
   }
   
   
-  template<invocable<Time> FUN>
+  template<invocable<Time> ADA>
   inline Provision::TypeID
-  ParamSource<FUN>::getType()  const
+  ParamSource<ADA>::getType()  const
   {
     return {idr_};
   }
   
-  template<invocable<Time> FUN>
+  template<invocable<Time> ADA>
   inline void
-  ParamSource<FUN>::retrieveInto (ValBuff& target)  const
+  ParamSource<ADA>::retrieveInto (ValBuff& target)  const
   {
     constexpr Scale<Val> joinScale{};
     asValue<Val>(target) = joinScale.getDefault();
   }
   
-  template<invocable<Time> FUN>
+  template<invocable<Time> ADA>
   inline void
-  ParamSource<FUN>::setValFrom (ValBuff const&)
+  ParamSource<ADA>::setValFrom (ValBuff const&)
   {
     UNIMPLEMENTED ("find a suitable (optional) implementation for the value-setter");
   }
   
-  template<invocable<Time> FUN>
+  template<invocable<Time> ADA>
   inline bool
-  ParamSource<FUN>::connect (Provision const&)
+  ParamSource<ADA>::connect (Provision const&)
   {
     UNIMPLEMENTED ("chain with another ParamSource");
   }
   
-  template<invocable<Time> FUN>
+  template<invocable<Time> ADA>
   inline void
-  ParamSource<FUN>::disconnect()
+  ParamSource<ADA>::disconnect()
   {
     UNIMPLEMENTED ("detach from chain");
   }

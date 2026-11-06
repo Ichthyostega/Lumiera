@@ -90062,7 +90062,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node CREATED="1792639459989" ID="ID_1302875616" MODIFIED="1792639469806" TEXT="Aufruf und Delegation">
+<node CREATED="1792639459989" ID="ID_1302875616" MODIFIED="1794002264280" TEXT="Aufruf und Delegation">
+<arrowlink COLOR="#4a97e6" DESTINATION="ID_1643026697" ENDARROW="Default" ENDINCLINATION="-1384;-51;" ID="Arrow_ID_1328686605" STARTARROW="None" STARTINCLINATION="-398;980;"/>
 <node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792639510112" ID="ID_1240583003" MODIFIED="1792639542315" TEXT="kann man &#xfc;berhaupt an die Automation delegieren ohne weitere Indirektion?">
 <icon BUILTIN="broken-line"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792639620741" ID="ID_1747483924" MODIFIED="1793740634821" TEXT="Problem ist: der Zugang erfolgt &#xfc;ber das Disposition-Interface">
@@ -90510,6 +90511,27 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793839928553" ID="ID_1668944349" MODIFIED="1793839942122" TEXT="mu&#xdf; eigentlich nur einen neuen Adaptor-Funktor bauen"/>
 <node CREATED="1793839942983" ID="ID_836911729" MODIFIED="1793839949972" TEXT="dieser enth&#xe4;lt eine join-Expression"/>
 <node CREATED="1793839968743" ID="ID_1338834970" MODIFIED="1793839987724" TEXT="f&#xfc;r eine leere full-Domain-Scale auf den neuen Typ"/>
+<node CREATED="1793925343384" ID="ID_1192918882" MODIFIED="1793925490309" TEXT="Problem: mit dem Ansatz verkette ich zwei leere join()-Operationen">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      denn damit ist die joinScale stets bereits in den Adapter eingebettet!
+    </p>
+    <ul>
+      <li>
+        die erste join()-Operation l&#228;uft im Funktor und hat stets einen neutralen Base-Value, aber zwei verschiedene Scales
+      </li>
+      <li>
+        die zweite join()-Operation l&#228;uft in der joinAt()-Methode und bekommt den echten Base-Value, verwendet aber auf beiden Seiten die gleiche Scale
+      </li>
+    </ul>
+  </body>
+</html>
+</richcontent>
+</node>
 </node>
 </node>
 <node CREATED="1793821413847" ID="ID_1193997111" MODIFIED="1793821423421" TEXT="forType(Provision::TypeID)">
@@ -90610,6 +90632,304 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
+<node CREATED="1793983506353" ID="ID_199643512" MODIFIED="1793983511771" TEXT="Terminologie">
+<icon BUILTIN="yes"/>
+<node CREATED="1793983515692" ID="ID_213037859" MODIFIED="1793983531188" TEXT="m&#xf6;glichst stets von feedScale und joinScale sprechen"/>
+<node CREATED="1793983539482" ID="ID_1837354747" MODIFIED="1793983708366" TEXT="Verkettung hier besser als Delegate oder Chain bezeichnen (nicht Overlay-Provision)">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      und zwar weil die Implementierung stark auf Layering setzt; damit wird der Begriff &#187;Overlay&#171; zweideutig
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+<node CREATED="1793925319667" ID="ID_858004680" MODIFIED="1793925328759" TEXT="m&#xf6;gliche Flexibilt&#xe4;t ausloten">
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793925528687" ID="ID_1135551448" MODIFIED="1793925537727" TEXT="wo passiert der join()?">
+<icon BUILTIN="help"/>
+<node CREATED="1793925556005" ID="ID_1773394817" MODIFIED="1793925566691" TEXT="Variante-1 : stets im Adaptor">
+<node CREATED="1793925573442" ID="ID_304143282" MODIFIED="1793925586690" TEXT="dann mu&#xdf; der Adaptor auch den baseValue als Argument bekommen"/>
+<node CREATED="1793925587809" ID="ID_728951185" MODIFIED="1793925599467" TEXT="und liefert unmittelbar das finale Resultat"/>
+<node CREATED="1793925617684" ID="ID_1981650667" MODIFIED="1793925625799" TEXT="beide Scales sind in den Adaptor eingebettet"/>
+</node>
+<node CREATED="1793925627787" ID="ID_953374696" MODIFIED="1793925641909" TEXT="Variante-2 : stets in der joinAt()-Methode">
+<node CREATED="1793925644858" ID="ID_892466117" MODIFIED="1793925660569" TEXT="dann liefert der Adaptor nur eine &quot;Roh-Auswertung&quot;"/>
+<node CREATED="1793925662214" ID="ID_1813292391" MODIFIED="1793925698471" TEXT="dazu m&#xfc;ssen dann beide Scales im ParamSource-Objekt gespeichert sein"/>
+</node>
+<node CREATED="1793925963945" ID="ID_907754776" MODIFIED="1793925974456" TEXT="Vergleich des Aufwands">
+<node CREATED="1793925984115" ID="ID_1554121346" MODIFIED="1793925995725" TEXT="Variante-1">
+<node CREATED="1793926006256" ID="ID_181261344" MODIFIED="1793926028861" TEXT="die joinAt()-Methode delegiert lediglich an einen Funktor"/>
+<node CREATED="1793926030228" ID="ID_1704453183" MODIFIED="1793926054181" TEXT="da sie aber jeweils neu generiert wird (Funktor-Typ), wird das vom Optimiser geinlined"/>
+<node CREATED="1793926075142" ID="ID_1696429426" MODIFIED="1793926091750" TEXT="daf&#xfc;r mu&#xdf; die ParamSource nur den IDRecord speichern"/>
+<node CREATED="1793926111665" ID="ID_1074646064" MODIFIED="1793926125651" TEXT="jede weitere Adaptierung passiert einfach nach Schema...">
+<node CREATED="1793926216414" ID="ID_1420019528" MODIFIED="1793926226263" TEXT="nimm den bisherien (join)-Funktor"/>
+<node CREATED="1793926227305" ID="ID_1914657906" MODIFIED="1793926238273" TEXT="schlie&#xdf;e seinen baseVal-Parameter mit einem neutralen Wert"/>
+<node CREATED="1793926369016" ID="ID_946173498" MODIFIED="1793926376313" TEXT="der resultierende Funktor wird zur Quelle"/>
+<node CREATED="1793926379024" ID="ID_206392447" MODIFIED="1793926392919" TEXT="die zugeh&#xf6;rige Quell-Scale hold man aus der Registry"/>
+<node CREATED="1793926418564" ID="ID_1939491074" MODIFIED="1793926444832" TEXT="die neue join-Scale kommt ebenfalls aus der Registry"/>
+</node>
+</node>
+<node CREATED="1793926457722" ID="ID_328022169" MODIFIED="1793926462246" TEXT="Variante-2">
+<node CREATED="1793926470551" ID="ID_409189067" MODIFIED="1793926489646" TEXT="die join-Implementierung wird in die joinAt()-Methode materialisiert"/>
+<node CREATED="1793926502780" ID="ID_38033827" MODIFIED="1793926525933" TEXT="im Funktor liegt nur die Quelle, eine einfache Funktion mit Resultatwert"/>
+<node CREATED="1793926546018" ID="ID_289451656" MODIFIED="1793926580194" TEXT="beide Scale-Referenzen stecken explizit sichtbar im ParamScale-Objekt"/>
+<node CREATED="1793926585876" ID="ID_472296089" MODIFIED="1793926596862" TEXT="die weiteren Adaptierungen aber sind komplex">
+<node CREATED="1793926628471" ID="ID_1779514266" MODIFIED="1793926659237" TEXT="Hinzuf&#xfc;gen einer Scale k&#xf6;nnte durch Reparametrisierung dargestellt werden"/>
+<node CREATED="1793926661395" ID="ID_447782195" MODIFIED="1793926823986" TEXT="M&#xf6;glich w&#xe4;re das auch bei der Typumwandlung; dann w&#xfc;rde aber der Zieltyp geschwenkt">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...d.h. das Verhalten w&#228;re nicht immer leicht vorhersagbar; wenn beispielsweise erst eine Konvertierung in einen Integral-Typ stattfindet, und dann der n&#228;chste Builder-Schritt eine Konvertierung nach floating-point vorgibt, ersetzen wir einfach den join-Typ. Damit w&#252;rde das bisher angewandte Truncating aus der Pipeline entfernt. Wenn dagegen bisher schon eine Scale angewandt wurde, geht das nicht, und es wird tats&#228;chlich dekoriert
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+<node CREATED="1793926850837" ID="ID_1189082455" MODIFIED="1793926857612" TEXT="das volle Schema w&#xe4;re aber einfacher...">
+<node CREATED="1793926912149" ID="ID_1018194258" MODIFIED="1793926964594" TEXT="erzeuge eine Join-Operation neu, mit neutralem BaseVal"/>
+<node CREATED="1793927002389" ID="ID_1534050553" MODIFIED="1793927037409" TEXT="diese captured den bisherigen Quell-Funktor und die feedScale"/>
+<node CREATED="1793927053217" ID="ID_566374776" MODIFIED="1793927066668" TEXT="die bisherige joinScale wird zur neuen feedScale"/>
+<node CREATED="1793927077438" ID="ID_1673067927" MODIFIED="1793927087231" TEXT="die joinScale wird neu eingerichtet"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1793985983462" ID="ID_769290199" MODIFIED="1793986005557" TEXT="Variante-2 erscheint mir m&#xfc;hsamer-aber-sauberer">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node CREATED="1793927650561" ID="ID_1038470518" MODIFIED="1793927671516" TEXT="weiterer Freiheitsgrad(Policy): join ist trivial">
+<node CREATED="1793927733366" ID="ID_1145360150" MODIFIED="1793927746682" TEXT="der feed hat keine Scale"/>
+<node CREATED="1793927748086" ID="ID_1027840826" MODIFIED="1793927753803" TEXT="der Typ bleibt gleich"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793927215340" ID="ID_45723009" MODIFIED="1793927257565" TEXT="wie wird ein expliziter BaseVal integriert?">
+<icon BUILTIN="help"/>
+<node CREATED="1793927341385" ID="ID_1290381617" MODIFIED="1793927350290" TEXT="es wird ein Wert-Puffer angelegt"/>
+<node CREATED="1793927351458" ID="ID_986619583" MODIFIED="1793927371908" TEXT="und eine neue Join-Operation als Funktor, die auf diesen Wert-Puffer zugreift"/>
+<node CREATED="1793927452132" ID="ID_873916697" MODIFIED="1793927524246" TEXT="die feedScale wird anhand des Parameter-Werts gew&#xe4;hlt, k&#xf6;nnte aber explizit gesetzt werden"/>
+<node CREATED="1793927582073" ID="ID_62591895" MODIFIED="1793927592945" TEXT="eine identische joinScale wird dazukonfiguriert"/>
+<node CREATED="1793927597612" ID="ID_1931767420" MODIFIED="1793927614963" TEXT="damit l&#xe4;uft in der joinAt()-Methode ein trivialer Join ab"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793927819626" ID="ID_572891527" MODIFIED="1793927837940" TEXT="was passiert wenn ein expliziter BaseVal weiter adaptiert wird?">
+<icon BUILTIN="help"/>
+<node CREATED="1793927933028" ID="ID_1581379434" MODIFIED="1793927952382" TEXT="der Knackpunkt: bleibt der Val-Buffer weiterhin per Setter / Getter zug&#xe4;nglich?"/>
+<node CREATED="1793928067096" ID="ID_1893236339" MODIFIED="1793928088771" TEXT="das w&#xe4;re nur m&#xf6;glich wenn man eine Scale hinzuf&#xfc;gt, per Rekonfiguration"/>
+<node CREATED="1793928089943" ID="ID_1314574255" MODIFIED="1793928107761" TEXT="sobald eine echte Adaptierung erfolgt, mu&#xdf; der ValBuffer stillgelegt werden"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793928162810" ID="ID_185975218" MODIFIED="1793983311969" TEXT="wie wird eine Delegate-Provision eingeschleift?">
+<icon BUILTIN="help"/>
+<node CREATED="1793928181626" ID="ID_1372229999" MODIFIED="1793928189440" TEXT="Stichwort &#xbb;reverse-Join&#xab;">
+<node CREATED="1793928202775" ID="ID_826253939" MODIFIED="1793928214295" TEXT="bedeutet: der Funktor wird zum &#xbb;Wert&#xab;"/>
+<node CREATED="1793928216422" ID="ID_1758886577" MODIFIED="1793983333078" TEXT="und der Delegate/Overlay wird zum &#xbb;Funktor&#xab;"/>
+</node>
+<node CREATED="1793928237406" ID="ID_815689170" MODIFIED="1793928248179" TEXT="beides zusammen wird in einen neuen Funktor gepackt"/>
+<node CREATED="1793928253050" ID="ID_1117488755" MODIFIED="1793928270067" TEXT="der Typ/Scale des Funktors wird zur feedScale"/>
+<node CREATED="1793928740886" ID="ID_531853484" MODIFIED="1793983347721" TEXT="aber der eingebettete Delegate-&#xbb;Funktor&#xab; mu&#xdf; eine Indirektion &#xfc;ber einen Pointer machen"/>
+<node CREATED="1793928762689" ID="ID_630286536" MODIFIED="1793928779783" TEXT="und dieser Pointer bleibt manipulierbar &#xfc;ber das Provision-Interface"/>
+<node CREATED="1793928794276" ID="ID_1166620086" MODIFIED="1793983371282">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      deshalb mu&#223; auch sein IDRecord mit gespeichert werden,
+    </p>
+    <p>
+      denn er k&#246;nnte vom Funktor abweichen
+    </p>
+  </body>
+</html>
+</richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      Das w&#228;re dann explizit anders als beim Parameter, denn f&#252;r letzteren erlauben wir nur Verdrahtung mit einem kompatiblen Delegate; hier dagegen lie&#223;e sich problemlos auch noch eine Konvertierung mit akkommodieren, die dann aber im Funktor festgelegt und materialisiert ist. Insofern kann die Verdrahtung dann nur auf eine zur bisheigen Quelle kompatible Provision geschwenkt werden
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+<node CREATED="1793928324168" ID="ID_332694801" MODIFIED="1793983399405" TEXT="hier w&#xe4;re noch eine Variante denkbar: der Delegate-Chain ist direkt gegeben">
+<icon BUILTIN="idea"/>
+<node CREATED="1793928363032" ID="ID_63324358" MODIFIED="1793928370622" TEXT="entweder als weitere Funktion"/>
+<node COLOR="#5b280f" CREATED="1793928371553" ID="ID_1153802018" MODIFIED="1793928517133" TEXT="oder als RValue-Ref einer Param-Source">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      geht das &#252;berhaupt? sie ist util::Clonable &#10233; kann nicht verschoben werden, aber Copy-Konstruktion w&#228;re m&#246;glich...
+    </p>
+  </body>
+</html>
+</richcontent>
+<icon BUILTIN="button_cancel"/>
+</node>
+<node CREATED="1793928518420" ID="ID_1825987840" MODIFIED="1793928699468" TEXT="oder als LValue-Ref einer Param-Source zum Clone">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...diese m&#252;&#223;te dann komplett in den Funktor materialisiert werden; wenn sie einen BaseVal oder ihrerseits eine Overlay-Provision hat, werden diese unzug&#228;nglich
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1793929079766" ID="ID_919486781" MODIFIED="1793929096285" TEXT="Konsquenzen f&#xfc;r die Policy-Base">
+<node CREATED="1793929097705" ID="ID_577837042" MODIFIED="1793929103431" TEXT="identifiziere die Bausteine">
+<node CREATED="1793929384515" ID="ID_852774323" MODIFIED="1793929648232" TEXT="denkbar (aber komplex): join-Varianten ohne Scale-Transformation">
+<node CREATED="1793929657460" ID="ID_1519362277" MODIFIED="1793929664075" TEXT="es gibt dann nur eine Scale"/>
+<node CREATED="1793929705691" ID="ID_1109121042" MODIFIED="1793929715405" TEXT="die joinAt()-Methode ist anders implementiert"/>
+</node>
+<node CREATED="1793929535166" ID="ID_1679916109" MODIFIED="1793929542095" TEXT="BaseVal-Puffer">
+<node CREATED="1793929556587" ID="ID_245862052" MODIFIED="1793929566591" TEXT="tauscht die Getter/Setter-Operation aus"/>
+<node CREATED="1793929892793" ID="ID_1520671000" MODIFIED="1793929916196" TEXT="hat stets eine triviale joinAt()-Metode">
+<node CREATED="1793982977396" HGAP="93" ID="ID_189668887" MODIFIED="1793983037206" TEXT="(on top of functor)" VSHIFT="2">
+<font NAME="SansSerif" SIZE="9"/>
+</node>
+</node>
+<node CREATED="1793929927506" ID="ID_1032309791" MODIFIED="1793929971491" TEXT="die zweite Scale kann stets im Funktor verborgen werden"/>
+</node>
+<node CREATED="1793929983563" ID="ID_1365203939" MODIFIED="1793983284325" TEXT="DelegateProvision">
+<node CREATED="1793930010295" ID="ID_314945357" MODIFIED="1793983292482" TEXT="speichert eine Delegate/Overlay-Provision als Pointer"/>
+<node CREATED="1793930030972" ID="ID_1720066914" MODIFIED="1793930041836" TEXT="sowie einen zus&#xe4;tzlichen dazu geh&#xf6;rigen IDRecord"/>
+<node CREATED="1793930047790" ID="ID_1917187842" MODIFIED="1793930061515" TEXT="tauscht die connect() / disconnect-Implementierung aus"/>
+</node>
+<node CREATED="1793930116762" ID="ID_1322305460" MODIFIED="1793983270231" TEXT="direktes Chaining">
+<node CREATED="1793930122142" ID="ID_1258991527" MODIFIED="1793930130076" TEXT="ist nicht unterscheidbar von einer normalen Quelle"/>
+<node CREATED="1793930144756" ID="ID_531215842" MODIFIED="1793930154831" TEXT="gestattet auch kein connect() / disconnect"/>
+</node>
+<node CREATED="1793930176097" ID="ID_1547682373" MODIFIED="1793983212558" TEXT="Delegate mit BaseVal">
+<node CREATED="1793930213559" ID="ID_1972391956" MODIFIED="1793930227142" TEXT="kann durch direktes Layering zusammengesetzt werden"/>
+<node CREATED="1793930267917" ID="ID_135632782" MODIFIED="1793983080576" TEXT="die Verkn&#xfc;pfung beider erfolgt durch Komposition im Funktor"/>
+<node CREATED="1793930417641" ID="ID_984846337" MODIFIED="1793983222360" TEXT="&#x27f9; bedeutet: Delegate ist &#xbb;sticky&#xab;">
+<node CREATED="1793930455897" ID="ID_1428834659" MODIFIED="1793930465635" TEXT="geht auch durch Adaptierungs-Ketten nicht verloren"/>
+<node CREATED="1793930466819" ID="ID_566020359" MODIFIED="1793983228335" TEXT="verbietet das Hinzukonfigurieren eines weiteren Delegate"/>
+<node CREATED="1793930568773" ID="ID_1680624665" MODIFIED="1793983241827" TEXT="k&#xf6;nnte aber (theoretisch) mit direktem Chain verbunden werden"/>
+</node>
+</node>
+</node>
+<node CREATED="1793930587896" ID="ID_537169200" MODIFIED="1793930615667" TEXT="es zeichnet sich ab: Policy-Base ist eine Vererbungskette">
+<node CREATED="1793930646131" ID="ID_493632947" MODIFIED="1793991658553" TEXT="Basis-Interface : Provision">
+<font NAME="SansSerif" SIZE="12"/>
+</node>
+<node CREATED="1793930664128" ID="ID_60581572" MODIFIED="1793983205728" TEXT="Layer-1 : Delegate ... kann wegfallen"/>
+<node CREATED="1793930806370" ID="ID_1023694549" MODIFIED="1793984000904" TEXT="Kern-Layer: Functor + einfacher Join + IDRecord"/>
+<node CREATED="1793930790983" ID="ID_1902245862" MODIFIED="1793988579183" TEXT="Layer-2 : komplexer Join mit zwei Scales"/>
+<node CREATED="1793930691095" ID="ID_1680974768" MODIFIED="1793988573615" TEXT="Layer-3 : Base-Val ... kann wegfallen"/>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1793930937614" ID="ID_1876494908" MODIFIED="1793931132982" TEXT="damit wird aber der Umbau/Builder relativ komplex...">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1793930956577" ID="ID_156104906" MODIFIED="1793930969077" TEXT="es mu&#xdf; der oberste Layer ausgetauscht werden"/>
+<node CREATED="1793930985662" ID="ID_158224949" MODIFIED="1793931002693" TEXT="man mu&#xdf; ggfs. einen Base-Val materialisieren und den Layer entfernen"/>
+<node CREATED="1793931005339" ID="ID_1210652743" MODIFIED="1793931130120" TEXT="d.h. es m&#xfc;ssen im Typ die entsprechenden Varianten markiert sein">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...es mu&#223; also Typedefs geben, aus denen der Builder ersehen kann, wie er weiter vorgeht; im Besondern m&#252;ssen manche Builder-Operationen wegfallen oder anders implementiert werden
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+<node BACKGROUND_COLOR="#d2b399" COLOR="#990033" CREATED="1793931169885" ID="ID_1637911626" MODIFIED="1793986718258" TEXT="sind Vereinfachungen m&#xf6;glich?">
+<icon BUILTIN="help"/>
+<icon BUILTIN="stop-sign"/>
+<node CREATED="1793931253034" ID="ID_1928259281" MODIFIED="1793931273907" TEXT="man k&#xf6;nnte stupide stets die vorhergehende Source komplett einbinden"/>
+<node CREATED="1793931274991" ID="ID_1436012040" MODIFIED="1793931295205" TEXT="damit w&#xfc;rde man auf den Optimiser hoffen (der die &#xfc;berfl&#xfc;ssige Storage entfernt)"/>
+<node CREATED="1793986023768" ID="ID_833425372" MODIFIED="1793986038816" TEXT="das sollte ich zumindest mal durchdenken...">
+<icon BUILTIN="yes"/>
+<node CREATED="1793986043905" ID="ID_446452973" MODIFIED="1793986071811" TEXT="Variante-1 : im Grunde jede Logik flach ausprogrammieren">
+<node CREATED="1793986073425" ID="ID_759866793" MODIFIED="1793986083620" TEXT="demnach w&#xfc;rde man sich nur vom Vorg&#xe4;nger die Daten holen"/>
+<node CREATED="1793986084597" ID="ID_477039801" MODIFIED="1793986100757" TEXT="dabei ist dann nicht gleich offensichtlich, wo die Daten liegen / erhalten bleiben"/>
+<node COLOR="#5b280f" CREATED="1793986101742" ID="ID_1351084437" MODIFIED="1793986127163" TEXT="wegen kombinatorischer Explosion nicht empfehlenswert">
+<icon BUILTIN="button_cancel"/>
+</node>
+</node>
+<node CREATED="1793986128906" ID="ID_706236788" MODIFIED="1793986137965" TEXT="Variante-2 : immer vom Vorg&#xe4;nger erben">
+<node CREATED="1793986145595" ID="ID_693058173" MODIFIED="1793986150672" TEXT="Storage ist damit klar"/>
+<node CREATED="1793986151399" ID="ID_403698197" MODIFIED="1793986167345" TEXT="aber Wechselwirkungen bleiben offen &#x2014; vor allem f&#xfc;r den Builder"/>
+</node>
+<node CREATED="1793986178476" ID="ID_462700013" MODIFIED="1793986195338" TEXT="Variante-3 : den Vorg&#xe4;nger als privates Delegate">
+<node CREATED="1793986199310" ID="ID_1715894716" MODIFIED="1793986334299" TEXT="klingt &#xbb;cool&#xab; auf den ersten Blick (also vermutlich keine gute Idee)"/>
+<node CREATED="1793986235670" ID="ID_293614959" MODIFIED="1793986257005" TEXT="jede Builder-Variante erzeugt ein neues front-End"/>
+<node CREATED="1793986258318" ID="ID_44900384" MODIFIED="1793986272285" TEXT="alle virtuellen Methoden m&#xfc;ssen delegieren"/>
+<node CREATED="1793986280230" ID="ID_628293849" MODIFIED="1793986297384" TEXT="man k&#xf6;nnte dann ein &#xbb;generisches Frontend&#xab; bauen..."/>
+<node CREATED="1793986307003" ID="ID_1332873247" MODIFIED="1793986865774" TEXT="Fazit: machbar &#x2014; aber analytisch schwer durchdringbar">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      Ich <i>sehe nicht auf den ersten Blick</i>&#160;wie ich bei dem Ansatz auf den ersten Blick sehen soll wie jeder Fall danb so l&#228;uft...
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      <font color="#6a1212" size="2">Drum gehe ich da nicht hin</font><font size="2">.</font>
+    </p>
+  </body>
+</html>
+</richcontent>
+<arrowlink COLOR="#840012" DESTINATION="ID_1114705142" ENDARROW="Default" ENDINCLINATION="122;6;" ID="Arrow_ID_1788320631" STARTARROW="None" STARTINCLINATION="-181;9;"/>
+</node>
+</node>
+</node>
+<node COLOR="#5b280f" CREATED="1793986484689" ID="ID_1114705142" MODIFIED="1793986832762" TEXT="Bauchgef&#xfc;hl-Urteil: das verlagert die Komplexit&#xe4;t auf den User">
+<linktarget COLOR="#840012" DESTINATION="ID_1114705142" ENDARROW="Default" ENDINCLINATION="122;6;" ID="Arrow_ID_1788320631" SOURCE="ID_1332873247" STARTARROW="None" STARTINCLINATION="-181;9;"/>
+<icon BUILTIN="button_cancel"/>
+</node>
+</node>
+<node CREATED="1793986900475" ID="ID_1561461071" MODIFIED="1793986982845" TEXT="ich setze stattdessen auf ein front-End + Chain-Konfigurator ">
+<node CREATED="1793986921070" ID="ID_1391444860" MODIFIED="1793986998371" TEXT="das frontEnd erbt vom Chain-Konfigurator"/>
+<node CREATED="1793987002838" ID="ID_734359967" MODIFIED="1793987010258" TEXT="und erzeugt diesen aus dem Konstruktur">
+<node CREATED="1793992868596" ID="ID_1751937035" MODIFIED="1793992993351" TEXT="es gibt drei optional zuschaltbare Layer-Varianten"/>
+<node CREATED="1793992886199" ID="ID_639844389" MODIFIED="1793992900891" TEXT="jede ist zum Gl&#xfc;ck anhand ihres Typs klar unterscheidbar">
+<node CREATED="1793992913768" ID="ID_1087649977" MODIFIED="1793992918284" TEXT="eine feedScale"/>
+<node CREATED="1793992939814" ID="ID_185866639" MODIFIED="1793992948204" TEXT="eine Delegate-Provision"/>
+<node CREATED="1793992960826" ID="ID_635142248" MODIFIED="1793992981010" TEXT="ein par_basetype als Value"/>
+</node>
+</node>
+<node CREATED="1793986928121" ID="ID_625300360" MODIFIED="1793993020782" TEXT="der Chain-Konfigurator ist dann ein einziges flexibles Template">
+<node CREATED="1793993036353" ID="ID_424318789" MODIFIED="1793993048283" TEXT="sein Typ wird &#xfc;ber deduction-Guards festgelegt"/>
+<node CREATED="1793993049414" ID="ID_578421052" MODIFIED="1793993058406" TEXT="hier tritt die Kombinatorik auf"/>
+<node CREATED="1793993062797" ID="ID_1523547747" MODIFIED="1793993068216" TEXT="was angemessen ist"/>
+</node>
+<node CREATED="1793987023248" ID="ID_1315772253" MODIFIED="1793987046299" TEXT="und erbt von der passenden Layer-Folge"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793999620387" ID="ID_1144474223" MODIFIED="1793999632966" TEXT="die Konstruktor-Argumente sind trickreich...">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1793999635020" ID="ID_1026429526" MODIFIED="1793999662540" TEXT="zum Gl&#xfc;ck ist die Layer-Reihenfolge fix"/>
+<node CREATED="1793999663506" ID="ID_759679817" MODIFIED="1793999673849" TEXT="und nur wenige Layer brauchen zwingend ein Argument"/>
+<node CREATED="1793999677782" ID="ID_970383102" MODIFIED="1793999695508" TEXT="alles was Setter hat kann oben im Builder/Konstruktur eingerichet werden"/>
+</node>
+</node>
+</node>
+</node>
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1793832319866" ID="ID_23563278" MODIFIED="1793917522088" TEXT="brauche einen Type-rediscovery-Visitor">
 <linktarget COLOR="#ae2e57" DESTINATION="ID_23563278" ENDARROW="Default" ENDINCLINATION="392;0;" ID="Arrow_ID_752177838" SOURCE="ID_1140688762" STARTARROW="None" STARTINCLINATION="-279;14;"/>
@@ -90637,6 +90957,60 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#fd673b" DESTINATION="ID_1688705672" ENDARROW="Default" ENDINCLINATION="864;42;" ID="Arrow_ID_1394383133" STARTARROW="None" STARTINCLINATION="674;23;"/>
 </node>
 </node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001815533" ID="ID_1302810603" MODIFIED="1794001825775" TEXT="Verallgemeinern der Konfiguration">
+<icon BUILTIN="pencil"/>
+<node CREATED="1794001834702" ID="ID_1420593479" MODIFIED="1794001842124" TEXT="Grundstruktur anlegen">
+<node COLOR="#338800" CREATED="1794001850191" ID="ID_11731840" MODIFIED="1794001926669" TEXT="ParamSource_Config &#x27f5; Meta-Generator-Chain">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1794001871358" ID="ID_453579332" MODIFIED="1794001932017" TEXT="ParamSourceLayer">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1794001883404" ID="ID_19926249" MODIFIED="1794001891949" TEXT="jeweils generisch verkettbar"/>
+<node CREATED="1794001892874" ID="ID_416529568" MODIFIED="1794001921089" TEXT="hat einen von vier m&#xf6;glichen Payload-Typen"/>
+<node CREATED="1794001898806" ID="ID_307678623" MODIFIED="1794001909509" TEXT="explizite Spezialisierung f&#xfc;r jeden"/>
+</node>
+<node CREATED="1794002299387" ID="ID_1131017402" MODIFIED="1794002309962" TEXT="Builder-Konstruktion">
+<node CREATED="1794002311592" ID="ID_898921490" MODIFIED="1794002319335" TEXT="protected soweit m&#xf6;glich"/>
+<node CREATED="1794002322110" ID="ID_411924399" MODIFIED="1794002331918" TEXT="ggfs. Helper in die Layer einbringen"/>
+<node CREATED="1794002333138" ID="ID_1059112886" MODIFIED="1794002345000" TEXT="Konstruktur per Parent-Delegation anordnen"/>
+</node>
+</node>
+<node CREATED="1794001934422" ID="ID_1685073172" MODIFIED="1794001939857" TEXT="Layer implementieren">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001940981" ID="ID_1208634620" MODIFIED="1794002639255" TEXT="Kern-Layer : Feed-Funktor">
+<icon BUILTIN="pencil"/>
+<node CREATED="1794002039136" ID="ID_1643026697" MODIFIED="1794002264280" TEXT="&#xfc;bernehme Setup von der bisherigen Prototyp-Impl">
+<linktarget COLOR="#4a97e6" DESTINATION="ID_1643026697" ENDARROW="Default" ENDINCLINATION="-1384;-51;" ID="Arrow_ID_1328686605" SOURCE="ID_1302875616" STARTARROW="None" STARTINCLINATION="-398;980;"/>
+</node>
+<node CREATED="1794002352293" ID="ID_1800359565" MODIFIED="1794002372263" TEXT="den Feed-Funktor hier direkt instantiieren"/>
+<node COLOR="#435e98" CREATED="1794002373492" ID="ID_754848724" MODIFIED="1794002749481" TEXT="der joinType nun als Provision::TypeID">
+<icon BUILTIN="idea"/>
+<node CREATED="1794002395265" ID="ID_581634641" MODIFIED="1794002408580" TEXT="warum? wir sollen d&#xfc;rfen nicht in den Details herumpfuschen"/>
+<node CREATED="1794002409599" ID="ID_201490262" MODIFIED="1794002420868" TEXT="wir brauchen eigentlich nur den Zugang zu den Scale-Referenzen"/>
+<node CREATED="1794002707641" ID="ID_1363616549" MODIFIED="1794002741178">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      kann default-Initialisiert werden als <font face="Monospaced" size="3" color="#2916d5">BaseTypeID&lt;Feed&gt;()</font>
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1794002643567" ID="ID_119902350" MODIFIED="1794002697743" TEXT="joinAt()-Methode : direkt als &#xbb;einfacher Join&#xab; implementiert">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1794002666381" ID="ID_1653990731" MODIFIED="1794002672879" TEXT="verwendet nur die feedScale"/>
+<node CREATED="1794002673852" ID="ID_468922561" MODIFIED="1794002694766" TEXT="verwendet den inferrierten Feed-Datentyp f&#xfc;r feed und val"/>
+</node>
+</node>
+<node CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794002022884" TEXT="Layer-1 : Delegate-Provision"/>
+<node CREATED="1794001952196" ID="ID_1766178045" MODIFIED="1794002001425" TEXT="Layer-2 : Scale-Konverter"/>
+<node CREATED="1794002002405" ID="ID_760884699" MODIFIED="1794002012264" TEXT="Layer-3 : BaseVal"/>
 </node>
 </node>
 </node>
