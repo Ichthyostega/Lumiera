@@ -191,16 +191,12 @@ namespace test{
       
       
       /** @test verify that par::Scale conversions are applied in ParamSource evaluation
-       * @todo WIP 10/26 🔁 define ⟶ implement
+       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
        */
       void
       verify_ScaleConversion()
         {
-          auto f = [&](Time t){ return 2.5 * seconds<double>(t); };
-          
-          auto s1 = wrapSource(f);
-          auto s2 = wrapSource(f).forType<uint>();
-          
+          //  Helper: invoke a parameter source (with base-value 0)
           auto pullAt = []<par_src SRC>
                           (SRC const& src, Time t)
                           {
@@ -212,10 +208,17 @@ namespace test{
           auto type = [&](auto& src) { return showType<decltype( pullAt(src, Time::ZERO) )>(); };
           auto time = [](int seconds){ return Time{FSecs(seconds)}; };
           
+          
+          // use an automation function with fractional values...
+          auto f = [&](Time t){ return 2.5 * seconds<double>(t); };
+          
+          auto s1 = wrapSource(f);
+          auto s2 = wrapSource(f).forType<uint>();
+          
+          CHECK (type(s1) == "double"_expect);
+          CHECK (type(s2) == "uint"_expect  );
           CHECK (2.5 == pullAt (s1, time(1)));
           CHECK (2u  == pullAt (s2, time(1)));
-SHOW_EXPR(type(s1))
-SHOW_EXPR(type(s2))
         }
       
       

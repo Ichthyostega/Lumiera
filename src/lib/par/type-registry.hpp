@@ -83,6 +83,7 @@ namespace par {
       /* == Registry state == */
       uint size()       const { return size_; }
       uint numExtents() const { return size_? 1 + (size_-1) / EXTENT_SIZ : 0; }
+      bool empty()      const { return 0 == size_; }
       
       static constexpr uint MAX_ELEMS = EXTENT_SIZ*INDEX_SIZ;
       

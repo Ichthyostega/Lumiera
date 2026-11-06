@@ -110,7 +110,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
    *   is demand driven and thus generally not reproducible -- any scale-ID is
    *   only valid when used for one specific parameter value-type \a VAL.
    *   Even while the ScaleRegistry is globally visible, the scales and
-   *   parameter types must not be used outside of this closed eccosystem.
+   *   parameter types must not be used outside of this closed ecosystem.
    */
   class ScaleRegistry
     : util::NoInstance
@@ -131,8 +131,9 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       registerScale (Scale<VAL> scale)
         {
           auto& table{TypedReg<VAL>::regTable_};
+          
           ID<VAL> scaleID = table.makeSlot (std::move (scale));
-          if (not scaleID)
+          if (not scaleID and not scale.empty())
             { // the first slot must mark an empty scale
               scaleID = table.makeSlot (std::move (table[0]));
               table[0] = Scale<VAL>{};
@@ -144,6 +145,11 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       static Scale<VAL> const&
       getScale (ID<VAL> scaleID)
         {
+          auto& table{TypedReg<VAL>::regTable_};
+          
+          if (not scaleID
+              and table.empty())
+            registerScale (Scale<VAL>{});
           return TypedReg<VAL>::regTable_[scaleID];
         }
     };
