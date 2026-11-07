@@ -30,6 +30,29 @@
  ** managing the adaptor object, which must be kept in a stable memory location,
  ** since one or several parameters may be attached to it by reference.
  ** 
+ ** # Feature variations
+ ** 
+ ** The above mentioned interface \ref par::Provision already implies a range of
+ ** additional capabilities, which might not be needed for a typical simple usage of
+ ** automated parameters: such a simple setup involves a Parameter and a data source
+ ** that produces the same value type as maintained in the Parameter. The _base value_
+ ** stored in a buffer within the Parameter is then _joined_ with the result of
+ ** evaluating the automation at a given point in time (nominal timeline time).
+ ** 
+ ** Yet the _type_ of a parameter is managed as an opaque implementation detail,
+ ** drawing from a small selection of \ref par::BaseTypes. The content of a Parameter,
+ ** can then be retrieved in any of these base types — which however requires an
+ ** indirect function call dispatch for type conversion in most cases. For sake
+ ** of efficiency, the evaluation of automation has been limited to automation data
+ ** sources that _match the internal type_ of the Parameter. When a source needs to
+ ** be connected to a parameter with a different value type or scale (linear, log,
+ ** decibels, nominal), a type conversion adaptor must be built directly into the
+ ** data source, so that it can be invoked without indirection. Such a setup can
+ ** be accomplished by first building a _simple parameter source_ and then,
+ ** immediately invoking a _chain-builder function_ on that source, to
+ ** generate a suitably adapted source. Invoking these chain-builders
+ ** is destructive, it moves the functor into the resulting target.
+ ** 
  ** @see ParamSource_test
  ** 
  ** @todo WIP-WIP can be considered an initial draft and placeholder, as of 2026
@@ -76,26 +99,6 @@ namespace par {
           };
   
   
-  template<typename X, class BAS>
-  class ParamSourceLayer
-    {
-      static_assert (!sizeof(X)
-                    , "This ParamSource Layer configuration is not supported");
-    };
-  
-  template<typename...DEFS>
-  using ParamSourceLayers = meta::InstantiateChained<typename Types<DEFS...>::List
-                                                    ,ParamSourceLayer
-                                                    ,Provision
-                                                    >;
-  
-  template<typename...DEFS> 
-  class ParamSource_Config
-    : public ParamSourceLayers<DEFS...>
-    {
-    protected:
-      using ParamSourceLayers<DEFS...>::ParamSourceLayers;
-    };
   
   /**
    * A free-standing adaptor to connect to a data/automation source for Parameters.
@@ -120,10 +123,45 @@ namespace par {
       
       template<invocable<Time> FUN>
       friend auto wrapSource (FUN&&);
+      
+      template<class CX>
+      friend class ParamSource;
     };
+  
+  
+  
+  /* ===== Configuration of setup variants ===== */
+  
+  /**
+   * ParamSource implementation layers for building blocks of functionality.
+   * @tparam X a characteristic type that selects the specific layer to add
+   * @note all actual layers are defined as (partial) specialisation...
+   */
+  template<typename X, class BAS>
+  class ParamSourceLayer
+    {
+      static_assert (!sizeof(X)
+                    , "This ParamSource Layer configuration is not supported");
+    };
+  
+  template<typename...DEFS>
+  using ParamSourceLayers = meta::InstantiateChained<typename Types<DEFS...>::List
+                                                    ,ParamSourceLayer
+                                                    ,Provision
+                                                    >;
+  
+  using TypeID = Provision::TypeID;
+  
+  template<typename TY>
+  using ScaleID = ScaleRegistry::ID<TY>;
+  
   
   template<invocable<Time> FUN>
   ParamSource(FUN&&) -> ParamSource<ParamSourceLayers<decay_t<FUN>>>;
+  
+  template<invocable<Time> FUN, par_basetype JOIN>
+  ParamSource(FUN&&, TypeID&, ScaleID<JOIN>) -> ParamSource<ParamSourceLayers<Scale<JOIN>, decay_t<FUN>>>;
+  
   
   
   /**
@@ -141,14 +179,14 @@ namespace par {
       
       ADA                  feedFun_;
       Scale<Feed> const& feedScale_;
-      Provision::TypeID   joinType_;
+      Provision::TypeID resultType_;
       
       template<invocable<Time> FUN>
       ParamSourceLayer (FUN&& feed, TypeID joinType =TypeID{BaseTypeID<Feed>()})
         : BAS{}
         , feedFun_{forward<FUN> (feed)}
         , feedScale_{joinType.getScale<Feed>()}
-        , joinType_{joinType}
+        , resultType_{joinType}
         { }
       
     public: /* ======== Provision impl ======== */
@@ -156,14 +194,22 @@ namespace par {
       Provision::TypeID
       getType()  const override
         {
-          return {joinType_};
+          return {resultType_};
         }
       
+      /** the simplified Scale::join(), assuming same type for feed and result */
       void
       joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const override
         {
           asValue<Feed>(output) = feedScale_.join (asValue<Feed>(baseVal), feedFun_(t));
         }
+      
+      /** a simple ParamSource does not have an adjustable _base value_ */
+      void
+      retrieveInto (ValBuff& target)  const override
+      {
+        asValue<Feed>(target) = feedScale_.getDefault();
+      }
       
       bool connect (Provision const&) override { return false; }
       void disconnect()               override { /* NOP */     }
@@ -171,14 +217,50 @@ namespace par {
       using Yield = Feed;
     };
   
+  
   /**
-   * Optional Layer-1 : Scale conversion
+   * Optional Layer-1 : Scale conversion.
+   * Provides a Provision::joinAt() implementation to expose the full
+   * complexity of type and scale conversion, available through.
+   * \ref par::Scale::join(Time,ValBuff const&, VallBuff&)
+   * @note retrieves a reference to a second, different #joinScale_
+   *       that must have been configured and registered beforehand
+   *       by means of a suitable parameter definition.
    */
   template<par_basetype JOIN, class BAS>
   class ParamSourceLayer<Scale<JOIN>, BAS>
     : public BAS
     {
+    protected:
+      using Feed = BAS::Feed;
+      using TypeID = Provision::TypeID;
+      
       Scale<JOIN> const& joinScale_;
+      
+      template<invocable<Time> FUN>
+      ParamSourceLayer (FUN&& feed, TypeID feedType, ScaleID<JOIN> joinScaleID)
+        : BAS{forward<FUN> (feed), feedType}
+        , joinScale_{ScaleRegistry::getScale<JOIN>(joinScaleID)}
+        {
+          BAS::resultType_ = TypeID{joinScaleID};
+        }
+      
+    public: /* ======== Provision impl ======== */
+      
+      void
+      joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const override
+        {
+          Feed result = BAS::feedFun_(t);
+          asValue<JOIN>(output) = joinScale_.join (asValue<JOIN>(baseVal), result, BAS::feedScale_);
+        }
+      
+      void
+      retrieveInto (ValBuff& target)  const override
+      {
+        asValue<JOIN>(target) = joinScale_.getDefault();
+      }
+      
+      using Yield = JOIN;
     };
   
   /**
@@ -202,10 +284,18 @@ namespace par {
     };
   
   
+  
+  
+  
   /**
-   * Builder: wrap an invocable (function of \ref time::Time)
+   * Initial Builder: wrap an invocable (function of \ref time::Time)
    * and create a ParamSource as adaptor to use this function as automation
    * for the parameter.
+   * @the resulting ParamSource has minimal functionality
+   *    - it can invoke the automation function
+   *    - it joins with a base value of the same type
+   *    - the result values cover the full type domain
+   *    - it does not support an adjustable base value or chain-functor.
    */
   template<invocable<Time> FUN>
   inline auto
@@ -215,54 +305,27 @@ namespace par {
   }
   
   
+  /**
+   * Chain-Builder: remould this ParamSource with a result type adaptor.
+   * @warning this object is defunct after invoking this chain-builder.
+   * @remark if a result Scale was used, this becomes the new source Scale.
+   */
   template<class CONF>
   template<par_basetype TY>
   inline auto
   ParamSource<CONF>::forType()
   {
-    return ParamSource{move (this->feedFun_)}; //////OOO cant work
-#if false  //////////////////////////////////////////////////////////////////////////////////////////////////TICKET #1439 : devise a flexible automation construction kit
-    return wrapSource([dataSrc = std::move (srcFun_)
-                      ,&feedScale = getType().template getScale<Val>()
-                      ]
-                       (Time t) -> TY
-                        {
-                          Val rawResult = dataSrc(t);
-                          constexpr Scale<TY> joinScale{};
-                          TY baseVal{joinScale.getDefault()};
-                          return joinScale.join (baseVal, rawResult, feedScale);
-                        });
-#endif  /////////////////////////////////////////////////////////////////////////////////////////////////////TICKET #1439 : (End) automation definition prototyping
-  }
-  
-#if false  //////////////////////////////////////////////////////////////////////////////////////////////////TICKET #1439 : devise a flexible automation construction kit
-  template<invocable<Time> ADA>
-  inline void
-  ParamSource<ADA>::joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const
-  {
-    Val result = srcFun_(t);
-    constexpr Scale<Val> joinScale{};
-    auto& feedScale = joinScale;
-    asValue<Val>(output) = joinScale.join (asValue<Val>(baseVal), result, feedScale);
-  }
-  
-  
-  template<invocable<Time> ADA>
-  inline Provision::TypeID
-  ParamSource<ADA>::getType()  const
-  {
-    return {idr_};
-  }
-  
-  template<invocable<Time> ADA>
-  inline void
-  ParamSource<ADA>::retrieveInto (ValBuff& target)  const
-  {
-    constexpr Scale<Val> joinScale{};
-    asValue<Val>(target) = joinScale.getDefault();
-  }
-#endif  /////////////////////////////////////////////////////////////////////////////////////////////////////TICKET #1439 : (End) automation definition prototyping
+    using Fun = decltype(this->feedFun_);
+    static_assert(invocable<Fun,Time>);
+    using AdaptedSource = ParamSource<ParamSourceLayers<Scale<TY>, Fun>>;   /////////////////////////////////OOO why is the deduction guide not working?? Compiler can't deduce type TY
 
+    return AdaptedSource
+                      (move (this->feedFun_)
+                      ,this->resultType_  // our result-type becomes the new feedType
+                      ,ScaleID<TY>(0)
+                      );
+  }
+  
   
   
 }} // namespace lib::par

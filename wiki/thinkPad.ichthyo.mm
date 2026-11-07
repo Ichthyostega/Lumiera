@@ -90511,7 +90511,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793839928553" ID="ID_1668944349" MODIFIED="1793839942122" TEXT="mu&#xdf; eigentlich nur einen neuen Adaptor-Funktor bauen"/>
 <node CREATED="1793839942983" ID="ID_836911729" MODIFIED="1793839949972" TEXT="dieser enth&#xe4;lt eine join-Expression"/>
 <node CREATED="1793839968743" ID="ID_1338834970" MODIFIED="1793839987724" TEXT="f&#xfc;r eine leere full-Domain-Scale auf den neuen Typ"/>
-<node CREATED="1793925343384" ID="ID_1192918882" MODIFIED="1793925490309" TEXT="Problem: mit dem Ansatz verkette ich zwei leere join()-Operationen">
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1793925343384" ID="ID_1192918882" MODIFIED="1794023272142" TEXT="Problem: mit dem Ansatz verkette ich zwei leere join()-Operationen">
 <richcontent TYPE="NOTE"><html>
   <head>
     
@@ -90531,6 +90531,13 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html>
 </richcontent>
+<icon BUILTIN="broken-line"/>
+<node CREATED="1794023282386" ID="ID_714632878" MODIFIED="1794023306463" TEXT="das Konstruktions-Schema ist noch nicht sauber"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1794023307422" ID="ID_942135741" MODIFIED="1794023354766" TEXT="sollte das Design nochmal komplett auseinandernehmen!">
+<arrowlink COLOR="#8e203f" DESTINATION="ID_858004680" ENDARROW="Default" ENDINCLINATION="-158;-754;" ID="Arrow_ID_336429285" STARTARROW="None" STARTINCLINATION="-257;13;"/>
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
 </node>
 </node>
 </node>
@@ -90649,7 +90656,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </richcontent>
 </node>
 </node>
-<node CREATED="1793925319667" ID="ID_858004680" MODIFIED="1793925328759" TEXT="m&#xf6;gliche Flexibilt&#xe4;t ausloten">
+<node CREATED="1793925319667" ID="ID_858004680" MODIFIED="1794023347535" TEXT="m&#xf6;gliche Flexibilt&#xe4;t ausloten">
+<linktarget COLOR="#8e203f" DESTINATION="ID_858004680" ENDARROW="Default" ENDINCLINATION="-158;-754;" ID="Arrow_ID_336429285" SOURCE="ID_942135741" STARTARROW="None" STARTINCLINATION="-257;13;"/>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793925528687" ID="ID_1135551448" MODIFIED="1793925537727" TEXT="wo passiert der join()?">
 <icon BUILTIN="help"/>
 <node CREATED="1793925556005" ID="ID_1773394817" MODIFIED="1793925566691" TEXT="Variante-1 : stets im Adaptor">
@@ -90920,12 +90928,20 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793993049414" ID="ID_578421052" MODIFIED="1793993058406" TEXT="hier tritt die Kombinatorik auf"/>
 <node CREATED="1793993062797" ID="ID_1523547747" MODIFIED="1793993068216" TEXT="was angemessen ist"/>
 </node>
-<node CREATED="1793987023248" ID="ID_1315772253" MODIFIED="1793987046299" TEXT="und erbt von der passenden Layer-Folge"/>
+<node CREATED="1793987023248" ID="ID_1315772253" MODIFIED="1794022884768" TEXT="der Konfigurator erbt von der passenden Layer-Folge"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793999620387" ID="ID_1144474223" MODIFIED="1793999632966" TEXT="die Konstruktor-Argumente sind trickreich...">
 <icon BUILTIN="messagebox_warning"/>
 <node CREATED="1793999635020" ID="ID_1026429526" MODIFIED="1793999662540" TEXT="zum Gl&#xfc;ck ist die Layer-Reihenfolge fix"/>
 <node CREATED="1793999663506" ID="ID_759679817" MODIFIED="1793999673849" TEXT="und nur wenige Layer brauchen zwingend ein Argument"/>
 <node CREATED="1793999677782" ID="ID_970383102" MODIFIED="1793999695508" TEXT="alles was Setter hat kann oben im Builder/Konstruktur eingerichet werden"/>
+</node>
+<node COLOR="#435e98" CREATED="1794010637940" ID="ID_730126812" MODIFIED="1794010683385" TEXT="Ha! gar kein Konfigurator notwendig &#x27f9; Typedef gen&#xfc;gt">
+<icon BUILTIN="idea"/>
+<node CREATED="1794010684767" ID="ID_188293139" MODIFIED="1794010686582" TEXT="C++ Konstruktor-Propagation macht&apos;s m&#xf6;glich"/>
+<node CREATED="1794010688125" ID="ID_676179978" MODIFIED="1794010705406" TEXT="damit wandern alle Builder wieder auf das ParamSource front-End"/>
+<node CREATED="1794010707154" ID="ID_196951337" MODIFIED="1794010716075" TEXT="(das w&#xe4;re sonst n&#xe4;mlich leer!)">
+<icon BUILTIN="ksmiletris"/>
+</node>
 </node>
 </node>
 </node>
@@ -90974,7 +90990,51 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794002299387" ID="ID_1131017402" MODIFIED="1794002309962" TEXT="Builder-Konstruktion">
 <node CREATED="1794002311592" ID="ID_898921490" MODIFIED="1794002319335" TEXT="protected soweit m&#xf6;glich"/>
 <node CREATED="1794002322110" ID="ID_411924399" MODIFIED="1794002331918" TEXT="ggfs. Helper in die Layer einbringen"/>
-<node CREATED="1794002333138" ID="ID_1059112886" MODIFIED="1794002345000" TEXT="Konstruktur per Parent-Delegation anordnen"/>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794022726456" ID="ID_1907011227" MODIFIED="1794022750720" TEXT="die Deduction-Guides wollen nicht recht funktionieren">
+<icon BUILTIN="broken-line"/>
+<node CREATED="1794022902911" ID="ID_545437178" MODIFIED="1794022996484" TEXT="Problem-1 : die Typ-ID der umschlie&#xdf;enden Klasse legt bereits die Parameter fest">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      au weia! da hab ich ENDLOS gebraucht bis ich das geschnallt habe. Der Compiler hat mir stets nur den Ctor der eigenen Klasse angeboten, sowie alle geerbten Copy-Konstruktoren. Sobald man den Template-Namen voll mit Namespace qualifiziert, werden die deduction-Guides aktiv
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+<node CREATED="1794022998335" ID="ID_1642972912" MODIFIED="1794023139273" TEXT="Problem-2 : Compiler scheitert an einer (eigentlich offensichtlichen) Unifikation">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      Ich habe folgenden deduction-guide:
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65"><b>template</b></font><font color="#65533c">&lt;</font><font color="#3a1f18">invocable</font><font color="#65533c">&lt;</font><font color="#3a1f18">Time</font><font color="#65533c">&gt;</font><font color="#3a1f18">&#160; </font><font color="#a34649"><b><u>FUN</u></b></font><font color="#65533c">,</font><font color="#3a1f18">&#160;</font><font color="#59253b">par_basetype</font><font color="#3a1f18">&#160;</font><font color="#a34649"><b><u>JOIN</u></b></font><font color="#65533c">&gt;</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#3a1f18">ParamSource</font><font color="#11123a">(</font><font color="#a34649"><b><u>FUN</u></b></font><font color="#65533c">&amp;&amp;,</font><font color="#3a1f18">&#160;</font><font color="#8c505c"><b>TypeID</b></font><font color="#65533c">&amp;,</font><font color="#3a1f18">&#160; </font><font color="#59253b">ScaleID&lt;JOIN&gt;</font><font color="#11123a">)</font><font color="#3a1f18">&#160;</font><font color="#65533c">-&gt;</font><font color="#3a1f18">&#160;</font><font color="#635e96"><b>ParamSource</b></font><font color="#65533c">&lt;</font><font color="#8c505c"><b>ParamSourceLayers</b></font><font color="#65533c">&lt;</font><font color="#635e96"><b>Scale</b></font><font color="#65533c">&lt;</font><font color="#a34649"><b><u>JOIN</u></b></font><font color="#65533c">&gt;,</font><font color="#3a1f18">&#160; </font><font color="#8c505c"><b>decay_t</b></font><font color="#65533c">&lt;</font><font color="#a34649"><b><u>FUN</u></b></font><font color="#65533c">&gt;&gt;&gt;;</font>
+        </p>
+      </div>
+    </div>
+    <p>
+      Aber wenn ich dann aufrufe mit einer ScaleID&lt;TY&gt; auf dem 3.Argument, scheitert die &#220;bersetzung mit &quot;unable to deduce template argument <font color="#a34649"><b><u>JOIN</u></b></font>&quot;
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1794002333138" ID="ID_1059112886" MODIFIED="1794010749360" TEXT="Konstruktor f&#xfc;r Parent-Delegation anordnen">
+<icon BUILTIN="button_ok"/>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001934422" ID="ID_1685073172" MODIFIED="1794009898200" TEXT="Layer implementieren">
@@ -91013,7 +91073,30 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#befd85" DESTINATION="ID_1627317466" ENDARROW="Default" ENDINCLINATION="547;0;" ID="Arrow_ID_1033934748" STARTARROW="None" STARTINCLINATION="414;25;"/>
 </node>
 </node>
-<node CREATED="1794001952196" ID="ID_1766178045" MODIFIED="1794008092037" TEXT="Layer-1 : Scale-conv"/>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001952196" ID="ID_1766178045" MODIFIED="1794022409156" TEXT="Layer-1 : Scale-conv">
+<icon BUILTIN="pencil"/>
+<node CREATED="1794022476299" ID="ID_177830548" MODIFIED="1794022493183" TEXT="speichere explizit eine Referenz auf die joinScale"/>
+<node COLOR="#338800" CREATED="1794022445699" ID="ID_336285753" MODIFIED="1794022498764" TEXT="hier die joinAt()-Methode mit voller Scale-conversion">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#435e98" CREATED="1794022506240" ID="ID_500096972" MODIFIED="1794022597958" TEXT="auch retrieveInto() auf der joinScale.getDefault()">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      das wird zwar normalerweise nicht gebraucht, erscheint mir aber eine sinnvolle fallback-Definition: der Getter liefert nicht einen flexiblen base-Value, sondern den Neutral-Wert der Scale
+    </p>
+  </body>
+</html>
+</richcontent>
+<icon BUILTIN="idea"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794022669635" ID="ID_788377170" MODIFIED="1794023468284" TEXT="schwierig den joinScale-Basistyp ins Template zu bringen">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
 <node CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794008082569" TEXT="Layer-2 : Delegate"/>
 <node CREATED="1794002002405" ID="ID_760884699" MODIFIED="1794002012264" TEXT="Layer-3 : BaseVal"/>
 </node>
@@ -91806,9 +91889,10 @@ Prop.1: dist%3       1  2  0  1  2  0
 <font NAME="SansSerif" SIZE="10"/>
 <icon BUILTIN="button_ok"/>
 </node>
-<node CREATED="1794010031059" ID="ID_1627317466" MODIFIED="1794010174562" TEXT="Umbau auf Layer-builder funzt auch wieder)">
+<node COLOR="#338800" CREATED="1794010031059" ID="ID_1627317466" MODIFIED="1794023398971" TEXT="Umbau auf Layer-builder funzt auch wieder)">
 <linktarget COLOR="#befd85" DESTINATION="ID_1627317466" ENDARROW="Default" ENDINCLINATION="547;0;" ID="Arrow_ID_1033934748" SOURCE="ID_262194020" STARTARROW="None" STARTINCLINATION="414;25;"/>
 <font NAME="SansSerif" SIZE="9"/>
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 </node>
