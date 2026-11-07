@@ -65,8 +65,6 @@
 
 #include "lib/time/timevalue.hpp"
 #include "lib/meta/function.hpp"
-#include "lib/meta/typelist.hpp"
-#include "lib/meta/generator.hpp"
 #include "lib/par/provision.hpp"
 #include "lib/par/param-type.hpp"
 #include "lib/par/scale.hpp"
@@ -115,7 +113,6 @@ namespace par {
       using CONF::CONF;
       
     public:
-      
       /* ======== Adapter Builder ======== */
       
       template<par_basetype TY>
@@ -130,59 +127,29 @@ namespace par {
   
   
   
-  /* ===== Configuration of setup variants ===== */
   
-  /**
-   * ParamSource implementation layers for building blocks of functionality.
-   * @tparam X a characteristic type that selects the specific layer to add
-   * @note all actual layers are defined as (partial) specialisation...
-   */
-  template<typename X, class BAS>
-  class ParamSourceLayer
-    {
-      static_assert (!sizeof(X)
-                    , "This ParamSource Layer configuration is not supported");
-    };
-  
-  template<typename...DEFS>
-  using ParamSourceLayers = meta::InstantiateChained<typename Types<DEFS...>::List
-                                                    ,ParamSourceLayer
-                                                    ,Provision
-                                                    >;
-  
-  using TypeID = Provision::TypeID;
-  
-  template<typename TY>
-  using ScaleID = ScaleRegistry::ID<TY>;
-  
-  
-  template<invocable<Time> FUN>
-  ParamSource(FUN&&) -> ParamSource<ParamSourceLayers<decay_t<FUN>>>;
-  
-  template<invocable<Time> FUN, par_basetype JOIN>
-  ParamSource(FUN&&, TypeID&, ScaleID<JOIN>) -> ParamSource<ParamSourceLayers<Scale<JOIN>, decay_t<FUN>>>;
-  
-  
+  /* ======= Layers of functionality ======= */
   
   /**
    * This Layer provides the core functionality of a ParamSource in the simplest form:
    * Evaluate a data feed functor at the given time and joint the result with a baseVal
    */
   template<invocable<Time> ADA, class BAS>
-  class ParamSourceLayer<ADA, BAS>
+  class ParamSourceFunctor
     : public BAS
     {
     protected:
+      using Fun = decay_t<ADA>;
       using Ret = meta::_Fun<ADA>::Ret;
       using Feed = decay_t<Ret>;
       using TypeID = Provision::TypeID;
       
-      ADA                  feedFun_;
+      Fun                  feedFun_;
       Scale<Feed> const& feedScale_;
       Provision::TypeID resultType_;
       
       template<invocable<Time> FUN>
-      ParamSourceLayer (FUN&& feed, TypeID joinType =TypeID{BaseTypeID<Feed>()})
+      ParamSourceFunctor (FUN&& feed, TypeID joinType =TypeID{BaseTypeID<Feed>()})
         : BAS{}
         , feedFun_{forward<FUN> (feed)}
         , feedScale_{joinType.getScale<Feed>()}
@@ -191,7 +158,7 @@ namespace par {
       
     public: /* ======== Provision impl ======== */
       
-      Provision::TypeID
+      TypeID
       getType()  const override
         {
           return {resultType_};
@@ -218,6 +185,7 @@ namespace par {
     };
   
   
+  
   /**
    * Optional Layer-1 : Scale conversion.
    * Provides a Provision::joinAt() implementation to expose the full
@@ -228,7 +196,7 @@ namespace par {
    *       by means of a suitable parameter definition.
    */
   template<par_basetype JOIN, class BAS>
-  class ParamSourceLayer<Scale<JOIN>, BAS>
+  class ParamSourceConverter
     : public BAS
     {
     protected:
@@ -238,11 +206,11 @@ namespace par {
       Scale<JOIN> const& joinScale_;
       
       template<invocable<Time> FUN>
-      ParamSourceLayer (FUN&& feed, TypeID feedType, ScaleID<JOIN> joinScaleID)
+      ParamSourceConverter (FUN&& feed, TypeID feedType, TypeID joinType = TypeID{BaseTypeID<JOIN>()})
         : BAS{forward<FUN> (feed), feedType}
-        , joinScale_{ScaleRegistry::getScale<JOIN>(joinScaleID)}
+        , joinScale_{joinType.getScale<JOIN>()}
         {
-          BAS::resultType_ = TypeID{joinScaleID};
+          BAS::resultType_ = joinType;
         }
       
     public: /* ======== Provision impl ======== */
@@ -267,7 +235,7 @@ namespace par {
    * Optional Layer-2 : delegate chain-feed
    */
   template<class BAS>
-  class ParamSourceLayer<Provision, BAS>
+  class ParamSourceDelegate
     : public BAS
     {
       IDRecord chainType_;
@@ -277,7 +245,7 @@ namespace par {
    * Optional Layer-3 : adjustable base-value
    */
   template<par_basetype VAL, class BAS>
-  class ParamSourceLayer<VAL, BAS>
+  class ParamSourceValue
     : public BAS
     {
       VAL baseVal_{0};
@@ -285,6 +253,17 @@ namespace par {
   
   
   
+  
+  /* ===== Configuration of setup variants ===== */
+
+  template<invocable<Time> ADA>
+  using ParamSource_Simple = ParamSource<ParamSourceFunctor<ADA
+                                        ,Provision>>;
+  
+  template<invocable<Time> ADA, par_basetype TY>
+  using ParamSource_Adapted = ParamSource<ParamSourceConverter<TY
+                                         ,ParamSourceFunctor<ADA
+                                         ,Provision>>>;
   
   
   /**
@@ -301,7 +280,7 @@ namespace par {
   inline auto
   wrapSource (FUN&& automation)
   {
-    return ParamSource{forward<FUN> (automation)};
+    return ParamSource_Simple<FUN>{forward<FUN> (automation)};
   }
   
   
@@ -315,15 +294,12 @@ namespace par {
   inline auto
   ParamSource<CONF>::forType()
   {
-    using Fun = decltype(this->feedFun_);
-    static_assert(invocable<Fun,Time>);
-    using AdaptedSource = ParamSource<ParamSourceLayers<Scale<TY>, Fun>>;   /////////////////////////////////OOO why is the deduction guide not working?? Compiler can't deduce type TY
-
-    return AdaptedSource
-                      (move (this->feedFun_)
-                      ,this->resultType_  // our result-type becomes the new feedType
-                      ,ScaleID<TY>(0)
-                      );
+    using Functor   = CONF::Fun;
+    using NewSource = ParamSource_Adapted<Functor,TY>;
+    
+    return NewSource{move (this->feedFun_)
+                    ,this->resultType_  // our result-type becomes the new feedType
+                    };
   }
   
   
