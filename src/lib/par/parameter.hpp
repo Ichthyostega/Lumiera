@@ -93,6 +93,11 @@ namespace par {
       VAL pullAt (time::Time) const;
       
       
+      /** exposes the Provision-API */
+      operator Provision&()             { return getPayload(); }
+      operator Provision const&() const { return getPayload(); }
+      
+      
       /* === Builder API === */
       
       template<typename VAL>

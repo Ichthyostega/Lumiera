@@ -191,6 +191,7 @@ namespace test{
       
       
       /** @test verify that par::Scale conversions are applied in ParamSource evaluation
+       *      - add converter to another base type (full domain)
        * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
        */
       void
@@ -213,12 +214,31 @@ namespace test{
           auto f = [&](Time t){ return 2.5 * seconds<double>(t); };
           
           auto s1 = wrapSource(f);
-          auto s2 = wrapSource(f).forType<uint>();
+          auto s2 = wrapSource(f).forType<uint>(); // adapt with type-conversion
           
           CHECK (type(s1) == "double"_expect);
           CHECK (type(s2) == "uint"_expect  );
           CHECK (2.5 == pullAt (s1, time(1)));
           CHECK (2u  == pullAt (s2, time(1)));
+          
+          CHECK (f(Time::MAX) == pullAt (s1, Time::MAX));
+          CHECK (f(Time::MIN) == pullAt (s1, Time::MIN));
+          CHECK (  _MAX<uint> == pullAt (s2, Time::MAX));
+          CHECK (          0  == pullAt (s2, Time::MIN));
+          
+          // define a full parameter type, including scale
+          Parameter p = Parameter::forType<int>()
+                                  .cyclicWrap(-4, +4)
+                                  .build();
+          
+          auto s3 = wrapSource(f).forType(p);
+          CHECK (type(s3) == "int"_expect  );
+SHOW_EXPR((pullAt (s3, time(-2))))
+SHOW_EXPR((pullAt (s3, time(-1))))
+SHOW_EXPR((pullAt (s3, time( 0))))
+SHOW_EXPR((pullAt (s3, time(+1))))
+SHOW_EXPR((pullAt (s3, time(+2))))
+SHOW_EXPR((pullAt (s3, Time::MAX)))
         }
       
       

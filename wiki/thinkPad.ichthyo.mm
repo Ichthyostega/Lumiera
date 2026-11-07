@@ -90513,9 +90513,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793839968743" ID="ID_1338834970" MODIFIED="1793839987724" TEXT="f&#xfc;r eine leere full-Domain-Scale auf den neuen Typ"/>
 <node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1793925343384" ID="ID_1192918882" MODIFIED="1794023272142" TEXT="Problem: mit dem Ansatz verkette ich zwei leere join()-Operationen">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       denn damit ist die joinScale stets bereits in den Adapter eingebettet!
@@ -90529,8 +90527,7 @@ Prop.1: dist%3       1  2  0  1  2  0
       </li>
     </ul>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="broken-line"/>
 <node CREATED="1794023282386" ID="ID_714632878" MODIFIED="1794023306463" TEXT="das Konstruktions-Schema ist noch nicht sauber"/>
 <node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1794023307422" ID="ID_942135741" MODIFIED="1794023354766" TEXT="sollte das Design nochmal komplett auseinandernehmen!">
@@ -90541,7 +90538,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node CREATED="1793821413847" ID="ID_1193997111" MODIFIED="1793821423421" TEXT="forType(Provision::TypeID)">
+<node CREATED="1793821413847" ID="ID_1193997111" MODIFIED="1794061720051" TEXT="forType(Provision::TypeID)">
 <node CREATED="1793821741647" ID="ID_736758732" MODIFIED="1794025548239" TEXT="Hinweis: Typ-Adaptionen">
 <arrowlink COLOR="#4c2daa" DESTINATION="ID_1238839484" ENDARROW="Default" ENDINCLINATION="-521;1085;" ID="Arrow_ID_26034140" STARTARROW="None" STARTINCLINATION="521;58;"/>
 </node>
@@ -90555,7 +90552,12 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1793822917098" ID="ID_314295451" MODIFIED="1793822934535" TEXT="&#x27f9; hier verbleibt lediglich das Adaptieren an einen gegebenen Typ"/>
+<node CREATED="1793822917098" ID="ID_314295451" MODIFIED="1794061837109" TEXT="&#x27f9; hier verbleibt lediglich das Adaptieren an einen gegebenen Typ">
+<linktarget COLOR="#d52e4e" DESTINATION="ID_314295451" ENDARROW="Default" ENDINCLINATION="704;31;" ID="Arrow_ID_237480062" SOURCE="ID_1874541989" STARTARROW="None" STARTINCLINATION="464;20;"/>
+<node CREATED="1794061783171" HGAP="41" ID="ID_1950348552" MODIFIED="1794061805875" TEXT="....den man normalerweise von einem schon bestehenden Parameter nimmt">
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+</node>
 </node>
 <node CREATED="1793831432816" ID="ID_378382950" MODIFIED="1793831464320" TEXT="withBaseVal(X val)">
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793831511640" ID="ID_1727120411" MODIFIED="1793831535583" TEXT="mehrere Fallen hier: der Typ kann vom Funktionsresultat abweichen">
@@ -90644,16 +90646,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793983515692" ID="ID_213037859" MODIFIED="1793983531188" TEXT="m&#xf6;glichst stets von feedScale und joinScale sprechen"/>
 <node CREATED="1793983539482" ID="ID_1837354747" MODIFIED="1793983708366" TEXT="Verkettung hier besser als Delegate oder Chain bezeichnen (nicht Overlay-Provision)">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       und zwar weil die Implementierung stark auf Layering setzt; damit wird der Begriff &#187;Overlay&#171; zweideutig
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 <node CREATED="1793925319667" ID="ID_858004680" MODIFIED="1794023347535" TEXT="m&#xf6;gliche Flexibilt&#xe4;t ausloten">
@@ -90690,16 +90689,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793926628471" ID="ID_1779514266" MODIFIED="1793926659237" TEXT="Hinzuf&#xfc;gen einer Scale k&#xf6;nnte durch Reparametrisierung dargestellt werden"/>
 <node CREATED="1793926661395" ID="ID_447782195" MODIFIED="1793926823986" TEXT="M&#xf6;glich w&#xe4;re das auch bei der Typumwandlung; dann w&#xfc;rde aber der Zieltyp geschwenkt">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...d.h. das Verhalten w&#228;re nicht immer leicht vorhersagbar; wenn beispielsweise erst eine Konvertierung in einen Integral-Typ stattfindet, und dann der n&#228;chste Builder-Schritt eine Konvertierung nach floating-point vorgibt, ersetzen wir einfach den join-Typ. Damit w&#252;rde das bisher angewandte Truncating aus der Pipeline entfernt. Wenn dagegen bisher schon eine Scale angewandt wurde, geht das nicht, und es wird tats&#228;chlich dekoriert
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 <node CREATED="1793926850837" ID="ID_1189082455" MODIFIED="1793926857612" TEXT="das volle Schema w&#xe4;re aber einfacher...">
@@ -90745,9 +90741,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793928762689" ID="ID_630286536" MODIFIED="1793928779783" TEXT="und dieser Pointer bleibt manipulierbar &#xfc;ber das Provision-Interface"/>
 <node CREATED="1793928794276" ID="ID_1166620086" MODIFIED="1793983371282">
 <richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       deshalb mu&#223; auch sein IDRecord mit gespeichert werden,
@@ -90756,49 +90750,39 @@ Prop.1: dist%3       1  2  0  1  2  0
       denn er k&#246;nnte vom Funktor abweichen
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Das w&#228;re dann explizit anders als beim Parameter, denn f&#252;r letzteren erlauben wir nur Verdrahtung mit einem kompatiblen Delegate; hier dagegen lie&#223;e sich problemlos auch noch eine Konvertierung mit akkommodieren, die dann aber im Funktor festgelegt und materialisiert ist. Insofern kann die Verdrahtung dann nur auf eine zur bisheigen Quelle kompatible Provision geschwenkt werden
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 <node CREATED="1793928324168" ID="ID_332694801" MODIFIED="1793983399405" TEXT="hier w&#xe4;re noch eine Variante denkbar: der Delegate-Chain ist direkt gegeben">
 <icon BUILTIN="idea"/>
 <node CREATED="1793928363032" ID="ID_63324358" MODIFIED="1793928370622" TEXT="entweder als weitere Funktion"/>
 <node COLOR="#5b280f" CREATED="1793928371553" ID="ID_1153802018" MODIFIED="1793928517133" TEXT="oder als RValue-Ref einer Param-Source">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       geht das &#252;berhaupt? sie ist util::Clonable &#10233; kann nicht verschoben werden, aber Copy-Konstruktion w&#228;re m&#246;glich...
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="button_cancel"/>
 </node>
 <node CREATED="1793928518420" ID="ID_1825987840" MODIFIED="1793928699468" TEXT="oder als LValue-Ref einer Param-Source zum Clone">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...diese m&#252;&#223;te dann komplett in den Funktor materialisiert werden; wenn sie einen BaseVal oder ihrerseits eine Overlay-Provision hat, werden diese unzug&#228;nglich
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 </node>
@@ -90852,16 +90836,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793930985662" ID="ID_158224949" MODIFIED="1793931002693" TEXT="man mu&#xdf; ggfs. einen Base-Val materialisieren und den Layer entfernen"/>
 <node CREATED="1793931005339" ID="ID_1210652743" MODIFIED="1793931130120" TEXT="d.h. es m&#xfc;ssen im Typ die entsprechenden Varianten markiert sein">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...es mu&#223; also Typedefs geben, aus denen der Builder ersehen kann, wie er weiter vorgeht; im Besondern m&#252;ssen manche Builder-Operationen wegfallen oder anders implementiert werden
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 <node BACKGROUND_COLOR="#d2b399" COLOR="#990033" CREATED="1793931169885" ID="ID_1637911626" MODIFIED="1793986718258" TEXT="sind Vereinfachungen m&#xf6;glich?">
 <icon BUILTIN="help"/>
@@ -90888,9 +90869,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793986280230" ID="ID_628293849" MODIFIED="1793986297384" TEXT="man k&#xf6;nnte dann ein &#xbb;generisches Frontend&#xab; bauen..."/>
 <node CREATED="1793986307003" ID="ID_1332873247" MODIFIED="1793986865774" TEXT="Fazit: machbar &#x2014; aber analytisch schwer durchdringbar">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Ich <i>sehe nicht auf den ersten Blick</i>&#160;wie ich bei dem Ansatz auf den ersten Blick sehen soll wie jeder Fall danb so l&#228;uft...
@@ -90902,8 +90881,7 @@ Prop.1: dist%3       1  2  0  1  2  0
       <font color="#6a1212" size="2">Drum gehe ich da nicht hin</font><font size="2">.</font>
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <arrowlink COLOR="#840012" DESTINATION="ID_1114705142" ENDARROW="Default" ENDINCLINATION="122;6;" ID="Arrow_ID_1788320631" STARTARROW="None" STARTINCLINATION="-181;9;"/>
 </node>
 </node>
@@ -90951,7 +90929,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <linktarget COLOR="#ae2e57" DESTINATION="ID_23563278" ENDARROW="Default" ENDINCLINATION="392;0;" ID="Arrow_ID_752177838" SOURCE="ID_1140688762" STARTARROW="None" STARTINCLINATION="-279;14;"/>
 <icon BUILTIN="yes"/>
 <icon BUILTIN="hourglass"/>
-<node CREATED="1793848036633" HGAP="40" ID="ID_773444390" MODIFIED="1793917516895" TEXT="das sieht nach einem generischen Trampolin aus" VSHIFT="18">
+<node CREATED="1793848036633" HGAP="40" ID="ID_773444390" MODIFIED="1794064674253" TEXT="das sieht nach einem generischen Trampolin aus" VSHIFT="18">
+<linktarget COLOR="#fa1648" DESTINATION="ID_773444390" ENDARROW="Default" ENDINCLINATION="-238;466;" ID="Arrow_ID_1536539293" SOURCE="ID_1484246102" STARTARROW="None" STARTINCLINATION="225;-538;"/>
 <icon BUILTIN="idea"/>
 <node CREATED="1793848077825" ID="ID_562319959" MODIFIED="1793848090542" TEXT="die Anzahl der Basis-Typen ist beschr&#xe4;nkt"/>
 <node COLOR="#5b280f" CREATED="1793848261795" ID="ID_403288103" MODIFIED="1793917513191" TEXT="fun-trampoline k&#xf6;nnte ein Funktor-Template &#xfc;ber eine Typ-Sequenz instantiieren">
@@ -90990,26 +90969,21 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794002299387" ID="ID_1131017402" MODIFIED="1794002309962" TEXT="Builder-Konstruktion">
 <node CREATED="1794002311592" ID="ID_898921490" MODIFIED="1794002319335" TEXT="protected soweit m&#xf6;glich"/>
 <node CREATED="1794002322110" ID="ID_411924399" MODIFIED="1794002331918" TEXT="ggfs. Helper in die Layer einbringen"/>
-<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794022726456" ID="ID_1907011227" MODIFIED="1794022750720" TEXT="die Deduction-Guides wollen nicht recht funktionieren">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794022726456" ID="ID_1907011227" MODIFIED="1794058868139" TEXT="die Deduction-Guides wollen nicht recht funktionieren">
 <icon BUILTIN="broken-line"/>
 <node CREATED="1794022902911" ID="ID_545437178" MODIFIED="1794022996484" TEXT="Problem-1 : die Typ-ID der umschlie&#xdf;enden Klasse legt bereits die Parameter fest">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       au weia! da hab ich ENDLOS gebraucht bis ich das geschnallt habe. Der Compiler hat mir stets nur den Ctor der eigenen Klasse angeboten, sowie alle geerbten Copy-Konstruktoren. Sobald man den Template-Namen voll mit Namespace qualifiziert, werden die deduction-Guides aktiv
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 <node CREATED="1794022998335" ID="ID_1642972912" MODIFIED="1794023139273" TEXT="Problem-2 : Compiler scheitert an einer (eigentlich offensichtlichen) Unifikation">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Ich habe folgenden deduction-guide:
@@ -91028,8 +91002,7 @@ Prop.1: dist%3       1  2  0  1  2  0
       Aber wenn ich dann aufrufe mit einer ScaleID&lt;TY&gt; auf dem 3.Argument, scheitert die &#220;bersetzung mit &quot;unable to deduce template argument <font color="#a34649"><b><u>JOIN</u></b></font>&quot;
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 <node COLOR="#5b280f" CREATED="1794023635435" ID="ID_1218849693" MODIFIED="1794023675786" TEXT="nochmal neu betrachtet: ich mach das alles viel zu kompliziert!">
 <icon BUILTIN="stop-sign"/>
@@ -91063,16 +91036,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794002409599" ID="ID_201490262" MODIFIED="1794002420868" TEXT="wir brauchen eigentlich nur den Zugang zu den Scale-Referenzen"/>
 <node CREATED="1794002707641" ID="ID_1363616549" MODIFIED="1794002741178">
 <richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       kann default-Initialisiert werden als <font face="Monospaced" size="3" color="#2916d5">BaseTypeID&lt;Feed&gt;()</font>
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1794002643567" ID="ID_119902350" MODIFIED="1794002697743" TEXT="joinAt()-Methode : direkt als &#xbb;einfacher Join&#xab; implementiert">
@@ -91093,20 +91063,95 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node COLOR="#435e98" CREATED="1794022506240" ID="ID_500096972" MODIFIED="1794022597958" TEXT="auch retrieveInto() auf der joinScale.getDefault()">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       das wird zwar normalerweise nicht gebraucht, erscheint mir aber eine sinnvolle fallback-Definition: der Getter liefert nicht einen flexiblen base-Value, sondern den Neutral-Wert der Scale
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="idea"/>
 </node>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794022669635" ID="ID_788377170" MODIFIED="1794023468284" TEXT="schwierig den joinScale-Basistyp ins Template zu bringen">
 <icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1794059117573" ID="ID_1826918712" MODIFIED="1794059117573" TEXT="Variante f&#xfc;r Konversion in komplett gegebenen Parameter-Typ" VSHIFT="1">
+<arrowlink COLOR="#befd85" DESTINATION="ID_1402814676" ENDARROW="Default" ENDINCLINATION="339;21;" ID="Arrow_ID_716287820" STARTARROW="None" STARTINCLINATION="433;18;"/>
+<node CREATED="1794061631589" HGAP="37" ID="ID_1874541989" MODIFIED="1794061837109" VSHIFT="-4">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      braucht Variante der Builder-Funktion: <font face="Monospaced" color="#78053b">forType(Provision::TypeID)</font>
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#d52e4e" DESTINATION="ID_314295451" ENDARROW="Default" ENDINCLINATION="704;31;" ID="Arrow_ID_237480062" STARTARROW="None" STARTINCLINATION="464;20;"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794062847452" HGAP="51" ID="ID_1404020301" MODIFIED="1794062925450" TEXT="Zugang: auch direkt von einem Parameter erm&#xf6;glichen" VSHIFT="6">
+<icon BUILTIN="yes"/>
+<node CREATED="1794062927541" ID="ID_1294286839" MODIFIED="1794062950270" TEXT="in der Praxis wird das der Regelfall sein...">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Parameter als &#187;Prototyp&#171; verwendet
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794062954830" ID="ID_1472478257" MODIFIED="1794062968023" TEXT="aus Gr&#xfc;nden der Header-Includes aber etws ungl&#xfc;cklich"/>
+<node CREATED="1794062969993" ID="ID_1561322368" MODIFIED="1794062986170" TEXT="w&#xe4;hle Umweg &#xfc;ber Provision-Interface">
+<node CREATED="1794062991372" ID="ID_1037522224" MODIFIED="1794062998224" TEXT="weil wir nur das wirklich brauchen"/>
+<node CREATED="1794062999332" ID="ID_879957164" MODIFIED="1794063012503" TEXT="Parameter implementiert das trivialerweise"/>
+<node CREATED="1794063013914" ID="ID_1985734576" MODIFIED="1794063119092" TEXT="mu&#xdf; es aber noch exponieren &#x27f9; w&#xe4;hle Konversion-Operator">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Warum?
+    </p>
+    <ul>
+      <li>
+        es w&#252;rde das Parameter-API versauen, denn dort sind einige gleich lautende, aber nicht-virtuelle Methoden
+      </li>
+      <li>
+        und es spart mir jede Menge boilerplate-Code, ohne den geringsten Performance-Overhead (PolymorphicValue sieht ja seine Interfaces direkt)
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1794061846253" HGAP="62" ID="ID_519156128" MODIFIED="1794061901059" TEXT="Implementierungs-Problem: Typ-Parameter gewinnen" VSHIFT="-19">
+<icon BUILTIN="flag-pink"/>
+<node CREATED="1794064600598" ID="ID_1484246102" MODIFIED="1794064674253" TEXT="jetzt brauch ich doch-noch mein Trampolin....">
+<arrowlink COLOR="#fa1648" DESTINATION="ID_773444390" ENDARROW="Default" ENDINCLINATION="-238;466;" ID="Arrow_ID_1536539293" STARTARROW="None" STARTINCLINATION="225;-538;"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794064693270" ID="ID_982724340" MODIFIED="1794064708667" TEXT="wichtige Design-Frage: wo ansiedeln?">
+<icon BUILTIN="help"/>
+<node CREATED="1794064714161" ID="ID_877326293" MODIFIED="1794064925902" TEXT="ist das &#xbb;was generisches&#xab; &#x2014; oder eine einmal-L&#xf6;sung?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <ul>
+      <li>
+        Ist das, was ich hier tue, ein regul&#228;res Nutzmuster, und von wem? Parameter? Provision? ParamSource...?
+      </li>
+      <li>
+        oder handelt es sich lediglich um eine H&#252;rde, die man in der Service-Implementierung &#252;berwinden mu&#223;?
+      </li>
+      <li>
+        und &#8212; wie <i>typisch ist das Problem?</i>
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794064778334" ID="ID_1845041640" MODIFIED="1794064824277" TEXT="au&#xdf;erdem: wo kann man diesen dicken Code-Brocken unterbringen?"/>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794008082569" TEXT="Layer-2 : Delegate"/>
@@ -91941,10 +91986,26 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126624528" ID="ID_1648440606" MODIFIED="1793126720758" TEXT="zeige da&#xdf; die Typ / Scale-Konvertierung eingebunden ist">
 <icon BUILTIN="yes"/>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793817972327" ID="ID_1184188411" LINK="#ID_170766705" MODIFIED="1793833149296" TEXT="Aufschalten eines Type-Konverters">
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1793817972327" ID="ID_1184188411" LINK="#ID_170766705" MODIFIED="1794059137701" TEXT="Aufschalten eines Type-Konverters">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1794061007206" ID="ID_1369833690" MODIFIED="1794061086497" TEXT="hier die ParamSource selber pr&#xfc;fen!">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und nicht per Verbindung auf einen Parameter, denn die bei letzterem stets gegebene Typ-Konvertierung w&#252;rde den beweisbaren Effekt &#252;berdecken
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
 </node>
-<node CREATED="1793818410194" ID="ID_106511591" MODIFIED="1793818421901" TEXT="Aufschalten eines gegebenen Parameter-Typs"/>
+<node CREATED="1794061089644" ID="ID_1291208306" MODIFIED="1794061281602" TEXT="verwende eine double-Funktion mit Faktor 2.5"/>
+<node CREATED="1794061259565" ID="ID_1547887029" MODIFIED="1794061275828" TEXT="auch die numerischen Grenzen austesten"/>
+</node>
+<node CREATED="1793818410194" ID="ID_1402814676" MODIFIED="1794059117573" TEXT="Aufschalten eines gegebenen Parameter-Typs">
+<linktarget COLOR="#befd85" DESTINATION="ID_1402814676" ENDARROW="Default" ENDINCLINATION="339;21;" ID="Arrow_ID_716287820" SOURCE="ID_1826918712" STARTARROW="None" STARTINCLINATION="433;18;"/>
+<font NAME="SansSerif" SIZE="12"/>
+</node>
 <node CREATED="1793819805848" ID="ID_215300427" MODIFIED="1793819984974" TEXT="Verkettung von Konversionen">
 <arrowlink COLOR="#624c88" DESTINATION="ID_1259403567" ENDARROW="Default" ENDINCLINATION="-509;44;" ID="Arrow_ID_1193189652" STARTARROW="None" STARTINCLINATION="340;32;"/>
 </node>

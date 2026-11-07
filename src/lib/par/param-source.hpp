@@ -83,7 +83,6 @@ namespace par {
   using std::decay_t;
   using std::forward;
   using std::move;
-  using meta::Types;
   
   
   
@@ -117,6 +116,9 @@ namespace par {
       
       template<par_basetype TY>
       auto forType();
+      
+      auto forType(Provision const&);
+      auto forType(Provision::TypeID const&);
       
       template<invocable<Time> FUN>
       friend auto wrapSource (FUN&&);
@@ -300,6 +302,31 @@ namespace par {
     return NewSource{move (this->feedFun_)
                     ,this->resultType_  // our result-type becomes the new feedType
                     };
+  }
+  
+  
+  /**
+   * Chain-Builder: remould this ParamSource to accommodate to a given
+   * Parameter-type, which is used as a prototype, extracting the base type
+   * and possibly a special par::Scale, if defined.
+   * @warning this object is defunct after invoking this chain-builder.
+   * @note if this ParamSource has already a configured result Scale,
+   *       and the given param-type has another one, both are chained,
+   *       which might cause the value range to collapse.
+   */
+  template<class CONF>
+  inline auto
+  ParamSource<CONF>::forType(Provision::TypeID const&)
+  {
+    UNIMPLEMENTED ("how to re-gain the fully typed context?");
+    return *this; ////////////////////////////////////////////////////////OOO lalala
+  }
+  
+  template<class CONF>
+  inline auto
+  ParamSource<CONF>::forType(Provision const& prototype)
+  {
+    return forType (prototype.getType());
   }
   
   
