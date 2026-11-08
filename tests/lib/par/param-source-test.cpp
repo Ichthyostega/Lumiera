@@ -231,14 +231,17 @@ namespace test{
                                   .cyclicWrap(-4, +4)
                                   .build();
           
-          auto s3 = wrapSource(f).forType(p);
-          CHECK (type(s3) == "int"_expect  );
-SHOW_EXPR((pullAt (s3, time(-2))))
-SHOW_EXPR((pullAt (s3, time(-1))))
-SHOW_EXPR((pullAt (s3, time( 0))))
-SHOW_EXPR((pullAt (s3, time(+1))))
-SHOW_EXPR((pullAt (s3, time(+2))))
-SHOW_EXPR((pullAt (s3, Time::MAX)))
+          auto s3 = wrapSource(f).forType<int>(p);
+          CHECK (type(s3) == "int"_expect );
+          CHECK ( 3 == pullAt (s3, time(-2)));        // -5 wrapped
+          CHECK (-2 == pullAt (s3, time(-1)));        // -2.5 truncated
+          CHECK ( 0 == pullAt (s3, time( 0)));
+          CHECK ( 2 == pullAt (s3, time(+1)));        // +2.5 truncated
+          CHECK (-3 == pullAt (s3, time(+2)));        // +5 wrapped
+          
+          CHECK (-1 == pullAt (s3, Time::MAX));       // demonstrates type conversion with value-clamping
+          CHECK ( 3 == (_MAX<int> - 4) % 8);
+          CHECK (int64_t(_MAX<int>) < seconds<int64_t>(Time::MAX));
         }
       
       

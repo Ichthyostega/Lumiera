@@ -65,8 +65,6 @@
 
 #include "lib/time/timevalue.hpp"
 #include "lib/meta/function.hpp"
-#include "lib/meta/fun-trampoline.hpp"
-#include "lib/meta/tuple-helper.hpp"
 #include "lib/par/provision.hpp"
 #include "lib/par/param-type.hpp"
 #include "lib/par/scale.hpp"
@@ -117,15 +115,16 @@ namespace par {
     , util::Cloneable
     {
       using CONF::CONF;
+      using TypeID = Provision::TypeID;
       
     public:
       /* ======== Adapter Builder ======== */
       
       template<par_basetype TY>
-      auto forType();
+      auto forType(TypeID const& = TypeID{BaseTypeID<TY>()});
       
+      template<par_basetype TY>
       auto forType(Provision const&);
-      auto forType(Provision::TypeID const&);
       
       template<par_basetype TY>
       auto forScale(ScaleID<TY>);
@@ -218,7 +217,7 @@ namespace par {
       Scale<JOIN> const& joinScale_;
       
       template<invocable<Time> FUN>
-      ParamSourceConverter (FUN&& feed, TypeID feedType, TypeID joinType = TypeID{BaseTypeID<JOIN>()})
+      ParamSourceConverter (FUN&& feed, TypeID feedType, TypeID joinType)
         : BAS{forward<FUN> (feed), feedType}
         , joinScale_{joinType.getScale<JOIN>()}
         {
@@ -297,72 +296,46 @@ namespace par {
   
   
   /**
-   * Chain-Builder: remould this ParamSource with a result type adaptor.
+   * Chain-Builder: remould this ParamSource to accommodate to a given
+   * Parameter-type, which is used as a prototype, extracting the special
+   * configuration of par::Scale, if defined.
+   * @tparam TY the desired value-type of the results.
+   * @remark the \a typeID argument is optional; when omitted, this builder
+   *       adapts the data source with a value-type conversion, without scale.
    * @warning this object is defunct after invoking this chain-builder.
-   * @remark if a result Scale was used, this becomes the new source Scale.
+   * @note if a result Scale was used, this becomes the new source Scale;
+   *       when the given param-type has another one, both become chained,
+   *       which might cause the value range to collapse.
+   * @todo 2026-11 The value-type information must be provided at compile time,
+   *       in accordance with the fundamental design of parameters. _In theory_,
+   *       this typed scope could be restored from the base-type marker embedded
+   *       into the typeID -- however, such a setup would require to pre-generate
+   *       a dispatcher table for all types, at compile time, either to accomplish
+   *       some kind of double-dispatch, or to place the resulting ParamSource
+   *       into an opaque container (and such an encapsulation, together with
+   *       the related memory management, was deliberately kept out of the
+   *       parameter design) 
    */
   template<class CONF>
   template<par_basetype TY>
   inline auto
-  ParamSource<CONF>::forType()
+  ParamSource<CONF>::forType(Provision::TypeID const& typeID)
   {
     using Functor   = CONF::Fun;
     using NewSource = ParamSource_Adapted<Functor,TY>;
     
     return NewSource{move (this->feedFun_)
                     ,this->resultType_  // our result-type becomes the new feedType
+                    ,typeID            //  and the given typeID defines the joinType
                     };
   }
   
-  
-  namespace {// technical detail: pick up typed context from type-ID
-    
-    template<typename SEQ>
-    struct FunctorBuilder
-      {
-        using Tuple = meta::ElmTypes<SEQ>::Tup;
-        using Functor = std::string(*)(Tuple const&);
-        
-        template<size_t idx>
-        constexpr auto
-        build()
-          {
-            using ElmT = std::tuple_element_t<idx, Tuple>;
-            
-            return [](Tuple const& tuple) -> std::string
-                    {
-                      return "Wooot?";
-                    };
-          }
-      };
-    
-    template<typename SEQ>
-    using TupStringer = meta::FunTrampoline<FunctorBuilder, SEQ>;
-
-  }
-  
-  /**
-   * Chain-Builder: remould this ParamSource to accommodate to a given
-   * Parameter-type, which is used as a prototype, extracting the base type
-   * and possibly a special par::Scale, if defined.
-   * @warning this object is defunct after invoking this chain-builder.
-   * @note if this ParamSource has already a configured result Scale,
-   *       and the given param-type has another one, both are chained,
-   *       which might cause the value range to collapse.
-   */
   template<class CONF>
-  inline auto
-  ParamSource<CONF>::forType(Provision::TypeID const&)
-  {
-    UNIMPLEMENTED ("how to re-gain the fully typed context?");
-    return *this; ////////////////////////////////////////////////////////OOO lalala
-  }
-  
-  template<class CONF>
+  template<par_basetype TY>
   inline auto
   ParamSource<CONF>::forType(Provision const& prototype)
   {
-    return forType (prototype.getType());
+    return forType<TY> (prototype.getType());
   }
         
   template<class CONF>

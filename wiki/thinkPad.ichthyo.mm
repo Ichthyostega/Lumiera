@@ -90707,9 +90707,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node CREATED="1794099919877" ID="ID_219678129" MODIFIED="1794172730340" TEXT="forScale&lt;TY&gt;(ScaleID&lt;TY&gt;)">
+<linktarget COLOR="#b54c01" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="1;-26;" ID="Arrow_ID_1149325119" SOURCE="ID_781250007" STARTARROW="None" STARTINCLINATION="-105;3;"/>
 <linktarget COLOR="#893e62" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-617;1036;" ID="Arrow_ID_1491966922" SOURCE="ID_821500325" STARTARROW="None" STARTINCLINATION="-512;0;"/>
 <linktarget COLOR="#5e6290" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-912;89;" ID="Arrow_ID_273293646" SOURCE="ID_1166093003" STARTARROW="None" STARTINCLINATION="-588;37;"/>
-<linktarget COLOR="#b54c01" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="1;-26;" ID="Arrow_ID_1149325119" SOURCE="ID_781250007" STARTARROW="None" STARTINCLINATION="-105;3;"/>
 </node>
 <node CREATED="1793831432816" ID="ID_378382950" MODIFIED="1793831464320" TEXT="withBaseVal(X val)">
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793831511640" ID="ID_1727120411" MODIFIED="1793831535583" TEXT="mehrere Fallen hier: der Typ kann vom Funktionsresultat abweichen">
@@ -91208,8 +91208,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#befd85" DESTINATION="ID_1627317466" ENDARROW="Default" ENDINCLINATION="547;0;" ID="Arrow_ID_1033934748" STARTARROW="None" STARTINCLINATION="414;25;"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001952196" ID="ID_1766178045" MODIFIED="1794022409156" TEXT="Layer-1 : Scale-conv">
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1794001952196" ID="ID_1766178045" MODIFIED="1794178123382" TEXT="Layer-1 : Scale-conv">
+<icon BUILTIN="button_ok"/>
 <node CREATED="1794022476299" ID="ID_177830548" MODIFIED="1794022493183" TEXT="speichere explizit eine Referenz auf die joinScale"/>
 <node COLOR="#338800" CREATED="1794022445699" ID="ID_336285753" MODIFIED="1794022498764" TEXT="hier die joinAt()-Methode mit voller Scale-conversion">
 <icon BUILTIN="button_ok"/>
@@ -91228,7 +91228,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794022669635" ID="ID_788377170" MODIFIED="1794023468284" TEXT="schwierig den joinScale-Basistyp ins Template zu bringen">
 <icon BUILTIN="messagebox_warning"/>
 </node>
-<node COLOR="#5b280f" CREATED="1794059117573" ID="ID_1826918712" MODIFIED="1794172187701" TEXT="Variante f&#xfc;r Konversion gegebenen Parameter-Prototype" VSHIFT="1">
+<node COLOR="#5b280f" CREATED="1794059117573" FOLDED="true" ID="ID_1826918712" MODIFIED="1794177987794" TEXT="Variante f&#xfc;r Konversion gegebenen Parameter-Prototype" VSHIFT="1">
 <linktarget COLOR="#b50029" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-2;-251;" ID="Arrow_ID_840663375" SOURCE="ID_646021360" STARTARROW="None" STARTINCLINATION="-619;48;"/>
 <icon BUILTIN="stop-sign"/>
 <node CREATED="1794061631589" HGAP="37" ID="ID_1874541989" MODIFIED="1794061837109" VSHIFT="-4">
@@ -91241,8 +91241,9 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 <arrowlink COLOR="#d52e4e" DESTINATION="ID_314295451" ENDARROW="Default" ENDINCLINATION="704;31;" ID="Arrow_ID_237480062" STARTARROW="None" STARTINCLINATION="464;20;"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794062847452" HGAP="51" ID="ID_1404020301" MODIFIED="1794062925450" TEXT="Zugang: auch direkt von einem Parameter erm&#xf6;glichen" VSHIFT="6">
+<node COLOR="#5b280f" CREATED="1794062847452" HGAP="51" ID="ID_1404020301" MODIFIED="1794177864612" TEXT="Zugang: auch direkt von einem Parameter erm&#xf6;glichen" VSHIFT="6">
 <icon BUILTIN="yes"/>
+<icon BUILTIN="button_cancel"/>
 <node CREATED="1794062927541" ID="ID_1294286839" MODIFIED="1794062950270" TEXT="in der Praxis wird das der Regelfall sein...">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -91276,9 +91277,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 </node>
+<node COLOR="#5b280f" CREATED="1794177889679" ID="ID_810936870" MODIFIED="1794177955589" TEXT="stellt sich als grunds&#xe4;tzlich unm&#xf6;glich heraus">
+<arrowlink COLOR="#c50520" DESTINATION="ID_970902803" ENDARROW="Default" ENDINCLINATION="1054;0;" ID="Arrow_ID_682603542" STARTARROW="None" STARTINCLINATION="47;280;"/>
+<icon BUILTIN="closed"/>
 </node>
 </node>
-<node COLOR="#5b0f2a" CREATED="1794061846253" HGAP="62" ID="ID_519156128" MODIFIED="1794172066296" TEXT="Implementierungs-Problem: Typ-Parameter gewinnen" VSHIFT="-19">
+</node>
+<node COLOR="#5b0f2a" CREATED="1794061846253" FOLDED="true" HGAP="62" ID="ID_519156128" MODIFIED="1794177959616" TEXT="Implementierungs-Problem: Typ-Parameter gewinnen" VSHIFT="-19">
 <icon BUILTIN="closed"/>
 <node CREATED="1794064600598" ID="ID_1484246102" MODIFIED="1794064674253" TEXT="jetzt brauch ich doch-noch mein Trampolin....">
 <arrowlink COLOR="#fa1648" DESTINATION="ID_773444390" ENDARROW="Default" ENDINCLINATION="-238;466;" ID="Arrow_ID_1536539293" STARTARROW="None" STARTINCLINATION="225;-538;"/>
@@ -91515,7 +91520,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794101316242" ID="ID_1681402257" MODIFIED="1794101327393" TEXT="Ergebnis ist ein fertiger join()-Funktor"/>
 </node>
 <node CREATED="1794101492539" ID="ID_1226219719" MODIFIED="1794101500285" TEXT="dazu mu&#xdf; ich statisch tabulieren">
-<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794101840660" ID="ID_895001008" MODIFIED="1794101856205" TEXT="was denn &#x2014; das geht irgendwie noch nicht auf">
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794101840660" ID="ID_895001008" MODIFIED="1794177816646" TEXT="was denn &#x2014; das geht irgendwie doch nicht auf...">
 <icon BUILTIN="help"/>
 <node CREATED="1794101961347" ID="ID_1347406348" MODIFIED="1794102122812" TEXT="und zwar sehe ich (naiv betrachtet) eine weitere Indirektion">
 <richcontent TYPE="NOTE"><html>
@@ -91721,8 +91726,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <icon BUILTIN="stop-sign"/>
 </node>
-<node CREATED="1794167269141" ID="ID_970902803" MODIFIED="1794167466923" TEXT="&#x27f9; das macht grunds&#xe4;tzliche Einschr&#xe4;nkungen des Prototype-Ansatzes deutlich">
+<node CREATED="1794167269141" ID="ID_970902803" MODIFIED="1794177955589" TEXT="&#x27f9; das macht grunds&#xe4;tzliche Einschr&#xe4;nkungen des Prototype-Ansatzes deutlich">
 <arrowlink COLOR="#b90147" DESTINATION="ID_1074022264" ENDARROW="Default" ENDINCLINATION="-318;1113;" ID="Arrow_ID_288125083" STARTARROW="None" STARTINCLINATION="-1817;68;"/>
+<linktarget COLOR="#c50520" DESTINATION="ID_970902803" ENDARROW="Default" ENDINCLINATION="1054;0;" ID="Arrow_ID_682603542" SOURCE="ID_810936870" STARTARROW="None" STARTINCLINATION="47;280;"/>
 </node>
 </node>
 </node>
@@ -91743,10 +91749,28 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <arrowlink COLOR="#5e6290" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-912;89;" ID="Arrow_ID_273293646" STARTARROW="None" STARTINCLINATION="-588;37;"/>
 <linktarget COLOR="#4f78e2" DESTINATION="ID_1166093003" ENDARROW="Default" ENDINCLINATION="-48;-154;" ID="Arrow_ID_1899047036" SOURCE="ID_821500325" STARTARROW="None" STARTINCLINATION="-627;26;"/>
+<node CREATED="1794178009612" ID="ID_1532083773" MODIFIED="1794178024546" TEXT="und das ist Watschn-einfach..."/>
+<node CREATED="1794178025923" ID="ID_1410148640" MODIFIED="1794178098808" TEXT="die bestehende Implementierung macht das n&#xe4;mlich bereits">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      mu&#223; lediglich den default-Parameter auf das Builder-API verschieben und daf&#252;r die typeID in den <font color="#59253b" face="DejaVu Sans Mono" size="9pt">ParamSource_Adapted</font> - Layer nach unten geben.
+    </p>
+    <p>
+      
+    </p>
+  </body>
+</html>
+</richcontent>
 </node>
-<node CREATED="1794059117573" ID="ID_813096161" MODIFIED="1794172102512" TEXT="Konversion mit gegebenem Wert-Typ und Parameter-Prototype" VSHIFT="1">
+</node>
+<node COLOR="#338800" CREATED="1794059117573" ID="ID_813096161" MODIFIED="1794178002786" TEXT="Konversion mit gegebenem Wert-Typ und Parameter-Prototype" VSHIFT="1">
 <arrowlink COLOR="#befd85" DESTINATION="ID_1402814676" ENDARROW="Default" ENDINCLINATION="339;21;" ID="Arrow_ID_979520930" STARTARROW="None" STARTINCLINATION="433;18;"/>
 <linktarget COLOR="#843501" DESTINATION="ID_813096161" ENDARROW="Default" ENDINCLINATION="-67;-258;" ID="Arrow_ID_158474888" SOURCE="ID_1956697536" STARTARROW="None" STARTINCLINATION="-151;23;"/>
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 <node CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794008082569" TEXT="Layer-2 : Delegate"/>
@@ -92807,8 +92831,8 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
-<linktarget COLOR="#fe512a" DESTINATION="ID_1264802544" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_422491530" SOURCE="ID_1532498108" STARTARROW="None" STARTINCLINATION="-844;44;"/>
 <linktarget COLOR="#fe512a" DESTINATION="ID_1264802544" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1057137625" SOURCE="ID_1291345277" STARTARROW="None" STARTINCLINATION="-875;62;"/>
+<linktarget COLOR="#fe512a" DESTINATION="ID_1264802544" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_422491530" SOURCE="ID_1532498108" STARTARROW="None" STARTINCLINATION="-844;44;"/>
 <icon BUILTIN="bell"/>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_713879451" MODIFIED="1794171481579" TEXT="Festlegung auf eine bestimmte Form des &#xbb;Prototype-Pattern&#xab;">
@@ -92829,8 +92853,8 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
-<linktarget COLOR="#fef5b9" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="-504;19;" ID="Arrow_ID_730852917" SOURCE="ID_1555982264" STARTARROW="None" STARTINCLINATION="-316;11;"/>
 <linktarget COLOR="#fe512a" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1356717120" SOURCE="ID_1366346667" STARTARROW="None" STARTINCLINATION="-922;58;"/>
+<linktarget COLOR="#fef5b9" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="-504;19;" ID="Arrow_ID_730852917" SOURCE="ID_1555982264" STARTARROW="None" STARTINCLINATION="-316;11;"/>
 <icon BUILTIN="idea"/>
 </node>
 </node>
