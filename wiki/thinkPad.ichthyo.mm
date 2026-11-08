@@ -86068,6 +86068,125 @@
 </node>
 </node>
 </node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794090081476" ID="ID_36366179" MODIFIED="1794090252949" TEXT="Dahinter steht ein tieferes Problem: wozu typisierte Parameter?">
+<linktarget COLOR="#ff0529" DESTINATION="ID_36366179" ENDARROW="Default" ENDINCLINATION="298;879;" ID="Arrow_ID_1027176038" SOURCE="ID_466580953" STARTARROW="None" STARTINCLINATION="-908;34;"/>
+<icon BUILTIN="help"/>
+<node CREATED="1794090289491" ID="ID_91476862" MODIFIED="1794090304797" TEXT="zun&#xe4;chst einmal werden hierf&#xfc;r praktische Probleme angef&#xfc;hrt">
+<node CREATED="1794090312790" ID="ID_804630493" MODIFIED="1794090321499" TEXT="diese sind aber meist &#xbb;unpragmatisch&#xab;"/>
+<node CREATED="1794090322322" ID="ID_252348054" MODIFIED="1794090338282" TEXT="das hei&#xdf;t, sie bei&#xdf;en nur diejenigen, die ungew&#xf6;hnlche Sachen machen"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1794090350636" ID="ID_1439792786" MODIFIED="1794091539973" TEXT="einen &#x201e;normalen&#x201c; Editor verwenden um &#x201e;vern&#xfc;ftige Filme&#x201c; zu machen &#x27f9; alles double und gut is">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      man mu&#223; sich halt a bisserl zamrei&#223;en, und nicht &#8222;zu sehr verspielen&#8220;, dann geht das schon. Und wenn die Kacke am Dampfen ist: mit G'woit geht ois!
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="stop-sign"/>
+</node>
+<node CREATED="1794090494372" ID="ID_471633726" MODIFIED="1794090582389">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <u>Wichtige Einsicht</u>: das <i>Potential</i>&#160;der Technologie <i>aussch&#246;pfen wollen</i>&#160;&#8212; &#8222;ist doch nicht normal&#8220;
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1794090277269" ID="ID_1861182572" MODIFIED="1794090288551" TEXT="letztlich steht dahinter die Offenheit der Architektur">
+<node CREATED="1794091619571" ID="ID_1760410883" MODIFIED="1794091631140" TEXT="ich will mich einfach nicht festlegen &#xbb;wie mans richtig macht&#xab;"/>
+<node CREATED="1794091633447" ID="ID_1671765479" MODIFIED="1794091660906" TEXT="sondern bestehe darauf: da dau&#xdf;en gibt es eine Fachlichkeit, aus der sich vieles bestimmt"/>
+<node CREATED="1794091692340" ID="ID_1970675356" MODIFIED="1794091749189" TEXT="das bedeutet aber: &#xbb;da drau&#xdf;en&#xab; gibt es einen getypten Kontext &#x2014; &#x2014;"/>
+<node CREATED="1794091751400" ID="ID_1793078344" MODIFIED="1794091764937" TEXT="und der mu&#xdf; durch das innere System &#xbb;getunnelt&#xab; werden"/>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1794097983738" ID="ID_879480480" MODIFIED="1794098003948" TEXT="je nach Gebrauch kann das zu Template-Bloat f&#xfc;hren">
+<icon BUILTIN="clanbomber"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="148" ID="ID_1291345277" MODIFIED="1794098033432" STYLE="bubble" TEXT="Warnung: generische Typgenerierung" VSHIFT="44">
+<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
+<arrowlink COLOR="#fe512a" DESTINATION="ID_1264802544" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1057137625" STARTARROW="None" STARTINCLINATION="-875;62;"/>
+<icon BUILTIN="bell"/>
+<node CREATED="1721239003353" ID="ID_1343696222" MODIFIED="1794098067230" STYLE="fork" TEXT="dynamischer (double)Dispatch in einen Satz  von Konvertern">
+<font NAME="SansSerif" SIZE="8"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#d10134" CREATED="1794167375303" ID="ID_1074022264" MODIFIED="1794167487118" TEXT="das &#xbb;Prototype&#xab;-Pattern unterliegt grunds&#xe4;tzlichen Einschr&#xe4;nkungen">
+<linktarget COLOR="#b90147" DESTINATION="ID_1074022264" ENDARROW="Default" ENDINCLINATION="-318;1113;" ID="Arrow_ID_288125083" SOURCE="ID_970902803" STARTARROW="None" STARTINCLINATION="-1817;68;"/>
+<icon BUILTIN="closed"/>
+<node CREATED="1794167520460" ID="ID_1249713167" MODIFIED="1794167533462" TEXT="ein Prototype ist stets etwas Konkretes"/>
+<node CREATED="1794167603020" ID="ID_463794719" MODIFIED="1794167645694">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      verwendet wird es als <i>Meta-Marke</i>&#160;&#8212; also als <b>Symbol</b>&#160; zur <b>Laufzeit</b>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794167666612" ID="ID_1067294655" MODIFIED="1794167715049">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      ein compile-time-Typ dagegen ist eine <b>Vorentscheidung</b>&#160;&#10230; bewirkt <i>Konfiguration</i>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794168043926" ID="ID_392669921" MODIFIED="1794168145469" TEXT="Compile-time-Varianten sind nur als fester Satz vorbereiteter Konfigurationen integrierbar"/>
+<node CREATED="1794168254651" ID="ID_699585873" MODIFIED="1794169665857">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <i>dieses zus&#228;tzliche Element</i>&#160;macht eine Abstraktion zwingend &#10230; eine un&#252;berwindbare Barriere
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      F&#252;r sich allein genommen erzwingt Prototyping keine Abstraktion (genauso wenig wie ein Compile-time-Type schon f&#252;r sich eine Abstraktion darstellt &#8212; ganz im Gegenteil, er ist konkret und erlaubt damit Optimisierungen). Und es ist gradezu ein Merkmal des Prototyping da&#223; die einzelnen Eigenschaften sichtbar bleiben und nicht hinter der Marke verschwinden: man baut ja auf dem Prototype auf, indem man einzelne Eigenschaften anders konfiguriert. Insofern sind compile-time-Variationen ein Fremdk&#246;rper in diesem Konzept. Das bedeutet aber nicht, da&#223; Prototyping der Anordnung in einem Container grunds&#228;tzlich widerspricht. Aber es erfordert da&#223; alle partizipierenden Eigenschaften erkennbar sind.
+    </p>
+    <p>
+      An dieser Stelle nun trifft das vorliegende Design seine speziellen Einschr&#228;nkungen: der compile-type-Typ soll eben nicht &#187;entdeckbar&#171; sein, um das (als fragil bekannte) Reagieren auf einzelne Merkmale zu unterbinden. Damit beschr&#228;nkt sich das eigentliche Prototyping auf die Scale und damit verbundene Konditionierungen. Au&#223;erdem gab es eine weitere Festlegung: die dem Prototyping eigentlich zug&#228;nglichen Merkmale werden auch <i>in die Abstraktions-Kapsel verlegt,</i>&#160;und sollen somit ebenfalls von au&#223;en nicht unmittelbar feststellbar sein. Durch diese spezielle Wahl der Konfiguration werden die M&#246;glichkeiten des Prototyping beschnitten, und es kann eigentlich nur im Kontext des Setup stattfinden. Die grunds&#228;tzliche &#187;Einbahnstra&#223;e&#171; &#252;bertr&#228;gt sich somit von der compile-time-Typisierung auf das gesamte Konzept
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794169668406" ID="ID_353754363" MODIFIED="1794170583683" TEXT="alle mit Parametern zusammenh&#xe4;ngende Einrichtungen m&#xfc;ssen letztlich eingekapselt werden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Nachdem sich einmal im System eine zwingende Kapselung festgesetzt hat, &#252;bernemen alle <i>daran angeschlossenen weiteren Systeme</i>&#160;diese Struktur. Nur eingangsseitige Verbindungen sind hiervon ausgenommen. Das ist eine &#252;berraschende Konsequenz und war mir in seiner Tragweite nicht bewu&#223;t. Wollte man das aufheben, dann m&#252;&#223;te die compile-time-Variation sekund&#228;r eingekapselt und zum Prototyping hin erkennbar markiert sein; beispielsweise indem es innen noch eine Value-Kapsel gibt, mit einem auslesbaren Typ-Feld; beides zusammen w&#228;re dann eine unterscheidbare Sub-Komponente, &#252;ber die auch im Rahmen des Prototyping verf&#252;gt werden kann
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1794170598467" ID="ID_688906574" MODIFIED="1794170611325" TEXT="auch Automations-Quellen m&#xfc;ssen verkapselt werden"/>
+<node CREATED="1794170612436" ID="ID_1788618698" MODIFIED="1794170620543" TEXT="ebenso die GUI-Editoren"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="-449" ID="ID_1366346667" MODIFIED="1794171942797" STYLE="bubble" TEXT="Einsicht: Prototyping und Kapsel-Design" VSHIFT="105">
+<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
+<arrowlink COLOR="#fe512a" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1356717120" STARTARROW="None" STARTINCLINATION="-922;58;"/>
+<arrowlink COLOR="#a4020a" DESTINATION="ID_646021360" ENDARROW="Default" ENDINCLINATION="549;41;" ID="Arrow_ID_18605299" STARTARROW="None" STARTINCLINATION="0;213;"/>
+<icon BUILTIN="idea"/>
+<node CREATED="1721239003353" ID="ID_1531811503" MODIFIED="1794171373240" STYLE="fork" TEXT="wir sind auf gewisse Nutz-Muster festgelegt">
+<font NAME="SansSerif" SIZE="8"/>
+</node>
+<node CREATED="1794171374588" ID="ID_1075012461" MODIFIED="1794171403338" STYLE="fork" TEXT="es gibt eine unumkehrbare Ordnung Setup &#x27f6; Verwendung">
+<edge COLOR="#ff5d00" STYLE="sharp_linear" WIDTH="thin"/>
+<font NAME="SansSerif" SIZE="8"/>
+</node>
+</node>
+</node>
+</node>
+</node>
 </node>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792351451582" ID="ID_764735460" MODIFIED="1792351451582" TEXT="&#xbb;Identity&#xab; eines Parameters ist schwer zu bestimmen">
 <linktarget COLOR="#a80441" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-367;16;" ID="Arrow_ID_465475214" SOURCE="ID_1868507905" STARTARROW="None" STARTINCLINATION="188;-14;"/>
@@ -90538,7 +90657,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node CREATED="1793821413847" ID="ID_1193997111" MODIFIED="1794061720051" TEXT="forType(Provision::TypeID)">
+<node CREATED="1793821413847" ID="ID_1193997111" MODIFIED="1794172211399" TEXT="forType(Provision::TypeID)">
 <node CREATED="1793821741647" ID="ID_736758732" MODIFIED="1794025548239" TEXT="Hinweis: Typ-Adaptionen">
 <arrowlink COLOR="#4c2daa" DESTINATION="ID_1238839484" ENDARROW="Default" ENDINCLINATION="-521;1085;" ID="Arrow_ID_26034140" STARTARROW="None" STARTINCLINATION="521;58;"/>
 </node>
@@ -90558,6 +90677,39 @@ Prop.1: dist%3       1  2  0  1  2  0
 <font NAME="SansSerif" SIZE="11"/>
 </node>
 </node>
+<node COLOR="#900121" CREATED="1794171526865" ID="ID_646021360" MODIFIED="1794172187701" TEXT="dieses API ist so nicht realisierbar">
+<arrowlink COLOR="#b50029" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-2;-251;" ID="Arrow_ID_840663375" STARTARROW="None" STARTINCLINATION="-619;48;"/>
+<linktarget COLOR="#a4020a" DESTINATION="ID_646021360" ENDARROW="Default" ENDINCLINATION="549;41;" ID="Arrow_ID_18605299" SOURCE="ID_1366346667" STARTARROW="None" STARTINCLINATION="0;213;"/>
+<icon BUILTIN="closed"/>
+</node>
+</node>
+<node CREATED="1794172214173" ID="ID_1519686979" MODIFIED="1794172230721" TEXT="forType&lt;TY&gt;(Provision::TypeID)">
+<node CREATED="1794172421360" ID="ID_805920434" MODIFIED="1794172578545" TEXT="beachte: der Wert-Type mu&#xdf; zur compile-time gegeben sein">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das ergibt sich aus einer grundlegenden Einschr&#228;nkung des Parameter-Designs, die ich <i>erst unterwegs erkannt habe,</i>&#160;nachdem ich einen Tag lang mit dem Kopf gegen die Wand gelaufen war: Es gibt hier eine un&#252;berwindliche Grenze; nachdem die Wert-Typ-Info hinter der Abstraktions-Barriere verborgen wurde, werden wir diese Barriere nicht mehr los; alle weiteren Strukuren m&#252;ssen dann ebenfalls eingekapselt sein.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794172580700" ID="ID_781250007" MODIFIED="1794172728604" TEXT="damit sind forType&lt;T&gt;(), forType&lt;T&gt;(id)  und forScale&lt;T&gt;(id) lediglich marginale Variationen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und k&#246;nnen auf eine einzige Implementierung zur&#252;ckgef&#252;hrt werden
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#b54c01" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="1;-26;" ID="Arrow_ID_1149325119" STARTARROW="None" STARTINCLINATION="-105;3;"/>
+</node>
+</node>
+<node CREATED="1794099919877" ID="ID_219678129" MODIFIED="1794172730340" TEXT="forScale&lt;TY&gt;(ScaleID&lt;TY&gt;)">
+<linktarget COLOR="#893e62" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-617;1036;" ID="Arrow_ID_1491966922" SOURCE="ID_821500325" STARTARROW="None" STARTINCLINATION="-512;0;"/>
+<linktarget COLOR="#5e6290" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-912;89;" ID="Arrow_ID_273293646" SOURCE="ID_1166093003" STARTARROW="None" STARTINCLINATION="-588;37;"/>
+<linktarget COLOR="#b54c01" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="1;-26;" ID="Arrow_ID_1149325119" SOURCE="ID_781250007" STARTARROW="None" STARTINCLINATION="-105;3;"/>
 </node>
 <node CREATED="1793831432816" ID="ID_378382950" MODIFIED="1793831464320" TEXT="withBaseVal(X val)">
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1793831511640" ID="ID_1727120411" MODIFIED="1793831535583" TEXT="mehrere Fallen hier: der Typ kann vom Funktionsresultat abweichen">
@@ -90945,6 +91097,7 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
+<linktarget COLOR="#961440" DESTINATION="ID_403288103" ENDARROW="Default" ENDINCLINATION="995;0;" ID="Arrow_ID_107584777" SOURCE="ID_1069930768" STARTARROW="None" STARTINCLINATION="328;17;"/>
 <icon BUILTIN="button_cancel"/>
 <icon BUILTIN="hourglass"/>
 </node>
@@ -91075,8 +91228,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794022669635" ID="ID_788377170" MODIFIED="1794023468284" TEXT="schwierig den joinScale-Basistyp ins Template zu bringen">
 <icon BUILTIN="messagebox_warning"/>
 </node>
-<node CREATED="1794059117573" ID="ID_1826918712" MODIFIED="1794059117573" TEXT="Variante f&#xfc;r Konversion in komplett gegebenen Parameter-Typ" VSHIFT="1">
-<arrowlink COLOR="#befd85" DESTINATION="ID_1402814676" ENDARROW="Default" ENDINCLINATION="339;21;" ID="Arrow_ID_716287820" STARTARROW="None" STARTINCLINATION="433;18;"/>
+<node COLOR="#5b280f" CREATED="1794059117573" ID="ID_1826918712" MODIFIED="1794172187701" TEXT="Variante f&#xfc;r Konversion gegebenen Parameter-Prototype" VSHIFT="1">
+<linktarget COLOR="#b50029" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-2;-251;" ID="Arrow_ID_840663375" SOURCE="ID_646021360" STARTARROW="None" STARTINCLINATION="-619;48;"/>
+<icon BUILTIN="stop-sign"/>
 <node CREATED="1794061631589" HGAP="37" ID="ID_1874541989" MODIFIED="1794061837109" VSHIFT="-4">
 <richcontent TYPE="NODE"><html>
   <head/>
@@ -91124,8 +91278,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1794061846253" HGAP="62" ID="ID_519156128" MODIFIED="1794061901059" TEXT="Implementierungs-Problem: Typ-Parameter gewinnen" VSHIFT="-19">
-<icon BUILTIN="flag-pink"/>
+<node COLOR="#5b0f2a" CREATED="1794061846253" HGAP="62" ID="ID_519156128" MODIFIED="1794172066296" TEXT="Implementierungs-Problem: Typ-Parameter gewinnen" VSHIFT="-19">
+<icon BUILTIN="closed"/>
 <node CREATED="1794064600598" ID="ID_1484246102" MODIFIED="1794064674253" TEXT="jetzt brauch ich doch-noch mein Trampolin....">
 <arrowlink COLOR="#fa1648" DESTINATION="ID_773444390" ENDARROW="Default" ENDINCLINATION="-238;466;" ID="Arrow_ID_1536539293" STARTARROW="None" STARTINCLINATION="225;-538;"/>
 </node>
@@ -91150,8 +91304,449 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 <node CREATED="1794064778334" ID="ID_1845041640" MODIFIED="1794064824277" TEXT="au&#xdf;erdem: wo kann man diesen dicken Code-Brocken unterbringen?"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1794068111309" ID="ID_1069930768" MODIFIED="1794068168840" TEXT="bekr&#xe4;ftige erneut: ich will diese T&#xfc;r nicht aufmachen">
+<arrowlink COLOR="#961440" DESTINATION="ID_403288103" ENDARROW="Default" ENDINCLINATION="995;0;" ID="Arrow_ID_107584777" STARTARROW="None" STARTINCLINATION="328;17;"/>
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#a0010a" CREATED="1794092155827" HGAP="62" ID="ID_1631201287" MODIFIED="1794092213113" TEXT="h&#xe4;ngt damit zusammen da&#xdf; ich die Typisierung (und Entscheidungen) nach au&#xdf;en deflektieren m&#xf6;chte" VSHIFT="15">
+<arrowlink COLOR="#902e28" DESTINATION="ID_466580953" ENDARROW="Default" ENDINCLINATION="506;-13;" ID="Arrow_ID_1585046650" STARTARROW="None" STARTINCLINATION="223;69;"/>
+<font NAME="SansSerif" SIZE="10"/>
 </node>
 </node>
+<node CREATED="1794068177962" ID="ID_122477719" MODIFIED="1794069414898" TEXT="damit klar &#x27f9; lokale L&#xf6;sung (embedded static)">
+<node CREATED="1794069424915" ID="ID_988600600" MODIFIED="1794069437606" TEXT="selbst das FunTrampoline ist noch viel zu generisch"/>
+<node CREATED="1794069438569" ID="ID_1039411984" MODIFIED="1794069456731" TEXT="k&#xf6;nnte dessen Implementierungs-Mechanismus hier lokal wiederholen"/>
+<node CREATED="1794070112120" ID="ID_1768366074" MODIFIED="1794070140713" TEXT="eigentlich ist es die variadische forEach-Invocation"/>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794070643130" ID="ID_888898983" MODIFIED="1794070784729" TEXT="Aber: die TypeID ist so gebaut da&#xdf; man nicht &apos;rankommt">
+<icon BUILTIN="broken-line"/>
+<node CREATED="1794070792125" ID="ID_656011466" MODIFIED="1794070817917">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      also <b>mu&#223;</b>&#160;der Zugang <i>in der</i>&#160;TypeID sitzen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794070934842" ID="ID_848605866" MODIFIED="1794070949390" TEXT="kann dann bestenfalls die generische Maschinerie verstecken"/>
+<node CREATED="1794071751409" ID="ID_1879812313" MODIFIED="1794071797558" TEXT="das API sollte minimal sein: ein Funktor der eine ScaleID&lt;TY&gt; nimmt">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794089311909" ID="ID_438751686" MODIFIED="1794089334412" TEXT="noch wichtigere Design-Frage: wozu dieses API?">
+<icon BUILTIN="help"/>
+<node CREATED="1794089426064" ID="ID_1382573688" MODIFIED="1794089437432" TEXT="der Regelfall...">
+<node CREATED="1794089403521" ID="ID_242034627" MODIFIED="1794089449014">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      ich habe einen bestimmten <b>konkreten</b>&#160;Parameter
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794089450028" ID="ID_451728944" MODIFIED="1794089497486" TEXT="de-facto, innnen drinnen, ist der fest getypt"/>
+<node CREATED="1794089507356" ID="ID_31020986" MODIFIED="1794089528617" TEXT="nun m&#xf6;chte ich daf&#xfc;r eine konkrete Param-Source passend bauen">
+<node CREATED="1794089530556" ID="ID_1806780825" MODIFIED="1794089537742" TEXT="ich habe dazu eine konkrete Funktion"/>
+<node CREATED="1794089538522" ID="ID_903349007" MODIFIED="1794089546125" TEXT="deren Werttyp ist auch explizit bekannt"/>
+</node>
+<node CREATED="1794089606012" ID="ID_772447536" MODIFIED="1794089626257" TEXT="das bedeutet: bevor ich diesen Code &#xfc;berhaupt baue, sind alle Typen explizit bekannt"/>
+</node>
+<node CREATED="1794089643783" ID="ID_1312454007" MODIFIED="1794089657307" TEXT="die spezielle an-den-Haaren-herbeigezogene Ausnahme...">
+<node CREATED="1794089659007" ID="ID_900112021" MODIFIED="1794089672393" TEXT="ich bekomme von irgendwoher einen Haufen beliebige Parameter"/>
+<node CREATED="1794089674446" ID="ID_1183210130" MODIFIED="1794089723361" TEXT="au&#xdf;erdem habe ich von irgendwoher eine Automation-Datenquelle, &#xfc;ber die ich auch nix wei&#xdf;"/>
+<node CREATED="1794089736540" ID="ID_98849625" MODIFIED="1794089752885" TEXT="nun m&#xf6;chte ich zur Laufzeit diese Automation auf alle Parameter aufschalten"/>
+</node>
+<node BACKGROUND_COLOR="#fd9d9e" COLOR="#990033" CREATED="1794089993791" ID="ID_466580953" MODIFIED="1794092202689" TEXT="&#x2b4d;&#x2b4d; das wirft ein viel allgemeineres Problem auf: die Bedeutung der Typisierung">
+<arrowlink COLOR="#ff0529" DESTINATION="ID_36366179" ENDARROW="Default" ENDINCLINATION="298;879;" ID="Arrow_ID_1027176038" STARTARROW="None" STARTINCLINATION="-908;34;"/>
+<linktarget COLOR="#902e28" DESTINATION="ID_466580953" ENDARROW="Default" ENDINCLINATION="506;-13;" ID="Arrow_ID_1585046650" SOURCE="ID_1631201287" STARTARROW="None" STARTINCLINATION="223;69;"/>
+<node CREATED="1794092426147" HGAP="44" ID="ID_786521701" MODIFIED="1794094899987" TEXT="Parameter und Quellen werden in einem spezielleren Kontext eingerichtet" VSHIFT="21">
+<node CREATED="1794092475928" ID="ID_1703467141" MODIFIED="1794092488144" TEXT="der ist nicht so generisch, da&#xdf; alles mit allem verbunden wird"/>
+<node CREATED="1794092488983" ID="ID_111250199" MODIFIED="1794092511700" TEXT="vielmehr wird es dort wenige, h&#xe4;ufig verwendete Prototypen geben"/>
+<node CREATED="1794092607122" ID="ID_530450260" MODIFIED="1794092618135" TEXT="man sollte auch noch an das UI-denken">
+<node CREATED="1794092620480" ID="ID_665739932" MODIFIED="1794092628845" TEXT="das d&#xfc;rfte &#xbb;vereinfacht&#xab; sein"/>
+<node CREATED="1794092629944" ID="ID_866987984" MODIFIED="1794092638435" TEXT="eine double-basierte Kurve"/>
+<node CREATED="1794092655558" ID="ID_468674843" MODIFIED="1794092663527" TEXT="eine Treppenkurve f&#xfc;r Integralwerte"/>
+<node CREATED="1794092664788" ID="ID_339938046" MODIFIED="1794092668888" TEXT="ein Toggle"/>
+</node>
+<node CREATED="1794092686779" ID="ID_1337803162" MODIFIED="1794092699370" TEXT="das ist auch der Grund, warum Logarithmen in Scales relevant sind"/>
+</node>
+<node CREATED="1794092842350" HGAP="83" ID="ID_1322571624" MODIFIED="1794097941429" TEXT="konkret ensteht das Problem aber durch das Konzept des &#xbb;Prototypen&#xab;" VSHIFT="2">
+<linktarget COLOR="#fd5457" DESTINATION="ID_1322571624" ENDARROW="Default" ENDINCLINATION="167;11;" ID="Arrow_ID_1023911244" SOURCE="ID_1532498108" STARTARROW="None" STARTINCLINATION="378;-24;"/>
+<node CREATED="1794094107013" ID="ID_268422913" MODIFIED="1794094794784" TEXT="dieses soll explizit diesen Kontext-gebundenen, fluiden Gebrauch unterst&#xfc;tzen"/>
+<node CREATED="1794094796035" ID="ID_878107868" MODIFIED="1794094817268" TEXT="und macht damit aber die T&#xfc;r auf zur universellen Verschaltbarkeit aller Parameter"/>
+</node>
+</node>
+</node>
+<node CREATED="1794094843330" ID="ID_691913863" MODIFIED="1794094856239" TEXT="die konkreten Probleme mit diesem Design-Ansatz">
+<node CREATED="1794094857536" ID="ID_914667398" MODIFIED="1794094869942" TEXT="kurz gesagt: kombinatorische Explosion">
+<node CREATED="1794094904341" ID="ID_1002930282" MODIFIED="1794094910739" TEXT="bei naivem Ansatz">
+<node CREATED="1794094912334" ID="ID_682510756" MODIFIED="1794094920455" TEXT="f&#xfc;r jeden konkreten Quell-Funktor..."/>
+<node CREATED="1794094921479" ID="ID_1874305754" MODIFIED="1794094939516" TEXT="wird &#xbb;auf Verdacht&#xab; der komplette Satz aller Konverter f&#xfc;r alle Basistypen generiert"/>
+<node CREATED="1794094940569" ID="ID_1767121276" MODIFIED="1794094952987" TEXT="blo&#xdf; um dann jeweils nur einen einzigen davon zu verwenden"/>
+</node>
+<node CREATED="1794094955593" ID="ID_638613934" MODIFIED="1794094961001" TEXT="man k&#xf6;nnte das abildern">
+<node CREATED="1794094964381" ID="ID_597749316" MODIFIED="1794096071194" TEXT="wenn man sich auf eine generische Konverter-Komponente abst&#xfc;tzt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das ist ein ganz banaler Coding-Trick
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#cefdfe" DESTINATION="ID_597749316" ENDARROW="Default" ENDINCLINATION="140;6;" ID="Arrow_ID_1597616167" SOURCE="ID_1733053504" STARTARROW="None" STARTINCLINATION="97;4;"/>
+</node>
+<node CREATED="1794094977500" ID="ID_678164557" MODIFIED="1794095030347" TEXT="dann haben &#x201e;nur noch&#x201c; Anzahl-Typen-im-Quadrat (aktuell 7&#xb2; &#x2261; 49)"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794095191035" ID="ID_359005229" MODIFIED="1794095481285" TEXT="(erwartungsgem&#xe4;&#xdf; werden die wenigsten davon tats&#xe4;chlich gebraucht)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      allein schon die k&#252;rzeren und l&#228;ngeren Unsigneds untereinander, auch eine bool-Scala macht nicht viel Sinn. Ich erwarte double &#10231; float, sowie int64_t &#10231; double (f&#252;r Logarithmen)
+    </p>
+  </body>
+</html></richcontent>
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+</node>
+</node>
+<node CREATED="1794095489818" ID="ID_1011972312" MODIFIED="1794095500333" TEXT="was f&#xfc;r Auswege w&#xe4;ren denkbar?">
+<node CREATED="1794095506088" ID="ID_785948057" MODIFIED="1794095514979" TEXT="naheliegend: den Prototypen nicht unterst&#xfc;tzen">
+<node CREATED="1794095520063" ID="ID_1233875967" MODIFIED="1794095536462" TEXT="nur Konversion auf eine Scale mit gegebenem (bekanntem) Typ"/>
+<node CREATED="1794095609305" ID="ID_983838826" MODIFIED="1794095650271" TEXT="&#x27f9; damit wird nur Code f&#xfc;r die Konversion generiert, die auch gebraucht wird"/>
+<node CREATED="1794095651899" ID="ID_1733053504" MODIFIED="1794096079042" TEXT="Au&#xdf;erdem: die Konverter generisch machen und herausziehen">
+<arrowlink COLOR="#cefdfe" DESTINATION="ID_597749316" ENDARROW="Default" ENDINCLINATION="140;6;" ID="Arrow_ID_1597616167" STARTARROW="None" STARTINCLINATION="97;4;"/>
+<node CREATED="1794096098114" HGAP="41" ID="ID_1338896431" MODIFIED="1794096245052" TEXT="hat aber auch Nachteile!" VSHIFT="17">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...man legt damit dem Optimiser nahe, den Funktor nicht zu inlinen, sondern stattdessen als Funktionspointer in generischen Code zu geben; inwiefern der Optimiser dann aber letztlich doch inlined, l&#228;&#223;t sich praktisch nicht vorhersagen!
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1794096083573" ID="ID_448002645" MODIFIED="1794096603138" TEXT="vielleicht nur f&#xfc;r die Scales?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Naiv gedacht w&#228;ren die reinen Typ-Konverter etwas, was man besser direkt in den Funktor inlined. ABER dem steht entgegen da&#223; wir die Scales als Referenz &#252;bergeben, und damit der Optimiser h&#246;chstwahrscheinlich nicht mehr sehen kann, <i>ob eine Scale&#160;trivial ist;</i>&#160;er w&#252;rde jedesmal auch den ganzen Code f&#252;r die Zyklenbehandlung mit inlinen.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+<node CREATED="1794096651034" ID="ID_1309560538" MODIFIED="1794096661688" TEXT="nicht alle Konversionen unterst&#xfc;tzen">
+<node CREATED="1794096663428" ID="ID_368792787" MODIFIED="1794096690330" TEXT="irgend ein System da&#xdf; die volle Codegenerierung &#xfc;ber das Cartesische Produkt verhindert"/>
+<node CREATED="1794096712266" ID="ID_1985484532" MODIFIED="1794096810217" TEXT="denkbar w&#xe4;re: die Typen auf Seite der Automations-Funktion stark einzuschr&#xe4;nken">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      konkret: nur double und int64_t erlauben; damit h&#228;tten wir Faktor 49 in Faktor 14 verwandelt.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1794096816400" ID="ID_1932780471" MODIFIED="1794096822202" TEXT="Augen zu und durch">
+<node CREATED="1794096826118" ID="ID_791802679" MODIFIED="1794096842552" TEXT="Einsicht: wir machen das eh schon f&#xfc;r die TypeHandler"/>
+<node CREATED="1794096871644" ID="ID_1136256804" MODIFIED="1794096904352" TEXT="sobald ein konkreter Parameter-Typ verwendet wird, werden 7 TypHandlerImpl generiert"/>
+<node CREATED="1794097030563" ID="ID_583468179" MODIFIED="1794097045046" TEXT="hier sind die konkreten Automations-Datentypen der Treiber"/>
+</node>
+</node>
+<node CREATED="1794097248613" ID="ID_1502668708" MODIFIED="1794097262593" TEXT="Entscheidung: gemischter Ansatz">
+<icon BUILTIN="yes"/>
+<node CREATED="1794097264966" ID="ID_821500325" MODIFIED="1794172862723" TEXT="es wird ein separates API forScale&lt;TY&gt;(ScaleID&lt;TY&gt;) bereitgestellt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      dieses verwendet den bereits bestehenden, auf eine getypte Scale aufbauenden Layer
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#4f78e2" DESTINATION="ID_1166093003" ENDARROW="Default" ENDINCLINATION="-48;-154;" ID="Arrow_ID_1899047036" STARTARROW="None" STARTINCLINATION="-627;26;"/>
+<arrowlink COLOR="#893e62" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-617;1036;" ID="Arrow_ID_1491966922" STARTARROW="None" STARTINCLINATION="-512;0;"/>
+</node>
+<node COLOR="#5b280f" CREATED="1794097334155" ID="ID_1572711714" MODIFIED="1794165255318" TEXT="das Prototyp-basierte API mit einem speziellen Layer implementieren">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      dieser erzeugt jeweils ein Trampolin f&#252;r einen Funktor-Datentyp
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#8b0237" DESTINATION="ID_1633051622" ENDARROW="Default" ENDINCLINATION="-87;-257;" ID="Arrow_ID_153062665" STARTARROW="None" STARTINCLINATION="-438;17;"/>
+<icon BUILTIN="stop-sign"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1794097408793" ID="ID_152763600" MODIFIED="1794165242817" TEXT="und das Problem als Solches markieren" VSHIFT="-18">
+<icon BUILTIN="hourglass"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794099839416" ID="ID_1598811974" LINK="https://issues.lumiera.org/ticket/1442" MODIFIED="1794099854059" TEXT="#1442 combinatorial explosion of generated type converters "/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="148" ID="ID_1532498108" MODIFIED="1794097948705" STYLE="bubble" TEXT="problematische Tendenz RIchtung Template-Bloat" VSHIFT="44">
+<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
+<arrowlink COLOR="#fe512a" DESTINATION="ID_1264802544" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_422491530" STARTARROW="None" STARTINCLINATION="-844;44;"/>
+<arrowlink COLOR="#fd5457" DESTINATION="ID_1322571624" ENDARROW="Default" ENDINCLINATION="167;11;" ID="Arrow_ID_1023911244" STARTARROW="None" STARTINCLINATION="378;-24;"/>
+<icon BUILTIN="bell"/>
+<node CREATED="1721239003353" ID="ID_226975953" MODIFIED="1794097871454" STYLE="fork" TEXT="jede Konvertierung wird f&#xfc;r einen Satz an Basistypen bereitgestellt...">
+<font NAME="SansSerif" SIZE="8"/>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1794100796532" ID="ID_125660530" MODIFIED="1794100809092" TEXT="Konsequenzen und Plan">
+<icon BUILTIN="forward"/>
+<node CREATED="1794100812109" ID="ID_1633051622" MODIFIED="1794165248118" TEXT="gebraucht wird...">
+<linktarget COLOR="#8b0237" DESTINATION="ID_1633051622" ENDARROW="Default" ENDINCLINATION="-87;-257;" ID="Arrow_ID_153062665" SOURCE="ID_1572711714" STARTARROW="None" STARTINCLINATION="-438;17;"/>
+<node CREATED="1794100870843" ID="ID_1556132478" MODIFIED="1794100879175" TEXT="ein cross-Type Scale-converter">
+<node CREATED="1794100981447" ID="ID_587935845" MODIFIED="1794100999528" TEXT="aufgerufen wird er mit einem Leit-Parameter (Quelltyp)"/>
+<node CREATED="1794101016064" ID="ID_1996984363" MODIFIED="1794101069671" TEXT="ein Zieldatentyp ist ihm aber nur als ID gegeben"/>
+<node CREATED="1794101049974" ID="ID_1895014595" MODIFIED="1794101081127" TEXT="diese ID mu&#xdf; per Trampolin &#xfc;bersetzt werden"/>
+<node CREATED="1794101316242" ID="ID_1681402257" MODIFIED="1794101327393" TEXT="Ergebnis ist ein fertiger join()-Funktor"/>
+</node>
+<node CREATED="1794101492539" ID="ID_1226219719" MODIFIED="1794101500285" TEXT="dazu mu&#xdf; ich statisch tabulieren">
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794101840660" ID="ID_895001008" MODIFIED="1794101856205" TEXT="was denn &#x2014; das geht irgendwie noch nicht auf">
+<icon BUILTIN="help"/>
+<node CREATED="1794101961347" ID="ID_1347406348" MODIFIED="1794102122812" TEXT="und zwar sehe ich (naiv betrachtet) eine weitere Indirektion">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      eine statische Tabelle liefert einen Funktor. Soweit so gut. Aber dieser Funktor mu&#223; generisch aufrufbar sein, ohne den konkreten Typ zu kennen. Das ist unweigerlich eine weitere Indirektion
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794102375597" ID="ID_256136306" MODIFIED="1794103057290" TEXT="kann das aber nicht in einem Builder verwenden &#x27f5; reconciled result-type">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      eine Template-Funktion (wie der chain-Builder) kann, basierend auf dem Template-Argument, jeweils ein g&#228;nzlich anderes Objekt zur&#252;ckgeben. Aber eine normale Funktion mit Laufzeit-Verzweigung kann das nicht. Man kann also nicht, f&#252;r eine gegebene TypeID, jeweils ein ma&#223;geschneidertes ParamSource-Objekt liefern, sondern f&#252;r alle m&#246;glichen TypeIDs mu&#223; das ParamSource-Objekt <i>exakt den gleichen Typ</i>&#160;haben. Es w&#228;re nur m&#246;glich, dieser (immer gleichen Klasse) im speziell getypten Kontext jeweils auch ein spezielles Konstruktor-Argument zu geben. Also die Grenze liegt am Konstruktor; der k&#246;nnte getemplated sein, aber das Objekt, was er erzugt, mu&#223; type-erased sein. Im Besonderen kann dieses Objekt <b>nicht eine spezielle Methoden-Implementierung</b>&#160;haben. Insofern ist die &#220;berlegung irrelevant, ob man die Konfiguration bereits im Builder macht, denn zur Laufzeit mu&#223; eine generische Methode per Indirektion in einen vom Trampolin erzugten Funktor springen, und der Typ dieses delegate-Funktors kann auch nicht vom konkreten Zieltyp abh&#228;ngen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794103059354" ID="ID_1332419885" MODIFIED="1794103212220" TEXT="insofern w&#xe4;re eine generische Klasse mit Trampolin im Konstruktur sinnvoller">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Dies w&#228;re dann ein neuer Implementierungs-Layer. Er bekommt die TypeID in den Konstruktor, und ruft ein dort statisch abgelegtes Trampolin auf. Dieses wiederum liefert eine generisch getypte Methoden-Referenz.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node COLOR="#5b280f" CREATED="1794104775662" ID="ID_59350057" MODIFIED="1794165112633" TEXT="das geht schon &#x2014; wenn man die Scale-Referenz in das Trampolin einbettet">
+<linktarget COLOR="#f9194b" DESTINATION="ID_59350057" ENDARROW="Default" ENDINCLINATION="70;49;" ID="Arrow_ID_655655344" SOURCE="ID_312167888" STARTARROW="None" STARTINCLINATION="82;5;"/>
+<icon BUILTIN="closed"/>
+<node CREATED="1794107935059" ID="ID_972737282" MODIFIED="1794107942906" TEXT="das ist essentiell falsch"/>
+<node CREATED="1794107944181" ID="ID_767852556" MODIFIED="1794107962530" TEXT="die Instanz im Trampolin ist statisch"/>
+<node CREATED="1794107963412" ID="ID_849277009" MODIFIED="1794107974430" TEXT="sie darf keine konkreten Instanz-Daten enthalten"/>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794108031915" ID="ID_237590119" MODIFIED="1794165367335" TEXT="damit bricht dieser Ansatz wieder zusammen">
+<arrowlink COLOR="#fd3f1b" DESTINATION="ID_1912411535" ENDARROW="Default" ENDINCLINATION="85;-148;" ID="Arrow_ID_441720681" STARTARROW="None" STARTINCLINATION="-781;50;"/>
+<icon BUILTIN="broken-line"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794108107550" ID="ID_1670392900" MODIFIED="1794108126169" TEXT="an dem Punkt drehe ich mich schon den ganzen Tag im Kreis">
+<font NAME="SansSerif" SIZE="9"/>
+<icon BUILTIN="smily_bad"/>
+</node>
+<node CREATED="1794108326963" ID="ID_908216529" MODIFIED="1794108994706" TEXT="es w&#xfc;rde schon gehen &#x2014; wird dann aber filigran und komplex">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Etwa folgenderma&#223;en...
+    </p>
+    <ul>
+      <li>
+        man &#252;bergibt ein Template. Das wird mit dem Typ instantiiert und in das Trampolin gelegt
+      </li>
+      <li>
+        sodann wird gem&#228;&#223; Typ-ID der korrekte Slot aufgerufen mit einer Scale&lt;TY&gt; const&amp;
+      </li>
+      <li>
+        dieser Slot mu&#223; dann etwas komplett generisches produzieren, das die Scale-ID einbettet...
+      </li>
+      <li>
+        und dieses generische Funktor-Dingens mu&#223; dann &#252;ber einen Indirektionsmechanismus aufgerufen werden; entweder ist es eine std::function, oder es ist eine Klasse mit VTable, die ein SAM-Interface implementiert
+      </li>
+      <li>
+        und die aufgerufene Methode ist eine implementierung von Provision::joinAt() &#8212; oder kapselt anderweitig die Scale::join()-Funktion ein; der Eingabe-Datentyp ist ja nicht gel&#246;scht, sondern explizit getemplated
+      </li>
+    </ul>
+    <p>
+      Also insgesamt eine L&#246;sung &#8222;um die man seinen Kopf wickeln mu&#223;&#8220; &#8212; das ist kein Ansatz, den ich f&#252;r einen richtungweisenden Prototypen an einer derart zentralen Stelle tolerieren w&#252;rde.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794108996647" ID="ID_736027075" MODIFIED="1794110298122" TEXT="Alternativ: wenn man die TypeID &#xbb;aufmacht&#xab; geht&apos;s einfacher...">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Denn dann k&#246;nnte die ganze Implementierung als ein &#187;Detail&#171; im ParamSource / Builder &#8222;versenkt werden&#8220;. Es liefe dann wie folgt:
+    </p>
+    <ul>
+      <li>
+        es gibt zwei Hilfsmethoden. Eine ist mit dem Feed-Datentyp parametrisiert und generiert den Aufruf-Funktor, die andere ist global und kann eine TypeID in eine Scale&lt;TY&gt; aufl&#246;sen und als void* zur&#252;ckgeben
+      </li>
+      <li>
+        das typgebundene Trampolin wird mit dem Typ-Anteil des IDRecord indiziert und speichert sich einen Funktions-Pointer auf diesen Slot
+      </li>
+      <li>
+        das andere Trampolin wird ebenfalls mit dem Typ-Anteil indiziert und liefert einen void* (in dem aber die Scale&amp; steckt), indem sie die ihr gegebene TypeID zerlegt und per ScaleRegistry einen lookup macht
+      </li>
+      <li>
+        der Konstruktor speichert sich beides &#8212; den Funktionspointer mit einer generischen Sigjnatur (dieser Pointer steht im ersten Trampolin), sowie den void* der eigentlich auf die Scale zeigt
+      </li>
+      <li>
+        die Implementierung der Provision::joinAt()-Methode greift sicht den void*, zudem den Datenwert vom feed-Funktor, und den Eingabe/Ausgabe ValBuff
+      </li>
+      <li>
+        alles zusammen &#252;bergibt sie als Argumente an den Funktionspointer
+      </li>
+      <li>
+        in dieser Funktion kann der void* in eine Scale&lt;TY&gt; const&amp; gecastet werden und mit den anderen Daten wird dann die Scale-conversion aufgerufen; diese stellt ihr Ergebnis in den output-ValBuff&amp;
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794164917419" ID="ID_378216460" MODIFIED="1794164945940" TEXT="beiden Szenarien ist gemeinsam: zwingend eine weitere Indirektion">
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1794165380503" ID="ID_1518184408" MODIFIED="1794165546946" TEXT="frei bleibt lediglich wo man diese unterbringt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Ich sehe hier drei m&#246;gliche Ans&#228;tze...
+    </p>
+    <ul>
+      <li>
+        man bringt sie im Builder unter &#10230; mu&#223; dann aber wieder ein abstrahiertes Produkt liefern
+      </li>
+      <li>
+        man baut sie im Nutz-Aufruf ein &#10230; hat damit stets eine doppel-Indirektion
+      </li>
+      <li>
+        man packt den gesamten Aufbau von au&#223;en ein &#10230; kann dann die Abstraktionen verschmelzen
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794165705820" ID="ID_56501304" LINK="#ID_1633388419" MODIFIED="1794165720922" TEXT="deutet auf Grunds&#xe4;tzliches hin...">
+<icon BUILTIN="ksmiletris"/>
+</node>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1794104804426" ID="ID_806462199" MODIFIED="1794104826587" TEXT="Einbettung in die TypeID">
+<node CREATED="1794104829830" ID="ID_139552547" MODIFIED="1794104847736" TEXT="Grund: die TypeID soll opaque bleiben (Einbahnstra&#xdf;e)"/>
+<node CREATED="1794104848730" ID="ID_1075359007" MODIFIED="1794104863942" TEXT="also mu&#xdf; die TypeID ein scaleTrampoline bieten"/>
+<node CREATED="1794104874288" ID="ID_336374450" MODIFIED="1794104924461" TEXT="dies ist eine Methode mit einem Trampolin als Meyer-Singleton">
+<node CREATED="1794104927660" ID="ID_772701405" MODIFIED="1794104958553" TEXT="die Methode nimmt nur einen Typ-Parameter"/>
+<node CREATED="1794104960621" ID="ID_10169380" MODIFIED="1794104991278" TEXT="der Typ-Parameter mu&#xdf; selber ein Template sein"/>
+<node COLOR="#5b280f" CREATED="1794104992465" ID="ID_312167888" MODIFIED="1794165112633" TEXT="und constructible von einer Scale&lt;TY&gt; const&amp;">
+<arrowlink COLOR="#f9194b" DESTINATION="ID_59350057" ENDARROW="Default" ENDINCLINATION="70;49;" ID="Arrow_ID_655655344" STARTARROW="None" STARTINCLINATION="82;5;"/>
+<icon BUILTIN="button_cancel"/>
+</node>
+<node CREATED="1794105033116" ID="ID_1763125463" MODIFIED="1794105045382" TEXT="R&#xfc;ckgabewert ist eine Referenz auf eine Instanz im Trampolin"/>
+<node CREATED="1794105049028" ID="ID_1620499654" MODIFIED="1794105065731" TEXT="Beachte: f&#xfc;r jeden Typ-Parameter wird jeweils ein neues Trampolin erzeugt"/>
+</node>
+<node CREATED="1794105228462" ID="ID_372336804" MODIFIED="1794105237811" TEXT="die reine Mechanik kann in eine Hilfsmethode">
+<node CREATED="1794105242790" ID="ID_1245996579" MODIFIED="1794105251050" TEXT="die bekommt eine TypeSeq"/>
+<node CREATED="1794105253317" ID="ID_1267605545" MODIFIED="1794105265301" TEXT="und nimmt einen Index in diese TypeSeq als Argument"/>
+<node COLOR="#5b280f" CREATED="1794105336691" ID="ID_552506355" MODIFIED="1794105401724" TEXT="dann brauchen wir aber wieder einen Builder (f&#xfc;r index &#x27fc; Scale&amp;)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      und dann ist das n&#228;mlich wieder ein FunTrampoline
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="stop-sign"/>
+</node>
+<node CREATED="1794165139494" ID="ID_326513354" MODIFIED="1794165166497" TEXT="also: entweder direkt als Meyer Singleton oder ein FunTrampoline">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794165268487" ID="ID_1912411535" MODIFIED="1794165343586" TEXT="Sto&#xdf;e hier an eine grunds&#xe4;tzliche Einschr&#xe4;nkung">
+<linktarget COLOR="#fd3f1b" DESTINATION="ID_1912411535" ENDARROW="Default" ENDINCLINATION="85;-148;" ID="Arrow_ID_441720681" SOURCE="ID_237590119" STARTARROW="None" STARTINCLINATION="-781;50;"/>
+<icon BUILTIN="stop-sign"/>
+<node CREATED="1794165559615" ID="ID_1633388419" MODIFIED="1794165871442" TEXT="die Zeitachse ist eine &#xbb;Einbahnstra&#xdf;e&#xab;: complie-time &#x27f6; run-time">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      run-time-State kann niemals Entscheidungen zur Compile-Time &#228;ndern, sondern er kann nur zwischen bereits vorbereiteten Varianten w&#228;hlen (Trampolin)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794165734696" ID="ID_1718406269" MODIFIED="1794166097928" TEXT="Struktur-Information wurde durch Abstraktion gel&#xf6;scht &#x27f6; endg&#xfc;ltige Barriere">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      die einmal eingef&#252;hrte Abstraktion kann nicht aus sich selbst beseitigt werden. Es ist m&#246;glich, einen <i>lateralen Freiheitsgrad</i>&#160; einzuf&#252;hren, indem die Abstraktion mehrere Operationen zur Auswahl hat, oder eine Laufzeit-TypeID liefert. Oder es ist m&#246;glich, da&#223; die Erasure nicht vollst&#228;ndig war, und andere Code-Pfade die Information aus anderer Quelle noch haben, und deshalb von au&#223;en an die Barriere herantragen k&#246;nnen (das letztere ist die Grundlage im Design der Parameter wie hier entworfen: der User wei&#223; welcher Typ im Parameter steckt)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node COLOR="#5b280f" CREATED="1794167037499" ID="ID_993954706" MODIFIED="1794167242935" TEXT="ein API welches einen &#xbb;Prototype&#xab; in einen compile-time-Type verwandelt ist unm&#xf6;glich">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ....aber alle meine Bem&#252;hungen laufen auf so etwas hinaus: ich hatte ja die Automations-Quellen als explizit getypte Objekte in fester Storage entworfen. (Und zwar aus dem Grunde, weil ich mir <i>hierf&#252;r keine sinnvolle Abstraktion ausdenken kann, </i>ohne mehr &#252;ber die Verwendung des ganzen Systems zu wissen). Demnach versuche ich hier seit einem Tag, ein API zu bauen, welches einen eingekapselten Prototyp nimmt, und einen zur Compile-Time verschiedenen Typ als Resultat erzeugt. Gut da&#223; wir dar&#252;ber geredet haben&#160;
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="stop-sign"/>
+</node>
+<node CREATED="1794167269141" ID="ID_970902803" MODIFIED="1794167466923" TEXT="&#x27f9; das macht grunds&#xe4;tzliche Einschr&#xe4;nkungen des Prototype-Ansatzes deutlich">
+<arrowlink COLOR="#b90147" DESTINATION="ID_1074022264" ENDARROW="Default" ENDINCLINATION="-318;1113;" ID="Arrow_ID_288125083" STARTARROW="None" STARTINCLINATION="-1817;68;"/>
+</node>
+</node>
+</node>
+<node COLOR="#7f0a34" CREATED="1794172027189" ID="ID_1956697536" MODIFIED="1794172102512" TEXT="unl&#xf6;sbar. Abbruch">
+<arrowlink COLOR="#843501" DESTINATION="ID_813096161" ENDARROW="Default" ENDINCLINATION="-67;-258;" ID="Arrow_ID_158474888" STARTARROW="None" STARTINCLINATION="-151;23;"/>
+<font ITALIC="true" NAME="SansSerif" SIZE="12"/>
+</node>
+</node>
+</node>
+<node CREATED="1794099919877" ID="ID_1166093003" MODIFIED="1794172862723" TEXT="Beschlu&#xdf;: auch ein getyptes Scale-API bieten">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      forScale&lt;TY&gt;(ScaleID&lt;TY&gt;)
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#5e6290" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-912;89;" ID="Arrow_ID_273293646" STARTARROW="None" STARTINCLINATION="-588;37;"/>
+<linktarget COLOR="#4f78e2" DESTINATION="ID_1166093003" ENDARROW="Default" ENDINCLINATION="-48;-154;" ID="Arrow_ID_1899047036" SOURCE="ID_821500325" STARTARROW="None" STARTINCLINATION="-627;26;"/>
+</node>
+<node CREATED="1794059117573" ID="ID_813096161" MODIFIED="1794172102512" TEXT="Konversion mit gegebenem Wert-Typ und Parameter-Prototype" VSHIFT="1">
+<arrowlink COLOR="#befd85" DESTINATION="ID_1402814676" ENDARROW="Default" ENDINCLINATION="339;21;" ID="Arrow_ID_979520930" STARTARROW="None" STARTINCLINATION="433;18;"/>
+<linktarget COLOR="#843501" DESTINATION="ID_813096161" ENDARROW="Default" ENDINCLINATION="-67;-258;" ID="Arrow_ID_158474888" SOURCE="ID_1956697536" STARTARROW="None" STARTINCLINATION="-151;23;"/>
 </node>
 </node>
 <node CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794008082569" TEXT="Layer-2 : Delegate"/>
@@ -92003,7 +92598,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794061259565" ID="ID_1547887029" MODIFIED="1794061275828" TEXT="auch die numerischen Grenzen austesten"/>
 </node>
 <node CREATED="1793818410194" ID="ID_1402814676" MODIFIED="1794059117573" TEXT="Aufschalten eines gegebenen Parameter-Typs">
-<linktarget COLOR="#befd85" DESTINATION="ID_1402814676" ENDARROW="Default" ENDINCLINATION="339;21;" ID="Arrow_ID_716287820" SOURCE="ID_1826918712" STARTARROW="None" STARTINCLINATION="433;18;"/>
+<linktarget COLOR="#befd85" DESTINATION="ID_1402814676" ENDARROW="Default" ENDINCLINATION="339;21;" ID="Arrow_ID_979520930" SOURCE="ID_813096161" STARTARROW="None" STARTINCLINATION="433;18;"/>
 <font NAME="SansSerif" SIZE="12"/>
 </node>
 <node CREATED="1793819805848" ID="ID_215300427" MODIFIED="1793819984974" TEXT="Verkettung von Konversionen">
@@ -92203,6 +92798,41 @@ Prop.1: dist%3       1  2  0  1  2  0
 <linktarget COLOR="#fe512a" DESTINATION="ID_1719134265" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_618389304" SOURCE="ID_1513102925" STARTARROW="None" STARTINCLINATION="-897;50;"/>
 <icon BUILTIN="bell"/>
 </node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_1264802544" LINK="https://issues.lumiera.org/ticket/1442" MODIFIED="1794099886267" TEXT="Tendenz zur kombinatorischen Explosion in der Codegenerierung">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      So wie das Type-Handling f&#252;r Parameter angelegt wurde, n&#228;mlich als explizit getypte Implementierung in einer opaquen Kapsel, entsteht die Notwendigkeit, double-Dispatch-Visitoren und Dispatch-Trampolins <i>f&#252;r alle bekannten Typen</i>&#160;bereitzustellen; hierdurch wird Code f&#252;r eine Menge an Kombinationen generiert, die unwahrscheinlich sind, da unsere Basistypen bereits relativ reich sind. Im Besonderen die int / uint und int64_t / uint64_t plus Bool, und dann zwei (sp&#228;ter vielleicht sogar drei) Floating-Point-Typen machen mir Sorge. Obzwar jeder dieser Typen in Teilbereichen sinnvoll w&#228;re, brauchen wir vermutlich in der Praxis nur wenige Konverter-Pfade; denkbar w&#228;re, die Typen der Automations-Quellen zu beschr&#228;nken.
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#fe512a" DESTINATION="ID_1264802544" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_422491530" SOURCE="ID_1532498108" STARTARROW="None" STARTINCLINATION="-844;44;"/>
+<linktarget COLOR="#fe512a" DESTINATION="ID_1264802544" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1057137625" SOURCE="ID_1291345277" STARTARROW="None" STARTINCLINATION="-875;62;"/>
+<icon BUILTIN="bell"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_713879451" MODIFIED="1794171481579" TEXT="Festlegung auf eine bestimmte Form des &#xbb;Prototype-Pattern&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Dies war keine bewu&#223;te Entscheidung, sondern hat sich aus dem Design heraus entfaltet. Ausgangspunkt war mein Wunsch nach Pr&#228;zision in der Implementierung &#8212; weshalb ich auf explizit typisierte Datenwerte gesetzt habe. Kombiniert mit dem Wunsch nach einem &#187;Universellen&#171; Parameter mit fester Gr&#246;&#223;e, entstand so ein Design um eine Abstraktions-Kapsel, die den Typ verbirgt. Prototyping ist zwar eine naheliegende Konsequenz in so einem Setup, unterliegt aber sofort grunds&#228;tzlichen Einschr&#228;nkungen: man kann nicht per Prototyping in die Compile-Time zur&#252;ckkehren, sondern man kann nur &#252;ber bereits vorgefertigte Strukturen und Konfigurationen entscheiden. Die Verwendunt von Prototype-Parametern ist mithin <i>effektiv festgelegt</i>&#160;auf den Bereit des &#187;Setup&#171;, welcher noch im Rahmen einer Domain-Ontology stattfindet. In einem solchen Kontext ist die compile-time-Typisierung noch grunds&#228;tzlich verf&#252;gbar, denn die gesamte Aktion erfolgt in einem Rahmen, welcher bereits zur Compile-Time abgesteckt ist. Daher kann man auch verlangen, da&#223; der Value-Type f&#252;r relevante Aktionen vom User bereitzustellen ist.
+    </p>
+    <p>
+      Alle weitere Funktionalit&#228;t &#187;downstream&#171; mu&#223; <i>zwingend eingekapselt werden</i>. Das umfa&#223;t die Verschaltung, die Automations-Quellen und die GUI-Editoren.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Das erscheint mir als eine bemerkenswerte Konsequenz &#8212; wenngleich ich auch keine wirkliche Alternative sehe; mein Verdacht ist da&#223; alle &#187;Alternativen&#171; letztlich etwas vergleichbares tun, lediglich in unklarer und verworrener Form (wie z.B. anzunehmen da&#223; alle Parameter floating-point sind, und dann letztlich doch auf Metadaten angewiesen sein, um Nominalskalen und Schalter handhaben zu k&#246;nnen)
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#fef5b9" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="-504;19;" ID="Arrow_ID_730852917" SOURCE="ID_1555982264" STARTARROW="None" STARTINCLINATION="-316;11;"/>
+<linktarget COLOR="#fe512a" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1356717120" SOURCE="ID_1366346667" STARTARROW="None" STARTINCLINATION="-922;58;"/>
+<icon BUILTIN="idea"/>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#c6afa7" COLOR="#521477" CREATED="1788901263420" ID="ID_364482853" MODIFIED="1788901314108" TEXT="Festlegungen(2026)">
@@ -92289,6 +92919,9 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
+</node>
+<node CREATED="1794171291239" ID="ID_1555982264" MODIFIED="1794171338654" TEXT="Konsequenz ist: Prototyping zum Setup &#x2014; aber Kapsel-Design zur Verwendung">
+<arrowlink COLOR="#fef5b9" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="-504;19;" ID="Arrow_ID_730852917" STARTARROW="None" STARTINCLINATION="-316;11;"/>
 </node>
 </node>
 </node>

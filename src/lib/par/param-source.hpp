@@ -65,6 +65,8 @@
 
 #include "lib/time/timevalue.hpp"
 #include "lib/meta/function.hpp"
+#include "lib/meta/fun-trampoline.hpp"
+#include "lib/meta/tuple-helper.hpp"
 #include "lib/par/provision.hpp"
 #include "lib/par/param-type.hpp"
 #include "lib/par/scale.hpp"
@@ -97,6 +99,11 @@ namespace par {
   
   
   
+  template<par_basetype TY>
+  using ScaleID = ScaleRegistry::ID<TY>;
+  
+  
+  
   /**
    * A free-standing adaptor to connect to a data/automation source for Parameters.
    * @todo WIP 10/2026 need to...
@@ -119,6 +126,9 @@ namespace par {
       
       auto forType(Provision const&);
       auto forType(Provision::TypeID const&);
+      
+      template<par_basetype TY>
+      auto forScale(ScaleID<TY>);
       
       template<invocable<Time> FUN>
       friend auto wrapSource (FUN&&);
@@ -305,6 +315,32 @@ namespace par {
   }
   
   
+  namespace {// technical detail: pick up typed context from type-ID
+    
+    template<typename SEQ>
+    struct FunctorBuilder
+      {
+        using Tuple = meta::ElmTypes<SEQ>::Tup;
+        using Functor = std::string(*)(Tuple const&);
+        
+        template<size_t idx>
+        constexpr auto
+        build()
+          {
+            using ElmT = std::tuple_element_t<idx, Tuple>;
+            
+            return [](Tuple const& tuple) -> std::string
+                    {
+                      return "Wooot?";
+                    };
+          }
+      };
+    
+    template<typename SEQ>
+    using TupStringer = meta::FunTrampoline<FunctorBuilder, SEQ>;
+
+  }
+  
   /**
    * Chain-Builder: remould this ParamSource to accommodate to a given
    * Parameter-type, which is used as a prototype, extracting the base type
@@ -328,6 +364,15 @@ namespace par {
   {
     return forType (prototype.getType());
   }
+        
+  template<class CONF>
+  template<par_basetype TY>
+  inline auto
+  ParamSource<CONF>::forScale(ScaleID<TY> scaleID)
+  {
+    return forType<TY> (Provision::TypeID{scaleID});
+  }
+
   
   
   
