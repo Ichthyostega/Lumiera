@@ -129,6 +129,9 @@ namespace par {
       template<par_basetype TY>
       auto forScale(ScaleID<TY>);
       
+      template<par_basetype TY>
+      auto withOverlay(Provision const&);
+      
       template<invocable<Time> FUN>
       friend auto wrapSource (FUN&&);
       
@@ -296,7 +299,7 @@ namespace par {
   
   
   /**
-   * Chain-Builder: remould this ParamSource to accommodate to a given
+   * Chain-Builder: rebuild this ParamSource to accommodate to a given
    * Parameter-type, which is used as a prototype, extracting the special
    * configuration of par::Scale, if defined.
    * @tparam TY the desired value-type of the results.
@@ -344,6 +347,28 @@ namespace par {
   ParamSource<CONF>::forScale(ScaleID<TY> scaleID)
   {
     return forType<TY> (Provision::TypeID{scaleID});
+  }
+  
+  /**
+   * Chain-Builder: rebuild this ParamSource to chain a delegate-source into
+   * the function evaluation. Each value yielded by the functor configured within
+   * this ParamSource is overlaid by the delegate function result, combining both
+   * with a Scale::join operation performed by the feedScale of this source.
+   * @param overlaySrc another par::Provision that yields values of type TY
+   * @warning this object is defunct after invoking this chain-builder.
+   * @note the resulting source can be re-wired like any Provision, under the
+   *       proviso that another delegate to be connected yields values with the
+   *       same type and scale as \a overlaySrc, which was used for setup.
+   * @remark when this ParamSource also performs conversion into a different
+   *       yieldScale, this conversion is retained; only the functor is remoulded.
+   */
+  template<class CONF>
+  template<par_basetype TY>
+  inline auto
+  ParamSource<CONF>::withOverlay(Provision const& overlaySrc)
+  {
+    UNIMPLEMENTED ("integrate a delegate-provision");
+    return *this;/////////////////////////////////////////OOO lalalal
   }
 
   

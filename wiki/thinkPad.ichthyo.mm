@@ -90677,8 +90677,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <font NAME="SansSerif" SIZE="11"/>
 </node>
 </node>
-<node COLOR="#900121" CREATED="1794171526865" ID="ID_646021360" MODIFIED="1794172187701" TEXT="dieses API ist so nicht realisierbar">
+<node COLOR="#900121" CREATED="1794171526865" ID="ID_646021360" MODIFIED="1794238599777" TEXT="dieses API ist so nicht realisierbar">
 <arrowlink COLOR="#b50029" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-2;-251;" ID="Arrow_ID_840663375" STARTARROW="None" STARTINCLINATION="-619;48;"/>
+<arrowlink COLOR="#c0351e" DESTINATION="ID_1224303279" ENDARROW="Default" ENDINCLINATION="-266;0;" ID="Arrow_ID_89521100" STARTARROW="None" STARTINCLINATION="-126;10;"/>
 <linktarget COLOR="#a4020a" DESTINATION="ID_646021360" ENDARROW="Default" ENDINCLINATION="549;41;" ID="Arrow_ID_18605299" SOURCE="ID_1366346667" STARTARROW="None" STARTINCLINATION="0;213;"/>
 <icon BUILTIN="closed"/>
 </node>
@@ -90694,7 +90695,7 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1794172580700" ID="ID_781250007" MODIFIED="1794172728604" TEXT="damit sind forType&lt;T&gt;(), forType&lt;T&gt;(id)  und forScale&lt;T&gt;(id) lediglich marginale Variationen">
+<node CREATED="1794172580700" ID="ID_781250007" MODIFIED="1794238381597" TEXT="damit sind forType&lt;T&gt;(), forType&lt;T&gt;(id)  und forScale&lt;T&gt;(id) lediglich marginale Variationen">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -90703,11 +90704,11 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
-<arrowlink COLOR="#b54c01" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="1;-26;" ID="Arrow_ID_1149325119" STARTARROW="None" STARTINCLINATION="-105;3;"/>
+<arrowlink COLOR="#b54c01" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="19;-20;" ID="Arrow_ID_1149325119" STARTARROW="None" STARTINCLINATION="-105;3;"/>
 </node>
 </node>
-<node CREATED="1794099919877" ID="ID_219678129" MODIFIED="1794172730340" TEXT="forScale&lt;TY&gt;(ScaleID&lt;TY&gt;)">
-<linktarget COLOR="#b54c01" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="1;-26;" ID="Arrow_ID_1149325119" SOURCE="ID_781250007" STARTARROW="None" STARTINCLINATION="-105;3;"/>
+<node CREATED="1794099919877" ID="ID_219678129" MODIFIED="1794238381598" TEXT="forScale&lt;TY&gt;(ScaleID&lt;TY&gt;)">
+<linktarget COLOR="#b54c01" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="19;-20;" ID="Arrow_ID_1149325119" SOURCE="ID_781250007" STARTARROW="None" STARTINCLINATION="-105;3;"/>
 <linktarget COLOR="#893e62" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-617;1036;" ID="Arrow_ID_1491966922" SOURCE="ID_821500325" STARTARROW="None" STARTINCLINATION="-512;0;"/>
 <linktarget COLOR="#5e6290" DESTINATION="ID_219678129" ENDARROW="Default" ENDINCLINATION="-912;89;" ID="Arrow_ID_273293646" SOURCE="ID_1166093003" STARTARROW="None" STARTINCLINATION="-588;37;"/>
 </node>
@@ -90737,6 +90738,10 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793832071305" ID="ID_1896597829" MODIFIED="1793832153580" TEXT="das Overlay wird per reverse-join vorgeschaltet"/>
 <node CREATED="1793832282807" ID="ID_88852730" MODIFIED="1793832295837" TEXT="das konkrete Overlay bleibt austauschbar"/>
 <node CREATED="1793832272996" ID="ID_800817641" MODIFIED="1793832298491" TEXT="aber der Overlay-Type wird festgesetzt"/>
+<node CREATED="1794238405892" ID="ID_1224303279" MODIFIED="1794238611531" TEXT="auch hier mu&#xdf; der Value-Type als Parameter gegeben sein">
+<linktarget COLOR="#c0351e" DESTINATION="ID_1224303279" ENDARROW="Default" ENDINCLINATION="-266;0;" ID="Arrow_ID_89521100" SOURCE="ID_646021360" STARTARROW="None" STARTINCLINATION="-126;10;"/>
+<icon BUILTIN="messagebox_warning"/>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793846412212" ID="ID_1736772574" MODIFIED="1793846491922" TEXT="&#xdc;berlegungen zum Aufbau">
@@ -91228,8 +91233,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794022669635" ID="ID_788377170" MODIFIED="1794023468284" TEXT="schwierig den joinScale-Basistyp ins Template zu bringen">
 <icon BUILTIN="messagebox_warning"/>
 </node>
-<node COLOR="#5b280f" CREATED="1794059117573" FOLDED="true" ID="ID_1826918712" MODIFIED="1794177987794" TEXT="Variante f&#xfc;r Konversion gegebenen Parameter-Prototype" VSHIFT="1">
+<node COLOR="#5b280f" CREATED="1794059117573" FOLDED="true" ID="ID_1826918712" MODIFIED="1794239853683" TEXT="Variante f&#xfc;r Konversion gegebenen Parameter-Prototype" VSHIFT="1">
 <linktarget COLOR="#b50029" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-2;-251;" ID="Arrow_ID_840663375" SOURCE="ID_646021360" STARTARROW="None" STARTINCLINATION="-619;48;"/>
+<linktarget COLOR="#fee0bd" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-177;8;" ID="Arrow_ID_1934494997" SOURCE="ID_1307921559" STARTARROW="None" STARTINCLINATION="-127;-3;"/>
 <icon BUILTIN="stop-sign"/>
 <node CREATED="1794061631589" HGAP="37" ID="ID_1874541989" MODIFIED="1794061837109" VSHIFT="-4">
 <richcontent TYPE="NODE"><html>
@@ -91734,6 +91740,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node COLOR="#7f0a34" CREATED="1794172027189" ID="ID_1956697536" MODIFIED="1794172102512" TEXT="unl&#xf6;sbar. Abbruch">
 <arrowlink COLOR="#843501" DESTINATION="ID_813096161" ENDARROW="Default" ENDINCLINATION="-67;-258;" ID="Arrow_ID_158474888" STARTARROW="None" STARTINCLINATION="-151;23;"/>
+<arrowlink COLOR="#843501" DESTINATION="ID_14375711" ENDARROW="Default" ENDINCLINATION="-67;-258;" ID="Arrow_ID_1424131578" STARTARROW="None" STARTINCLINATION="-151;23;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="12"/>
 </node>
 </node>
@@ -91773,7 +91780,22 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
-<node CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794008082569" TEXT="Layer-2 : Delegate"/>
+<node CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794008082569" TEXT="Layer-2 : Delegate">
+<node CREATED="1794239797182" ID="ID_1307921559" MODIFIED="1794239853683" TEXT="aufgrund der Einsicht von gestern: f&#xfc;hre hier sofort auch einen Type-Parameter ein">
+<arrowlink COLOR="#fee0bd" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-177;8;" ID="Arrow_ID_1934494997" STARTARROW="None" STARTINCLINATION="-127;-3;"/>
+</node>
+<node CREATED="1794240060020" ID="ID_735704298" MODIFIED="1794240101160" TEXT="technische Schwierigkeit: mu&#xdf; Zugriff auf die gespeicherte Provision in den Funktor verdrahten">
+<node CREATED="1794240106100" ID="ID_13505106" MODIFIED="1794240124902" TEXT="denn hier erfolgt stets eine zus&#xe4;tzliche Scale::join()-Operation"/>
+<node CREATED="1794240126950" ID="ID_1003067501" MODIFIED="1794240147899" TEXT="diese mu&#xdf; &#xfc;ber den bestehenden Funktor als Dekorator gelegt werden"/>
+<node CREATED="1794240157101" ID="ID_1556164211" MODIFIED="1794240170718" TEXT="wohingegen die nachgeschaltete Scale-Conversion davon gar nichts merkt"/>
+<node CREATED="1794240231404" ID="ID_293826265" MODIFIED="1794240282232" TEXT="L&#xf6;sung: der abgeleitete ctor dekoriert den Funktor bevor er ihn an den base-ctor gibt"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794059117573" ID="ID_14375711" MODIFIED="1794239766615" TEXT="Verschaltung mit Parametern und &#xc4;ndern des Delegate funktioniert" VSHIFT="1">
+<arrowlink COLOR="#befd85" DESTINATION="ID_1448695098" ENDARROW="Default" ENDINCLINATION="352;13;" ID="Arrow_ID_1698938464" STARTARROW="None" STARTINCLINATION="433;18;"/>
+<linktarget COLOR="#843501" DESTINATION="ID_14375711" ENDARROW="Default" ENDINCLINATION="-67;-258;" ID="Arrow_ID_1424131578" SOURCE="ID_1956697536" STARTARROW="None" STARTINCLINATION="-151;23;"/>
+<icon BUILTIN="flag-yellow"/>
+</node>
+</node>
 <node CREATED="1794002002405" ID="ID_760884699" MODIFIED="1794002012264" TEXT="Layer-3 : BaseVal"/>
 </node>
 </node>
@@ -92581,12 +92603,39 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126260376" ID="ID_917082161" MODIFIED="1793126720758" TEXT="zeige Verbindungen">
 <icon BUILTIN="yes"/>
 <node CREATED="1793126282410" ID="ID_1881720057" MODIFIED="1793126292790" TEXT="Param &#x27f5; ParamSource">
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793743502981" ID="ID_1190969168" MODIFIED="1793743704548" TEXT="zeige da&#xdf; eine nicht-passende Verbindung/Source zur&#xfc;ckgewiesen wird">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794231921772" ID="ID_1558432751" MODIFIED="1794232293437" TEXT="zeige da&#xdf; Auswertung ohne Quelle konstant den Parameter-Wert liefert">
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794231901246" ID="ID_1457589965" MODIFIED="1794232293437" TEXT="zeige da&#xdf; mehrere Parameter miteinander verbunden werden k&#xf6;nnen">
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793743502981" ID="ID_1190969168" MODIFIED="1794233131179" TEXT="zeige da&#xdf; eine nicht-passende Verbindung/Source zur&#xfc;ckgewiesen wird">
 <arrowlink COLOR="#d64974" DESTINATION="ID_127662997" ENDARROW="Default" ENDINCLINATION="-981;38;" ID="Arrow_ID_1529742114" STARTARROW="None" STARTINCLINATION="-229;-1248;"/>
 <icon BUILTIN="flag-yellow"/>
 </node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794233140579" ID="ID_263298153" MODIFIED="1794233159032" TEXT="zeige erfolgreiche Verbindung zu einer (adaptierten) Quelle">
+<icon BUILTIN="flag-yellow"/>
 </node>
-<node CREATED="1793126330169" ID="ID_1657956647" MODIFIED="1793126363542" TEXT="ParamSource chaining"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794231968267" ID="ID_1492811419" MODIFIED="1794232293438" TEXT="zeige wie Auswertungen durch die Kette gereicht werden">
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794231988320" ID="ID_1131361444" MODIFIED="1794232293439" TEXT="zeige da&#xdf; die Quelle jederzeit geschwernkt werden kann">
+<icon BUILTIN="flag-yellow"/>
+</node>
+</node>
+<node CREATED="1793126330169" ID="ID_1657956647" MODIFIED="1793126363542" TEXT="ParamSource chaining">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794232048230" ID="ID_385321918" MODIFIED="1794232293440" TEXT="verkette zwei Quellen und zeige Wert-Kombination">
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793818410194" ID="ID_1448695098" MODIFIED="1794239766615" TEXT="auch verkettete Quellen k&#xf6;nnen geschwenkt / disconnected werden">
+<linktarget COLOR="#befd85" DESTINATION="ID_1448695098" ENDARROW="Default" ENDINCLINATION="352;13;" ID="Arrow_ID_1698938464" SOURCE="ID_14375711" STARTARROW="None" STARTINCLINATION="433;18;"/>
+<font NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794232219337" ID="ID_1864809298" MODIFIED="1794232293441" TEXT="statte eine Quelle mit einem Basis-Wert aus">
+<icon BUILTIN="flag-yellow"/>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1793125574832" ID="ID_919655300" MODIFIED="1793125594424" TEXT="verify_TypeHandling">
@@ -92621,9 +92670,10 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794061089644" ID="ID_1291208306" MODIFIED="1794061281602" TEXT="verwende eine double-Funktion mit Faktor 2.5"/>
 <node CREATED="1794061259565" ID="ID_1547887029" MODIFIED="1794061275828" TEXT="auch die numerischen Grenzen austesten"/>
 </node>
-<node CREATED="1793818410194" ID="ID_1402814676" MODIFIED="1794059117573" TEXT="Aufschalten eines gegebenen Parameter-Typs">
+<node COLOR="#338800" CREATED="1793818410194" ID="ID_1402814676" MODIFIED="1794235842175" TEXT="Aufschalten eines gegebenen Parameter-Typs">
 <linktarget COLOR="#befd85" DESTINATION="ID_1402814676" ENDARROW="Default" ENDINCLINATION="339;21;" ID="Arrow_ID_979520930" SOURCE="ID_813096161" STARTARROW="None" STARTINCLINATION="433;18;"/>
 <font NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="button_ok"/>
 </node>
 <node CREATED="1793819805848" ID="ID_215300427" MODIFIED="1793819984974" TEXT="Verkettung von Konversionen">
 <arrowlink COLOR="#624c88" DESTINATION="ID_1259403567" ENDARROW="Default" ENDINCLINATION="-509;44;" ID="Arrow_ID_1193189652" STARTARROW="None" STARTINCLINATION="340;32;"/>

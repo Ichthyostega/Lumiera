@@ -152,12 +152,176 @@ namespace test{
       
       /** @test verify connecting sources and parameters,
        *        and how to chain and combine several ParamSoruce
-       * @todo WIP 10/26 🔁 define ⟶ implement
+       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
        */
       void
       verify_Connection()
         {
+          auto f1 = [&](Time t){ return 0.5*seconds<double>(t);};
+          
+          Parameter p1 = Parameter::forValue(1.0f).build();
+          Parameter p2 = Parameter::forValue(2.0f).build();
+          
+          auto time = [](int seconds){ return Time{FSecs(seconds)}; };
+          
+          // without source, "evaluation" equals to invoking the getter
+          CHECK ( 1.0f == p1.getVal<float>());
+          CHECK ( 1.0f == p1.pullAt<float>(time(1)));
+          CHECK ( 1.0f == p1.pullAt<float>(time(2)));
+          CHECK ( 1    == p1.pullAt<int>  (time(2)));
+          
+          p1.setVal<uint>(10);
+          CHECK (10.0f == p1.pullAt<float>(time(2)));
+          CHECK (10.0f == p1.getVal<float>());
+          
+          
+          // a parameter can act as "source" for another parameter
+          CHECK ( 2.0f == p2.getVal<float>());
+          CHECK ( 2.0f == p2.pullAt<float>(time(1)));
+          CHECK (p2.connect(p1));
+          CHECK ( 2.0f == p2.getVal<float>());
+          CHECK ( 3.0f == p2.pullAt<float>(time(1)));
+          CHECK ( 3.0f == p2.pullAt<float>(time(2)));
+          
+          p1.setVal<uint>(10);
+          CHECK (10.0f == p1.getVal<float>());
+          CHECK ( 2.0f == p2.getVal<float>());
+          CHECK (12.0f == p2.pullAt<float>(time(1)));
+          CHECK (12.0f == p2.pullAt<float>(time(2)));
+          
+          
+          // create a source from a function that yields doubles
+          auto s0 = wrapSource(f1);
+          double val{1};
+          s0.joinAt (time(1), asValBuff(val), asValBuff(val));
+          CHECK (1.5 == val);
+          CHECK (0.5 == f1(time(1)));
+          
+          
+          // can not connect to an incompatible source (double -> float)
+          CHECK (not p1.connect(s0));
+          
+          // but can connect to a type-adapted source
+          auto s1 = wrapSource(f1).forType<float>();
+          CHECK (p1.connect(s1));
+          CHECK (10.0f == p1.getVal<float>());
+          CHECK (10.5f == p1.pullAt<float>(time(1)));
+          CHECK (11.0f == p1.pullAt<float>(time(2)));
+          CHECK (11.5f == p1.pullAt<float>(time(3)));
+          
+          // pull is propagated through a chain of connections
+          CHECK ( 2.0f == p2.getVal<float>());
+          CHECK (12.0f == p2.pullAt<float>(time(0)));
+          CHECK (12.5f == p2.pullAt<float>(time(1)));
+          CHECK (13.0f == p2.pullAt<float>(time(2)));
+          CHECK (13.5f == p2.pullAt<float>(time(3)));
+          
+          // can always use value conversions at output side
+          CHECK (13    == p2.pullAt<uint> (time(3)));
+          
+          // the base values in the chain are included
+          p1.setVal(20);
+          CHECK (23.5f == p2.pullAt<float>(time(3)));
+          p2.setVal(5);
+          CHECK (26.5f == p2.pullAt<float>(time(3)));
+          CHECK (25.5f == p2.pullAt<float>(time(1)));
+          p1.setVal(10);
+          p2.setVal(2);
+          CHECK (13.5f == p2.pullAt<float>(time(3)));
+          
+          // proper clamping at each conversion step
+          CHECK (_MAX<float> == p2.pullAt<float>(Time::MAX));
+          CHECK (_MIN<float> == p2.pullAt<float>(Time::MIN));
+          
+          
+          // can change the wiring dynamically
+          CHECK (13.5f == p2.pullAt<float>(time(3)));
+          p1.disconnect();
+          CHECK (12.0f == p2.pullAt<float>(time(3)));
+          CHECK (12.0f == p2.pullAt<float>(time(1)));
+          CHECK (p1.connect(s1));
+          CHECK (13.5f == p2.pullAt<float>(time(3)));
+          CHECK (12.5f == p2.pullAt<float>(time(1)));
+          
+          // create an entirely different source...
+          auto f2 = [&](Time t){ return seconds<int64_t>(t);   };
+          auto s2 = wrapSource(f2).forType<float>();
+          CHECK (p1.connect(s2));
+          CHECK (15.0f == p2.pullAt<float>(time(3)));
+          CHECK (14.0f == p2.pullAt<float>(time(2)));
+          CHECK (14.0f == p2.pullAt<float>(Time{FSecs{5,2}}));
+          
+          // several consumers pulling the same source
+          CHECK (p2.connect(s2));
+          CHECK ( 5.0f == p2.pullAt<float>(time(3)));
+          CHECK (13.0f == p1.pullAt<float>(time(3)));
+          CHECK (p1.connect(p2));
+          CHECK ( 5.0f == p2.pullAt<float>(time(3)));
+          CHECK (15.0f == p1.pullAt<float>(time(3)));
+          CHECK (p1.connect(s1));
+          CHECK ( 5.0f == p2.pullAt<float>(time(3)));
+          CHECK ( 1.5f == p1.pullAt<float>(time(3)));
+          CHECK ( 2.0f == p2.pullAt<float>(Time{FSecs{5,2}}));   // 2.5 truncated
+          CHECK (1.25f == p1.pullAt<float>(Time{FSecs{5,2}}));   // 2.5*0.5
+          
+          
+          // each pull is an independent evaluation (threadsafe, no caching)
+          uint cnt{0};
+          auto fTr = [&](Time t){ ++cnt; return seconds<float>(t); };
+          auto sTr = wrapSource(fTr);
+          CHECK (p1.connect(sTr));
+          CHECK (10.0f == p1.getVal<float>());
+          CHECK (0 == cnt);
+          CHECK (14.0f == p1.pullAt<float>(time(4)));
+          CHECK (1 == cnt);
+          CHECK (14.0f == p1.pullAt<float>(time(4)));
+          CHECK (2 == cnt);
+          CHECK (p2.connect(p1));
+          CHECK (16.0f == p2.pullAt<float>(time(4)));
+          CHECK (3 == cnt);
+          CHECK (14.0f == p1.pullAt<float>(time(4)));
+          CHECK (4 == cnt);
+          CHECK (p2.connect(sTr));
+          CHECK (14.0f == p1.pullAt<float>(time(4)));
+          CHECK (5 == cnt);
+          CHECK ( 6.0f == p2.pullAt<float>(time(4)));
+          CHECK (6 == cnt);
+          
+          
+          // can create a chainable source
+          auto sc = wrapSource(f1).withOverlay<int64_t>(s2).forType<float>();
+          CHECK (p1.connect(sc));
+          CHECK (p2.connect(s2));
+          CHECK (10.0f == p1.getVal<float>());
+          CHECK (11.5f == p1.pullAt<float>(time(1)));            // 10.0f + 1.0*0.5 + 1
+          CHECK ( 2.0f == p2.getVal<float>());
+          CHECK ( 3.0f == p2.pullAt<float>(time(1)));            //  2.0f           + 1
+          
+          CHECK (11.5f == p1.pullAt<float>(time(1)));
+          CHECK (13.0f == p1.pullAt<float>(time(2)));
+          CHECK (14.5f == p1.pullAt<float>(time(3)));
+          CHECK (13.25f== p1.pullAt<float>(Time{FSecs{5,2}}));   // 10.0f + 2.5*0.5 + 2.5 truncated
+          CHECK ( 4.0f == p2.pullAt<float>(Time{FSecs{5,2}}));   //  2.0f +           2.5 truncated
+          
+          sc.disconnect();
+          CHECK (10.5f == p1.pullAt<float>(time(1)));            // 10.0f + 1.0*0.5
+          CHECK (11.0f == p1.pullAt<float>(time(1)));            // 10.0f + 2.0*0.5
+          
+          // can not connect to an incompatible source
+          CHECK(not sc.connect(s1));
+          // create yet another parameter with compatible type and use that as "source"
+          Parameter pi64 = Parameter::forType<int64_t>().withValue(-1).build();
+          CHECK(sc.connect(pi64));
+          CHECK ( 9.5f == p1.pullAt<float>(time(1)));            // 10.0f + 1.0*0.5 + -1
+          CHECK (10.0f == p1.pullAt<float>(time(1)));            // 10.0f + 2.0*0.5 + -1
+          CHECK (10.5f == p1.pullAt<float>(time(1)));            // 10.0f + 3.0*0.5 + -1
+          pi64.setVal(50);
+          CHECK (51.5f == p1.pullAt<float>(time(1)));            // 10.0f + 3.0*0.5 + 50
+          // while s2 is not affected from being disconnected;
+          // it is still connected to p2
+          CHECK ( 3.0f == p2.pullAt<float>(time(1)));            //  2.0f           + 1
         }
+      
       
       
       /** @test verify proper type handling and conversions when using ParamSource
