@@ -30,12 +30,21 @@
 #include "lib/par/provision.hpp"
 #include "lib/par/param-type.hpp"
 #include "lib/polymorphic-value.hpp"   //////////////////////////////////////////////////////////////////////TICKET #1197 : remove the necessity to inject the CopySupportMarker
+#include "lib/util.hpp"
 
 
 namespace lib {
 namespace par {
 
   using ValStorage = ValBuffStorage<BASETYPE_MAX_SIZ>;
+  
+  namespace {
+    inline void
+    assignBuff (ValBuff& target, ValBuff const& source)
+    {
+      asValue<LargestBaseType>(target) = asValue<LargestBaseType>(source);
+    }
+  }
   
   
   /**
@@ -75,10 +84,6 @@ namespace par {
         }
       
       
-      ValBuff      & exposeBuffer();
-      ValBuff const& exposeBuffer() const;
-      
-      
       /* === Provision Interface === */
       void joinAt (Time, ValBuff const&, ValBuff&) const override;
       bool connect (Provision const&)                    override;
@@ -110,6 +115,10 @@ namespace par {
           
           idr_.scaleID = scaleID;
         }
+      
+      // shortcut (performance optimisation)
+      ValBuff      & exposeBuffer();
+      ValBuff const& exposeBuffer() const;
     };
   
   
@@ -143,12 +152,16 @@ namespace par {
         }
       
       /* === Provision Interface === */
-      void retrieveInto (ValBuff&)  const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
-      void setValFrom (ValBuff const&)    override final;
-      bool canAdapt()               const override final;
+      void joinAt (Time, ValBuff const&, ValBuff&) const override final;
+      void retrieveInto (ValBuff&)                 const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
+      void setValFrom (ValBuff const&)                   override final;
+      bool canAdapt()                              const override final;
       
-      ValBuff& exposeBuffer(){ return asValBuff(val_); }
       void assignTo (Disposition& target) const override;
+      
+      // shortcut (performance optimisation)
+      ValBuff      & exposeBuffer();
+      ValBuff const& exposeBuffer() const;
     };
   
   
@@ -180,7 +193,7 @@ namespace par {
   inline void
   ParamData<VAL,IFA>::assignTo (Disposition& target) const
   {
-    target.setVal (this->val_);
+    target.setVal (this->val_); // this amounts to a double-dispatch
   }
   
   
@@ -207,6 +220,20 @@ namespace par {
     return util::unConst(this)->exposeBuffer();
   }
   
+  template<par_basetype VAL, class IFA>
+  inline ValBuff&
+  ParamData<VAL,IFA>::exposeBuffer()
+  {
+    return asValBuff(val_);
+  }
+  
+  template<par_basetype VAL, class IFA>
+  inline ValBuff const&
+  ParamData<VAL,IFA>::exposeBuffer() const
+  {
+    return util::unConst(this)->exposeBuffer();
+  }
+  
   
   
   
@@ -227,10 +254,9 @@ namespace par {
   }
   
   /** (possibly) delegating implementation of overlay evaluation
-   * @remark this implementation is provided for sake of consistency;
-   *   usually you'd access this operation rather directly as #pullAt,
-   *   without the additional indirection that is incurred by
-   *   invoking this operation through the VTable...
+   * @remark this implementation adds the ability to hand-off to a delegate Provision;
+   *   yet it does not assume a value buffer that should be joined in.
+   * @see ParamData<VAL, IFA>::joinAt() for the full functionality including the value buffer.
    */
   inline void
   Disposition::joinAt (Time nominalTime, ValBuff const& baseVal, ValBuff& result)  const
@@ -238,7 +264,28 @@ namespace par {
     if (overlay_)
       overlay_->joinAt(nominalTime, baseVal, result);
     else
-      UNIMPLEMENTED ("get at the opaque ValBuff");
+      assignBuff (result, baseVal);
+  }
+  
+  
+  /** (possibly) delegating implementation of overlay evaluation, but also joining the parameter value.
+   * @remark this implementation provides the full functionality as implied by the par::Provision interface,
+   *   which implies to first join the evaluated automation function result with the parameter value, and
+   *   then, in a second step, to join this result on top of the externally given \a baseVal. The purpose
+   *   of this function is to use one parameter _as overlay source for another parameter_.
+   * @note usually you'd access the automation evaluation rather directly as #pullAt, without the additional
+   *   indirection that is incurred by invoking `joinAt` through the VTable. Yet `pullAt()` handles the
+   *   _base value_ (i.e. the value data held within this parameter) in a different way: it joins this value
+   *   directly with the pulled function.
+   */
+  template<par_basetype VAL, class IFA>
+  inline void
+  ParamData<VAL, IFA>::joinAt (Time nominalTime, ValBuff const& baseVal, ValBuff& result)  const
+  {
+     // Step-1 : possibly evaluate delegate and join with param value -> result
+    Disposition::joinAt (nominalTime, this->exposeBuffer(), result);
+     // Step-2 : then use our configured scale to join with the externally given baseVal
+    TypedEntity<VAL,IFA>::scale_joinVal (baseVal, result);
   }
   
   

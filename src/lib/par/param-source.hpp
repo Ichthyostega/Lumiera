@@ -317,7 +317,7 @@ namespace par {
    *       some kind of double-dispatch, or to place the resulting ParamSource
    *       into an opaque container (and such an encapsulation, together with
    *       the related memory management, was deliberately kept out of the
-   *       parameter design) 
+   *       parameter design)
    */
   template<class CONF>
   template<par_basetype TY>

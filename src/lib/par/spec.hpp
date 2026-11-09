@@ -51,6 +51,7 @@ namespace par {
   
   static constexpr uint BASETYPE_CNT     = meta::count<BaseTypes::List>();
   static constexpr uint BASETYPE_MAX_SIZ = meta::maxSize<BaseTypes::List>();
+  using LargestBaseType                  = meta::largestType<BaseTypes::List>::type;
   
   template<typename T>
   static constexpr bool isBaseType = meta::isInList<T, BaseTypes::List>::value;

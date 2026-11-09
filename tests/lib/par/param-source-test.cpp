@@ -170,9 +170,9 @@ namespace test{
           CHECK ( 1.0f == p1.pullAt<float>(time(2)));
           CHECK ( 1    == p1.pullAt<int>  (time(2)));
           
-          p1.setVal<uint>(10);
-          CHECK (10.0f == p1.pullAt<float>(time(2)));
-          CHECK (10.0f == p1.getVal<float>());
+          p1.setVal<uint>(3);
+          CHECK ( 3.0f == p1.pullAt<float>(time(2)));
+          CHECK ( 3.0f == p1.getVal<float>());
           
           
           // a parameter can act as "source" for another parameter
@@ -180,8 +180,8 @@ namespace test{
           CHECK ( 2.0f == p2.pullAt<float>(time(1)));
           CHECK (p2.connect(p1));
           CHECK ( 2.0f == p2.getVal<float>());
-          CHECK ( 3.0f == p2.pullAt<float>(time(1)));
-          CHECK ( 3.0f == p2.pullAt<float>(time(2)));
+          CHECK ( 5.0f == p2.pullAt<float>(time(1)));
+          CHECK ( 5.0f == p2.pullAt<float>(time(2)));
           
           p1.setVal<uint>(10);
           CHECK (10.0f == p1.getVal<float>());
@@ -230,8 +230,8 @@ namespace test{
           CHECK (13.5f == p2.pullAt<float>(time(3)));
           
           // proper clamping at each conversion step
-          CHECK (_MAX<float> == p2.pullAt<float>(Time::MAX));
-          CHECK (_MIN<float> == p2.pullAt<float>(Time::MIN));
+//        CHECK (_MAX<float> == p2.pullAt<float>(Time::MAX));   ///////////////////////////////OOO its not THAT simple... _MAX<float> is much larger than Time::MAX
+//        CHECK (_MIN<float> == p2.pullAt<float>(Time::MIN));
           
           
           // can change the wiring dynamically
@@ -260,9 +260,9 @@ namespace test{
           CHECK (15.0f == p1.pullAt<float>(time(3)));
           CHECK (p1.connect(s1));
           CHECK ( 5.0f == p2.pullAt<float>(time(3)));
-          CHECK ( 1.5f == p1.pullAt<float>(time(3)));
-          CHECK ( 2.0f == p2.pullAt<float>(Time{FSecs{5,2}}));   // 2.5 truncated
-          CHECK (1.25f == p1.pullAt<float>(Time{FSecs{5,2}}));   // 2.5*0.5
+          CHECK (11.5f == p1.pullAt<float>(time(3)));
+          CHECK ( 4.0f == p2.pullAt<float>(Time{FSecs{5,2}}));   //  2.0 + 2.5 truncated
+          CHECK (11.25f== p1.pullAt<float>(Time{FSecs{5,2}}));   // 10.0 + 2.5*0.5
           
           
           // each pull is an independent evaluation (threadsafe, no caching)

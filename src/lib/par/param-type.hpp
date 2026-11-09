@@ -175,11 +175,19 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       
     protected:
       VAL
-      conformScale (VAL const& rawVal)
+      conformScale (VAL const& rawVal)  const
         {
           ScaleID scaleID = IFA::getScaleID();
           return scaleID? ScaleRegistry::getScale<VAL>(scaleID).conform (rawVal)
                         : VAL(rawVal);
+        }
+      
+      void
+      scale_joinVal (ValBuff const& baseVal, ValBuff& workBuffer)  const
+        {
+          ScaleID scaleID = IFA::getScaleID();
+          Scale<VAL> const& scale{ScaleRegistry::getScale<VAL> (scaleID)};
+          asValue<VAL>(workBuffer) = scale.join (asValue<VAL>(baseVal), asValue<VAL> (workBuffer));
         }
       
       void

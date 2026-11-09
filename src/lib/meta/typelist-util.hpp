@@ -96,6 +96,25 @@ namespace meta {
     
     
     /**
+     * Metafunction to pick the largest type in list
+     * @note returns the first type to hit the #maxSize,
+     *       and meta::Nil for an empty typelist.
+     */
+    template<class TYPES>
+    struct largestType;
+    template<>
+    struct largestType<Nil>
+      : std::type_identity<Nil>
+      { };
+    template<class TY, class TYPES>
+    struct largestType<Node<TY,TYPES>>
+      : std::type_identity<
+          std::conditional_t<sizeof(TY) >= maxSize<TYPES>::value, TY
+                                                                , typename largestType<TYPES>::type>>
+      { };
+    
+    
+    /**
      * Metafunction to check if a specific type is contained
      * in a given typelist. Only exact match is detected.
      */

@@ -91759,9 +91759,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794178009612" ID="ID_1532083773" MODIFIED="1794178024546" TEXT="und das ist Watschn-einfach..."/>
 <node CREATED="1794178025923" ID="ID_1410148640" MODIFIED="1794178098808" TEXT="die bestehende Implementierung macht das n&#xe4;mlich bereits">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       mu&#223; lediglich den default-Parameter auf das Builder-API verschieben und daf&#252;r die typeID in den <font color="#59253b" face="DejaVu Sans Mono" size="9pt">ParamSource_Adapted</font> - Layer nach unten geben.
@@ -91770,8 +91768,7 @@ Prop.1: dist%3       1  2  0  1  2  0
       
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1794059117573" ID="ID_813096161" MODIFIED="1794178002786" TEXT="Konversion mit gegebenem Wert-Typ und Parameter-Prototype" VSHIFT="1">
@@ -91780,7 +91777,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
-<node CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794008082569" TEXT="Layer-2 : Delegate">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794266520657" TEXT="Layer-2 : Delegate">
+<icon BUILTIN="pencil"/>
 <node CREATED="1794239797182" ID="ID_1307921559" MODIFIED="1794239853683" TEXT="aufgrund der Einsicht von gestern: f&#xfc;hre hier sofort auch einen Type-Parameter ein">
 <arrowlink COLOR="#fee0bd" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-177;8;" ID="Arrow_ID_1934494997" STARTARROW="None" STARTINCLINATION="-127;-3;"/>
 </node>
@@ -91789,6 +91787,74 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794240126950" ID="ID_1003067501" MODIFIED="1794240147899" TEXT="diese mu&#xdf; &#xfc;ber den bestehenden Funktor als Dekorator gelegt werden"/>
 <node CREATED="1794240157101" ID="ID_1556164211" MODIFIED="1794240170718" TEXT="wohingegen die nachgeschaltete Scale-Conversion davon gar nichts merkt"/>
 <node CREATED="1794240231404" ID="ID_293826265" MODIFIED="1794240282232" TEXT="L&#xf6;sung: der abgeleitete ctor dekoriert den Funktor bevor er ihn an den base-ctor gibt"/>
+</node>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794253172620" ID="ID_1180750036" MODIFIED="1794266510326" TEXT="stelle fest: Parameter-als-Source &#x27f9; der Parameter mu&#xdf; Provision::joinAt() implementieren">
+<arrowlink COLOR="#b1fda9" DESTINATION="ID_1131361444" ENDARROW="Default" ENDINCLINATION="558;27;" ID="Arrow_ID_786356432" STARTARROW="None" STARTINCLINATION="1027;299;"/>
+<icon BUILTIN="yes"/>
+<node COLOR="#5b280f" CREATED="1794253237187" ID="ID_813089179" MODIFIED="1794253254509" TEXT="bisher dachte ich das w&#xe4;re nur ein Platzhalter &#xbb;der Vollst&#xe4;ndigkeit halber&#xab;">
+<icon BUILTIN="button_cancel"/>
+</node>
+<node CREATED="1794253256762" ID="ID_1059691796" MODIFIED="1794266429410" TEXT="es gibt n&#xe4;mlich einen essentiellen Unterschied zur pullAt()-Methode : der baseVal">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1794253295412" ID="ID_1827033283" MODIFIED="1794253322837" TEXT="pullAt() : verwendet diesen ValueBuffer &#x27fb; function"/>
+<node CREATED="1794253323801" ID="ID_20290617" MODIFIED="1794253346422" TEXT="joinAt() : verwendet externen baseValue joined mit pullAt()"/>
+</node>
+<node COLOR="#338800" CREATED="1794254163110" ID="ID_776287194" MODIFIED="1794266424197" TEXT="damit das &#xfc;berhaupt m&#xf6;glich wird, brauchen wir die konkrete Scale">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1794254179730" ID="ID_782302949" MODIFIED="1794254204507" TEXT="also mu&#xdf; die joinAt()-Impl in ParamData&lt;T&gt; runter ziehen"/>
+<node CREATED="1794254206565" ID="ID_1570542682" MODIFIED="1794254225779" TEXT="das ist problemlos m&#xf6;glich: Provision hat bereits eine NOP-default-Impl"/>
+<node CREATED="1794256897509" ID="ID_441989638" MODIFIED="1794258535572" TEXT="unsch&#xf6;ne Konsequenz: overlay_ (&#x2259; der delegate-pointer) m&#xfc;&#xdf;te nun protected werden">
+<icon BUILTIN="smiley-neutral"/>
+<icon BUILTIN="stop-sign"/>
+<node CREATED="1794257237770" ID="ID_1799451247" MODIFIED="1794257257569" TEXT="diese Layered-implementation ist bereits verdammt komplex"/>
+<node CREATED="1794257258509" ID="ID_1994716376" MODIFIED="1794257279822" TEXT="mir mi&#xdf;f&#xe4;llt, wenn Kinder die Innereien der Eltern mitverwenden"/>
+<node CREATED="1794257283953" ID="ID_661364219" MODIFIED="1794258539581" TEXT="dann doch lieber als parent-delegation darstellen">
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1794258541041" ID="ID_1224381771" MODIFIED="1794258723978" TEXT="das l&#xe4;&#xdf;t sich sogar logisch darstellen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <ul>
+      <li>
+        Disposition ist der Implementierungs-Service und kennt das Delegate, aber handhabt nicht selber den Value-Buffer; deshalb macht die Parent-Implementierung nur die externe join-Operation auf dem Delegate.
+      </li>
+      <li>
+        direkt aufgerufen wird aber zun&#228;chst die auf VAL spezialisierte Implementierung in ParamData&lt;VAL&gt;; diese wiederum kann den Buffer nehmen, verm&#246;ge der Parent-Impl zun&#228;chst mit dem externen Delegate verbinden, und dann in einem zweiten Schritt an die Scale delegieren um dieses interne Resultat mit dem extern gegebenen baseVal zu verkn&#252;pfen
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1794256488756" ID="ID_1051246682" MODIFIED="1794266436131" TEXT="Hilfsfunktion in TypedEntity: einfache join()-Operation an die Scale delegieren">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1794258861150" ID="ID_720388164" MODIFIED="1794266366958" TEXT="STACKOVERFLOW">
+<icon BUILTIN="broken-line"/>
+<node CREATED="1794258867899" ID="ID_873955295" MODIFIED="1794258907997" TEXT="oh wie ssschade...">
+<icon BUILTIN="smiley-oh"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794258878846" ID="ID_1790146122" MODIFIED="1794266398151" TEXT="nun ruft sich die Disposition::exposeBuffer() selbst auf">
+<icon BUILTIN="broken-line"/>
+</node>
+<node COLOR="#0b414a" CREATED="1794259936733" ID="ID_1568692003" MODIFIED="1794266392135" TEXT="dann mu&#xdf; es auch f&#xfc;r ParamData ein Paar exposeBuffer()-Funktionen geben">
+<font NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#c63840" CREATED="1794256532934" ID="ID_92584794" MODIFIED="1794256617369" TEXT="wichtig: das funktioniert nur wenn alle opauqe-buffers tats&#xe4;chlich den gleichen Typ enthalten">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...was aber generell die implizite Voraussetzung ist f&#252;r alle Operationen auf dem Provision-Interface (sonst w&#252;rden ja diese opaque-buffers &#252;berhaupt keinen Sinn machen)
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="clanbomber"/>
+</node>
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794059117573" ID="ID_14375711" MODIFIED="1794239766615" TEXT="Verschaltung mit Parametern und &#xc4;ndern des Delegate funktioniert" VSHIFT="1">
 <arrowlink COLOR="#befd85" DESTINATION="ID_1448695098" ENDARROW="Default" ENDINCLINATION="352;13;" ID="Arrow_ID_1698938464" STARTARROW="None" STARTINCLINATION="433;18;"/>
@@ -92539,7 +92605,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1792602917359" ID="ID_1260306989" MODIFIED="1793125461011" TEXT="hier wird Builder-Funktionalit&#xe4;t und der Verbindungs-Mechanismus dargestellt">
 <icon BUILTIN="yes"/>
 </node>
-<node CREATED="1792621487898" ID="ID_1769572734" MODIFIED="1792621492662" TEXT="simpleUsage">
+<node COLOR="#435e98" CREATED="1792621487898" ID="ID_1769572734" MODIFIED="1794266562330" TEXT="simpleUsage">
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792624615779" ID="ID_1062281182" MODIFIED="1792624643635" TEXT="hiermit wird der intendierte Gebrauch definiert und demonstriert">
 <icon BUILTIN="yes"/>
 </node>
@@ -92549,7 +92615,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#fd1e42" DESTINATION="ID_1035972011" ENDARROW="Default" ENDINCLINATION="-893;64;" ID="Arrow_ID_1039932043" STARTARROW="None" STARTINCLINATION="478;23;"/>
 </node>
 <node CREATED="1792624692105" ID="ID_292953616" MODIFIED="1792624711562" TEXT="und damit bekommt dieser einen zeitabh&#xe4;ngigen Overlay"/>
-<node CREATED="1792642501694" ID="ID_1439735179" MODIFIED="1792642822089" TEXT="rudiment&#xe4;re Implementierung">
+<node COLOR="#338800" CREATED="1792642501694" ID="ID_1439735179" MODIFIED="1794266566821" TEXT="rudiment&#xe4;re Implementierung">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -92566,6 +92632,7 @@ Prop.1: dist%3       1  2  0  1  2  0
     </ul>
   </body>
 </html></richcontent>
+<icon BUILTIN="button_ok"/>
 <node COLOR="#338800" CREATED="1792642513365" ID="ID_387057538" MODIFIED="1792642840967" TEXT="Gewalt-L&#xf6;sung: funktioniert ">
 <arrowlink COLOR="#02e10f" DESTINATION="ID_497684992" ENDARROW="Default" ENDINCLINATION="-706;83;" ID="Arrow_ID_621682977" STARTARROW="None" STARTINCLINATION="347;32;"/>
 <icon BUILTIN="button_ok"/>
@@ -92600,50 +92667,51 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node CREATED="1793125595277" ID="ID_1211836898" MODIFIED="1793125723034" TEXT="verify_Connection">
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126260376" ID="ID_917082161" MODIFIED="1793126720758" TEXT="zeige Verbindungen">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1793126260376" ID="ID_917082161" MODIFIED="1794266554565" STYLE="fork" TEXT="zeige Verbindungen">
 <icon BUILTIN="yes"/>
-<node CREATED="1793126282410" ID="ID_1881720057" MODIFIED="1793126292790" TEXT="Param &#x27f5; ParamSource">
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794231921772" ID="ID_1558432751" MODIFIED="1794232293437" TEXT="zeige da&#xdf; Auswertung ohne Quelle konstant den Parameter-Wert liefert">
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#435e98" CREATED="1793126282410" ID="ID_1881720057" MODIFIED="1794266550983" TEXT="Param &#x27f5; ParamSource">
+<node COLOR="#338800" CREATED="1794231921772" ID="ID_1558432751" MODIFIED="1794266550983" TEXT="zeige da&#xdf; Auswertung ohne Quelle konstant den Parameter-Wert liefert">
+<icon BUILTIN="button_ok"/>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794231901246" ID="ID_1457589965" MODIFIED="1794232293437" TEXT="zeige da&#xdf; mehrere Parameter miteinander verbunden werden k&#xf6;nnen">
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#338800" CREATED="1794231901246" ID="ID_1457589965" MODIFIED="1794266550983" TEXT="zeige da&#xdf; mehrere Parameter miteinander verbunden werden k&#xf6;nnen">
+<icon BUILTIN="button_ok"/>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793743502981" ID="ID_1190969168" MODIFIED="1794233131179" TEXT="zeige da&#xdf; eine nicht-passende Verbindung/Source zur&#xfc;ckgewiesen wird">
+<node COLOR="#338800" CREATED="1793743502981" ID="ID_1190969168" MODIFIED="1794266550983" TEXT="zeige da&#xdf; eine nicht-passende Verbindung/Source zur&#xfc;ckgewiesen wird">
 <arrowlink COLOR="#d64974" DESTINATION="ID_127662997" ENDARROW="Default" ENDINCLINATION="-981;38;" ID="Arrow_ID_1529742114" STARTARROW="None" STARTINCLINATION="-229;-1248;"/>
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1794233140579" ID="ID_263298153" MODIFIED="1794266550983" TEXT="zeige erfolgreiche Verbindung zu einer (adaptierten) Quelle">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1794231968267" ID="ID_1492811419" MODIFIED="1794266550983" TEXT="zeige wie Auswertungen durch die Kette gereicht werden">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1794231988320" ID="ID_1131361444" MODIFIED="1794266550983" TEXT="zeige da&#xdf; die Quelle jederzeit geschwernkt werden kann">
+<linktarget COLOR="#b1fda9" DESTINATION="ID_1131361444" ENDARROW="Default" ENDINCLINATION="558;27;" ID="Arrow_ID_786356432" SOURCE="ID_1180750036" STARTARROW="None" STARTINCLINATION="1027;299;"/>
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node CREATED="1793126330169" ID="ID_1657956647" MODIFIED="1794266550983" TEXT="ParamSource chaining">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794232048230" ID="ID_385321918" MODIFIED="1794266550983" TEXT="verkette zwei Quellen und zeige Wert-Kombination">
 <icon BUILTIN="flag-yellow"/>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794233140579" ID="ID_263298153" MODIFIED="1794233159032" TEXT="zeige erfolgreiche Verbindung zu einer (adaptierten) Quelle">
-<icon BUILTIN="flag-yellow"/>
-</node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794231968267" ID="ID_1492811419" MODIFIED="1794232293438" TEXT="zeige wie Auswertungen durch die Kette gereicht werden">
-<icon BUILTIN="flag-yellow"/>
-</node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794231988320" ID="ID_1131361444" MODIFIED="1794232293439" TEXT="zeige da&#xdf; die Quelle jederzeit geschwernkt werden kann">
-<icon BUILTIN="flag-yellow"/>
-</node>
-</node>
-<node CREATED="1793126330169" ID="ID_1657956647" MODIFIED="1793126363542" TEXT="ParamSource chaining">
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794232048230" ID="ID_385321918" MODIFIED="1794232293440" TEXT="verkette zwei Quellen und zeige Wert-Kombination">
-<icon BUILTIN="flag-yellow"/>
-</node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793818410194" ID="ID_1448695098" MODIFIED="1794239766615" TEXT="auch verkettete Quellen k&#xf6;nnen geschwenkt / disconnected werden">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793818410194" ID="ID_1448695098" MODIFIED="1794266550984" TEXT="auch verkettete Quellen k&#xf6;nnen geschwenkt / disconnected werden">
 <linktarget COLOR="#befd85" DESTINATION="ID_1448695098" ENDARROW="Default" ENDINCLINATION="352;13;" ID="Arrow_ID_1698938464" SOURCE="ID_14375711" STARTARROW="None" STARTINCLINATION="433;18;"/>
 <font NAME="SansSerif" SIZE="12"/>
 <icon BUILTIN="flag-yellow"/>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794232219337" ID="ID_1864809298" MODIFIED="1794232293441" TEXT="statte eine Quelle mit einem Basis-Wert aus">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794232219337" ID="ID_1864809298" MODIFIED="1794266550984" TEXT="statte eine Quelle mit einem Basis-Wert aus">
 <icon BUILTIN="flag-yellow"/>
 </node>
 </node>
 </node>
 </node>
 <node CREATED="1793125574832" ID="ID_919655300" MODIFIED="1793125594424" TEXT="verify_TypeHandling">
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126578222" ID="ID_43195435" MODIFIED="1793149120998" TEXT="zeige da&#xdf; nur kompatible Verbindungen zugelassen werden">
+<node COLOR="#435e98" CREATED="1793126578222" ID="ID_43195435" MODIFIED="1794266575149" TEXT="zeige da&#xdf; nur kompatible Verbindungen zugelassen werden">
 <arrowlink COLOR="#8b435b" DESTINATION="ID_1784264843" ENDARROW="Default" ENDINCLINATION="-1257;102;" ID="Arrow_ID_460257136" STARTARROW="None" STARTINCLINATION="610;30;"/>
 <icon BUILTIN="yes"/>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793130577159" ID="ID_1338646849" MODIFIED="1793130599681" STYLE="fork" TEXT="zeige da&#xdf; ein eingebundener Adaptor auch tats&#xe4;chlich wirkt">
+<node COLOR="#435e98" CREATED="1793130577159" ID="ID_1338646849" MODIFIED="1794266586384" STYLE="fork" TEXT="zeige da&#xdf; ein eingebundener Adaptor auch tats&#xe4;chlich wirkt">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 <icon BUILTIN="yes"/>
 </node>
@@ -92652,7 +92720,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126599745" ID="ID_749650547" MODIFIED="1793126720758" TEXT="zeige den Adaptor-Builder im Detail">
 <icon BUILTIN="yes"/>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1793126624528" ID="ID_1648440606" MODIFIED="1793126720758" TEXT="zeige da&#xdf; die Typ / Scale-Konvertierung eingebunden ist">
+<node COLOR="#435e98" CREATED="1793126624528" ID="ID_1648440606" MODIFIED="1794266595085" TEXT="zeige da&#xdf; die Typ / Scale-Konvertierung eingebunden ist">
 <icon BUILTIN="yes"/>
 <node COLOR="#338800" CREATED="1793817972327" ID="ID_1184188411" LINK="#ID_170766705" MODIFIED="1794059137701" TEXT="Aufschalten eines Type-Konverters">
 <icon BUILTIN="button_ok"/>
