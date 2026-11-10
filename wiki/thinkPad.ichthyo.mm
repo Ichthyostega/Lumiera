@@ -90888,7 +90888,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1793928162810" ID="ID_185975218" MODIFIED="1793983311969" TEXT="wie wird eine Delegate-Provision eingeschleift?">
 <icon BUILTIN="help"/>
-<node CREATED="1793928181626" ID="ID_1372229999" MODIFIED="1793928189440" TEXT="Stichwort &#xbb;reverse-Join&#xab;">
+<node CREATED="1793928181626" ID="ID_1372229999" MODIFIED="1794347710847" TEXT="Stichwort &#xbb;reverse-Join&#xab;">
+<linktarget COLOR="#ffebb8" DESTINATION="ID_1372229999" ENDARROW="Default" ENDINCLINATION="-950;116;" ID="Arrow_ID_1500574448" SOURCE="ID_1727442631" STARTARROW="None" STARTINCLINATION="-402;-14;"/>
 <node CREATED="1793928202775" ID="ID_826253939" MODIFIED="1793928214295" TEXT="bedeutet: der Funktor wird zum &#xbb;Wert&#xab;"/>
 <node CREATED="1793928216422" ID="ID_1758886577" MODIFIED="1793983333078" TEXT="und der Delegate/Overlay wird zum &#xbb;Funktor&#xab;"/>
 </node>
@@ -90950,7 +90951,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1793929657460" ID="ID_1519362277" MODIFIED="1793929664075" TEXT="es gibt dann nur eine Scale"/>
 <node CREATED="1793929705691" ID="ID_1109121042" MODIFIED="1793929715405" TEXT="die joinAt()-Methode ist anders implementiert"/>
 </node>
-<node CREATED="1793929535166" ID="ID_1679916109" MODIFIED="1793929542095" TEXT="BaseVal-Puffer">
+<node CREATED="1793929535166" ID="ID_1679916109" MODIFIED="1793929535166" TEXT="BaseVal-Puffer">
+<arrowlink COLOR="#236bc0" DESTINATION="ID_1208634620" ENDARROW="Default" ENDINCLINATION="-403;-426;" ID="Arrow_ID_5930137" STARTARROW="Default" STARTINCLINATION="-749;140;"/>
 <node CREATED="1793929556587" ID="ID_245862052" MODIFIED="1793929566591" TEXT="tauscht die Getter/Setter-Operation aus"/>
 <node CREATED="1793929892793" ID="ID_1520671000" MODIFIED="1793929916196" TEXT="hat stets eine triviale joinAt()-Metode">
 <node CREATED="1793982977396" HGAP="93" ID="ID_189668887" MODIFIED="1793983037206" TEXT="(on top of functor)" VSHIFT="2">
@@ -90959,12 +90961,14 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1793929927506" ID="ID_1032309791" MODIFIED="1793929971491" TEXT="die zweite Scale kann stets im Funktor verborgen werden"/>
 </node>
-<node CREATED="1793929983563" ID="ID_1365203939" MODIFIED="1793983284325" TEXT="DelegateProvision">
+<node CREATED="1793929983563" ID="ID_1365203939" MODIFIED="1794352870999" TEXT="DelegateProvision">
+<arrowlink COLOR="#2246c9" DESTINATION="ID_1599590654" ENDARROW="Default" ENDINCLINATION="-242;-1191;" ID="Arrow_ID_1756695798" STARTARROW="Default" STARTINCLINATION="-643;97;"/>
 <node CREATED="1793930010295" ID="ID_314945357" MODIFIED="1793983292482" TEXT="speichert eine Delegate/Overlay-Provision als Pointer"/>
 <node CREATED="1793930030972" ID="ID_1720066914" MODIFIED="1793930041836" TEXT="sowie einen zus&#xe4;tzlichen dazu geh&#xf6;rigen IDRecord"/>
 <node CREATED="1793930047790" ID="ID_1917187842" MODIFIED="1793930061515" TEXT="tauscht die connect() / disconnect-Implementierung aus"/>
 </node>
-<node CREATED="1793930116762" ID="ID_1322305460" MODIFIED="1793983270231" TEXT="direktes Chaining">
+<node CREATED="1793930116762" ID="ID_1322305460" MODIFIED="1794352818971" TEXT="direktes Chaining">
+<linktarget COLOR="#3839cb" DESTINATION="ID_1322305460" ENDARROW="Default" ENDINCLINATION="-797;117;" ID="Arrow_ID_51712208" SOURCE="ID_1108503988" STARTARROW="Default" STARTINCLINATION="-838;0;"/>
 <node CREATED="1793930122142" ID="ID_1258991527" MODIFIED="1793930130076" TEXT="ist nicht unterscheidbar von einer normalen Quelle"/>
 <node CREATED="1793930144756" ID="ID_531215842" MODIFIED="1793930154831" TEXT="gestattet auch kein connect() / disconnect"/>
 </node>
@@ -91183,6 +91187,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001934422" ID="ID_1685073172" MODIFIED="1794009898200" TEXT="Layer implementieren">
 <icon BUILTIN="pencil"/>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001940981" ID="ID_1208634620" MODIFIED="1794002639255" TEXT="Kern-Layer : Feed-Funktor">
+<linktarget COLOR="#236bc0" DESTINATION="ID_1208634620" ENDARROW="Default" ENDINCLINATION="-403;-426;" ID="Arrow_ID_5930137" SOURCE="ID_1679916109" STARTARROW="Default" STARTINCLINATION="-749;140;"/>
 <icon BUILTIN="pencil"/>
 <node CREATED="1794002039136" ID="ID_1643026697" MODIFIED="1794010185848" TEXT="&#xfc;bernehme Setup von der bisherigen Prototyp-Impl">
 <linktarget COLOR="#4a97e6" DESTINATION="ID_1643026697" ENDARROW="Default" ENDINCLINATION="-1384;-28;" ID="Arrow_ID_1328686605" SOURCE="ID_1302875616" STARTARROW="None" STARTINCLINATION="-398;980;"/>
@@ -91777,7 +91782,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794266520657" TEXT="Layer-2 : Delegate">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794002014380" ID="ID_1599590654" MODIFIED="1794352871000" TEXT="Layer-2 : Delegate">
+<linktarget COLOR="#2246c9" DESTINATION="ID_1599590654" ENDARROW="Default" ENDINCLINATION="-242;-1191;" ID="Arrow_ID_1756695798" SOURCE="ID_1365203939" STARTARROW="Default" STARTINCLINATION="-643;97;"/>
 <icon BUILTIN="pencil"/>
 <node CREATED="1794239797182" ID="ID_1307921559" MODIFIED="1794239853683" TEXT="aufgrund der Einsicht von gestern: f&#xfc;hre hier sofort auch einen Type-Parameter ein">
 <arrowlink COLOR="#fee0bd" DESTINATION="ID_1826918712" ENDARROW="Default" ENDINCLINATION="-177;8;" ID="Arrow_ID_1934494997" STARTARROW="None" STARTINCLINATION="-127;-3;"/>
@@ -91786,7 +91792,198 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794240106100" ID="ID_13505106" MODIFIED="1794240124902" TEXT="denn hier erfolgt stets eine zus&#xe4;tzliche Scale::join()-Operation"/>
 <node CREATED="1794240126950" ID="ID_1003067501" MODIFIED="1794240147899" TEXT="diese mu&#xdf; &#xfc;ber den bestehenden Funktor als Dekorator gelegt werden"/>
 <node CREATED="1794240157101" ID="ID_1556164211" MODIFIED="1794240170718" TEXT="wohingegen die nachgeschaltete Scale-Conversion davon gar nichts merkt"/>
-<node CREATED="1794240231404" ID="ID_293826265" MODIFIED="1794240282232" TEXT="L&#xf6;sung: der abgeleitete ctor dekoriert den Funktor bevor er ihn an den base-ctor gibt"/>
+<node CREATED="1794349814873" ID="ID_630423098" MODIFIED="1794349844533" TEXT="zudem mu&#xdf; dieser Dekorator-Layer auf den Delegate-Pointer in einem Memberfeld zugreifen"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794240231404" ID="ID_293826265" MODIFIED="1794355701189" TEXT="L&#xf6;sung: der abgeleitete ctor dekoriert den Funktor bevor er ihn an den base-ctor gibt">
+<icon BUILTIN="help"/>
+<node CREATED="1794355705396" ID="ID_1049653283" MODIFIED="1794355724256" TEXT="zun&#xe4;chst einmal: von der Verdrahtung her w&#xe4;re das machbar"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1794355725564" ID="ID_1652234163" MODIFIED="1794355745672" TEXT="Problem ist da&#xdf; dadurch ein neuer Core-Basistyp entsteht">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1794356798021" ID="ID_1627988645" MODIFIED="1794356812726" TEXT="...und der mu&#xdf; schon bekannt sein bevor der Konstruktur aufgerufen wird"/>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794356815629" ID="ID_1051586923" MODIFIED="1794356867302" TEXT="damit besteht tendentiell eine zyklische Typ-Abh&#xe4;ngigkeit">
+<icon BUILTIN="broken-line"/>
+<node BACKGROUND_COLOR="#ffc0fc" CREATED="1794356869199" ID="ID_1616154291" MODIFIED="1794356917541" TEXT="&#xd83d;&#xdc80; diese Situation ist giftig &#xd83d;&#xdc80;"/>
+<node CREATED="1794357031711" ID="ID_1749362842" MODIFIED="1794357074870" TEXT="der adaptierte Funktor mu&#xdf; auf Objektfelder des Adapter-Layers zugreifen"/>
+<node CREATED="1794357110069" ID="ID_1907366725" MODIFIED="1794357138149" TEXT="und auf Objektfelder der neuen, adaptierten Base-Layer"/>
+<node CREATED="1794357194952" ID="ID_1391123929" MODIFIED="1794357245930" TEXT="das sind alles protected / inner-Class - Zugriffe"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794358817199" ID="ID_312312007" MODIFIED="1794362918347" TEXT="mu&#xdf; diesen Zyklus aufbrechen">
+<linktarget COLOR="#fe0131" DESTINATION="ID_312312007" ENDARROW="Default" ENDINCLINATION="-77;6;" ID="Arrow_ID_1847606387" SOURCE="ID_846100735" STARTARROW="None" STARTINCLINATION="-228;11;"/>
+<icon BUILTIN="forward"/>
+<node CREATED="1794359348382" ID="ID_393886093" MODIFIED="1794359392139" TEXT="der Funktor mu&#xdf; den Platz in dem Basis-Feed einnehmen"/>
+<node CREATED="1794359398939" ID="ID_108859022" MODIFIED="1794359423339" TEXT="der Funktor mu&#xdf; im Konstruktor verdrahtet werden"/>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794359743069" ID="ID_1000803023" MODIFIED="1794359761099" TEXT="der overlay-Pointer ist das Kernproblem">
+<icon BUILTIN="broken-line"/>
+<node CREATED="1794359772791" ID="ID_919252506" MODIFIED="1794359786178" TEXT="er mu&#xdf; &#xfc;ber die Manipulatoren &#xe4;nderbar sein"/>
+<node CREATED="1794359798456" ID="ID_1580151073" MODIFIED="1794359815304" TEXT="also mu&#xdf; das Lambda auf eine gemeinsame Variable binden"/>
+<node CREATED="1794361980290" ID="ID_1332734720" MODIFIED="1794362016786" TEXT="damit w&#xfc;rde der Funktor endg&#xfc;lig an die Instanz gebunden"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1794359208420" ID="ID_208949138" MODIFIED="1794359233536" TEXT="den Funktor herausl&#xf6;sen und alle Abh&#xe4;ngigkeiten explizit machen">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794362080334" ID="ID_1209798613" MODIFIED="1794362105655" TEXT="weiteres Problem: kann einen Funktor gar nicht beliebig weiter dekorieren">
+<icon BUILTIN="broken-line"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794362267373" ID="ID_370686081" MODIFIED="1794362374167" TEXT="nachdem einmal ein Lambda mit der Instanz zyklisch verdrahtet wurde"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#af0a13" CREATED="1794362313510" ID="ID_602052367" MODIFIED="1794362380851" TEXT="kann dieses Lambda nicht weiter in eine andere Instanz geschoben werden"/>
+<node BACKGROUND_COLOR="#7d0816" COLOR="#fd6095" CREATED="1794362109233" ID="ID_290131050" MODIFIED="1794362187138" TEXT="hier st&#xf6;&#xdf;t mein Design-Ansatz an eine unerwartete Grenze">
+<icon BUILTIN="clanbomber"/>
+<node CREATED="1794362479805" ID="ID_1660853858" MODIFIED="1794362492378" TEXT="meine Vorstellung war: wie eine Maroska-Puppe"/>
+<node CREATED="1794362580434" ID="ID_626562332" MODIFIED="1794362741370" TEXT="das geht nur, solange es keine R&#xfc;ckbezug gibt auf Objekt-Felder/Methoden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      beachte: *this wird <b>captured by-value</b>&#160;&#8212; das entf&#228;llt mir immer wieder (wenn ich in funktionalen Strukturen denke). Das jeweilige *this wird als expliziter Pointer-Wert in die Closure geschrieben, und wird &quot;dangling&quot;, wenn der resultierende Funktor in eine andere Objekt-Instanz geschoben wird.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794362868788" ID="ID_846100735" MODIFIED="1794362928448" TEXT="gibt es irgend einen Ausweg aus diesem mehrfach-Dilemma?">
+<arrowlink COLOR="#fe0131" DESTINATION="ID_312312007" ENDARROW="Default" ENDINCLINATION="-77;6;" ID="Arrow_ID_1847606387" STARTARROW="None" STARTINCLINATION="-228;11;"/>
+<icon BUILTIN="help"/>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1794340574919" ID="ID_107418538" MODIFIED="1794340635653" TEXT="konstruktive Schwierigkeit: eigentlich ist das ein Dekorations-Vorgang">
+<node CREATED="1794340637273" ID="ID_1310359716" MODIFIED="1794340705233" TEXT="dies ist ein optionales Feature, welches mit verschiedensten Basis-Konfigurationen kooperiert"/>
+<node CREATED="1794340752954" ID="ID_1999218371" MODIFIED="1794340830883" TEXT="eine komplett-Konstruktion &#xbb;from scratch&#xab; m&#xfc;&#xdf;te diese Variabilit&#xe4;t umf&#xe4;nglich darstellen"/>
+<node CREATED="1794341566549" ID="ID_996476777" MODIFIED="1794341588830" TEXT="und w&#xe4;re damit vollst&#xe4;ndig verkoppelt mit der Logik derselben">
+<node CREATED="1794341859786" ID="ID_479874321" MODIFIED="1794341890189" TEXT="welche f&#xfc;r die eigentliche Funktion dieses Layers weiterhin irrelevant ist"/>
+<node CREATED="1794341896876" ID="ID_1426488146" MODIFIED="1794341937942">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <i>Aber</i>&#160;f&#252;r die Adaption mu&#223; der Basis-Kern <i>rekonfiguriert </i>werden
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794341943118" ID="ID_603334225" MODIFIED="1794341956549" TEXT="insofern gen&#xfc;gt ein reines &#xbb;Durchschieben&#xab; nicht"/>
+</node>
+<node CREATED="1794341988492" ID="ID_656957196" MODIFIED="1794342022649" TEXT="naheliegende Idee &#x27f9; die Basis unterst&#xfc;tzt ihre Rekonfiguration">
+<node CREATED="1794343174346" ID="ID_1260662009" MODIFIED="1794343263778" TEXT="Vorsicht Falle: default-Move wird nicht immer generiert">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      im Besonderen <b>nicht</b>&#160;wenn
+    </p>
+    <ul>
+      <li>
+        ein Copy-, Move- Konstruktor <i>oder</i>&#160;Operator definiert ist
+      </li>
+      <li>
+        ein <b>Destruktor</b>&#160;definiert ist (!)
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+<node CREATED="1794347545985" ID="ID_1840699593" MODIFIED="1794347571626" TEXT="den reverse-join-Mechanismus aufbauen...">
+<icon BUILTIN="yes"/>
+<node CREATED="1794347576564" ID="ID_1727442631" MODIFIED="1794347710847" TEXT="&#xbb;reverse-join&#xab; : unsere feed-Funktion wird zum base-val und &#xfc;berlagert vom delegate-Feed">
+<arrowlink COLOR="#ffebb8" DESTINATION="ID_1372229999" ENDARROW="Default" ENDINCLINATION="-950;116;" ID="Arrow_ID_1500574448" STARTARROW="None" STARTINCLINATION="-402;-14;"/>
+</node>
+<node CREATED="1794347732044" ID="ID_1971763027" MODIFIED="1794347790200" TEXT="Komplikation: hier l&#xe4;uft eine Indirektion &#xfc;ber das Provision-Interface"/>
+<node CREATED="1794347911440" ID="ID_452868654" MODIFIED="1794347936359" TEXT="Komplikation&#xb2; ... und eine Scale-conversion kann auch noch involviert sein">
+<node CREATED="1794348055748" ID="ID_1409597799" MODIFIED="1794348476361" TEXT="diese zweite Komplikation k&#xf6;nnte man rauswerfen...">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ....mit dem Argument, da&#223; wir ja einen Builder-Mechanismus haben, um eine Quelle zu adaptieren; dann soll man halt eben das machen und dann mit einer genau passenden Quelle verbinden, genauso wie das f&#252;r Parameter gefordert wird
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794348478341" ID="ID_729360693" MODIFIED="1794349154274" TEXT="allerdings k&#xf6;nnte man diese Komplikation auch einfach &#xbb;mitnehmen&#xab; hier...">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Daf&#252;r sprechen mehrere Argumente:
+    </p>
+    <ul>
+      <li>
+        die Einschr&#228;nkung beim Parameter folgt aus anderen, fundamentaleren Gr&#252;nden: da die overlay-Provision dynamisch verdrahtet werden kann, m&#252;&#223;ten wir zur Laufzeit neue Adaptoren konfigurieren; das liefe wieder gegen die fundamentale H&#252;rde mit der Abstraktionsbarriere, hinter der sich hier die compile-time / run-time-Schranke verbirgt &#8212; man br&#228;uchte eine zweite Indirektion (also einen double-dispatch), man m&#252;&#223;te ein Trampolin pregenerieren, und man m&#252;&#223;te die TypeID &#246;ffnen. <i>Und all das</i>&#160;steht im Mi&#223;verh&#228;ltnis dazu, da&#223; der User trivialerweise einen fest verdrahteten Konverter hinzukonfigurieren kann.
+      </li>
+      <li>
+        dagegen hier ist die Situation insofern anders, als wir hier grunds&#228;tzlich diverse Konverter hinzukonfigurieren (zur compile-Time) und au&#223;erdem in diesem Fall eines Delegate-Chain ohnehin grunds&#228;tzlich ein zweifacher Dispatch stattfindet (letzteres lie&#223;e sich <i>nur vermeiden,</i>&#160;wenn die Delegate-chain bereits zur compile-time fest mitgegeben und eingebettet wird &#8212; diese <b>Variante ziehe ich tats&#228;chlich in Betracht</b>)
+      </li>
+      <li>
+        und, drittens, erscheint mir das gesamte Design-Schema hier so gut gelungen, da&#223; man lokal weitere Komplexit&#228;ten auft&#252;rmen kann, da man diese komplett lokal ausformulieren kann. Mehr noch, diese Variante mit einem zus&#228;tzlichen Konversion-Adapter ist zur Konstruktions-Zeit (und damit letztlich compile-time) bereits festgelegt und kann in das wrapper-&#955; materialisiert werden
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794352095433" ID="ID_444132672" MODIFIED="1794352102113" TEXT="Abw&#xe4;gung">
+<icon BUILTIN="forward"/>
+<node CREATED="1794352105134" ID="ID_425504886" MODIFIED="1794352120541" TEXT="der wichtigste Punkt ist die (doppelte) Indirektion"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794352121441" ID="ID_1108503988" MODIFIED="1794352818971" TEXT="deshalb sollte ein fester Overlay ebenfalls implementiert werden">
+<arrowlink COLOR="#3839cb" DESTINATION="ID_1322305460" ENDARROW="Default" ENDINCLINATION="-797;117;" ID="Arrow_ID_51712208" STARTARROW="Default" STARTINCLINATION="-838;0;"/>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1794352160984" ID="ID_1275911510" MODIFIED="1794352197016" TEXT="ansonsten ist der Unterschied einer konvertierten Variante gering">
+<node CREATED="1794352198452" ID="ID_885974331" MODIFIED="1794352219370" TEXT="das Dekorator-&#x3bb; ist etwas komplexer"/>
+<node CREATED="1794352261955" ID="ID_1567969897" MODIFIED="1794352289372" TEXT="hier mu&#xdf; dann auch eine Scale-&amp; mit eingebettet werden"/>
+<node CREATED="1794352290336" ID="ID_1164453627" MODIFIED="1794352462958" TEXT="ein separat gespeicherter chainType_ w&#xe4;re nur bei Konversion notwendig">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das hei&#223;t, hier <i>verschwenden wir ein privates Objektfeld.</i>&#160;Das aber m&#246;glicherweise vom Optimiser gesehen und entfernt werden kann, denn der Optimiser sieht den gesamten Layer-Stack und sollte insofern deduzieren k&#246;nnen wenn beide Felder (feedType_ und chainType_) per Konstruktion den gleichen Inhalt haben
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794352468199" ID="ID_1435330179" MODIFIED="1794352706094" TEXT="die Storage wird als irrelevant bewertet &#x2014; und rechtfertigt nicht duplizierten Code">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...es ist n&#228;mlich so: diese verschwendete Storage f&#252;r den chainType_ lie&#223;e sich einsparen, wenn man zwei (weitgehend identisch duplizierte) Varianten der Klassendefinition verwendet. Das w&#228;re einfach zu schreiben und sp&#228;ter schwer zu entziffern &#8212; zudem w&#252;rde ich davon ausgehen da&#223; der Optimiser die identisch belegten Felder ohnehin erkennt
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1794352716452" ID="ID_1574602465" MODIFIED="1794352756098" TEXT="folglich sollten Scale-Conversions direkt im Konstruktor unterst&#xfc;tzt werden">
+<icon BUILTIN="yes"/>
+<node CREATED="1794353819271" ID="ID_549332966" MODIFIED="1794353836381" TEXT="Kriterium: this.getType().matches(chainType_)">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1794349870258" ID="ID_1674816138" MODIFIED="1794349921546" TEXT="Laufzeit-&#xbb;Inhalt&#xab; dieses Layers: Delegate-Pointer + connect() / disconnnect()">
+<icon BUILTIN="yes"/>
+<node CREATED="1794349928746" ID="ID_1522437614" MODIFIED="1794350043067">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <b><font color="#ac0202">vorsicht Falle</font></b>: der adaptierte Funktor mu&#223; <b>via <font color="#592c2c" face="Monospaced">this*</font></b>&#160;auf diese Layer-Felder zugreifen
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...denn sonst renne ich wieder in die gleichen Probleme wie seinerzeit im Design von RandomDraw
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794350592048" ID="ID_1122193522" MODIFIED="1794350622322" TEXT="abgesehen davon: komplett identisch zur entsprechenden Implementierung in par::Disposition"/>
 </node>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794253172620" ID="ID_1180750036" MODIFIED="1794266510326" TEXT="stelle fest: Parameter-als-Source &#x27f9; der Parameter mu&#xdf; Provision::joinAt() implementieren">
 <arrowlink COLOR="#b1fda9" DESTINATION="ID_1131361444" ENDARROW="Default" ENDINCLINATION="558;27;" ID="Arrow_ID_786356432" STARTARROW="None" STARTINCLINATION="1027;299;"/>
@@ -235527,6 +235724,84 @@ env.Command('out.bin', 'in.bin', my_action)</code></pre>
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1664730722868" ID="ID_1536097796" MODIFIED="1664730727368" TEXT="Session">
 <icon BUILTIN="hourglass"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794343380675" FOLDED="true" ID="ID_1023927573" MODIFIED="1794344940603" TEXT="Qualit&#xe4;t">
+<icon BUILTIN="prepare"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794343413438" ID="ID_1372001675" MODIFIED="1794344913269" TEXT="unerwarteterweise kein move-ctor">
+<icon BUILTIN="help"/>
+<icon BUILTIN="clanbomber"/>
+<node CREATED="1794343431035" ID="ID_1044778190" MODIFIED="1794343462157" TEXT="das ist eine Falle der Sprache C++">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      eigentlich wei&#223; ich das, aber sehr wahrscheinlich ist es mir immer mal wieder entfallen....
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794343479885" ID="ID_301415" MODIFIED="1794343501264" TEXT="daf&#xfc;r kann es mehrere Trigger geben...">
+<node CREATED="1794343502466" ID="ID_1572504659" MODIFIED="1794343551029" TEXT="eine spezielle copy-Operation ist explizit definiert">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Konstruktor, aber auch Zuweisungs-Operator; das w&#228;re letztlich <i>the rule of five</i>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794343556291" ID="ID_594968379" MODIFIED="1794343655832" TEXT="im Besonderen der Destruktor ist t&#xfc;ckisch">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...denn einen Destruktor f&#252;gt man durchaus mal eben sp&#228;ter hinzu, ohne an diese Weiterungen zu denken. Und das hat keine offensichtlichen Symptome, denn der klassische Copy-Konstruktor ist da nicht so fragil.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1794343658038" ID="ID_583878155" MODIFIED="1794344623877" TEXT="ehr verwirrend ist f&#xfc;r mich die Regel mit &quot;ill defined&quot; (Stichwort pre-post-CWG 1402)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...denn da werden immer wieder const und Referenz-Member erw&#228;hnt. Andererseits ist doch grade der springende Punkt beim move-Konstruktor, da&#223; der mit diesen sauber umgehen kann (im Gegensatz zu einem Assignment-Operator, der in einm solchen Fall unm&#246;glich wird). Und CWG 1402 (2012/13) hat eben grade diese fraglichen Paragraphen aus dem Standard entfernt. Die Regeln stellen nun v&#246;llig systematisch auf rekursive Eigenschaften ab: ein move-ctor kann nicht definiert werden, wenn f&#252;r irgend eine Basisklasse oder ein Member ein solcher move-ctor nicht verwendbar ist.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      <b>Problem ist wohl</b>&#160;da&#223; CWG-1402 immer wieder &#252;bersehen wird. Im Netz finden sich die alten Regeln an dutzenden Stellen, und auch die AI gibt diese expliziten Regeln oft mit an
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1794344716360" ID="ID_438947478" MODIFIED="1794344904223">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <b>das eigentliche Problem</b>: Code-Konstrukte mit der Annahme da&#223; kein Overhead entsteht
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das ist in der Lumiera-Codebasis durchaus h&#228;ufig: wir haben viele Builder-Konstrukte und vor allem Dekoratoren und Pipeline-Builder, die dr&#246;lfzig Millionen mal eine Basisklasse weiterschieben &#8212; unter der Annahme da&#223; daraus eine Kette von Move-Operationen entsteht, die der Optimiser am ende komplett oder nahezu vollst&#228;ndig entfernen kann
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1794344916806" ID="ID_544570917" MODIFIED="1794344928403" TEXT="Idee: das w&#xe4;re mal ein Thema f&#xfc;r Claude...">
+<icon BUILTIN="hourglass"/>
+</node>
 </node>
 </node>
 <node CREATED="1561238618311" ID="ID_1197206022" MODIFIED="1561311521089" TEXT="Plattform-Evolution">

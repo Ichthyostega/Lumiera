@@ -172,6 +172,8 @@ namespace par {
       
     public: /* ======== Provision impl ======== */
       
+      using Yield = Feed;
+      
       TypeID
       getType()  const override
         {
@@ -194,8 +196,6 @@ namespace par {
       
       bool connect (Provision const&) override { return false; }
       void disconnect()               override { /* NOP */     }
-      
-      using Yield = Feed;
     };
   
   
@@ -229,6 +229,8 @@ namespace par {
       
     public: /* ======== Provision impl ======== */
       
+      using Yield = JOIN;
+      
       void
       joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const override
         {
@@ -241,19 +243,85 @@ namespace par {
       {
         asValue<JOIN>(target) = joinScale_.getDefault();
       }
-      
-      using Yield = JOIN;
     };
   
   /**
    * Optional Layer-2 : delegate chain-feed
+   * This is a decorator that adapts a given source functor, so that an additional par::Provision
+   * can be configured to be evaluated alongside the feed-functor in the source. Both results are
+   * combined by a Scale::join() operation (with proper Scale conversion if necessary).
+   * @remark this adaptor-layer is what enables to overlay a secondary automation function on top.
+   * @note the setup is tricky, since the feed-functor was already defined and possible even adapted
+   *       with other conversions and adornments. The previously defined source "core" must thus be
+   *       remoulded to use the wrapped and adapted source feed, which in turn must be wired to use
+   *       data from the member fields of `*this` (note especially that no references to transient
+   *       variables are captured into the new feed-functor, to avoid dangling references!)
    */
-  template<class BAS>
+  template<par_basetype OVL, class BAS>
   class ParamSourceDelegate
     : public BAS
     {
-      IDRecord chainType_;
+    protected:
+      using Feed = BAS::Feed;
+      using TypeID = Provision::TypeID;
+      
+      TypeID chainType_;
+      Provision const* overlay_;
+      
+      ParamSourceDelegate (BAS&& srcCore, TypeID chainType, Provision* overlay)
+        : BAS{srcCore.rebuild ([this, chainType, &srcCore]
+                               (auto baseFeedFun)
+                                      {  // wrap the feed-functor to join its result with the overlay functor
+                                        //  Note: the outer λ runs at ctor invocation, the inner λ becomes the adapted feed
+                                        if (srcCore.getType().matches(chainType))
+                                          // simple case: overlay and feed operate on the same Scale
+                                          return [this, feedFun=move(baseFeedFun)]
+                                                 (Time t) -> Feed
+                                                  {
+                                                    Feed feedVal = feedFun(t);
+                                                    if (overlay_)
+                                                        overlay_->joinAt(t, asValBuff(feedVal), asValBuff(feedVal));
+                                                    return feedVal;
+                                                  };
+                                        else  // additionally integrate a Scale-conversion
+                                          return [this
+                                                 ,feedFun=move(baseFeedFun)
+                                                 ,ovlScale=chainType.getScale<OVL>()]
+                                                 (Time t) -> Feed
+                                                  {
+                                                    Feed feedVal = feedFun(t);
+                                                    if (overlay_)
+                                                      { // evaluate overlay in its own scale, then convert to feedScale
+                                                        OVL ovlVal = ovlScale.getDefault();
+                                                        overlay_->joinAt(t, asValBuff(ovlVal), asValBuff(ovlVal));
+                                                        feedVal = BAS::feedScale_.join (feedVal, ovlVal, ovlScale);
+                                                      }
+                                                    return feedVal;
+                                                  };
+                                      })}
+        , chainType_{chainType}
+        , overlay_{overlay}
+        { }
+        
+    public: /* ======== Provision impl ======== */
+        
+      bool
+      connect (Provision const& overlayProvision)  override
+        {
+          if (not chainType_.matches (overlayProvision.getType()))
+            return false;
+          
+          overlay_ = & overlayProvision;
+          return true;
+        }
+      
+      void
+      disconnect()  override
+        {
+          overlay_ = nullptr;
+        }
     };
+  
   
   /**
    * Optional Layer-3 : adjustable base-value

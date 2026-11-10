@@ -229,10 +229,6 @@ namespace test{
           p2.setVal(2);
           CHECK (13.5f == p2.pullAt<float>(time(3)));
           
-          // proper clamping at each conversion step
-//        CHECK (_MAX<float> == p2.pullAt<float>(Time::MAX));   ///////////////////////////////OOO its not THAT simple... _MAX<float> is much larger than Time::MAX
-//        CHECK (_MIN<float> == p2.pullAt<float>(Time::MIN));
-          
           
           // can change the wiring dynamically
           CHECK (13.5f == p2.pullAt<float>(time(3)));
