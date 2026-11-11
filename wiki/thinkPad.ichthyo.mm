@@ -91793,8 +91793,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794240126950" ID="ID_1003067501" MODIFIED="1794240147899" TEXT="diese mu&#xdf; &#xfc;ber den bestehenden Funktor als Dekorator gelegt werden"/>
 <node CREATED="1794240157101" ID="ID_1556164211" MODIFIED="1794240170718" TEXT="wohingegen die nachgeschaltete Scale-Conversion davon gar nichts merkt"/>
 <node CREATED="1794349814873" ID="ID_630423098" MODIFIED="1794349844533" TEXT="zudem mu&#xdf; dieser Dekorator-Layer auf den Delegate-Pointer in einem Memberfeld zugreifen"/>
-<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794240231404" ID="ID_293826265" MODIFIED="1794355701189" TEXT="L&#xf6;sung: der abgeleitete ctor dekoriert den Funktor bevor er ihn an den base-ctor gibt">
+<node COLOR="#5b280f" CREATED="1794240231404" ID="ID_293826265" MODIFIED="1794402449009" TEXT="L&#xf6;sung: der abgeleitete ctor dekoriert den Funktor bevor er ihn an den base-ctor gibt">
 <icon BUILTIN="help"/>
+<icon BUILTIN="button_cancel"/>
 <node CREATED="1794355705396" ID="ID_1049653283" MODIFIED="1794355724256" TEXT="zun&#xe4;chst einmal: von der Verdrahtung her w&#xe4;re das machbar"/>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1794355725564" ID="ID_1652234163" MODIFIED="1794355745672" TEXT="Problem ist da&#xdf; dadurch ein neuer Core-Basistyp entsteht">
 <icon BUILTIN="messagebox_warning"/>
@@ -91818,8 +91819,24 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1794359208420" ID="ID_208949138" MODIFIED="1794359233536" TEXT="den Funktor herausl&#xf6;sen und alle Abh&#xe4;ngigkeiten explizit machen">
+<node COLOR="#5b280f" CREATED="1794359208420" ID="ID_208949138" MODIFIED="1794402859259" TEXT="den Funktor herausl&#xf6;sen und alle Abh&#xe4;ngigkeiten explizit machen">
 <icon BUILTIN="yes"/>
+<icon BUILTIN="button_cancel"/>
+<node CREATED="1794402861552" ID="ID_1791404234" MODIFIED="1794402938291" TEXT="dieser Gedanke war der Katalysator">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...denn dadurch habe ich gefragt, <i>warum</i>&#160;gewisse problematische Abh&#228;ngigkeiten bestehen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794402876089" ID="ID_1424665254" MODIFIED="1794402882227" TEXT="aber nicht selber die L&#xf6;sung"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1794402885278" ID="ID_1041861668" MODIFIED="1794402898815" TEXT="die Zyklen beseitigen">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1794362080334" ID="ID_1209798613" MODIFIED="1794362105655" TEXT="weiteres Problem: kann einen Funktor gar nicht beliebig weiter dekorieren">
@@ -91839,11 +91856,92 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1794362868788" ID="ID_846100735" MODIFIED="1794362928448" TEXT="gibt es irgend einen Ausweg aus diesem mehrfach-Dilemma?">
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794362868788" ID="ID_846100735" MODIFIED="1794402844555" TEXT="gibt es irgend einen Ausweg aus diesem mehrfach-Dilemma?">
 <arrowlink COLOR="#fe0131" DESTINATION="ID_312312007" ENDARROW="Default" ENDINCLINATION="-77;6;" ID="Arrow_ID_1847606387" STARTARROW="None" STARTINCLINATION="-228;11;"/>
 <icon BUILTIN="help"/>
+<node CREATED="1794400117204" ID="ID_1192469008" MODIFIED="1794400196917" TEXT="ja es gibt bereits eine etablierte L&#xf6;sung in dieser Code-Basis">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...&quot;man&quot; mu&#223; da nur mal dr&#252;ber schlafen, dann sieht man das Offensichtliche auch...
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794400200508" ID="ID_525035751" MODIFIED="1794400223174" TEXT="und im Grunde habe ich das vor ein paar Tagen auch schon gesagt">
+<icon BUILTIN="ksmiletris"/>
+</node>
+<node CREATED="1794400250532" ID="ID_1662400852" MODIFIED="1794400545938" TEXT="aber ich hab die L&#xf6;sung in der falschen Ecke gesucht">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und das lag daran, da&#223; ich zu sehr von der <i>funktionalen Seite</i>&#160;her gedacht habe &#8212; w&#252;nschenswert w&#228;re eine wiederholte Adaptierung per re-Definition. Was <i>aber nicht geht, ist eine selbstbez&#252;gliche Adaptierung eines gegebenen Funktor-Objekts...</i>
+    </p>
+    <p>
+      Was aber <i>definitiv</i>&#160;m&#246;glich ist, ist eine wiederholte Verfeinerung einer objektorientierten Vererbungskette
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="smiley-oh"/>
+</node>
+<node CREATED="1794400605920" ID="ID_1201922990" MODIFIED="1794400633422" TEXT="die L&#xf6;sung besteht in einer wiederholten Erweiterung einer Klassendefinition">
+<icon BUILTIN="forward"/>
+</node>
+<node CREATED="1794400635112" ID="ID_24865926" MODIFIED="1794401516518" TEXT="und eben dies war der erfolgreiche Ansatz f&#xfc;r die Iterator-Pipeline!">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und auch dort lief es im Grunde genauso wie hier, nur da&#223; ich damals mehrere Jahre lang an der untauglichen L&#246;sung festgehalten habe, die sich direkt am funktionalen Paradigma orientiert (und dabei habe ich damals, wie jetzt, &#252;bersehen da&#223; funktionale Sprachen stets per Referenz-Semantik arbeiten, und i.d.R. mit einem Garbage-Collector). Die Rolle des Compilers ist in funktionalen Sprachen eine andere &#8212; und diese andere Rolle ist nur m&#246;glich aufgrund der mathematischen Striktheit (Seiteneffekts-frei). Im Gegenzu dazu bekommt man in einer funktionalen Sprache grunds&#228;tzlich den Unterschied zwischen Definition und Laufzeit nicht in die Hand, und ebensowenig das Daten-Layout.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Nachdem aber das Daten-Layout und die grunds&#228;tzlich zur Laufzeit noch m&#246;glichen Variationen klar vor Augen sind, wird auch klar, wo der Spielraum f&#252;r einen Aufbau der Typen zur Compile-Zeit liegt. F&#252;r eine Sprache wie C++ (oder in Grenzen auch Rust) ist es charakteristisch, da&#223; <i>diese Elemente</i>&#160;zum Gegenstand des Designs werden (k&#246;nnen).
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1794401519841" ID="ID_1512688124" MODIFIED="1794402961869" TEXT="Elemente der L&#xf6;sung">
+<arrowlink COLOR="#fef3b5" DESTINATION="ID_991888971" ENDARROW="Default" ENDINCLINATION="665;23;" ID="Arrow_ID_1793518023" STARTARROW="None" STARTINCLINATION="-209;22;"/>
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="forward"/>
+<node CREATED="1794401550714" ID="ID_294953481" MODIFIED="1794401574265" TEXT="jeder Layer mu&#xdf; fokusiert sein auf eine einzige Qualifikation / Transformation"/>
+<node CREATED="1794401581724" ID="ID_797418957" MODIFIED="1794401646402">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      jeder Layer f&#252;gt nur Storage hinzu, welche f&#252;r diese Qualifikation <b>dauerhaft gebraucht</b>&#160;wird
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794401652204" ID="ID_1684849560" MODIFIED="1794401726942" TEXT="Funktionalit&#xe4;t darf sich auf vorausgehende Qualifikationen beziehen &#x2014; niemals zyklisch sein"/>
+<node CREATED="1794401786096" ID="ID_1198828893" MODIFIED="1794401811881" TEXT="die Konstruktion erfolgt in-Place (und effektiv zur Compile-time)"/>
+<node CREATED="1794401838831" ID="ID_1387267167" MODIFIED="1794401858842" TEXT="jeder Schritt redefiniert die geseamte Typ-Kette"/>
+<node CREATED="1794401868885" ID="ID_1313161906" MODIFIED="1794402372961" TEXT="der Typ bleibt stehts hinter einem Interface">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <i>Diesen Aspekt mu&#223; man betonen,</i>&#160;weil er zun&#228;chst nur wie ein Syntax-Trick aussieht &#8212; aber tats&#228;chlich der Schl&#252;ssel zur Effektivit&#228;t des Gesamtkonstruktes ist: Der Compiler sieht zu jeder Zeit ein vollst&#228;ndiges Objekt mit einem <i>internen Teil</i>&#160;und einer <i>&#246;ffentlichen Schnittstelle.</i>&#160;Der Builder ist zwar Teil der Schnittstelle, hat aber <i>grunds&#228;tzlich keinen Einflu&#223; auf die Effekte</i>&#160;im aktuell vorliegenden Objekt. Optional kann man den Builder am Ende weglassen (im Beispiel von IterExplorer machen das die <i>terminalen Operationen</i>). Essentiell aber ist, da&#223; das &#246;ffentliche Interface alle Effekte markiert, denn damit kann der Compiler dann entscheiden, welche Elemente im privaten Teil &#252;berhaupt nicht (mehr) realisiert werden. Wenn das Design gelungen ist, handelt es sich bei diesen <i>letztlich &#252;berfl&#252;ssigen Elementen</i>&#160; stets um Methoden, nicht um Storage. (Der letzte Punkt beschreibt den Unterschied zu einem naiven Ansatz, der ein Funktions-Objekt umbaut: dabei w&#252;rden <i>obsolete Vorl&#228;ufer-Versionen</i>&#160;anfallen, die die Analyse und das Verst&#228;ndnis erschweren und nur <i>per Hoffnung auf den Optimizer</i>&#160;zugelassen werden).
+    </p>
+  </body>
+</html></richcontent>
 </node>
 </node>
+</node>
+</node>
+</node>
+<node COLOR="#5b280f" CREATED="1794402393047" ID="ID_991888971" MODIFIED="1794402998413" TEXT="somit mu&#xdf;te ich das Design &#xbb;drehen&#xab; &#x2014; die urspr&#xfc;ngliche Richtung war nicht zielf&#xfc;hrend">
+<arrowlink COLOR="#fe1227" DESTINATION="ID_935300952" ENDARROW="Default" ENDINCLINATION="-111;-418;" ID="Arrow_ID_1489612817" STARTARROW="None" STARTINCLINATION="-302;10;"/>
+<linktarget COLOR="#fef3b5" DESTINATION="ID_991888971" ENDARROW="Default" ENDINCLINATION="665;23;" ID="Arrow_ID_1793518023" SOURCE="ID_1512688124" STARTARROW="None" STARTINCLINATION="-209;22;"/>
+<icon BUILTIN="stop-sign"/>
 </node>
 </node>
 </node>
@@ -91883,6 +91981,89 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fad296" CREATED="1794402724460" ID="ID_935300952" MODIFIED="1794402990678">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <b>Design drehen</b>&#160;&#10230; Dekorator-Kette als schrittweise Typ-Verfeinerung
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#fe1227" DESTINATION="ID_935300952" ENDARROW="Default" ENDINCLINATION="-111;-418;" ID="Arrow_ID_1489612817" SOURCE="ID_991888971" STARTARROW="None" STARTINCLINATION="-302;10;"/>
+<node CREATED="1794407027279" ID="ID_1464522208" MODIFIED="1794407035258" TEXT="Builder-Schema reorientieren">
+<node CREATED="1794407036702" ID="ID_789340565" MODIFIED="1794407053715" TEXT="bisher hatte ich f&#xfc;r jeden Fall einen passenden Layer-Stack"/>
+<node CREATED="1794407054659" ID="ID_783707916" MODIFIED="1794407080869" TEXT="nun...">
+<node CREATED="1794407081864" ID="ID_1193058710" MODIFIED="1794407083625" TEXT="greife ich mir jeweils CONF &#x2259; der unterliegende Layer-Stack"/>
+<node CREATED="1794407084879" ID="ID_1187819050" MODIFIED="1794407103335" TEXT="lege einen neuen Adaptor oder Layer dar&#xfc;ber (der von CONF erbt)"/>
+<node CREATED="1794407104588" ID="ID_763793575" MODIFIED="1794407123070" TEXT="und lege jeweils explizit ParamSource als &#xbb;Deckel&#xab; dr&#xfc;ber"/>
+</node>
+</node>
+<node CREATED="1794407138296" ID="ID_253637258" MODIFIED="1794407172052" TEXT="brauche nun aber einen &#xbb;dekorierbaren Feed&#xab;">
+<node CREATED="1794407174154" ID="ID_702262906" MODIFIED="1794408451560">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      jede Ebene mu&#223; die <b><font face="Monospaced" color="#100958">feedJoin()</font></b>-Implementierung des Vorg&#228;ngers als Delegate aufrufen
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1794407201343" ID="ID_146033933" MODIFIED="1794408466675" TEXT="wichtige Einsicht: das sollte keine virtuelle Methode sein &#x2014; das hier ist Compile-Time-Layering">
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1794407233627" ID="ID_1238907210" MODIFIED="1794407274179" TEXT="weiterhin: sollte mich von der indirekten Daten&#xfc;bergabe via ValBuff l&#xf6;sen">
+<node CREATED="1794407341228" ID="ID_970353138" MODIFIED="1794407365219" TEXT="in einem Compile-time-Stack sind alle Typen explizit bekannt"/>
+<node CREATED="1794407275982" ID="ID_1764672284" MODIFIED="1794407306188" TEXT="das ist ein unmittelbarer Nutzen einer eigenen Feed-Implementierung"/>
+<node CREATED="1794407381051" ID="ID_772466448" MODIFIED="1794407443869" TEXT="Invariante: die feed-Funktion liefert Daten gem&#xe4;&#xdf; Scale des aktuellen Layers"/>
+</node>
+<node CREATED="1794407601637" ID="ID_1504621439" MODIFIED="1794407632647" TEXT="damit &#xfc;bernimmt aber nun der &#xbb;Deckel&#xab; einen Teil der API-Implementierung">
+<node CREATED="1794407658706" ID="ID_1424711446" MODIFIED="1794407677796" TEXT="Schema-Konventionen">
+<node CREATED="1794407634657" ID="ID_1520476356" MODIFIED="1794408030029" TEXT="mu&#xdf; immer einen resultType_ definieren">
+<linktarget COLOR="#a9b4c1" DESTINATION="ID_1520476356" ENDARROW="Default" ENDINCLINATION="168;11;" ID="Arrow_ID_1979375761" SOURCE="ID_1734844215" STARTARROW="None" STARTINCLINATION="133;0;"/>
+<node CREATED="1794408661459" ID="ID_852099515" MODIFIED="1794408678599" TEXT="diesen richtet er explizit f&#xfc;r den jeweiligen top-Layer ein"/>
+</node>
+<node CREATED="1794407730586" ID="ID_636468833" MODIFIED="1794407752829" TEXT="mu&#xdf; stets einen Yield-Type exportieren"/>
+<node CREATED="1794407705540" ID="ID_628058144" MODIFIED="1794407719047" TEXT="einzelne Layer speichern i.d.R. keine TypeID mehr"/>
+<node CREATED="1794407764972" ID="ID_1620844729" MODIFIED="1794407774426" TEXT="implementiert Provision::joinAt()">
+<node CREATED="1794407783580" ID="ID_1617969649" MODIFIED="1794407810826" TEXT="per Delegation an eine CONF::feed(time, baseVal)"/>
+<node CREATED="1794407829012" ID="ID_1327263321" MODIFIED="1794407839430" TEXT="&#xfc;bernimmt die Verpackung in ValBuff&amp;"/>
+<node CREATED="1794407840394" ID="ID_1476911697" MODIFIED="1794407846201" TEXT="ist als final deklariert"/>
+</node>
+<node CREATED="1794407856661" ID="ID_1734844215" MODIFIED="1794407878466" TEXT="implementiert Provision::getType()">
+<arrowlink DESTINATION="ID_1520476356" ENDARROW="Default" ENDINCLINATION="168;11;" ID="Arrow_ID_1979375761" STARTARROW="None" STARTINCLINATION="133;0;"/>
+</node>
+</node>
+<node CREATED="1794408479141" ID="ID_164646047" MODIFIED="1794408493787" TEXT="mu&#xdf; damit einen forwarding-Konstruktor definieren">
+<node CREATED="1794408495788" ID="ID_1579082623" MODIFIED="1794408499422" TEXT="dieser ist private"/>
+<node CREATED="1794408500396" ID="ID_1882690469" MODIFIED="1794408512324" TEXT="und damit sind auch die Friends wieder an der richtigen Stelle"/>
+<node CREATED="1794408514401" ID="ID_555138551" MODIFIED="1794408534385" TEXT="macht alles einen guten Eindruck &#x2014; das Schema &#xbb;flie&#xdf;t&#xab;"/>
+</node>
+</node>
+</node>
+<node CREATED="1794411168242" ID="ID_1031943944" MODIFIED="1794411187281" TEXT="au&#xdf;erdem mu&#xdf; nun eine entsprechende Kette f&#xfc;r die Getter-Operation aufgebaut werden">
+<node CREATED="1794411309072" ID="ID_1345820054" MODIFIED="1794411991236" TEXT="Name: getValue"/>
+<node CREATED="1794411298734" ID="ID_1829330443" MODIFIED="1794411308121" TEXT="diese ist ebenfalls direkt typisiert"/>
+<node CREATED="1794411316245" ID="ID_1480559501" MODIFIED="1794411424629" TEXT="und verwendet die Scale::join() ohne Feed"/>
+</node>
+<node CREATED="1794412654823" ID="ID_267025875" MODIFIED="1794412672923" TEXT="aber die Konstruktur-Verkettung mu&#xdf; nun anders arbeiten">
+<node CREATED="1794412675415" ID="ID_921018486" MODIFIED="1794412694447" TEXT="zun&#xe4;chst einmal: der ParamSource-&#xbb;Deckel&#xab; selber braucht nun einen resultType_"/>
+<node CREATED="1794413475859" ID="ID_212661105" MODIFIED="1794414820192" TEXT="f&#xfc;r die Invariante / Selbst&#xe4;hnlichkeit: ParamSource gibt resultType an den top-Layer"/>
+<node CREATED="1794414824608" ID="ID_1503478236" MODIFIED="1794414858720" TEXT="folglich nimmt nun jeder neu erstellte top-Layer den erwarteten resultType an erster Stelle">
+<node CREATED="1794414927870" ID="ID_58691223" MODIFIED="1794414951143" TEXT="Ausname der Funktor-Base-Layer &#x27f9; erbt nun explizit von Provision"/>
+<node CREATED="1794416181691" ID="ID_677585362" MODIFIED="1794416208708" TEXT="und braucht auch explizit keinen Layer-Stack-move"/>
+<node CREATED="1794416211130" ID="ID_741917612" MODIFIED="1794416228511" TEXT="die builder-Funktion wrapSource() kann das explizit handhaben">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+<node CREATED="1794412701636" ID="ID_246526970" MODIFIED="1794412742302" TEXT="daf&#xfc;r aber mu&#xdf; nun der bestehende Layer-Chain &#xbb;nach innen geschoben&#xab; werden"/>
+</node>
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1794416234349" HGAP="6" ID="ID_925655286" MODIFIED="1794416266044" STYLE="bubble" TEXT="mit diesen Umbauten: die bestehenden Layer und Tests funktioinieren (wieder)" VSHIFT="6">
+<edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
 </node>
 </node>
 <node CREATED="1794347545985" ID="ID_1840699593" MODIFIED="1794347571626" TEXT="den reverse-join-Mechanismus aufbauen...">
@@ -91965,12 +92146,15 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1794349870258" ID="ID_1674816138" MODIFIED="1794349921546" TEXT="Laufzeit-&#xbb;Inhalt&#xab; dieses Layers: Delegate-Pointer + connect() / disconnnect()">
 <icon BUILTIN="yes"/>
-<node CREATED="1794349928746" ID="ID_1522437614" MODIFIED="1794350043067">
+<node CREATED="1794349928746" ID="ID_1522437614" MODIFIED="1794402699449">
 <richcontent TYPE="NODE"><html>
   <head/>
   <body>
     <p>
-      <b><font color="#ac0202">vorsicht Falle</font></b>: der adaptierte Funktor mu&#223; <b>via <font color="#592c2c" face="Monospaced">this*</font></b>&#160;auf diese Layer-Felder zugreifen
+      <b><font color="#ac0202">vorsicht Falle</font></b>: nicht ein Funktor darf darauf zugreifen,
+    </p>
+    <p>
+      sondern eine virtuelle Methode <b>via <font color="#592c2c" face="Monospaced">this*</font></b>&#160;auf einem nachfolgenden Layer
     </p>
   </body>
 </html></richcontent>
@@ -91978,10 +92162,11 @@ Prop.1: dist%3       1  2  0  1  2  0
   <head/>
   <body>
     <p>
-      ...denn sonst renne ich wieder in die gleichen Probleme wie seinerzeit im Design von RandomDraw
+      ...denn sonst renne ich wieder in die gleichen Probleme wie seinerzeit im Design von RandomDraw; die <b>eigentliche Ursache</b>&#160;f&#252;r diese Probleme ist stets das <i>naive funktionale Denken:</i>&#160;man definiert einen Sachverhalt rein auf Basis seiner logischen Bestimmtheit, ohne zusammenh&#228;ngende Elemente der Funktionalit&#228;t zu identifizieren und zusammenzubringen. Letzteres ist m&#252;hsam &#8212; und der &#187;appeal&#171; der naiv-funtionalen Programmierung ist ja grade, da&#223; man &#8222;weniger denken mu&#223;&#8220;
     </p>
   </body>
 </html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
 </node>
 <node CREATED="1794350592048" ID="ID_1122193522" MODIFIED="1794350622322" TEXT="abgesehen davon: komplett identisch zur entsprechenden Implementierung in par::Disposition"/>
 </node>
@@ -235796,8 +235981,7 @@ env.Command('out.bin', 'in.bin', my_action)</code></pre>
       Das ist in der Lumiera-Codebasis durchaus h&#228;ufig: wir haben viele Builder-Konstrukte und vor allem Dekoratoren und Pipeline-Builder, die dr&#246;lfzig Millionen mal eine Basisklasse weiterschieben &#8212; unter der Annahme da&#223; daraus eine Kette von Move-Operationen entsteht, die der Optimiser am ende komplett oder nahezu vollst&#228;ndig entfernen kann
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1794344916806" ID="ID_544570917" MODIFIED="1794344928403" TEXT="Idee: das w&#xe4;re mal ein Thema f&#xfc;r Claude...">
 <icon BUILTIN="hourglass"/>

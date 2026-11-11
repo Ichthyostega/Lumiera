@@ -114,10 +114,36 @@ namespace par {
     : public CONF
     , util::Cloneable
     {
-      using CONF::CONF;
       using TypeID = Provision::TypeID;
       
+      TypeID resType_;
+      
     public:
+      using Yield = CONF::Yield;
+      
+      /* ======== Provision Implementation ======== */
+      
+      TypeID
+      getType()  const override final
+        {
+          return {resType_};
+        }
+      
+      /** implement the data-pull functionality by delegation to the CONF layers */
+      void
+      joinAt (Time time, ValBuff const& baseVal, ValBuff& output)  const override final
+        {
+          asValue<Yield>(output) = CONF::feedJoin (time, asValue<Yield>(baseVal));
+        }
+      
+      void
+      retrieveInto (ValBuff& target)  const override final
+      {
+        asValue<Yield>(target) = CONF::getValue();
+      }
+      
+      
+      
       /* ======== Adapter Builder ======== */
       
       template<par_basetype TY>
@@ -131,6 +157,14 @@ namespace par {
       
       template<par_basetype TY>
       auto withOverlay(Provision const&);
+      
+      
+    private:
+      template<typename...INIT>
+      ParamSource (Provision::TypeID resType, INIT&& ...layerArgs)
+        : CONF{resType, forward<INIT> (layerArgs)...}
+        , resType_{resType}
+        { }
       
       template<invocable<Time> FUN>
       friend auto wrapSource (FUN&&);
@@ -149,9 +183,9 @@ namespace par {
      * This Layer provides the core functionality of a ParamSource in the simplest form:
      * Evaluate a data feed functor at the given time and joint the result with a baseVal
      */
-    template<invocable<Time> ADA, class BAS>
+    template<invocable<Time> ADA>
     class Functor
-      : public BAS
+      : public Provision
       {
       protected:
         using Fun = decay_t<ADA>;
@@ -161,40 +195,37 @@ namespace par {
         
         Fun                  feedFun_;
         Scale<Feed> const& feedScale_;
-        Provision::TypeID resultType_;
         
         template<invocable<Time> FUN>
-        Functor (FUN&& feed, TypeID joinType =TypeID{BaseTypeID<Feed>()})
-          : BAS{}
-          , feedFun_{forward<FUN> (feed)}
+        Functor (TypeID joinType, FUN&& feed)
+          : feedFun_{forward<FUN> (feed)}
           , feedScale_{joinType.getScale<Feed>()}
-          , resultType_{joinType}
           { }
         
-      public: /* ======== Provision impl ======== */
+        /** Fundamental operation: pull the functor and join the baseVal.
+         *  Implemented by invoking the simplified Scale::join(), assuming
+         *  same type for data feed and result. */
+        Feed
+        feedJoin (Time t, Feed const& baseVal)  const
+          {
+            return feedScale_.join (baseVal, feedFun_(t));
+          }
+        
+        /** foundation for implementing the ["getter"](\ref Provision::retrieveInto):
+         *  a simple ParamSource does not have an adjustable _base value_,
+         *  and thus the getter just yields the Scale's neutral value */
+        Feed
+        getValue()  const
+          {
+            return feedScale_.getDefault();
+          }
+        
+        
+      public: /* ======== Provision API base implementation ======== */
         
         using Yield = Feed;
         
-        TypeID
-        getType()  const override
-          {
-            return {resultType_};
-          }
-        
-        /** the simplified Scale::join(), assuming same type for feed and result */
-        void
-        joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const override
-          {
-            asValue<Feed>(output) = feedScale_.join (asValue<Feed>(baseVal), feedFun_(t));
-          }
-        
-        /** a simple ParamSource does not have an adjustable _base value_ */
-        void
-        retrieveInto (ValBuff& target)  const override
-        {
-          asValue<Feed>(target) = feedScale_.getDefault();
-        }
-        
+        /** fallback implementation: can not connect to an overlay source */
         bool connect (Provision const&) override { return false; }
         void disconnect()               override { /* NOP */     }
       };
@@ -203,9 +234,8 @@ namespace par {
     
     /**
      * Optional Layer-1 : Scale conversion.
-     * Provides a Provision::joinAt() implementation to expose the full
-     * complexity of type and scale conversion, available through.
-     * \ref par::Scale::join(Time,ValBuff const&, VallBuff&)
+     * Expose the full complexity of type and scale conversion, as available
+     * through \ref par::Scale::join(Time,ValBuff const&, VallBuff&)
      * @note retrieves a reference to a second, different #joinScale_
      *       that must have been configured and registered beforehand
      *       by means of a suitable parameter definition.
@@ -215,36 +245,39 @@ namespace par {
       : public BAS
       {
       protected:
-        using Feed = BAS::Feed;
         using TypeID = Provision::TypeID;
         
         Scale<JOIN> const& joinScale_;
         
-        template<invocable<Time> FUN>
-        Converter (FUN&& feed, TypeID feedType, TypeID joinType)
-          : BAS{forward<FUN> (feed), feedType}
+        Converter (TypeID joinType, BAS&& layerStack)
+          : BAS{move(layerStack)}
           , joinScale_{joinType.getScale<JOIN>()}
+          { }
+        
+        
+        /** Layer operation: adapt the feed from the preceding layer,
+         *  thereby using a distinct joinScale to join the baseVal. */
+        JOIN
+        feedJoin (Time t, JOIN const& baseVal)  const
           {
-            BAS::resultType_ = joinType;
+            using Feed = BAS::Feed;
+            auto& feedScale = BAS::feedScale_;
+            Feed feed = BAS::feedJoin (t, feedScale.getDefault());
+            return joinScale_.join (baseVal, feed, feedScale);
           }
         
-      public: /* ======== Provision impl ======== */
+        JOIN
+        getValue()  const
+          {
+            JOIN baseVal(0);
+            auto& feedScale = BAS::feedScale_;
+            return joinScale_.join (baseVal, BAS::getValue(), feedScale);
+          }
         
+      public:
         using Yield = JOIN;
-        
-        void
-        joinAt (Time t, ValBuff const& baseVal, ValBuff& output)  const override
-          {
-            Feed result = BAS::feedFun_(t);
-            asValue<JOIN>(output) = joinScale_.join (asValue<JOIN>(baseVal), result, BAS::feedScale_);
-          }
-        
-        void
-        retrieveInto (ValBuff& target)  const override
-        {
-          asValue<JOIN>(target) = joinScale_.getDefault();
-        }
       };
+    
     
     /**
      * Optional Layer-2 : delegate chain-feed
@@ -339,18 +372,8 @@ namespace par {
   
   
   
-  /* ===== Configuration of setup variants ===== */
+  /* ===== Layered ParamSource Builder Framework ===== */
 
-  template<invocable<Time> ADA>
-  using ParamSource_Simple = ParamSource<param_source::Functor<ADA
-                                        ,Provision>>;
-  
-  template<invocable<Time> ADA, par_basetype TY>
-  using ParamSource_Adapted = ParamSource<param_source::Converter<TY
-                                         ,param_source::Functor<ADA
-                                         ,Provision>>>;
-  
-  
   /**
    * Initial Builder: wrap an invocable (function of \ref time::Time)
    * and create a ParamSource as adaptor to use this function as automation
@@ -365,7 +388,12 @@ namespace par {
   inline auto
   wrapSource (FUN&& automation)
   {
-    return ParamSource_Simple<FUN>{forward<FUN> (automation)};
+    using FeedCore  = param_source::Functor<FUN>;
+    using Feed      = FeedCore::Yield;
+    using NewSource = ParamSource<FeedCore>;
+    
+    return NewSource{Provision::TypeID{BaseTypeID<Feed>()}
+                    ,forward<FUN> (automation)};
   }
   
   
@@ -395,12 +423,12 @@ namespace par {
   inline auto
   ParamSource<CONF>::forType(Provision::TypeID const& typeID)
   {
-    using Functor   = CONF::Fun;
-    using NewSource = ParamSource_Adapted<Functor,TY>;
+//    using Functor   = CONF::Fun;
+    using TypeAdaptor = param_source::Converter<TY,CONF>;
+    using NewSource   = ParamSource<TypeAdaptor>;
     
-    return NewSource{move (this->feedFun_)
-                    ,this->resultType_  // our result-type becomes the new feedType
-                    ,typeID            //  and the given typeID defines the joinType
+    return NewSource{typeID       // the given typeID defines the joinType
+                    ,move(*this) //  move current CONF (layer stack) into resulting source
                     };
   }
   
@@ -411,7 +439,7 @@ namespace par {
   {
     return forType<TY> (prototype.getType());
   }
-        
+  
   template<class CONF>
   template<par_basetype TY>
   inline auto
@@ -441,7 +469,7 @@ namespace par {
     UNIMPLEMENTED ("integrate a delegate-provision");
     return *this;/////////////////////////////////////////OOO lalalal
   }
-
+  
   
   
   
