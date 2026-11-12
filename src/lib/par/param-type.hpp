@@ -237,9 +237,16 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       
       template<par_basetype TY>
       bool
+      matches()  const
+        {
+          return idr_.baseTypeID == BaseTypeID<TY>();
+        }
+      
+      template<par_basetype TY>
+      bool
       matches (Scale<TY> const& otherScale)  const
         {
-          return idr_.baseTypeID == BaseTypeID<TY>()
+          return matches<TY>()
              and util::isSameObject (getScale<TY>(), otherScale);
         }
       

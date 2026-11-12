@@ -152,7 +152,23 @@ namespace test{
       
       /** @test verify connecting sources and parameters,
        *        and how to chain and combine several ParamSoruce
-       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
+       *      - pulling (evaluating) a parameter without source will yield the constant paramVal.
+       *      - since a Parameter implements the par::Provision interface, it can be used as
+       *        "source", allowing to chain parameters and propagate automation through the chain.
+       *      - connection to a source requires a matching parameter-type at both sides, otherwise
+       *        the connection will not be established
+       *      - a given source function thus often needs to be adapted with a type or Scale conversion,
+       *        in order to be acceptable as automation source
+       *      - pull-evaluations are propagated through a chain of source connections
+       *      - all evaluations are pure functions, without side effect
+       *      - source connections can be rewired dynamically
+       *      - but even Parameter sources can be chained themselves, as they also implement
+       *        the par::Provision interface; doing so requires to build an adapted new source,
+       *        with additional storage for the chain connection. Type/Scale conversions are included.
+       *      - such chained sources can also be reconnected and rewired dynamically
+       *      - TODO a parameter source can be outfitted with an additional baseValue,
+       *        which allows to tweak the base calibration of an automation source.
+       * @todo WIP 10/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_Connection()
@@ -285,7 +301,8 @@ namespace test{
           
           
           // can create a chainable source
-          auto sc = wrapSource(f1).withOverlay<int64_t>(s2).forType<float>();
+          auto s2i = wrapSource(f2);
+          auto sc = wrapSource(f1).withOverlay<int64_t>(s2i).forType<float>();
           CHECK (p1.connect(sc));
           CHECK (p2.connect(s2));
           CHECK (10.0f == p1.getVal<float>());
@@ -301,7 +318,11 @@ namespace test{
           
           sc.disconnect();
           CHECK (10.5f == p1.pullAt<float>(time(1)));            // 10.0f + 1.0*0.5
-          CHECK (11.0f == p1.pullAt<float>(time(1)));            // 10.0f + 2.0*0.5
+          CHECK (11.0f == p1.pullAt<float>(time(2)));            // 10.0f + 2.0*0.5
+          
+          // the run-time type marker in the overlay-source must match
+          VERIFY_FAIL ("value-type TY given at compile-time does not match the run-time type-ID"
+                      , wrapSource(f1).withOverlay<int64_t>(s2) );   // note: s2 was adapted to yield float values, not int64_t
           
           // can not connect to an incompatible source
           CHECK(not sc.connect(s1));
@@ -309,14 +330,15 @@ namespace test{
           Parameter pi64 = Parameter::forType<int64_t>().withValue(-1).build();
           CHECK(sc.connect(pi64));
           CHECK ( 9.5f == p1.pullAt<float>(time(1)));            // 10.0f + 1.0*0.5 + -1
-          CHECK (10.0f == p1.pullAt<float>(time(1)));            // 10.0f + 2.0*0.5 + -1
-          CHECK (10.5f == p1.pullAt<float>(time(1)));            // 10.0f + 3.0*0.5 + -1
+          CHECK (10.0f == p1.pullAt<float>(time(2)));            // 10.0f + 2.0*0.5 + -1
+          CHECK (10.5f == p1.pullAt<float>(time(3)));            // 10.0f + 3.0*0.5 + -1
           pi64.setVal(50);
-          CHECK (51.5f == p1.pullAt<float>(time(1)));            // 10.0f + 3.0*0.5 + 50
+          CHECK (61.5f == p1.pullAt<float>(time(3)));            // 10.0f + 3.0*0.5 + 50
           // while s2 is not affected from being disconnected;
           // it is still connected to p2
           CHECK ( 3.0f == p2.pullAt<float>(time(1)));            //  2.0f           + 1
         }
+      
       
       
       
@@ -352,7 +374,7 @@ namespace test{
       
       /** @test verify that par::Scale conversions are applied in ParamSource evaluation
        *      - add converter to another base type (full domain)
-       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
+       * @todo WIP 10/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_ScaleConversion()

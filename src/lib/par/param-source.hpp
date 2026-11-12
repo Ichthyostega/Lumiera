@@ -63,6 +63,7 @@
 #define LIB_PAR_PARAM_SOURCE_H
 
 
+#include "lib/error.hpp"
 #include "lib/time/timevalue.hpp"
 #include "lib/meta/function.hpp"
 #include "lib/par/provision.hpp"
@@ -77,6 +78,7 @@
 
 namespace lib {
 namespace par {
+  namespace err = lumiera::error;
   
   using time::Time;
   using std::invocable;
@@ -304,7 +306,7 @@ namespace par {
         Scale<OVL> const& ovlScale_;
         Provision const*   overlay_;
         
-        Delegate (TypeID joinType, BAS&& layerStack, TypeID chainType, Provision* overlay)
+        Delegate (TypeID joinType, BAS&& layerStack, TypeID chainType, Provision const* overlay)
           : BAS{move(layerStack)}
           , chainType_{chainType}
           , ovlScale_{chainType.getScale<OVL>()}
@@ -435,7 +437,6 @@ namespace par {
   inline auto
   ParamSource<CONF>::forType(Provision::TypeID const& typeID)
   {
-//    using Functor   = CONF::Fun;
     using TypeAdaptor = param_source::Converter<TY,CONF>;
     using NewSource   = ParamSource<TypeAdaptor>;
     
@@ -476,12 +477,22 @@ namespace par {
   template<class CONF>
   template<par_basetype TY>
   inline auto
-  ParamSource<CONF>::withOverlay(Provision const& overlaySrc)
+  ParamSource<CONF>::withOverlay (Provision const& overlaySrc)
   {
-    UNIMPLEMENTED ("integrate a delegate-provision");
-    return *this;/////////////////////////////////////////OOO lalalal
+    if (not overlaySrc.getType().matches<TY>())
+      throw err::Logic{"ParamSource::withOverlay<TY> : the nominal value-type TY "
+                       "given at compile-time does not match the run-time type-ID "
+                       "stored in the actual source Provision to use as overlay."};
+    
+    using OverlayJoin = param_source::Delegate<TY,CONF>;
+    using NewSource   = ParamSource<OverlayJoin>;
+    
+    return NewSource{this->resType_ // the result-type is taken from the underlying stack
+                    ,move(*this)   //  move current CONF (layer stack) into resulting source
+                    ,overlaySrc.getType()
+                    ,&overlaySrc //    the overlay to apply can describe its own scale
+                    };
   }
-  
   
   
   

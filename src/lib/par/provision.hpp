@@ -130,7 +130,11 @@ namespace par {
         { /*NOP*/ }
       
       /** join a time-based overlay evaluation on top
-       *  of the given Value, output into Buffer */
+       *  of the given Value, output into Buffer
+       * @warning value semantics are mandatory when implementing
+       *  this function; it is explicitly allowed to pass _the same buffer_
+       *  in both arguments, yet the overall result must overwrite the buffer.
+       */
       virtual void
       joinAt (Time, ValBuff const&, ValBuff&)  const
         { /*NOP*/ }

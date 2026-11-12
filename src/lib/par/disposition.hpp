@@ -280,9 +280,12 @@ namespace par {
    */
   template<par_basetype VAL, class IFA>
   inline void
-  ParamData<VAL, IFA>::joinAt (Time nominalTime, ValBuff const& baseVal, ValBuff& result)  const
+  ParamData<VAL, IFA>::joinAt (Time nominalTime, ValBuff const& baseValSrc, ValBuff& result)  const
   {
-     // Step-1 : possibly evaluate delegate and join with param value -> result
+    ValStorage baseVal;                // set aside the given input, since it is common practice
+    assignBuff (baseVal, baseValSrc); //  to self-assign the join() operation to a work buffer...
+    
+     // Step-1 : possibly evaluate delegate and join with param value -> overwrite result
     Disposition::joinAt (nominalTime, this->exposeBuffer(), result);
      // Step-2 : then use our configured scale to join with the externally given baseVal
     TypedEntity<VAL,IFA>::scale_joinVal (baseVal, result);
