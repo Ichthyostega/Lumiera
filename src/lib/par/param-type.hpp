@@ -55,6 +55,7 @@
 #include "lib/par/type-registry.hpp"
 #include "lib/meta/generator.hpp"
 #include "lib/nocopy.hpp"
+#include "lib/util.hpp"
 
 #include <utility>
 
@@ -234,13 +235,21 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
              and idr_.scaleID    == o.idr_.scaleID;
         }
       
+      template<par_basetype TY>
+      bool
+      matches (Scale<TY> const& otherScale)  const
+        {
+          return idr_.baseTypeID == BaseTypeID<TY>()
+             and util::isSameObject (getScale<TY>(), otherScale);
+        }
+      
       /** access the Scale definition from a context where the
        *  basic parameter value type is already established.
        * @throws err::Logic on \a VAL type mismatch.
        */
       template<par_basetype VAL>
       Scale<VAL> const&
-      getScale()
+      getScale()  const
         {
           if (BaseTypeID<VAL>() != idr_.baseTypeID)
             throw err::Logic{"Accessing a Scale with a value type "
