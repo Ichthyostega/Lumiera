@@ -40,7 +40,7 @@
  **       an additional template parameter \a IFA had to be introduced, to allow injection of the
  **       _CopySupport_ API for Polymorphic value. This adds significant complexity /////////////////////////TICKET #1197 : resolve limitations of PolymorphicValue and get rid of that complexity
  ** 
- ** @todo WIP-WIP-WIP can be considered an initial draft and placeholder, as of 2026
+ ** @todo WIP 11/2026 initial draft without much actual usage yet.
  */
 
 

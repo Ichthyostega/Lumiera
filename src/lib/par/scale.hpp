@@ -20,7 +20,7 @@
  ** may limit the value range, provide hints for the UI representation -- yet may possibly also
  ** encompass nominal scales that comprise a selection of ID values.
  ** 
- ** @todo WIP-WIP-WIP can be considered an initial draft and placeholder, as of 2026
+ ** @todo WIP 11/2026 initial draft without much actual usage yet.
  */
 
 

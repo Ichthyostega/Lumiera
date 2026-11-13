@@ -18,7 +18,7 @@
  ** stored within the _outer shell_ of a Parameter. The publicly visible interface
  ** of the latter is implemented by delegating to the constituents of the disposition.
  ** 
- ** @todo WIP-WIP-WIP can be considered an initial draft and placeholder, as of 2026
+ ** @todo WIP 11/2026 initial draft without much actual usage yet.
  */
 
 

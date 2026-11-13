@@ -123,6 +123,10 @@ namespace test{
       
       
       /** @test demonstrate variants how to build a ParamSource
+       *      - wrap a function of time
+       *      - chain-builder to attach to a secondary ParamSource
+       *      - chain-builder to embed a secondary evaluation side-chain
+       *      - chain-builder to add a (configurable) baseValue
        * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
        */
       void
@@ -143,10 +147,41 @@ namespace test{
            //------Case-1 : use a function as Automation / ParamSrc
           //
           auto fun = [&](Time t){ return seconds<int>(t); };
-          auto src = wrapSource (fun);
-          CHECK (6 == testEval (src, time( 2), 4));
-          CHECK (1 == testEval (src, time(-1), 2));
-          CHECK (2 == testEval (src, time( 0), 2));
+          auto sc1 = wrapSource (fun);
+          CHECK (6 == testEval (sc1, time( 2), 4));       // 4 + 2
+          CHECK (1 == testEval (sc1, time(-1), 2));
+          CHECK (2 == testEval (sc1, time( 0), 2));
+          
+          
+           //------Case-2 : connect to a secondary source as overlay
+          //
+          auto sc2 = wrapSource(fun).withOverlay<int>(sc1);
+          CHECK (8 == testEval (sc2, time( 2), 4));       // 4 + 2 + 2
+          CHECK (0 == testEval (sc2, time(-1), 2));       // 2 +-1 +-1
+          CHECK (2 == testEval (sc2, time( 0), 2));       // 2 + 0 + 0
+          sc2.disconnect();
+          CHECK (6 == testEval (sc2, time( 2), 4));       // 4 + 2
+          CHECK (1 == testEval (sc2, time(-1), 2));       // 2 +-1
+          CHECK (2 == testEval (sc2, time( 0), 2));       // 2 + 0
+          
+          
+           //------Case-3 : embed a secondary side-chain source as overlay
+          //
+          auto sc3 = wrapSource(fun).withOverlay (wrapSource(fun));
+          CHECK (8 == testEval (sc3, time( 2), 4));
+          CHECK (0 == testEval (sc3, time(-1), 2));
+          CHECK (2 == testEval (sc3, time( 0), 2));
+          
+          
+           //------Case-3 : embed an additional base-value into the source
+          //
+          auto sc4 = wrapSource(fun).withBaseVal(3);
+          CHECK (9 == testEval (sc4, time( 2), 4));       // 4 + 2 + 3
+          CHECK (4 == testEval (sc4, time(-1), 2));       // 2 +-1 + 3
+          CHECK (5 == testEval (sc4, time( 0), 2));       // 2 + 0 + 3
+          sc4.setValFrom (asValBuff(5));
+          CHECK (6 == testEval (sc4, time(-1), 2));       // 2 +-1 + 5
+          CHECK (7 == testEval (sc4, time( 0), 2));       // 2 + 0 + 5
         }
       
       

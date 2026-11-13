@@ -55,7 +55,9 @@
  ** 
  ** @see ParamSource_test
  ** 
- ** @todo WIP-WIP can be considered an initial draft and placeholder, as of 2026
+ ** @todo WIP as of 11/2026, the framework for parameters and automation
+ **       has been drafted, without validation by actual usage; it should be
+ **       considered a prototypical feature placeholder.
  */
 
 
@@ -111,7 +113,7 @@ namespace par {
    *     - find a way to describe the embedding of the source
    *     - turn this into an implementation template with suitable template parameters
    */
-  template<class CONF>
+  template<par_src CONF>
   class ParamSource
     : public CONF
     , util::Cloneable
@@ -149,18 +151,21 @@ namespace par {
       /* ======== Adapter Builder ======== */
       
       template<par_basetype TY>
-      auto forType(TypeID const& = TypeID{BaseTypeID<TY>()});
+      auto forType (TypeID const& = TypeID{BaseTypeID<TY>()});
       
       template<par_basetype TY>
-      auto forType(Provision const&);
+      auto forType (Provision const&);
       
       template<par_basetype TY>
-      auto forScale(ScaleID<TY>);
+      auto forScale (ScaleID<TY>);
       
       template<par_basetype TY>
-      auto withOverlay(Provision const&);
+      auto withOverlay (Provision const&);
       
-      auto withBaseVal(Yield value =Yield(0));
+      template<par_src CHN>
+      auto withOverlay (ParamSource<CHN>&&);
+      
+      auto withBaseVal (Yield value =Yield(0));
       
       
     private:
@@ -176,7 +181,7 @@ namespace par {
       template<invocable<Time> FUN>
       friend auto wrapSource (FUN&&);
       
-      template<class CX>
+      template<par_src CX>
       friend class ParamSource;
     };
   
@@ -374,6 +379,84 @@ namespace par {
     
     
     /**
+     * Optional Layer-2b : embedded chain-feed
+     * This is a decorator that integrates a secondary data feed that is joined as overlay
+     * on top of the primary feed-functor. Each data-pull will evaluate both feeds for the
+     * same given point in time. The secondary feed is based on another ParamSource with
+     * suitable stack of layers, given as RValue and moved into this ParamSource object.
+     * @remark this adaptor-layer integrates a secondary automation function as fixed
+     * part of this source, without further indirection overhead.
+     * @note the result-type is determined by the layer below, which holds the possibly adapted
+     *       primary automation functor. A _base value_ with the same result-type is joined with
+     *       the primary feed, before applying the overlay, taking into account the secondary
+     *       feed's Scale.
+     */
+    template<class CHN, class BAS>
+    class Embedded
+      : public BAS
+      {
+        /** @internal wrapper to expose the \a CHN layer stack's protected implementation */
+        class SideChain
+          : public CHN
+          {
+            using Ovl = CHN::Yield;
+            using TypeID = Provision::TypeID;
+            
+          public:
+            auto& ovlScale()                       const { return CHN::joinScale_;      }
+            Ovl   feedJoin(Time t, Ovl const& bvl) const { return CHN::feedJoin (t,bvl);}
+            Ovl   getValue()                       const { return CHN::getValue();      }
+            TypeID getType()              const override { throw err::Logic{"unused"};  }
+            
+            SideChain(CHN&& layerStack)
+              : CHN{move(layerStack)}
+              { }
+          };
+        
+        SideChain chain_;
+        
+      protected:
+        using Feed = BAS::Feed;
+        using Overlay = CHN::Yield;
+        using TypeID = Provision::TypeID;
+        
+        Embedded (TypeID joinType, BAS&& layerStack, CHN&& chainStack)
+          : BAS{move(layerStack)}
+          , chain_{move(chainStack)}
+          {
+            ENSURE (joinType.matches (BAS::joinScale_)
+                   ,"ParamSourceDelegate: configured result-scale does not match source layer's result-scale");
+          }
+        
+        
+        /** Layer operation: combine the feed from the preceding layer with the baseVal,
+         *  and then overlay the feed pulled from the secondary chain with a separate overlay-Scale. */
+        Feed
+        feedJoin (Time t, Feed const& baseVal)  const
+          {
+            auto& feedScale = BAS::joinScale_;
+            auto& ovlScale = chain_.ovlScale();
+              // pick up feed from preceding layer...
+            Feed feed = BAS::feedJoin (t, baseVal);
+            // evaluate overlay on its own scale, then convert to feedScale
+            Overlay ovlVal = chain_.feedJoin (t, ovlScale.getDefault());
+            return feedScale.join (feed, ovlVal, ovlScale);
+          }
+        
+        Feed
+        getValue()  const
+          {
+            Feed baseVal{BAS::getValue()}; // RVO (possibly chained)
+            Overlay ovlVal{chain_.getValue()};
+            return BAS::joinScale_.join (baseVal, ovlVal, chain_.ovlScale());
+          }
+        
+      public:
+        using Yield = Feed;
+      };
+    
+    
+    /**
      * Optional Layer-3 : adjustable base-value.
      * This decoration layer attaches an adjustable value with
      * getter and setter, using the data type as implied by the
@@ -483,7 +566,7 @@ namespace par {
    *       the related memory management, was deliberately kept out of the
    *       parameter design)
    */
-  template<class CONF>
+  template<par_src CONF>
   template<par_basetype TY>
   inline auto
   ParamSource<CONF>::forType(Provision::TypeID const& typeID)
@@ -496,7 +579,7 @@ namespace par {
                     };
   }
   
-  template<class CONF>
+  template<par_src CONF>
   template<par_basetype TY>
   inline auto
   ParamSource<CONF>::forType(Provision const& prototype)
@@ -504,7 +587,7 @@ namespace par {
     return forType<TY> (prototype.getType());
   }
   
-  template<class CONF>
+  template<par_src CONF>
   template<par_basetype TY>
   inline auto
   ParamSource<CONF>::forScale(ScaleID<TY> scaleID)
@@ -514,7 +597,7 @@ namespace par {
   
   
   /**
-   * Chain-Builder: rebuild this ParamSource to chain a delegate-source into
+   * Chain-Builder: rebuild this ParamSource to chain-up a delegate-source into
    * the function evaluation. Each value yielded by the functor configured within
    * this ParamSource is overlaid by the delegate function result, combining both
    * with a Scale::join operation performed by the feedScale of this source.
@@ -526,7 +609,7 @@ namespace par {
    * @remark when this ParamSource also performs conversion into a different
    *       yieldScale, this conversion is retained; only the functor is remoulded.
    */
-  template<class CONF>
+  template<par_src CONF>
   template<par_basetype TY>
   inline auto
   ParamSource<CONF>::withOverlay (Provision const& overlaySrc)
@@ -548,6 +631,34 @@ namespace par {
   
   
   /**
+   * Chain-Builder: rebuild this ParamSource to integrate a side-chain evaluation
+   * as a secondary data source that is overlaid (joined) with the results from the
+   * primary function evaluation. The given secondary ParamSource is thereby _moved_
+   * into the resulting new ParamSource object. When pulling data from this resulting
+   * source, each value yielded by the (primary) functor is combined with the evaluation
+   * of the secondary side-chain functor for the same time argument -- taking into account
+   * the par::Scale configured for each of the source chains.
+   * @param chainSrc another ParamSource RValue that can be moved and integrated
+   * @warning this object is defunct after invoking this chain-builder.
+   * @remark both evaluation chains may define their specific par::Scale conversions;
+   *       the data type of the overall result however is determined from the primary chain.
+   */
+  template<par_src CONF>
+  template<par_src CHN>
+  inline auto
+  ParamSource<CONF>::withOverlay(ParamSource<CHN>&& chainSrc)
+  {
+    using OverlayJoin = param_source::Embedded<CHN,CONF>;
+    using NewSource   = ParamSource<OverlayJoin>;
+    
+    return NewSource{this->resType_  // the result-type is taken from the underlying stack
+                    ,move(*this)    //  move current CONF (layer stack) into resulting source
+                    ,move(chainSrc)//   strip and move the secondary source-chain's layer stack
+                    };
+  }
+  
+  
+  /**
    * Chain-Builder: rebuild this ParamSource to attach an adjustable base value.
    * This makes the resulting source similar in functionality to a Parameter proper, yet with
    * limited configurability. The base value can be accessed through the par::Provision-API
@@ -562,7 +673,7 @@ namespace par {
    *        the top-most value layer. Furthermore it is possible to configure arbitrary
    *        scale conversions on top, which will then also apply to the base value.
    */
-  template<class CONF>
+  template<par_src CONF>
   inline auto
   ParamSource<CONF>::withBaseVal (Yield value)
   {

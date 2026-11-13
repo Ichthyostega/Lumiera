@@ -32,7 +32,7 @@
  ** 
  ** @todo WIP as of 11/2026, the framework for parameters and automation
  **       has been drafted, without validation by actual usage; it should be
- **       considered a prototypical draft draft and feature placeholder.
+ **       considered a prototypical feature placeholder.
  */
 
 

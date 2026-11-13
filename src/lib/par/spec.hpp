@@ -20,7 +20,9 @@
  ** describes the full implementation service of a parameter container, explicitly
  ** reserves one «slot» of storage for flags, type markers and an ID record.
  ** 
- ** @todo WIP-WIP-WIP can be considered an initial draft and placeholder, as of 2026
+ ** @todo WIP as of 11/2026, the framework for parameters and automation
+ **       has been drafted, without validation by actual usage; it should be
+ **       considered a prototypical feature placeholder.
  */
 
 

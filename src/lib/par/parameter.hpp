@@ -37,7 +37,9 @@
  ** Scale::join] with the basic value stored in the parameter
  ** @see ParamSource_test
  ** 
- ** @todo this is a draft and placeholder, as of 2026
+ ** @todo WIP as of 11/2026, the framework for parameters and automation
+ **       has been drafted, without validation by actual usage; it should be
+ **       considered a prototypical feature placeholder.
  */
 
 

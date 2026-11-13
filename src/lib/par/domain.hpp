@@ -29,7 +29,7 @@
  ** @todo 10/2026 the latter is a plan; only a first draft is implemented now,
  **       which supports simple "number like" parameter elements.
  ** 
- ** @todo WIP-WIP-WIP this is a draft and placeholder, as of 2026
+ ** @todo WIP 11/2026 initial draft without much actual usage yet.
  */
 
 
