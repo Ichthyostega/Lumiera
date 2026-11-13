@@ -166,9 +166,9 @@ namespace test{
        *        the par::Provision interface; doing so requires to build an adapted new source,
        *        with additional storage for the chain connection. Type/Scale conversions are included.
        *      - such chained sources can also be reconnected and rewired dynamically
-       *      - TODO a parameter source can be outfitted with an additional baseValue,
+       *      - a parameter source can be outfitted with an additional baseValue,
        *        which allows to tweak the base calibration of an automation source.
-       * @todo WIP 10/26 🔁 define ⟶ ✔ implement
+       * @todo WIP 10/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Connection()
@@ -301,8 +301,10 @@ namespace test{
           
           
           // can create a chainable source
-          auto s2i = wrapSource(f2);
-          auto sc = wrapSource(f1).withOverlay<int64_t>(s2i).forType<float>();
+          auto s2i = wrapSource(f2);                             // f2: Time ⟼ int64_t
+          auto sc = wrapSource(f1)                               // f1: Time ⟼ double
+                      .withOverlay<int64_t>(s2i)                 // f1 join f2 ⟼ double
+                      .forType<float>();                         // scale-conv ⟼ float
           CHECK (p1.connect(sc));
           CHECK (p2.connect(s2));
           CHECK (10.0f == p1.getVal<float>());
@@ -313,8 +315,8 @@ namespace test{
           CHECK (11.5f == p1.pullAt<float>(time(1)));
           CHECK (13.0f == p1.pullAt<float>(time(2)));
           CHECK (14.5f == p1.pullAt<float>(time(3)));
-          CHECK (13.25f== p1.pullAt<float>(Time{FSecs{5,2}}));   // 10.0f + 2.5*0.5 + 2.5 truncated
-          CHECK ( 4.0f == p2.pullAt<float>(Time{FSecs{5,2}}));   //  2.0f +           2.5 truncated
+          CHECK (13.25f== p1.pullAt<float>(Time{FSecs{5,2}}));   // 10.0f + 2.5*0.5 + 2+½ truncated
+          CHECK ( 4.0f == p2.pullAt<float>(Time{FSecs{5,2}}));   //  2.0f +           2+½ truncated
           
           sc.disconnect();
           CHECK (10.5f == p1.pullAt<float>(time(1)));            // 10.0f + 1.0*0.5
@@ -337,6 +339,33 @@ namespace test{
           // while s2 is not affected from being disconnected;
           // it is still connected to p2
           CHECK ( 3.0f == p2.pullAt<float>(time(1)));            //  2.0f           + 1
+          
+          
+          
+          // build a chainable source with additional adjustment value
+          auto sv = wrapSource(f1)                               // f1:   Time ⟼ double
+                      .withOverlay<int64_t>(s2i)                 // f1 join f2 ⟼ double
+                      .withBaseVal(5.0)                          //   +baseVal ⟼ double
+                      .forType<float>();                         // scale-conv ⟼ float
+          CHECK (p1.connect(sv));
+          // now there are two distinct adjustable values in the chain...
+          CHECK (10.0f == p1.getVal<float>());
+          ValStorage buffer;
+          sv.retrieveInto (buffer);
+          CHECK ( 5.0f == asValue<float>(buffer));               // note: treated by the float-conversion
+                                                                //    ╭──────────────────────────────────  param-value from p1 (float)
+                                                               //     │      ╭───────────────────────────  baseVal layer (double)
+                                                              //      │      │       ╭───────────────────  feed functor from f1(t) (double)
+                                                             //       │      │       │      ╭────────────  overlay-source from f2 (int64_t)
+                                                            //        ▼      ▼       ▼      ▼
+          CHECK (15.0f == p1.pullAt<float>(time(0)));            // 10.0f + 5.0 + 0.0*0.5 + 0
+          CHECK (16.5f == p1.pullAt<float>(time(1)));            // 10.0f + 5.0 + 1.0*0.5 + 1
+          CHECK (18.0f == p1.pullAt<float>(time(2)));            // 10.0f + 5.0 + 2.0*0.5 + 2
+          CHECK (18.25f== p1.pullAt<float>(Time{FSecs{5,2}}));   // 10.0f + 5.0 + 2.5*0.5 + 2+½ truncated
+          
+          // can change baseVal in the source...
+          sv.setValFrom (asValBuff(2.3));
+          CHECK (15.55f== p1.pullAt<float>(Time{FSecs{5,2}}));   // 10.0f + 2.3 + 2.5*0.5 + 2+½ truncated
         }
       
       

@@ -160,6 +160,8 @@ namespace par {
       template<par_basetype TY>
       auto withOverlay(Provision const&);
       
+      auto withBaseVal(Yield value =Yield(0));
+      
       
     private:
       template<typename...INIT>
@@ -274,7 +276,7 @@ namespace par {
         JOIN
         getValue()  const
           {
-            JOIN baseVal(0);
+            JOIN baseVal{joinScale_.getDefault()};
             auto& feedScale = BAS::joinScale_;
             return joinScale_.join (baseVal, BAS::getValue(), feedScale);
           }
@@ -372,13 +374,62 @@ namespace par {
     
     
     /**
-     * Optional Layer-3 : adjustable base-value
+     * Optional Layer-3 : adjustable base-value.
+     * This decoration layer attaches an adjustable value with
+     * getter and setter, using the data type as implied by the
+     * data feed picked up from the underlying layer.
      */
-    template<par_basetype VAL, class BAS>
+    template<class BAS>
     class Value
       : public BAS
       {
-        VAL baseVal_{0};
+        
+        BAS::Feed baseVal_;
+        
+      protected:
+        using Feed = BAS::Feed;
+        using TypeID = Provision::TypeID;
+        
+        Value (TypeID joinType, BAS&& layerStack, Feed baseVal)
+          : BAS{move(layerStack)}
+          , baseVal_{baseVal}
+          {
+            ENSURE (joinType.matches (BAS::joinScale_)
+                   ,"ParamSourceValue: configured result type does not match source layer's result-scale");
+          }
+        
+        
+        /** Layer operation: adapt the feed from the preceding layer,
+         *  to add a configurable _base value_, joined in and combined with
+         *  the `baseVal` passed at invocation from the joinAt() function. */
+        Feed
+        feedJoin (Time t, Feed const& baseVal)  const
+          {
+            Feed feed = BAS::feedJoin (t, baseVal_);
+            return BAS::joinScale_.join (baseVal, feed);
+          }
+        
+        Feed
+        getValue()  const
+          {
+            return baseVal_;
+          }
+        
+      public:
+        using Yield = Feed;
+        
+        /* ======== Provision API extension ======== */
+        
+        /** use the given _opaque value_ to change the _base value_
+         *  that is stored within this ParamSource layer_
+         * @param opaqueValue reference to an opaque ValBuff,
+         *        assumed to hold a value of type \a Feed.
+         */
+        void
+        setValFrom (ValBuff const& opaqueVal)  override
+          {
+            baseVal_ = asValue<Feed> (opaqueVal);
+          }
       };
     //
   }//(End) namespace param_source (layer implementations)
@@ -461,6 +512,7 @@ namespace par {
     return forType<TY> (Provision::TypeID{scaleID});
   }
   
+  
   /**
    * Chain-Builder: rebuild this ParamSource to chain a delegate-source into
    * the function evaluation. Each value yielded by the functor configured within
@@ -491,6 +543,35 @@ namespace par {
                     ,move(*this)   //  move current CONF (layer stack) into resulting source
                     ,overlaySrc.getType()
                     ,&overlaySrc //    the overlay to apply can describe its own scale
+                    };
+  }
+  
+  
+  /**
+   * Chain-Builder: rebuild this ParamSource to attach an adjustable base value.
+   * This makes the resulting source similar in functionality to a Parameter proper, yet with
+   * limited configurability. The base value can be accessed through the par::Provision-API
+   * (getter and setter functionality), while an automation data feed is directly integrated,
+   * and will be evaluated (pulled) through the par::Provision::joinAt() operation.
+   * @param value the initial _base value_ which must match the type of the data feed,
+   *        as built up with a sequence of chain-builder up to this point.
+   * @warning this object is defunct after invoking this chain-builder.
+   * @remark this builder adds a layer with the value storage, getter and setter;
+   *        in theory, several such layers can be added, but each one will shadow and
+   *        lock-in previous base-val layers, as the getter / setter always addresses
+   *        the top-most value layer. Furthermore it is possible to configure arbitrary
+   *        scale conversions on top, which will then also apply to the base value.
+   */
+  template<class CONF>
+  inline auto
+  ParamSource<CONF>::withBaseVal (Yield value)
+  {
+    using ValueLayer = param_source::Value<CONF>;
+    using NewSource  = ParamSource<ValueLayer>;
+    
+    return NewSource{this->resType_ // the result-type is taken from the underlying stack
+                    ,move(*this)   //  move current CONF (layer stack) into resulting source
+                    ,value        //   and pass the initial base-value
                     };
   }
   
