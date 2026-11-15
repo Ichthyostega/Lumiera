@@ -258,6 +258,7 @@ namespace par {
       {
       protected:
         using TypeID = Provision::TypeID;
+        using Feed = BAS::Yield;
         
         Scale<JOIN> const& joinScale_;
         
@@ -272,7 +273,6 @@ namespace par {
         JOIN
         feedJoin (Time t, JOIN const& baseVal)  const
           {
-            using Feed = BAS::Feed;
             auto& feedScale = BAS::joinScale_;
             Feed feed = BAS::feedJoin (t, feedScale.getDefault());
             return joinScale_.join (baseVal, feed, feedScale);
@@ -306,7 +306,7 @@ namespace par {
       : public BAS
       {
       protected:
-        using Feed = BAS::Feed;
+        using Feed = BAS::Yield;
         using TypeID = Provision::TypeID;
         
         TypeID           chainType_;
@@ -416,7 +416,7 @@ namespace par {
         SideChain chain_;
         
       protected:
-        using Feed = BAS::Feed;
+        using Feed = BAS::Yield;
         using Overlay = CHN::Yield;
         using TypeID = Provision::TypeID;
         
@@ -467,10 +467,10 @@ namespace par {
       : public BAS
       {
         
-        BAS::Feed baseVal_;
+        BAS::Yield baseVal_;
         
       protected:
-        using Feed = BAS::Feed;
+        using Feed = BAS::Yield;
         using TypeID = Provision::TypeID;
         
         Value (TypeID joinType, BAS&& layerStack, Feed baseVal)
@@ -526,7 +526,7 @@ namespace par {
    * Initial Builder: wrap an invocable (function of \ref time::Time)
    * and create a ParamSource as adaptor to use this function as automation
    * for the parameter.
-   * @the resulting ParamSource has minimal functionality
+   * @remark the resulting ParamSource has minimal functionality
    *    - it can invoke the automation function
    *    - it joins with a base value of the same type
    *    - the result values cover the full type domain
@@ -542,6 +542,20 @@ namespace par {
     
     return NewSource{Provision::TypeID{BaseTypeID<Feed>()}
                     ,forward<FUN> (automation)};
+  }
+  
+  
+  /**
+   * Initial Builder: package a value as a time-independent ParamSource.
+   * @remark the given Value is actually packaged as _base value_ on top
+   *         of a constant zero function.
+   */
+  template<par_basetype VAL>
+  inline auto
+  wrapValue (VAL constant)
+  {
+    return wrapSource ([](Time){ return VAL(0); })
+              .withBaseVal (constant);
   }
   
   

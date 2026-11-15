@@ -127,7 +127,7 @@ namespace test{
        *      - chain-builder to attach to a secondary ParamSource
        *      - chain-builder to embed a secondary evaluation side-chain
        *      - chain-builder to add a (configurable) baseValue
-       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
+       * @todo WIP 11/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_Builder()
@@ -182,6 +182,16 @@ namespace test{
           sc4.setValFrom (asValBuff(5));
           CHECK (6 == testEval (sc4, time(-1), 2));       // 2 +-1 + 5
           CHECK (7 == testEval (sc4, time( 0), 2));       // 2 + 0 + 5
+          
+          
+           //------Case-4 : embed just a fixed value into the source
+          //
+          auto sc5 = wrapValue(2.3);
+          CHECK (5.5 == testEval (sc5, time(1), 3.2));
+          CHECK (5.5 == testEval (sc5, time(2), 3.2));
+          CHECK (6.6 == testEval (sc5, time(3), 4.3));
+          sc5.setValFrom (asValBuff(5.5));
+          CHECK (8.8 == testEval (sc5, time(3), 3.3));
         }
       
       
@@ -409,7 +419,8 @@ namespace test{
       /** @test verify proper type handling and conversions when using ParamSource
        *      - only sources with matching value type (and Scale) can be connected
        *      - the usual conversion machinery also works for the joined function results
-       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
+       *      - several type conversions can be chained and will be processed in order of definition
+       * @todo WIP 11/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_TypeHandling()
@@ -433,6 +444,24 @@ namespace test{
           CHECK (2.5 == p2.pullAt<double> (Time{FSecs(3,2)}));
           CHECK (2   == p2.pullAt<uint>   (Time{FSecs(3,2)}));
           CHECK (1   == p2.getVal<int>());
+          
+          // layer a type-conversion adaptor on top
+          auto s3 = wrapSource(f1).forType<int>();
+          CHECK (p1.connect(s3));
+          CHECK (2 == p1.pullAt<int> (Time{FSecs(1)}));
+          CHECK (2 == p1.pullAt<int> (Time{FSecs(3,2)}));
+          CHECK (_MAX<int> == p1.pullAt<int> (Time::MAX));
+          
+          // several conversions applied in well defined order
+          auto s4 = wrapSource(f1).withOverlay<float>(s2).forType<float>();
+          CHECK (p2.connect(s4));
+          CHECK (3.0f == p2.pullAt<float> (Time{FSecs(1)}));     // p2.val + f1(1) + f2(1)
+          CHECK (3.0f == p2.pullAt<float> (Time{FSecs(3,2)}));   // overlay s2 is converted float -> uint64_t prior to joining
+          
+          auto s5 = wrapSource(f1).forType<float>().withOverlay<float>(s2);
+          CHECK (p2.connect(s5));                                // now f1 is converted to float prior to applying overlay s2
+          CHECK (3.0f == p2.pullAt<float> (Time{FSecs(1)}));
+          CHECK (3.5f == p2.pullAt<float> (Time{FSecs(3,2)}));   // 1.0f + float(uint64t(1½)) + 1.5f 
         }
       
       

@@ -90193,9 +90193,10 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node CREATED="1792639459989" ID="ID_1302875616" MODIFIED="1794010185848" TEXT="Aufruf und Delegation">
+<node BACKGROUND_COLOR="#acabc1" COLOR="#2c327f" CREATED="1792639459989" ID="ID_1302875616" MODIFIED="1794681300398" TEXT="Aufruf und Delegation">
 <arrowlink COLOR="#4a97e6" DESTINATION="ID_1643026697" ENDARROW="Default" ENDINCLINATION="-1384;-28;" ID="Arrow_ID_1328686605" STARTARROW="None" STARTINCLINATION="-398;980;"/>
-<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1792639510112" ID="ID_1240583003" MODIFIED="1792639542315" TEXT="kann man &#xfc;berhaupt an die Automation delegieren ohne weitere Indirektion?">
+<icon BUILTIN="full-1"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1792639510112" ID="ID_1240583003" MODIFIED="1794681341961" TEXT="kann man &#xfc;berhaupt an die Automation delegieren ohne weitere Indirektion?">
 <icon BUILTIN="broken-line"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1792639620741" ID="ID_1747483924" MODIFIED="1793740634821" TEXT="Problem ist: der Zugang erfolgt &#xfc;ber das Disposition-Interface">
 <icon BUILTIN="messagebox_warning"/>
@@ -90379,6 +90380,55 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1792888108442" ID="ID_1170381368" MODIFIED="1792888129772" TEXT="insofern ist dieses Problem tangential zum Design der Automations-Auswertung"/>
 <node CREATED="1793740278666" ID="ID_1360059432" MODIFIED="1793740308946" TEXT="mit Aufl&#xf6;sen der inneren Widerspr&#xfc;che wird diese L&#xf6;sung &#x201e;sauber&#x201c;"/>
+</node>
+<node CREATED="1794681360746" HGAP="15" ID="ID_214277367" MODIFIED="1794681425284" VSHIFT="22">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <b><font color="#1e19cc">Fazit</font></b>: ja man kann &#8212; solange man innerhalb einer typisierten Kapsel bleibt
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="forward"/>
+<node CREATED="1794681438372" ID="ID_1925626359" MODIFIED="1794684044730" TEXT="erfordert Unterst&#xfc;tzung durch den Implementierungs-Service des Parameters">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      denn dieser mu&#223;....
+    </p>
+    <ul>
+      <li>
+        seinen eigenen Implementierungs-Dispatch f&#252;r die Automations-Auswertung zur Verf&#252;gung stellen
+      </li>
+      <li>
+        daf&#252;r im Gegenzug eine &#187;Hintert&#252;r&#171; integrieren, so da&#223; der pullAt()-Aufruf direkt in die ParamSource springen kann, und erst dort den Dispatch ausf&#252;hrt
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794681460146" ID="ID_1178748504" MODIFIED="1794681700198" TEXT="erfordert ein genau auf diese Priorit&#xe4;t austerichtetes API">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Dieses API ist f&#252;r den Aufruf von Au&#223;en nicht besonders gut geeignet, da es einigerma&#223;en <i>indirekt aufgebaut ist.</i>&#160;Deshalb habe ich auf die Parameter-Kapsel eine Nutz-Schnittstelle gesetzt, so da&#223; das Kern-API, die par::Provision, nun als R&#252;ckgrat dient, um das ganze System aus Parameter + Automations + Scales zusammenzuhalten.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794681494457" ID="ID_469081324" MODIFIED="1794681592038" TEXT="bedingt Einschr&#xe4;nkung der Konfiguration">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Die Konfiguration kann nicht komplett nach &#187;Prototype-Pattern&#171; erfolgen, sondern mu&#223; zumindest den Basis-Typ des Parameters implizit kennen und jeweils wieder beistellen k&#246;nnen &#10233; die Konfiguration <b>mu&#223; in einem compile-time-typed-Kontext </b>stattfinden
+    </p>
+  </body>
+</html></richcontent>
+</node>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1793051348162" ID="ID_704728683" MODIFIED="1793917953438" TEXT="Umbau Implementierungs-Service">
@@ -90578,7 +90628,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node CREATED="1793743584535" ID="ID_1944447890" MODIFIED="1793743591369" TEXT="Typen und Verschaltung">
+<node BACKGROUND_COLOR="#acabc1" COLOR="#2c327f" CREATED="1793743584535" ID="ID_1944447890" MODIFIED="1794681300400" TEXT="Typen und Verschaltung">
+<icon BUILTIN="full-2"/>
 <node CREATED="1793744255277" ID="ID_1520445134" MODIFIED="1793744271405" TEXT="sinnvollerweise als NonCopyable definieren">
 <node CREATED="1793744280509" ID="ID_999972428" MODIFIED="1793744302872" TEXT="grunds&#xe4;tzlich w&#xe4;re das nicht notwendig"/>
 <node CREATED="1793744306430" ID="ID_666930278" MODIFIED="1793744325854" TEXT="die Kopierbarkeit h&#xe4;ngt eigentlich nur am eingebetteten Funktor"/>
@@ -90631,7 +90682,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 </node>
-<node CREATED="1793743954274" ID="ID_42383256" MODIFIED="1793744165831" TEXT="Chain-Builder um einen Typ-Adapter zu bauen">
+<node COLOR="#262c6f" CREATED="1793743954274" ID="ID_42383256" MODIFIED="1794681178433" TEXT="Chain-Builder um einen Typ-Adapter zu bauen">
 <linktarget COLOR="#6831c9" DESTINATION="ID_42383256" ENDARROW="Default" ENDINCLINATION="-1192;75;" ID="Arrow_ID_1741300427" SOURCE="ID_984712668" STARTARROW="None" STARTINCLINATION="-748;0;"/>
 <linktarget COLOR="#776f98" DESTINATION="ID_42383256" ENDARROW="Default" ENDINCLINATION="594;-1006;" ID="Arrow_ID_423367685" SOURCE="ID_1258287452" STARTARROW="None" STARTINCLINATION="775;26;"/>
 <node CREATED="1793819885966" ID="ID_1259403567" MODIFIED="1793819984974" TEXT="grunds&#xe4;tzlich: Dekorator-Prinzip">
@@ -90803,7 +90854,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node COLOR="#41375d" CREATED="1793831492349" ID="ID_1463787996" MODIFIED="1794630863122" TEXT="Variante: withOverlay(ParamSource&lt;LAY&gt;&amp;&amp;)">
-<arrowlink COLOR="#584e64" DESTINATION="ID_1374276622" ENDARROW="Default" ENDINCLINATION="-258;-506;" ID="Arrow_ID_1015839050" STARTARROW="None" STARTINCLINATION="-451;29;"/>
+<arrowlink COLOR="#584e64" DESTINATION="ID_1374276622" ENDARROW="Default" ENDINCLINATION="-258;-506;" ID="Arrow_ID_1015839050" STARTARROW="None" STARTINCLINATION="-448;24;"/>
 <font BOLD="true" NAME="SansSerif" SIZE="12"/>
 <node CREATED="1794620564778" ID="ID_765358837" MODIFIED="1794620576245" TEXT="hier wird die Overlay-Source direkt mit eingebettet"/>
 <node CREATED="1794620580138" ID="ID_1442116644" MODIFIED="1794625302491" TEXT="letztlich blo&#xdf; ein weiterer Funktor-mit-Adaptor-Kette"/>
@@ -90812,11 +90863,22 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node COLOR="#338800" CREATED="1793846412212" ID="ID_1736772574" MODIFIED="1794630882118" TEXT="&#xdc;berlegungen zum Aufbau">
 <icon BUILTIN="button_ok"/>
-<node CREATED="1793846428666" ID="ID_1617580259" MODIFIED="1793846440852" TEXT="vermutlich ist die eigentliche Funktionalit&#xe4;t generisch">
+<node CREATED="1793846428666" ID="ID_1617580259" MODIFIED="1794681028403" TEXT="vermutlich ist die eigentliche Funktionalit&#xe4;t generisch">
+<icon BUILTIN="help"/>
 <node CREATED="1793846446423" ID="ID_524369312" MODIFIED="1793846461201" TEXT="das l&#xe4;&#xdf;t sich aber erst durch einen Prototypen beurteilen"/>
 <node CREATED="1793846470523" ID="ID_563197746" MODIFIED="1793846483547" TEXT="daraus ergeben sich dann die eigentlichen Basis-Operationen"/>
+<node CREATED="1794681054320" ID="ID_1203874875" MODIFIED="1794681135585" TEXT="Nov.2026 : plausibel nach erstem Entwurf">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...aber dieser Entwurf h&#228;ngt mehr-oder-weniger in der Luft &#8212; ich wei&#223; noch nicht was &#187;man&#171; eigentlich mit einem Parameter so anstellt
+    </p>
+  </body>
+</html></richcontent>
 </node>
-<node CREATED="1793846705613" ID="ID_1447885678" MODIFIED="1793846711311" TEXT="Zugang zu den Scales">
+</node>
+<node CREATED="1793846705613" FOLDED="true" ID="ID_1447885678" MODIFIED="1793846705613" TEXT="Zugang zu den Scales">
 <node CREATED="1793846714867" ID="ID_1563454454" MODIFIED="1793846731965" TEXT="im allgemeinen Fall werden feedScale und joinScale ben&#xf6;tigt">
 <node CREATED="1793847215318" ID="ID_1606218774" MODIFIED="1793847232051" TEXT="konkret allerdings nur zur Erzeugung des Adaptor-Funktors"/>
 <node CREATED="1793847277881" ID="ID_89979551" MODIFIED="1793847422679" TEXT="dort verbleibt jedoch eine Laufzeit-Auswertung">
@@ -90889,7 +90951,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 </node>
-<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1793925319667" ID="ID_858004680" MODIFIED="1794458148125" TEXT="m&#xf6;gliche Flexibilt&#xe4;t ausloten">
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1793925319667" FOLDED="true" ID="ID_858004680" MODIFIED="1794681150794" TEXT="m&#xf6;gliche Flexibilt&#xe4;t ausloten">
 <linktarget COLOR="#8e203f" DESTINATION="ID_858004680" ENDARROW="Default" ENDINCLINATION="-158;-754;" ID="Arrow_ID_336429285" SOURCE="ID_942135741" STARTARROW="None" STARTINCLINATION="-257;13;"/>
 <node COLOR="#435e98" CREATED="1793925528687" FOLDED="true" ID="ID_1135551448" MODIFIED="1794458139356" TEXT="wo passiert der join()?">
 <icon BUILTIN="help"/>
@@ -91065,7 +91127,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node COLOR="#008870" CREATED="1793929079766" ID="ID_919486781" MODIFIED="1794630759478" TEXT="Konsquenzen f&#xfc;r ein Baukasten-System">
 <font NAME="SansSerif" SIZE="12"/>
 <icon BUILTIN="forward"/>
-<node CREATED="1793929097705" ID="ID_577837042" MODIFIED="1793929103431" TEXT="identifiziere die Bausteine">
+<node COLOR="#282878" CREATED="1793929097705" ID="ID_577837042" MODIFIED="1794680981647" TEXT="identifiziere die Bausteine">
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="list"/>
 <node CREATED="1793929384515" ID="ID_852774323" MODIFIED="1794526943620" TEXT="Ausgangspunkt der Konstruktion: join-Varianten ohne Scale-Transformation">
 <arrowlink COLOR="#205edb" DESTINATION="ID_1208634620" ENDARROW="Default" ENDINCLINATION="-618;-678;" ID="Arrow_ID_1024339622" STARTARROW="Default" STARTINCLINATION="-537;21;"/>
 <node CREATED="1793929657460" ID="ID_1519362277" MODIFIED="1793929664075" TEXT="es gibt dann nur eine Scale"/>
@@ -91269,22 +91333,28 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001815533" ID="ID_1302810603" MODIFIED="1794001825775" TEXT="Verallgemeinern der Konfiguration">
-<icon BUILTIN="pencil"/>
-<node CREATED="1794001834702" ID="ID_1420593479" MODIFIED="1794001842124" TEXT="Grundstruktur anlegen">
-<node COLOR="#338800" CREATED="1794001850191" ID="ID_11731840" MODIFIED="1794001926669" TEXT="ParamSource_Config &#x27f5; Meta-Generator-Chain">
+<node COLOR="#338800" CREATED="1794001815533" ID="ID_1302810603" MODIFIED="1794681192700" TEXT="Verallgemeinern der Konfiguration">
 <icon BUILTIN="button_ok"/>
-</node>
-<node COLOR="#338800" CREATED="1794001871358" ID="ID_453579332" MODIFIED="1794001932017" TEXT="ParamSourceLayer">
-<icon BUILTIN="button_ok"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794001834702" ID="ID_1420593479" MODIFIED="1794680871144" TEXT="Grundstruktur anlegen">
+<icon BUILTIN="yes"/>
+<node COLOR="#5b280f" CREATED="1794001850191" ID="ID_1916958017" MODIFIED="1794680386048" TEXT="Config/Policy-Ansatz">
+<icon BUILTIN="button_cancel"/>
+<node CREATED="1794001850191" ID="ID_11731840" MODIFIED="1794680406840" TEXT="ParamSource_Config &#x27f5; Meta-Generator-Chain"/>
+<node CREATED="1794001871358" ID="ID_453579332" MODIFIED="1794680406839" TEXT="ParamSourceLayer">
 <node CREATED="1794001883404" ID="ID_19926249" MODIFIED="1794001891949" TEXT="jeweils generisch verkettbar"/>
 <node CREATED="1794001892874" ID="ID_416529568" MODIFIED="1794001921089" TEXT="hat einen von vier m&#xf6;glichen Payload-Typen"/>
-<node CREATED="1794001898806" ID="ID_307678623" MODIFIED="1794001909509" TEXT="explizite Spezialisierung f&#xfc;r jeden"/>
+<node CREATED="1794001898806" ID="ID_307678623" MODIFIED="1794001898806" TEXT="explizite Spezialisierung f&#xfc;r jeden">
+<arrowlink COLOR="#e1173d" DESTINATION="ID_1907011227" ENDARROW="Default" ENDINCLINATION="12;-21;" ID="Arrow_ID_297787733" STARTARROW="None" STARTINCLINATION="3;16;"/>
+<icon BUILTIN="closed"/>
 </node>
-<node CREATED="1794002299387" ID="ID_1131017402" MODIFIED="1794002309962" TEXT="Builder-Konstruktion">
+</node>
+</node>
+<node COLOR="#386b8b" CREATED="1794002299387" ID="ID_1131017402" MODIFIED="1794680290323" TEXT="Builder-Konstruktion">
+<icon BUILTIN="yes"/>
 <node CREATED="1794002311592" ID="ID_898921490" MODIFIED="1794002319335" TEXT="protected soweit m&#xf6;glich"/>
 <node CREATED="1794002322110" ID="ID_411924399" MODIFIED="1794002331918" TEXT="ggfs. Helper in die Layer einbringen"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794022726456" ID="ID_1907011227" MODIFIED="1794058868139" TEXT="die Deduction-Guides wollen nicht recht funktionieren">
+<linktarget COLOR="#e1173d" DESTINATION="ID_1907011227" ENDARROW="Default" ENDINCLINATION="12;-21;" ID="Arrow_ID_297787733" SOURCE="ID_307678623" STARTARROW="None" STARTINCLINATION="3;16;"/>
 <icon BUILTIN="broken-line"/>
 <node CREATED="1794022902911" ID="ID_545437178" MODIFIED="1794022996484" TEXT="Problem-1 : die Typ-ID der umschlie&#xdf;enden Klasse legt bereits die Parameter fest">
 <richcontent TYPE="NOTE"><html>
@@ -91331,7 +91401,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794025639725" ID="ID_180878961" MODIFIED="1794025659003" TEXT="funktioniert &#x2014; und ist viel einfacher">
 <icon BUILTIN="ksmiletris"/>
 </node>
-<node COLOR="#435e98" CREATED="1794458305536" ID="ID_547622943" LINK="#ID_935300952" MODIFIED="1794458336571" TEXT="von da hat sich das Design weiterentwickelt zu einem compile-time-Dekorator (wie IterExplorer)">
+<node COLOR="#435e98" CREATED="1794458305536" ID="ID_547622943" LINK="#ID_935300952" MODIFIED="1794458305536" TEXT="von da hat sich das Design weiterentwickelt zu einem compile-time-Dekorator (wie IterExplorer)">
+<arrowlink COLOR="#3e9dd2" DESTINATION="ID_74132943" ENDARROW="Default" ENDINCLINATION="150;8;" ID="Arrow_ID_1186775489" STARTARROW="None" STARTINCLINATION="25;48;"/>
 <font NAME="SansSerif" SIZE="11"/>
 </node>
 </node>
@@ -91339,9 +91410,40 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
+<node COLOR="#338800" CREATED="1794680533309" ID="ID_1673774454" MODIFIED="1794680780327" TEXT="Builder-front-End + Layer-Chain">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1794680569000" ID="ID_74132943" MODIFIED="1794680594594" TEXT="schrittweise hat sich ein &#xbb;Layer-Protokoll&#xab; herausgebildet">
+<linktarget COLOR="#3e9dd2" DESTINATION="ID_74132943" ENDARROW="Default" ENDINCLINATION="150;8;" ID="Arrow_ID_1186775489" SOURCE="ID_547622943" STARTARROW="None" STARTINCLINATION="25;48;"/>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1794001934422" ID="ID_1685073172" MODIFIED="1794009898200" TEXT="Layer implementieren">
-<icon BUILTIN="pencil"/>
+<node CREATED="1794680692431" ID="ID_302260502" MODIFIED="1794680719297" TEXT="der Builder mu&#xdf; wohl gar nicht jeden Fall komplett logisch kontrollieren">
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1794680652654" ID="ID_927585094" MODIFIED="1794680908840" TEXT="Aufbau wie in &#xbb;vollst&#xe4;ndiger Induktion&#xab;...">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das w&#252;rde dann bedeuten:
+    </p>
+    <ul>
+      <li>
+        der neue Layer h&#228;lt die Invariante ein
+      </li>
+      <li>
+        insofern der darunterliegende Layer-Stack die Invariante auch einh&#228;lt
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#422021" DESTINATION="ID_935300952" ENDARROW="Default" ENDINCLINATION="-341;0;" ID="Arrow_ID_417637077" STARTARROW="None" STARTINCLINATION="-340;22;"/>
+</node>
+<node COLOR="#4d4398" CREATED="1794680878530" ID="ID_572492363" MODIFIED="1794680894547" TEXT="dieser Ansatz wer die L&#xf6;sung">
+<icon BUILTIN="ksmiletris"/>
+</node>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1794001934422" ID="ID_1685073172" MODIFIED="1794680924843" TEXT="Layer implementieren">
+<icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794458378030" ID="ID_1392225673" MODIFIED="1794458825192" TEXT="Layer-Invarianten">
 <icon BUILTIN="forward"/>
 <node CREATED="1794458668215" ID="ID_527720227" MODIFIED="1794590515353" TEXT="erbt vom Stack der unterliegenden Layer &#x2014; aufbauend auf par::Provision">
@@ -92200,8 +92302,9 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 <linktarget COLOR="#fbd9b8" DESTINATION="ID_935300952" ENDARROW="Default" ENDINCLINATION="-1670;-73;" ID="Arrow_ID_299616692" SOURCE="ID_1468417652" STARTARROW="None" STARTINCLINATION="-726;53;"/>
-<linktarget COLOR="#fe1227" DESTINATION="ID_935300952" ENDARROW="Default" ENDINCLINATION="-111;-418;" ID="Arrow_ID_1489612817" SOURCE="ID_991888971" STARTARROW="None" STARTINCLINATION="-302;10;"/>
 <linktarget COLOR="#a9b4c1" DESTINATION="ID_935300952" ENDARROW="Default" ENDINCLINATION="769;-1010;" ID="Arrow_ID_1021314301" SOURCE="ID_385578131" STARTARROW="None" STARTINCLINATION="-620;18;"/>
+<linktarget COLOR="#fe1227" DESTINATION="ID_935300952" ENDARROW="Default" ENDINCLINATION="-111;-418;" ID="Arrow_ID_1489612817" SOURCE="ID_991888971" STARTARROW="None" STARTINCLINATION="-302;10;"/>
+<linktarget COLOR="#422021" DESTINATION="ID_935300952" ENDARROW="Default" ENDINCLINATION="-341;0;" ID="Arrow_ID_417637077" SOURCE="ID_927585094" STARTARROW="None" STARTINCLINATION="-340;22;"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794407027279" ID="ID_1464522208" MODIFIED="1794630750492" TEXT="Builder-Schema reorientieren">
 <linktarget COLOR="#bae5fe" DESTINATION="ID_1464522208" ENDARROW="Default" ENDINCLINATION="332;-561;" ID="Arrow_ID_1645881056" SOURCE="ID_1823341209" STARTARROW="None" STARTINCLINATION="513;17;"/>
 <icon BUILTIN="yes"/>
@@ -92431,7 +92534,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794350592048" ID="ID_1122193522" MODIFIED="1794350622322" TEXT="abgesehen davon: komplett identisch zur entsprechenden Implementierung in par::Disposition"/>
 </node>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794253172620" FOLDED="true" ID="ID_1180750036" MODIFIED="1794266510326" TEXT="stelle fest: Parameter-als-Source &#x27f9; der Parameter mu&#xdf; Provision::joinAt() implementieren">
-<arrowlink COLOR="#b1fda9" DESTINATION="ID_1131361444" ENDARROW="Default" ENDINCLINATION="558;27;" ID="Arrow_ID_786356432" STARTARROW="None" STARTINCLINATION="1027;299;"/>
+<arrowlink COLOR="#b1fda9" DESTINATION="ID_1131361444" ENDARROW="Default" ENDINCLINATION="558;27;" ID="Arrow_ID_786356432" STARTARROW="None" STARTINCLINATION="1072;301;"/>
 <icon BUILTIN="yes"/>
 <node COLOR="#5b280f" CREATED="1794253237187" ID="ID_813089179" MODIFIED="1794253254509" TEXT="bisher dachte ich das w&#xe4;re nur ein Platzhalter &#xbb;der Vollst&#xe4;ndigkeit halber&#xab;">
 <icon BUILTIN="button_cancel"/>
@@ -92520,8 +92623,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node COLOR="#338800" CREATED="1794591376718" ID="ID_1374276622" MODIFIED="1794629947552" TEXT="Layer-2b : fester Overlay-Funktor">
+<linktarget COLOR="#584e64" DESTINATION="ID_1374276622" ENDARROW="Default" ENDINCLINATION="-258;-506;" ID="Arrow_ID_1015839050" SOURCE="ID_1463787996" STARTARROW="None" STARTINCLINATION="-448;24;"/>
 <linktarget COLOR="#49727a" DESTINATION="ID_1374276622" ENDARROW="Default" ENDINCLINATION="-252;-696;" ID="Arrow_ID_1140128322" SOURCE="ID_1108503988" STARTARROW="None" STARTINCLINATION="200;404;"/>
-<linktarget COLOR="#584e64" DESTINATION="ID_1374276622" ENDARROW="Default" ENDINCLINATION="-258;-506;" ID="Arrow_ID_1015839050" SOURCE="ID_1463787996" STARTARROW="None" STARTINCLINATION="-451;29;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1794591490744" ID="ID_473362376" MODIFIED="1794591517850" TEXT="die exakt gleiche Adapter-Mechanik &#x2014; aber ohne dynamische Verdrahtung"/>
 <node CREATED="1794618768842" ID="ID_210662195" MODIFIED="1794618880894" TEXT="der Builder-Aufruf hier ist &#xbb;speziell&#xab;">
@@ -92617,6 +92720,32 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1792632535640" ID="ID_1117986968" MODIFIED="1792642547299" TEXT="und dieses Grid h&#xe4;ngt vom Placement ab"/>
 <node CREATED="1792632551009" ID="ID_140000814" MODIFIED="1792632565771" TEXT="es wird also jewils erst im Builder konstituiert"/>
 <node CREATED="1792886758958" ID="ID_157249819" MODIFIED="1792886772840" TEXT="mithin als weitere Adaptierung nach innnen genommen"/>
+<node CREATED="1794686111081" ID="ID_429174674" MODIFIED="1794687148498" TEXT="es wird also zwangsl&#xe4;ufig geeignete &#xbb;innere Strukturen&#xab; geben m&#xfc;ssen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Hier stellt sich die Frage: warum ist der Automations-Funktor definiert als ein <font color="#492b2b" face="Monospaced">std::invocable&lt;Time&gt;</font>&#160;?
+    </p>
+    <p>
+      Antwort: weil das der einzige verbindliche Ankerpunkt ist, auf den sich das Framework bereits festlegen kann, und der zugleich einen minimalen und generischen Verkn&#252;pfungspunkt gibt. Zwar w&#228;re es denkbar, dieses Thema komplett &#252;ber die Automations-Definition <i>nach au&#223;en zu ziehen</i>&#160;&#8212; aber dann m&#252;&#223;te dieser &#187;Zeit-Metriks-Parameter&#171; selber generisch sein, und somit w&#252;rde eine weitere Dimension der Variabilit&#228;t in das Design eingef&#252;hrt, und &#187;Automation&#171; w&#252;rde zu einer beliebigen Funktion A &#10236; B. Eine solche Definition w&#228;re <i>zwar oberfl&#228;chlich plausibel,</i>&#160;aber der Sache nach eine Thema-Verfehlung: W&#228;re Automation &#8222;schlechthin eine beliebige Funktion&#8220;, was w&#252;rde uns dann daran hindern, jede beliebige Funktion als &quot;Automation&quot; zu verstehen? Kann man eigentlich ein Kamel mit &#8222;Herr Wachtmeister&#8220; ansprechen?
+    </p>
+  </body>
+</html></richcontent>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="148" ID="ID_333057097" MODIFIED="1794687528577" STYLE="bubble" TEXT="Automation braucht ein Definitions-Framework" VSHIFT="44">
+<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
+<arrowlink COLOR="#fe512a" DESTINATION="ID_364224932" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1256640570" STARTARROW="None" STARTINCLINATION="-838;45;"/>
+<icon BUILTIN="idea"/>
+<node CREATED="1721239003353" ID="ID_1491384812" MODIFIED="1794687544600" STYLE="fork" TEXT="sie ist zeitbezogen aber relativ zu einem Grid">
+<font NAME="SansSerif" SIZE="8"/>
+</node>
+<node CREATED="1794687558632" ID="ID_405780927" MODIFIED="1794687611094" STYLE="fork" TEXT="jeder praktische Umgang steht erneut vor &#xe4;hnlich gelagerten Aufgaben">
+<edge COLOR="#ff5d00" STYLE="sharp_linear" WIDTH="thin"/>
+<linktarget COLOR="#fea022" DESTINATION="ID_405780927" ENDARROW="Default" ENDINCLINATION="130;5;" ID="Arrow_ID_343301195" SOURCE="ID_994657633" STARTARROW="None" STARTINCLINATION="173;-7;"/>
+<font NAME="SansSerif" SIZE="9"/>
+</node>
+</node>
+</node>
 </node>
 <node CREATED="1792632059195" ID="ID_1907720479" MODIFIED="1792632071732" TEXT="das Problem verschiebt sich &#xbb;auf sp&#xe4;ter&#xab;">
 <icon BUILTIN="idea"/>
@@ -92645,9 +92774,18 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 </node>
 <node CREATED="1792632236620" ID="ID_149579830" MODIFIED="1792632258485" TEXT="was sollen dann die armen Applikations-Entwickler sp&#xe4;ter mal machen....."/>
+<node CREATED="1794686164954" ID="ID_994657633" MODIFIED="1794687621526" TEXT="man kann das lesen als &#xbb;Wink&#xab; auf das was hier noch gebaut werden mu&#xdf;">
+<arrowlink COLOR="#fea022" DESTINATION="ID_405780927" ENDARROW="Default" ENDINCLINATION="130;5;" ID="Arrow_ID_343301195" STARTARROW="None" STARTINCLINATION="173;-7;"/>
+<icon BUILTIN="forward"/>
+<node CREATED="1794686223827" ID="ID_1774017172" MODIFIED="1794686442927" TEXT="f&#xfc;r das Setup: ein Zugang verm&#xf6;ge einer &#xbb;Zeit-Einheits&#xab;-Metrik &#x27fc; nominal time"/>
+<node CREATED="1794686262224" ID="ID_577643435" MODIFIED="1794686358612" TEXT="f&#xfc;r Auswertung: ein formal Grid-bezogener &#xbb;Zeitpunkt-Parameter&#xab; &#x27fb; nominal time"/>
 </node>
 </node>
 </node>
+</node>
+</node>
+<node CREATED="1794687638813" ID="ID_987719441" MODIFIED="1794687685694" TEXT="vorerst wird der allgemeine Fall gefa&#xdf;t als: &#xbb;Funktion: Time &#x27fc; param-val&#xab;">
+<icon BUILTIN="yes"/>
 </node>
 </node>
 </node>
@@ -92771,8 +92909,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792337337548" ID="ID_986841873" MODIFIED="1792337361143" TEXT="Vorsicht: ist jetzt (erst mal) eine Einbahnstra&#xdf;e">
 <icon BUILTIN="stop-sign"/>
 <node CREATED="1792337367608" ID="ID_461750033" MODIFIED="1792337382692" TEXT="m&#xfc;&#xdf;te auch eine bestehende Scale ab&#xe4;ndern k&#xf6;nnen"/>
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#c9000c" CREATED="1792337383694" ID="ID_1518841636" MODIFIED="1792337463321" TEXT="dazu mu&#xdf; sie erst mal extrahiert und typ-konvertiert werden">
-<arrowlink COLOR="#ff0003" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="184;-563;" ID="Arrow_ID_22131225" STARTARROW="None" STARTINCLINATION="464;23;"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#c9000c" CREATED="1792337383694" ID="ID_1518841636" MODIFIED="1792337463321" TEXT="dazu mu&#xdf; sie erst mal extrahiert und Typ-konvertiert werden">
+<arrowlink COLOR="#ff0003" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="541;-15;" ID="Arrow_ID_22131225" STARTARROW="None" STARTINCLINATION="476;23;"/>
 </node>
 </node>
 </node>
@@ -92974,7 +93112,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="flag-yellow"/>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1792337285663" ID="ID_1758926949" MODIFIED="1792337440803" TEXT="noch schlimmer: da kann eine Typ-Konvertierung notwendig werden">
-<linktarget COLOR="#ff0003" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="184;-563;" ID="Arrow_ID_22131225" SOURCE="ID_1518841636" STARTARROW="None" STARTINCLINATION="464;23;"/>
+<linktarget COLOR="#ff0003" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="541;-15;" ID="Arrow_ID_22131225" SOURCE="ID_1518841636" STARTARROW="None" STARTINCLINATION="476;23;"/>
 <icon BUILTIN="flag-pink"/>
 </node>
 </node>
@@ -93436,7 +93574,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 </node>
 <node COLOR="#338800" CREATED="1794231988320" ID="ID_1131361444" MODIFIED="1794266550983" TEXT="zeige da&#xdf; die Quelle jederzeit geschwernkt werden kann">
-<linktarget COLOR="#b1fda9" DESTINATION="ID_1131361444" ENDARROW="Default" ENDINCLINATION="558;27;" ID="Arrow_ID_786356432" SOURCE="ID_1180750036" STARTARROW="None" STARTINCLINATION="1027;299;"/>
+<linktarget COLOR="#b1fda9" DESTINATION="ID_1131361444" ENDARROW="Default" ENDINCLINATION="558;27;" ID="Arrow_ID_786356432" SOURCE="ID_1180750036" STARTARROW="None" STARTINCLINATION="1072;301;"/>
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
@@ -93463,6 +93601,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node COLOR="#435e98" CREATED="1793130577159" ID="ID_1338646849" MODIFIED="1794266586384" STYLE="fork" TEXT="zeige da&#xdf; ein eingebundener Adaptor auch tats&#xe4;chlich wirkt">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
+<icon BUILTIN="yes"/>
+</node>
+<node COLOR="#435e98" CREATED="1794709537589" ID="ID_1902533846" MODIFIED="1794709556057" TEXT="zeige Effekte verketteter Typ-Umwandlungen">
 <icon BUILTIN="yes"/>
 </node>
 </node>
@@ -93723,6 +93864,18 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <linktarget COLOR="#fe512a" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1356717120" SOURCE="ID_1366346667" STARTARROW="None" STARTINCLINATION="-922;58;"/>
 <linktarget COLOR="#fef5b9" DESTINATION="ID_713879451" ENDARROW="Default" ENDINCLINATION="-504;19;" ID="Arrow_ID_730852917" SOURCE="ID_1555982264" STARTARROW="None" STARTINCLINATION="-316;11;"/>
+<icon BUILTIN="idea"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_364224932" MODIFIED="1794687528577" TEXT="Notwendigkeit eines Metrik-Frameworks &#xbb;f&#xfc;r Automation&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Aus einer sehr allgemeinen Ordnung der Strukturen und Design-Elemente folgt bereits, da&#223; bez&#252;glich des Parameter-Frameworks die Automation dargetstellt werden mu&#223; als Funktion Time &#10236; Parameter-Wert. Aber die konkrete Definition einer Automations-Funktion <b>mu&#223; einen Bezug auf ein Time-Grid</b>&#160;realisieren. Und letzteres kann man sinnvollerweise nicht &#187;dem User&#171; im Einzelfall &#252;berlassen
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#fe512a" DESTINATION="ID_364224932" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1256640570" SOURCE="ID_333057097" STARTARROW="None" STARTINCLINATION="-838;45;"/>
 <icon BUILTIN="idea"/>
 </node>
 </node>
