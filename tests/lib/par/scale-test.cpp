@@ -55,7 +55,7 @@ namespace test{
    *     - values can be _conformed_ to comply with the scale constraints
    *     - a Scale can be configured to maintain cyclic wrapping values
    *     - values defined on different scales can be _joined_ (numerically combined)
-   *     - scales can be defined to be logarithmic, and work together with linear scales. 
+   *     - scales can be defined to be logarithmic, and work together with linear scales.
    */
   class Scale_test : public Test
     {

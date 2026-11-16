@@ -20,7 +20,9 @@
  ** may limit the value range, provide hints for the UI representation -- yet may possibly also
  ** encompass nominal scales that comprise a selection of ID values.
  ** 
- ** @todo WIP 11/2026 initial draft without much actual usage yet.
+ ** @todo WIP as of 11/2026, the framework for parameters and automation
+ **       has been drafted, without validation by actual usage; it should be
+ **       considered a prototypical feature placeholder.
  */
 
 

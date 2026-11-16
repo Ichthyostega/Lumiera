@@ -22,6 +22,11 @@ return: 0
 END
 
 
+TEST "Scale spec conversion" ScaleConv_test << END
+return: 0
+END
+
+
 PLANNED "Enumeration domains" NomSet_test << END
 return: 0
 END

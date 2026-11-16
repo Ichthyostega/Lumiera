@@ -29,6 +29,7 @@
 //using std::vector;
 //using std::swap;
 using test::roughEQ;
+using util::isSameObject;
 
 
 namespace lib {
@@ -117,29 +118,40 @@ namespace test{
           CHECK (sqrt(2) == p3.getVal<double>());
           CHECK (    -10 == p2.getVal<double>());
           
+          // remould starting from prototype with different type
+          Parameter p4 =  Parameter::from<int64_t>(p3)
+                                    .build();
+          
+          CHECK (sqrt(2) == p3.getVal<double>());
+          CHECK (    1.0 == p4.getVal<double>());
+          p4.setVal (-5.5);
+          CHECK (    -5  == p4.getVal<int64_t>());
+          p4.setVal (5000);
+          CHECK (    +1  == p4.getVal<int64_t>());
+          
           // build a limited scale
-          Parameter p4 = Parameter::forType<uint>()
+          Parameter p5 = Parameter::forType<uint>()
                                    .limited(5, 10)
                                    .build();
           
-          CHECK ( 5 == p4.getVal<int>());
-          p4.setVal (12u);
-          CHECK (10 == p4.getVal<uint>());
-          p4.setVal (-22);
-          CHECK ( 5 == p4.getVal<int64_t>());
-          p4.setVal (7.1);
+          CHECK ( 5 == p5.getVal<int>());
+          p5.setVal (12u);
+          CHECK (10 == p5.getVal<uint>());
+          p5.setVal (-22);
+          CHECK ( 5 == p5.getVal<int64_t>());
+          p5.setVal (7.1);
           CHECK ( 7 == p4.getVal<uint64_t>());
           
           // build a cyclic wrapping scale
-          Parameter p5 = Parameter::forType<int>()
+          Parameter p6 = Parameter::forType<int>()
                                    .cyclicWrap(-180, 180)
                                    .withValue(361)
                                    .build();
           
-          CHECK ( 1 == p5.getVal<int>());
-          p5.setVal (270u);
-          CHECK (-90 == p5.getVal<int>());
-          p5.setVal (23.5);
+          CHECK ( 1 == p6.getVal<int>());
+          p6.setVal (270u);
+          CHECK (-90 == p6.getVal<int>());
+          p6.setVal (23.5);
           CHECK (23 == p5.getVal<uint64_t>());
         }
       
@@ -196,7 +208,39 @@ namespace test{
           CHECK (5   == p1.getVal<float>());
           CHECK (5.5 == p2.getVal<float>());
           
-          // based on type and scale information,
+          // the par::Provision interface exposes an opaque
+          // run-time type info that can be checked for equivalence
+          auto type = [](Provision const& p){ return p.getType(); };
+          CHECK (not type(p1).matches(type(p2)));
+          
+          // p3 is created from p2 as prototype....
+          Parameter p3 = Parameter::from<float>(p2)
+                                   .withValue(55)
+                                   .build();
+          // p4 is with same base-type (float) but different scale
+          Parameter p4 = Parameter::forValue(55.0f)
+                                   .build();
+          CHECK (5.5 == p2.getVal<float>());
+          CHECK (55. == p3.getVal<float>());
+          CHECK (55. == p4.getVal<float>());
+          
+          CHECK (    type(p2).matches(type(p3)));
+          CHECK (not type(p3).matches(type(p4)));
+          
+          // for known base-type, the scale information can be extracted
+          Scale<float> s1 = type(p1).getScale<float>();
+          Scale<float> s2 = type(p2).getScale<float>();
+          Scale<float> s4 = type(p4).getScale<float>();
+          
+          CHECK (10 == *s1.maxVal);
+          CHECK (20 == *s2.maxVal);
+          CHECK (not s4.maxVal);
+          
+          // note implementation detail: equivalent types share the scale
+          CHECK (isSameObject (type(p2).getScale<float>(), type(p3).getScale<float>()));
+          
+          
+          // based on the type and scale information,
           // a value can be transfered between opaque parameters
           p2.setVal(15.5);
           p1.assignValueFrom(p2);
