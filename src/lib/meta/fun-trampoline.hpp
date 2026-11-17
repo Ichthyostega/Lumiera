@@ -40,6 +40,7 @@
 #include "include/logging.h"
 #include "lib/meta/function.hpp"
 #include "lib/meta/variadic-helper.hpp"
+#include "lib/nocopy.hpp"
 
 #include <utility>
 #include <array>
@@ -91,6 +92,7 @@ namespace meta {
   template<template<class> class BUILD, typeseq TSEQ>
            requires trampoline_builder<BUILD<TSEQ>>
   class FunTrampoline
+    : util::NoInstance
     {
       using AllElm  = ElmTypes<TSEQ>;
       using Indices = AllElm::Idx;

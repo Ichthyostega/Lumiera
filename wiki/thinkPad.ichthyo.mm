@@ -93303,8 +93303,29 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
+<node CREATED="1794921774966" ID="ID_1715883100" MODIFIED="1794921828728" TEXT="bis jetzt: nur m&#xe4;&#xdf;ig &#xfc;berzeugt">
+<linktarget COLOR="#fdea50" DESTINATION="ID_1715883100" ENDARROW="Default" ENDINCLINATION="-78;7;" ID="Arrow_ID_287551443" SOURCE="ID_1235390792" STARTARROW="None" STARTINCLINATION="-6;-7;"/>
+<icon BUILTIN="smiley-neutral"/>
 </node>
-<node CREATED="1794848531002" ID="ID_1235390792" MODIFIED="1794848550121" TEXT="sollte hierzu erst mal eine Code-Skizze machen">
+<node CREATED="1794922838211" ID="ID_1632565989" MODIFIED="1794922898671" TEXT="FunTrampoline erledigt die statische Generierung der Funktor-Tabelle">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und da stecken so einige technische Kniffe drin, die man nicht gerne im Client-Code hat. Insofern positiv
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1794922901040" ID="ID_1739779739" MODIFIED="1794922929962" TEXT="aber der ben&#xf6;tigte Builder hat eine Form, die nicht leicht zu verstehen ist">
+<icon BUILTIN="smily_bad"/>
+</node>
+<node CREATED="1794929375665" ID="ID_1697151130" MODIFIED="1794929432564" TEXT="n&#xfc;tzlich ist allerdings, da&#xdf; man dort das Metaprogramming unterbringen kann">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+<node CREATED="1794848531002" ID="ID_1235390792" MODIFIED="1794921828727" TEXT="sollte hierzu erst mal eine Code-Skizze machen">
+<arrowlink COLOR="#fdea50" DESTINATION="ID_1715883100" ENDARROW="Default" ENDINCLINATION="-78;7;" ID="Arrow_ID_287551443" STARTARROW="None" STARTINCLINATION="-6;-7;"/>
 <node CREATED="1794848577188" ID="ID_1892973458" MODIFIED="1794855078400" TEXT="direkt von ScaleConv"/>
 <node CREATED="1794855079828" ID="ID_1540252307" MODIFIED="1794855090727" TEXT="erst mal per force-Cast in die TypeID eindringen"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794878641797" ID="ID_950071727" LINK="https://en.cppreference.com/cpp/language/template_argument_deduction#Non-deduced_contexts" MODIFIED="1794888713842" TEXT="Problem: Typ-Parameter nicht von Scale-ID deduzierbar">
@@ -93329,6 +93350,61 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1794894590406" ID="ID_492242781" MODIFIED="1794894618427" STYLE="bubble" TEXT="diese Skizze funktioniert &#x2014; auch bereits im Parameter-test">
 <edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
 <icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794921978001" ID="ID_448055147" MODIFIED="1794921998998" TEXT="nun die Aufgabe: in TypeID selber integrieren">
+<icon BUILTIN="yes"/>
+<node CREATED="1794922775065" ID="ID_1104752905" MODIFIED="1794922784208" TEXT="dort mu&#xdf; es eine generische Einrichtung werden"/>
+<node CREATED="1794923835770" ID="ID_1294441265" MODIFIED="1794923880208" TEXT="Ansatz: ein generischer Funktor der eine Scale&lt;TY&gt; akzeptiert"/>
+<node CREATED="1794927291626" ID="ID_1024023022" MODIFIED="1794927318288" TEXT="dann mu&#xdf; das Trampoline in einen daf&#xfc;r geeigneten &#xbb;Invoker&#xab; gepackt werden">
+<node CREATED="1794927390672" ID="ID_1748403617" MODIFIED="1794927399394" TEXT="eigentlich ganz einfach..."/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1794927426207" ID="ID_1954152292" MODIFIED="1794927436555" TEXT="brauche den Return-Type">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1794927438175" ID="ID_717776490" MODIFIED="1794927455305" TEXT="hier hilft der &#xbb;reconciled type&#xab; "/>
+<node CREATED="1794927456286" ID="ID_89472951" MODIFIED="1794927480106" TEXT="Vorlage: tuple-idx-adaptor.hpp"/>
+<node CREATED="1794927517027" ID="ID_260080799" MODIFIED="1794927526677" TEXT="und ElmTypes&lt;SEQ&gt;::Apply"/>
+</node>
+<node CREATED="1794927368782" ID="ID_351972532" MODIFIED="1794929831964">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      das wird aber <b>grauenhaft</b>...
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Oh weh! wer (au&#223;er mir) soll diesen Code verstehen?
+    </p>
+    <ul>
+      <li>
+        man mu&#223; das Framework um ElmTypes (und die abstrahierten Typ-Sequenzen) kennen
+      </li>
+      <li>
+        besonders tricky ist, da&#223; der Funktor <i>generisch ist, </i>&#160;d.h. einen template-Function-call-Operator hat
+      </li>
+      <li>
+        und dann kommt oben drauf noch der &#187;reconciled type&#171;
+      </li>
+    </ul>
+    <p>
+      
+    </p>
+    <p>
+      <u>Was mich besonders st&#246;rt</u>: das ist ziemlich komplex, und doch nur eingeschr&#228;nkt auf die Scale&lt;T&gt;
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Aber leider f&#228;llt mir nix Besseres ein; der Sachverhalt selber ist nun mal komplex, insofern hier Code statisch generiert werden mu&#223;, &#252;ber eine Typ-Sequenz
+    </p>
+  </body>
+</html></richcontent>
+</node>
 </node>
 </node>
 </node>

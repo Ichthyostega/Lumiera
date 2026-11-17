@@ -82,8 +82,7 @@ namespace test{
           CHECK (ScaleRegistry::getScale(sID).maxVal == optional<int>{23});
           
           Provision::TypeID tID{sID};
-          ScaleConv<double> converter;
-          Scale<double> dScale = converter.transcribe (tID);
+          Scale<double> dScale = dispatch<ScaleConv<double>> (tID);
           
           CHECK (dScale.isValid());
           CHECK (-5.0 == *dScale.minVal);

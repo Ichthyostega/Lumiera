@@ -134,9 +134,8 @@ namespace par {
                    };
           else
             {
-              ScaleConv<VAL> scaleConverter;///////////////////////////////////////////////OOO should be integrated in to TypeID
               return {prototype.getVal<VAL>() // note: may convert value type
-                     ,scaleConverter.transcribe(paramType)
+                     ,dispatch<ScaleConv<VAL>> (paramType) ////////////////////////////////OOO should be integrated into TypeID
                      };
             }
         }
