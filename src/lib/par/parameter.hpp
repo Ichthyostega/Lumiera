@@ -135,7 +135,7 @@ namespace par {
           else
             {
               return {prototype.getVal<VAL>() // note: may convert value type
-                     ,dispatch<ScaleConv<VAL>> (paramType) ////////////////////////////////OOO should be integrated into TypeID
+                     ,paramType.dispatchScale<ScaleConv<VAL>>()
                      };
             }
         }

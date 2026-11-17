@@ -48,16 +48,11 @@ namespace test{
   
   
   
-  
-  
-  /**************************************************************************//**
-   * @test demonstrate features and verify behaviour of value Scale definitions.
-   *     - a par::Scale is a descriptor record with some feature configuration settings
-   *     - some combination of setting marks specific scale features to be present
-   *     - values can be _conformed_ to comply with the scale constraints
-   *     - a Scale can be configured to maintain cyclic wrapping values
-   *     - values defined on different scales can be _joined_ (numerically combined)
-   *     - scales can be defined to be logarithmic, and work together with linear scales.
+  /*****************************************************************************//**
+   * @test verify conversion of Scale definitions.
+   *     - dynamic dispatch of the conversion, based on the scaleID a parameter-type
+   *     - conversion to another base-type, including re-calibration of cyclic-wrap
+   *     - changing the _metric_ of a Scale definition
    */
   class ScaleConv_test : public Test
     {
@@ -72,7 +67,7 @@ namespace test{
       
       
       /** @test invoke scale conversion from a registered scale-ID
-       * @todo WIP 11/26 🔁 define ⟶ 🔁 implement
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Dispatch()
@@ -81,8 +76,8 @@ namespace test{
           
           CHECK (ScaleRegistry::getScale(sID).maxVal == optional<int>{23});
           
-          Provision::TypeID tID{sID};
-          Scale<double> dScale = dispatch<ScaleConv<double>> (tID);
+          Provision::TypeID typeID{sID};
+          Scale<double> dScale = typeID.dispatchScale<ScaleConv<double>>();
           
           CHECK (dScale.isValid());
           CHECK (-5.0 == *dScale.minVal);

@@ -54,6 +54,9 @@
 #include "lib/par/type-handler.hpp"
 #include "lib/par/type-registry.hpp"
 #include "lib/meta/generator.hpp"
+#include "lib/meta/fun-trampoline.hpp"
+#include "lib/meta/variadic-helper.hpp"
+#include "lib/meta/common-result.hpp"
 #include "lib/nocopy.hpp"
 #include "lib/util.hpp"
 
@@ -232,6 +235,74 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   
   
+  namespace {// static trampoline for TypeID::dispatchScale()
+    
+    /**
+     * Helper to build a static dispatcher table for invoking
+     * a generic functor FUN that accepts `Scale<X> const&` as argument.
+     * @tparam FUN functor class, default constructible and with a templated
+     *         function call operator that accepts `Scale<X> const&`
+     * @note each instantiation of this template for a distinct \a FUN
+     *         generates a static dispatcher over all par::BaseTypes
+     */
+    template<class FUN>
+    class ScaleInvoker
+      : util::NoInstance
+      {
+        /** build functor invokers for all types in the type sequence \a SEQ */
+        template<meta::typeseq SEQ>
+        struct Builder
+          {
+            /** find out about the result type of the functor... */
+            template<typename X>
+            using FunInvokeRes = decltype(std::declval<FUN>()(std::declval<Scale<X> const&>()));
+            
+            using AllInvoked = meta::ElmTypes<SEQ>::template Apply<FunInvokeRes>;
+            static_assert (meta::reconcilable<AllInvoked>, "the functor must yield a reconcilable result type");
+            using ResType = meta::CommonResult_t<AllInvoked>;
+            
+            using Functor = ResType(*)(IDRecord);
+            
+            
+            template<size_t idx>
+            constexpr Functor
+            build()
+              {
+                using ValType = meta::Pick<SEQ,idx>::Type;      // ◁────────────────────────┨ ValType picked via baseTypeID
+                
+                return [](IDRecord idr) -> ResType
+                        {
+                          ScaleRegistry::ID<ValType> scaleID{idr};
+                          Scale<ValType> const& srcScale = ScaleRegistry::getScale (scaleID);
+                          ResType res = FUN{} (srcScale); //  ◁─────────────────────────────┨ generic functor invoked
+                          return res;
+                        };
+              }
+          };
+        
+        /** @note this type instantiation generates a static trampoline table */
+        using Trampoline = meta::FunTrampoline<Builder, BaseTypes>;
+        
+      public:
+        /**
+         * Dispatch the given Parameter IDRecord through the static functor table
+         * @param idrec a run-time parameter type, possibly with a Scale-ID
+         * @return whatever common result type the functor \a FUN returns
+         * @remark the IDRecord::baseTypeID is used to select the appropriate Scale type;
+         *         the actual Scale is then fetched from the ScaleRegistry, based on
+         *         the IDRecord::scaleID and passed as argument to the functor
+         */
+        static auto
+        dispatch (IDRecord idrec)
+          {
+            REQUIRE (idrec.baseTypeID, "Logic broken: unknown base-type");
+            return Trampoline::dispatch(idrec.baseTypeID-1)(idrec);
+          }                                // note: 1-based
+      };
+    //
+  }//(End) Scale Trampoline
+  
+  
   
   /**
    * Opaque type marker:
@@ -299,7 +370,24 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
                              "in contradiction to the underlying parameter type."};
           return {idr_};
         }
+      
+      /** dispatch a generic functor on the `Scale<VAL> const&`,
+       *  as implied by the scaleID associated with this TypeID.
+       * @tparam FUN a default-constructble functor with a templated
+       *         function-call operator that accepts `Scale<VAL> const&`
+       * @return whatever the function invocation returns, but reconciled
+       *         into a common return type for VAL ∈ par_basetype.
+       * @note since \a FUN is a generic functor, it must be pre-instantiated
+       *         into a static dispatcher table for each possible VAL ∈ par_basetype.
+       * @warning every distinct \a FUN generates yet another static dispatcher table.
+       */
+      template<class FUN>
+      auto dispatchScale()  const
+        {
+          return ScaleInvoker<FUN>::dispatch (idr_);
+        }
     };
+  
   
   template<par_basetype VAL>
   Provision::TypeID

@@ -19,7 +19,9 @@
  ** requirement that a given parameter type, including a scale, shall be used with a different
  ** value type domain. And since the (opaque) parameter type is a runtime type, satisfying this
  ** requirement will inevitably involve a trampoline to dispatch into a selection of possible
- ** base types.
+ ** base types. The implementation of this dispatch mechanism is integrated into the
+ ** Provision::TypeID, where the run-time type and scale information is encapsulated.
+ ** @see Provision::TypeID::dispatchScale()
  ** 
  ** @todo WIP-WIP as of 11/2026: prototyping of parameters.
  */
@@ -75,98 +77,27 @@ namespace par {
   }
   
   
+  
   /**
    * Functor/Adaptor to transform a Scale to another value type.
    * @remark the purpose of this template is to package the convertScale
    *         into a _functor type_ that can be used to build a static dispatcher.
    */
-  template<par_basetype VAL>
+  template<par_basetype TAR>
   class ScaleConv
     {
     public:
       template<par_basetype SRC>
-      Scale<VAL>
+      Scale<TAR>
       operator() (Scale<SRC> const& srcScale)
         {
           if (srcScale.empty())
             return {};
           else
-            return convertScale<VAL> (srcScale);
+            return convertScale<TAR> (srcScale);
         }
     };
   
-  
-  /**
-   * Helper to build a static dispatcher table for invoking
-   * a generic functor FUN that accepts `Scale<X> const&` as argument.
-   * @tparam FUN functor class, default constructible and with a templated
-   *         function call operator that accepts `Scale<X> const&`
-   * @note each instantiation of this template for a distinct \a FUN
-   *         generates a static dispatcher over all par::BaseTypes
-   */
-  template<class FUN>
-  class ScaleInvoker
-    : util::NoInstance
-    {
-      /** build functor invokers for all types in the type sequence \a SEQ */
-      template<meta::typeseq SEQ>
-      struct Builder
-        {
-          /** find out about the result type of the functor... */
-          template<typename X>
-          using FunInvokeRes = decltype(std::declval<FUN>()(std::declval<Scale<X> const&>()));
-          
-          using AllInvoked = meta::ElmTypes<SEQ>::template Apply<FunInvokeRes>;
-          static_assert (meta::reconcilable<AllInvoked>, "the functor must yield a reconcilable result type");
-          using ResType = meta::CommonResult_t<AllInvoked>;
-
-          using Functor = ResType(*)(IDRecord);
-          
-          
-          template<size_t idx>
-          constexpr Functor
-          build()
-            {
-              using ValType = meta::Pick<SEQ,idx>::Type;      // ◁────────────────────────┨ ValType picked via baseTypeID
-              
-              return [](IDRecord idr) -> ResType
-                      {
-                        ScaleRegistry::ID<ValType> scaleID{idr};
-                        Scale<ValType> const& srcScale = ScaleRegistry::getScale (scaleID);
-                        ResType res = FUN{} (srcScale); //  ◁─────────────────────────────┨ generic functor invoked
-                        return res;
-                      };
-            }
-        };
-      
-      /** @note this type instantiation generates a static trampoline table */
-      using Trampoline = meta::FunTrampoline<Builder, BaseTypes>;
-      
-    public:
-      /**
-       * Dispatch the given Parameter IDRecord through the static functor table
-       * @param idrec a run-time parameter type, possibly with a Scale-ID
-       * @return whatever common result type the functor \a FUN returns
-       * @remark the IDRecord::baseTypeID is used to select the appropriate Scale type;
-       *         the actual Scale is then fetched from the ScaleRegistry, based on
-       *         the IDRecord::scaleID and passed as argument to the functor
-       */
-      static auto
-      dispatch (IDRecord idrec)
-        {
-          REQUIRE (idrec.baseTypeID, "Logic broken: unknown base-type");
-          return Trampoline::dispatch(idrec.baseTypeID-1)(idrec);
-        }
-    };
-  
-  
-  template<class FUN>
-  auto
-  dispatch (Provision::TypeID typeID)
-    {
-      IDRecord idr = * reinterpret_cast<IDRecord*> (&typeID);
-      return ScaleInvoker<FUN>::dispatch (idr);
-    }
   
   
 }} // namespace lib::par
