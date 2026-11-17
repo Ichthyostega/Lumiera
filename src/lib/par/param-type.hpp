@@ -124,8 +124,36 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
         };
       
     public:
+      /**
+       * Opaque and type-marked Scale-ID that is tied to this registry.
+       * @deprecated 11/26 I am deeply plagued by doubts as to whether
+       *   it was ever a good idea to introduce a distinct scale ID.
+       *   However, making this ID explicit reveals actual usage.
+       *   Please attempt not to use par::Scale directly on APIs.
+       */
       template<par_basetype VAL>
-      using ID = TypedReg<VAL>::Table::ID;
+      class ID
+        {
+          using TabID = TypedReg<VAL>::Table::ID;
+          TabID id_;
+          
+          ID (TabID id)
+            : id_{id}
+            { }
+          friend class ScaleRegistry;
+          
+        public:
+          operator uint() const { return id_; }
+          
+          ID (IDRecord idr)
+            : id_{idr.scaleID}
+            {
+              if (idr.baseTypeID != BaseTypeID<VAL>())
+                throw err::Logic{"Forming a ScaleID with a value type "
+                                 "in contradiction to the underlying parameter type."};
+            }
+        };
+      
       
       template<par_basetype VAL>
       static ID<VAL>
@@ -133,7 +161,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
         {
           auto& table{TypedReg<VAL>::regTable_};
           
-          ID<VAL> scaleID = table.makeSlot (std::move (scale));
+          ID<VAL> scaleID{table.makeSlot (std::move (scale))};
           if (not scaleID and not scale.empty())
             { // the first slot must mark an empty scale
               scaleID = table.makeSlot (std::move (table[0]));
@@ -151,7 +179,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
           if (not scaleID
               and table.empty())
             registerScale (Scale<VAL>{});
-          return TypedReg<VAL>::regTable_[scaleID];
+          return TypedReg<VAL>::regTable_[scaleID.id_];
         }
     };
   
@@ -178,16 +206,16 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       VAL
       conformScale (VAL const& rawVal)  const
         {
-          ScaleID scaleID = IFA::getScaleID();
-          return scaleID? ScaleRegistry::getScale<VAL>(scaleID).conform (rawVal)
+          ScaleID scaleID = IFA::template getScaleID<VAL>();
+          return scaleID? ScaleRegistry::getScale(scaleID).conform (rawVal)
                         : VAL(rawVal);
         }
       
       void
       scale_joinVal (ValBuff const& baseVal, ValBuff& workBuffer)  const
         {
-          ScaleID scaleID = IFA::getScaleID();
-          Scale<VAL> const& scale{ScaleRegistry::getScale<VAL> (scaleID)};
+          ScaleID scaleID = IFA::template getScaleID<VAL>();
+          Scale<VAL> const& scale{ScaleRegistry::getScale (scaleID)};
           asValue<VAL>(workBuffer) = scale.join (asValue<VAL>(baseVal), asValue<VAL> (workBuffer));
         }
       
@@ -258,11 +286,17 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       Scale<VAL> const&
       getScale()  const
         {
+          return ScaleRegistry::getScale (getScaleID<VAL>());
+        }
+      
+      template<par_basetype VAL>
+      ScaleRegistry::ID<VAL>
+      getScaleID()  const
+        {
           if (BaseTypeID<VAL>() != idr_.baseTypeID)
             throw err::Logic{"Accessing a Scale with a value type "
                              "in contradiction to the underlying parameter type."};
-          
-          return ScaleRegistry::getScale<VAL> (idr_.scaleID);
+          return {idr_};
         }
     };
   

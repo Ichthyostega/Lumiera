@@ -71,12 +71,6 @@ namespace par {
       template<par_basetype X>
       X pullAt (Time)  const;
       
-      uint
-      getScaleID()  const
-        {
-          return idr_.scaleID;
-        }
-      
       Provision::TypeID
       getType()  const override
         {
@@ -104,6 +98,13 @@ namespace par {
       markBaseDomain()
         {
           idr_.baseTypeID = BaseTypeID<X>();
+        }
+      
+      template<par_basetype X>
+      ScaleRegistry::ID<X>
+      getScaleID()  const
+        {
+          return {idr_};
         }
       
       void

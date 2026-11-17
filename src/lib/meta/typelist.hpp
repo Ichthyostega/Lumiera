@@ -125,7 +125,7 @@ namespace meta {
   concept typeseq = requires (TSEQ seq)
     {
       // TSEQ can invoke a function with a Types<TYPES> subclass
-      []<typename...TYPES>(Types<TYPES...>&){/*placeholder*/}(seq);
+      []<typename...TYPES>(Types<TYPES...>&){/*act on seq*/}(seq);
     };
   
   template<class TSEQ>

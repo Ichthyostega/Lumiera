@@ -122,8 +122,9 @@ namespace par {
       static Builder<VAL>
       from (Parameter const& prototype)
         {
-          return {prototype.getVal<VAL>() // note: may convert value type
-                 ,prototype.getPayload().getScaleID()};
+          return {prototype.getPayload().getType()
+                 ,prototype.getVal<VAL>() // note: may convert value type
+                 };
         }
       
     protected:
@@ -143,9 +144,9 @@ namespace par {
       
     public:
       Builder() = default;
-      Builder (VAL initVal, uint scaleID)
+      Builder (Provision::TypeID paramType, VAL initVal)
         : initVal_{initVal}
-        , scaleID_{scaleID}
+        , scaleID_{paramType.getScaleID<VAL>()}
         { }
       // default copy operations
       
