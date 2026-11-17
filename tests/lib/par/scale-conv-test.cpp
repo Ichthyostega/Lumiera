@@ -79,7 +79,7 @@ namespace test{
         {
           auto sID = ScaleRegistry::registerScale (Scale<int>{.minVal = -5, .maxVal = 23});
           
-          CHECK (ScaleRegistry::getScale<int>(sID).maxVal == optional<int>{23});
+          CHECK (ScaleRegistry::getScale(sID).maxVal == optional<int>{23});
           
           Provision::TypeID tID{sID};
           ScaleConv<double> converter;

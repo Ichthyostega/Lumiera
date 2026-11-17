@@ -67,15 +67,17 @@ namespace par {
     {
     public:
       Metric metric{LIN};
-      /////////////////////////////OOO Quantiser?
       optional<VAL> minVal{};
       optional<VAL> maxVal{};
       optional<VAL> minUse{};
       optional<VAL> maxUse{};
       optional<VAL> neutral{};
       optional<VAL> defVal{};
-      /////////////////////////////OOO »Sentinels« and nominal scales?
+      /////////////////////////////TODO 11/26 introduce a scale factor
+      /////////////////////////////TODO 11/26 consider to build a numeric Quantiser?
+      /////////////////////////////TODO 11/26 how to integrate »Sentinels« and nominal scales?
       VAL cyclicLim =0;
+      void configureCyclicWrap (VAL,VAL);
       
       /* ===== information functions ===== */
       
@@ -179,6 +181,39 @@ namespace par {
     return metric == DEC
         or metric == NAT
         or metric == BIN;
+  }
+  
+  
+  /**
+   * Proper setup for a scale with cyclic wrapping values.
+   * This configuration helper ensures that the lower/upper bounds are configured
+   * and that the floating-point precision limit is configured appropriately
+   * @throws err::Logic and err::Invalid
+   */
+  template<typename VAL>
+  inline void
+  Scale<VAL>::configureCyclicWrap (VAL lowerBound, VAL upperBound)
+  {
+    if constexpr (std::is_same_v<VAL,bool>)
+      throw err::Logic {"attempt to configure a bool-parameter for cyclicWrap"};
+    if (lowerBound >= upperBound)
+      throw err::Invalid{_Fmt{"invalid parameter build: cyclicWrap requires open interval minVal(%s) < maxVal(%s)"}
+                             % lowerBound % upperBound};
+    maxVal = upperBound;
+    minVal = lowerBound;
+    if constexpr (std::is_floating_point_v<VAL>)
+      { // ensure that the float-precision can actually handle the given interval
+        cyclicLim = util::limit_cyclicWrap<VAL> (upperBound - lowerBound);
+        ENSURE (0 < cyclicLim);
+        if (abs(*maxVal) > cyclicLim)
+          throw err::Invalid{_Fmt{"invalid parameter build: maxVal(%7.3g) for cyclicWrap is too large to handle precisely (limit: %7.3g)"}
+                                 % upperBound % cyclicLim};
+      }
+    else
+      { // limit must be set but actual value does not matter (ints are precise)
+        cyclicLim = std::numeric_limits<VAL>::max();
+      }
+    ENSURE (isCyclic());
   }
   
   

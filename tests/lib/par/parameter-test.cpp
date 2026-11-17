@@ -85,7 +85,7 @@ namespace test{
       
       
       /** @test explore ways to define a parameter...
-       * @todo WIP 10/26 🔁 define ⟶ ✔ implement
+       * @todo WIP 11/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_Builder()
@@ -140,7 +140,7 @@ namespace test{
           p5.setVal (-22);
           CHECK ( 5 == p5.getVal<int64_t>());
           p5.setVal (7.1);
-          CHECK ( 7 == p4.getVal<uint64_t>());
+          CHECK ( 7 == p5.getVal<uint64_t>());
           
           // build a cyclic wrapping scale
           Parameter p6 = Parameter::forType<int>()
@@ -152,7 +152,7 @@ namespace test{
           p6.setVal (270u);
           CHECK (-90 == p6.getVal<int>());
           p6.setVal (23.5);
-          CHECK (23 == p5.getVal<uint64_t>());
+          CHECK (23 == p6.getVal<uint64_t>());
         }
       
       
@@ -192,7 +192,7 @@ namespace test{
        *        automatically, both on setting and getting values
        *      - based on the embedded type information, it is possible
        *        to transfer the value to a differently typed parameter.
-       * @todo WIP 10/26 🔁 define ⟶ ✔ implement
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_ParamType()
@@ -201,7 +201,7 @@ namespace test{
                                    .maxVal(10)
                                    .build();
           Parameter p2 = Parameter::forType<float>()
-                                   .maxVal(20)
+                                   .maxVal(23)
                                    .build();
           p1.setVal(5.5);
           p2.setVal(5.5);
@@ -220,20 +220,20 @@ namespace test{
           // p4 is with same base-type (float) but different scale
           Parameter p4 = Parameter::forValue(55.0f)
                                    .build();
-          CHECK (5.5 == p2.getVal<float>());
-          CHECK (55. == p3.getVal<float>());
-          CHECK (55. == p4.getVal<float>());
+          CHECK (5.5 == p2.getVal<float>());         // p2 not changed by use as prototype
+          CHECK (23. == p3.getVal<float>());         // p3 inherited the scale -> maxVal applied
+          CHECK (55. == p4.getVal<float>());         // p4 has a default (unlimited) scale
           
           CHECK (    type(p2).matches(type(p3)));
           CHECK (not type(p3).matches(type(p4)));
           
           // for known base-type, the scale information can be extracted
-          Scale<float> s1 = type(p1).getScale<float>();
+          Scale<uint>  s1 = type(p1).getScale<uint>();
           Scale<float> s2 = type(p2).getScale<float>();
           Scale<float> s4 = type(p4).getScale<float>();
           
           CHECK (10 == *s1.maxVal);
-          CHECK (20 == *s2.maxVal);
+          CHECK (23 == *s2.maxVal);
           CHECK (not s4.maxVal);
           
           // note implementation detail: equivalent types share the scale

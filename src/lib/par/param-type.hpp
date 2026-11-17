@@ -135,7 +135,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       class ID
         {
           using TabID = TypedReg<VAL>::Table::ID;
-          TabID id_;
+          TabID id_{0};
           
           ID (TabID id)
             : id_{id}
@@ -145,6 +145,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
         public:
           operator uint() const { return id_; }
           
+          ID() = default;
           ID (IDRecord idr)
             : id_{idr.scaleID}
             {

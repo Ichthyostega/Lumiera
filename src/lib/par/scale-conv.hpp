@@ -32,6 +32,7 @@
 //#include "lib/error.hpp"
 #include "lib/par/scale.hpp"
 //#include "lib/par/type-handler.hpp"
+#include "lib/meta/fun-trampoline.hpp"
 //#include "lib/util-quant.hpp"
 //#include "lib/format-string.hpp"
 //#include "lib/util.hpp"
@@ -46,6 +47,29 @@ namespace par {
 //  using std::abs;
 //  using util::_Fmt;
 //  using std::optional;
+  template<par_basetype TAR, par_basetype SRC>
+  inline Scale<TAR>
+  convertScale (Scale<SRC> const& srcScale)
+  {
+#define MAYBE_ASSIGN(_PROP_) \
+    if (srcScale._PROP_)      \
+      resScale._PROP_ = preClamp<TAR> (*srcScale._PROP_);
+    
+    Scale<TAR> resScale;
+    MAYBE_ASSIGN (maxVal);
+    MAYBE_ASSIGN (minVal);
+    MAYBE_ASSIGN (maxVal);
+    MAYBE_ASSIGN (minUse);
+    MAYBE_ASSIGN (maxUse);
+    MAYBE_ASSIGN (neutral);
+    MAYBE_ASSIGN (defVal);
+#undef MAYBE_ASSIGN
+    
+    if (srcScale.isCyclic())
+      resScale.configureCyclicWrap (*resScale.minVal, *resScale.maxVal);
+    
+    return resScale;
+  }
   
   
   /**
@@ -54,14 +78,39 @@ namespace par {
    * is to conform a value to this specific scale.
    * @todo not clear if we want a virtual interface here....?
    */
-  template<typename VAL>
+  template<par_basetype VAL>
   class ScaleConv
     {
+      template<meta::typeseq SEQ>
+      struct Builder
+        {
+          using Functor = Scale<VAL>(*)(IDRecord);
+              
+          template<size_t idx>
+          constexpr auto
+          build()
+            {
+              using ValType = meta::Pick<SEQ,idx>::Type;
+              
+              return [](IDRecord idr) -> Scale<VAL>
+                      {
+                        Scale<ValType> const& srcScale = ScaleRegistry::getScale<ValType> (idr);
+                        return convertScale<VAL> (srcScale);
+                      };
+            }
+        };
+      
+      using Trampo = meta::FunTrampoline<Builder, BaseTypes>;
+      
     public:
       Scale<VAL>
-      transcribe (Provision::TypeID)
+      transcribe (Provision::TypeID typeID)
         {
-          UNIMPLEMENTED ("dynamic dispatch");
+          IDRecord idr = * reinterpret_cast<IDRecord*> (&typeID);
+          REQUIRE (idr.baseTypeID, "Logic broken: unknown base-type");
+          if (not idr.scaleID)
+            return {};
+          return Trampo::dispatch(idr.baseTypeID-1)(idr);
         }
     };
   

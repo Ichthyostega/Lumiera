@@ -50,6 +50,7 @@
 #include "lib/error.hpp"
 #include "lib/time/timevalue.hpp"
 #include "lib/par/disposition.hpp"
+#include "lib/par/scale-conv.hpp"
 #include "lib/polymorphic-value.hpp"
 #include "lib/format-string.hpp"
 #include "lib/util.hpp"
@@ -79,6 +80,10 @@ namespace par {
   class Parameter
     : protected ParamContainer
     {
+      template<par_basetype VAL>
+      using ScaleID = ScaleRegistry::ID<VAL>;
+      using TypeID = Provision::TypeID;
+      
     public:
       template<typename VAL>
       VAL getVal() const;
@@ -122,9 +127,18 @@ namespace par {
       static Builder<VAL>
       from (Parameter const& prototype)
         {
-          return {prototype.getPayload().getType()
-                 ,prototype.getVal<VAL>() // note: may convert value type
-                 };
+          TypeID paramType{prototype.getPayload().getType()};
+          if (paramType.matches<VAL>())
+            return {prototype.getVal<VAL>()
+                   ,paramType.getScaleID<VAL>()
+                   };
+          else
+            {
+              ScaleConv<VAL> scaleConverter;///////////////////////////////////////////////OOO should be integrated in to TypeID
+              return {prototype.getVal<VAL>() // note: may convert value type
+                     ,scaleConverter.transcribe(paramType)
+                     };
+            }
         }
       
     protected:
@@ -139,14 +153,19 @@ namespace par {
   class Parameter::Builder
     {
       VAL initVal_{};
-      uint scaleID_{0};
       Scale<VAL> scale_{};
+      ScaleID<VAL> scaleID_{};
       
     public:
       Builder() = default;
-      Builder (Provision::TypeID paramType, VAL initVal)
+      Builder (VAL initVal, ScaleID<VAL> scaleID)
         : initVal_{initVal}
-        , scaleID_{paramType.getScaleID<VAL>()}
+        , scaleID_{scaleID}
+        { }
+      Builder (VAL initVal, Scale<VAL> const& scale)
+        : initVal_{initVal}
+        , scale_{scale}
+        , scaleID_{}
         { }
       // default copy operations
       
@@ -204,25 +223,8 @@ namespace par {
       Builder&&
       cyclicWrap (VAL lowerBound, VAL upperBound)
         {
-          if constexpr (std::is_same_v<VAL,bool>)
-            throw err::Logic {"attempt to configure a bool-parameter for cyclicWrap"};
-          if (lowerBound >= upperBound)
-            throw err::Invalid{_Fmt{"invalid parameter build: cyclicWrap requires open interval minVal(%s) < maxVal(%s)"}
-                                   % lowerBound % upperBound};
           maybeCloneScale();
-          scale_.maxVal = upperBound;
-          scale_.minVal = lowerBound;
-          if constexpr (std::is_floating_point_v<VAL>)
-            { // ensure that the float-precision can actually handle the given interval
-              scale_.cyclicLim = util::limit_cyclicWrap<VAL> (upperBound - lowerBound);
-              if (abs(*scale_.maxVal > *scale_.cyclicLim)  )
-                throw err::Invalid{_Fmt{"invalid parameter build: maxVal(%s) for cyclicWrap is too large to handle precisely (limit: %s)"}
-                                       % upperBound % *scale_.cyclicLim};
-            }
-          else
-            { // limit must be set but actual value does not matter (ints are precise)
-              scale_.cyclicLim = std::numeric_limits<VAL>::max();
-            }
+          scale_.configureCyclicWrap (lowerBound, upperBound);
           initVal_ = util::limited(lowerBound, initVal_, upperBound);
           return std::move(*this);
         }
@@ -265,8 +267,8 @@ namespace par {
         {
           if (not scaleID_) return;
           
-          UNIMPLEMENTED ("extract and possibly type-convert the scale definition");
-          scaleID_ = 0; // use explicitly defined scale instead
+          scale_ = ScaleRegistry::getScale (scaleID_);
+          scaleID_ = ScaleID<VAL>{}; // use explicitly defined scale instead
         }
     };
   
