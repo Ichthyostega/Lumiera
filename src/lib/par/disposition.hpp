@@ -359,8 +359,8 @@ namespace par {
     else
       { // run full type-conversion dispatch
         ValStorage valueBuffer;
-        this->conform (valueBuffer, changedVal);
-        this->setValFrom (valueBuffer);
+        this->conform (valueBuffer, changedVal);   // clamping and type-conversion
+        this->setValFrom (valueBuffer);           //  apply Scale and write into buffer
       }
   }
   

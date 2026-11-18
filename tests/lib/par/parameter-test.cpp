@@ -269,8 +269,17 @@ SHOW_EXPR (p7.pullAt<float>(Time::ZERO));
           CHECK (isSameObject (type(p2).getScale<float>(), type(p3).getScale<float>()));
           
           
-          // based on the type and scale information,
+          // direct assignment is only allowed when internal types match
+          CHECK (p3.getVal<float>() != p2.getVal<float>());
+          p3 = p2;
+          CHECK (p3.getVal<float>() == p2.getVal<float>());
+          
+          VERIFY_FAIL ("assignment prohibited for incompatible type"
+                      , p1 = p2 );
+          
+          // However — based on the type and scale information,
           // a value can be transfered between opaque parameters
+          // (yet this might adapt or truncate the value)
           p2.setVal(15.5);
           p1.assignValueFrom(p2);
           CHECK (10   == p1.getVal<uint>());

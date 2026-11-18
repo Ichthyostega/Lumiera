@@ -70,12 +70,19 @@ namespace par {
   }
   
   using util::_Fmt;
+  using std::forward;
+  using std::move;
   
   
   
   /**
    * Descriptor and container to hold a generic parameter.
    * The value can be fixed or supplied by an automation function.
+   * Parameters can be created or adapted through a builder notation.
+   * Within the ParamContainer, an explicitly typed, number-like value
+   * is maintained, which optionally conforms to a specific par::Scale,
+   * with minimum/maximum values, possibly wrap-around, logarithmic
+   * metric or (planned feature) nominal encoding
    */
   class Parameter
     : protected ParamContainer
@@ -120,7 +127,7 @@ namespace par {
         {
           using PayloadType = std::decay_t<VAL>;
           return forType<PayloadType>()
-                  .withValue (std::forward<VAL> (initVal));
+                  .withValue (forward<VAL> (initVal));
         }
       
       template<typename VAL>
@@ -140,10 +147,17 @@ namespace par {
             }
         }
       
+      Parameter() = delete;
+      Parameter(Parameter&&)      = default;
+      Parameter(Parameter const&) = default;
+      
+      Parameter& operator= (Parameter&&);
+      Parameter& operator= (Parameter const&);
+      
     protected:
       template<class IMP, typename...ARGS>
       Parameter (IMP* typeTag, ARGS&&... args)
-        : PolymorphicValue (typeTag, std::forward<ARGS>(args)...)
+        : PolymorphicValue (typeTag, forward<ARGS>(args)...)
         { }
     };
   
@@ -174,15 +188,15 @@ namespace par {
           using ImplPackage = ParamData<VAL, CopySupportMarker>;   //////////////////////////////////////////TICKET #1197 : remove the necessity to inject the CopySupportMarker
           ImplPackage* typeTag{nullptr};
           return scaleID_? Parameter{typeTag, initVal_, scaleID_} // pass-through scale unmodified
-                         : Parameter{typeTag, initVal_, std::move (scale_)};
+                         : Parameter{typeTag, initVal_, move (scale_)};
         }
       
       template<typename X>
       Builder&&
       withValue (X&& initVal)
         {
-          initVal_ = std::forward<X> (initVal);
-          return std::move(*this);
+          initVal_ = forward<X> (initVal);
+          return move(*this);
         }
       
       Builder&&
@@ -193,7 +207,7 @@ namespace par {
                                    % upperBound % *scale_.minVal};
           maybeCloneScale();
           scale_.maxVal = upperBound;
-          return std::move(*this);
+          return move(*this);
         }
       
       Builder&&
@@ -204,7 +218,7 @@ namespace par {
                                    % lowerBound % *scale_.maxVal};
           maybeCloneScale();
           scale_.minVal = lowerBound;
-          return std::move(*this);
+          return move(*this);
         }
       
       Builder&&
@@ -216,7 +230,7 @@ namespace par {
           maybeCloneScale();
           scale_.maxVal = upperBound;
           scale_.minVal = lowerBound;
-          return std::move(*this);
+          return move(*this);
         }
       
       Builder&&
@@ -225,7 +239,7 @@ namespace par {
           maybeCloneScale();
           scale_.configureCyclicWrap (lowerBound, upperBound);
           initVal_ = util::limited(lowerBound, initVal_, upperBound);
-          return std::move(*this);
+          return move(*this);
         }
       
       Builder&&
@@ -235,7 +249,7 @@ namespace par {
           Metric oldMetric{scale_.metric};
           scale_ = convertScale<VAL> (newMetric, scale_);
           initVal_ = scale_.adapt (initVal_, oldMetric);
-          return std::move(*this);
+          return move(*this);
         }
       
       Builder&& useLogMetric()    { return useMetric (NAT); }
@@ -248,7 +262,7 @@ namespace par {
         {
           maybeCloneScale();
           scale_.neutral = VAL(1);
-          return std::move(*this);
+          return move(*this);
         }
       
     private:
@@ -293,6 +307,36 @@ namespace par {
     getPayload().setVal (changedVal);
   }
   
+  
+  /**
+   * Assignment is allowed only under the condition that both Parameters
+   * are internally marked to hold compatible types, i.e. the same base-type and Scale.
+   * @remark _in theory_ this could be implemented by delegating to \ref assignValueFrom() —
+   *         yet doing so might clamp, truncate or normalise the assigned data; such would
+   *         be considered surprising or potentially dangerous, and is preferably invoked
+   *         consciously by the user.
+   */
+  inline Parameter&
+  Parameter::operator= (Parameter const& o)
+  {
+    if (not getPayload().getType().matches(o.getPayload().getType()))
+      throw err::State{"Copy-assignment prohibited for incompatible type/scale"
+                      , LERR_(WRONG_TYPE)
+                      };
+    ParamContainer::operator= (o);
+    return *this;
+  }
+  
+  inline Parameter&
+  Parameter::operator= (Parameter&& o)
+  {
+    if (not getPayload().getType().matches(o.getPayload().getType()))
+      throw err::State{"Move-assignment prohibited for incompatible type/scale"
+                      , LERR_(WRONG_TYPE)
+                      };
+    ParamContainer::operator= (move(o));
+    return *this;
+  }
   
   /** transfer value with type conversion between two opaque parameters.
    * @remark this requires a double dispatch, defected back from the target

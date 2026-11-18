@@ -83903,7 +83903,8 @@
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1784588917160" FOLDED="true" ID="ID_174389664" MODIFIED="1793674227051" TEXT="Zuweisungs-Operationen auf die Basis-Operationen aufsetzen">
+<node COLOR="#338800" CREATED="1784588917160" FOLDED="true" ID="ID_174389664" MODIFIED="1795053168400" TEXT="Zuweisungs-Operationen auf die Basis-Operationen aufsetzen">
+<linktarget COLOR="#2491af" DESTINATION="ID_174389664" ENDARROW="Default" ENDINCLINATION="-51;1143;" ID="Arrow_ID_1894783665" SOURCE="ID_1904037133" STARTARROW="None" STARTINCLINATION="-365;20;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1784589831498" HGAP="30" ID="ID_1748150865" MODIFIED="1784589831498" TEXT="denn auch beim Extrahieren kann eine Limitierung notwendig sein" VSHIFT="-6">
 <richcontent TYPE="NOTE"><html>
@@ -84567,7 +84568,7 @@
 </html></richcontent>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1788403986153" ID="ID_1976191283" MODIFIED="1788404065349" TEXT="&#xbb;Typ&#xab; hei&#xdf;t nun &#x27fc; TypedEntity&lt;VAL&gt;">
+<node COLOR="#282961" CREATED="1788403986153" ID="ID_1976191283" MODIFIED="1795049599117" TEXT="&#xbb;Typ&#xab; hei&#xdf;t nun &#x27fc; TypedEntity&lt;VAL&gt;">
 <icon BUILTIN="yes"/>
 <node CREATED="1788404020598" ID="ID_1755481124" MODIFIED="1788404034549" TEXT="das bedeutet: es ist nun ein Implementierungs-Service"/>
 <node CREATED="1788404035161" ID="ID_470583685" MODIFIED="1788404044976" TEXT="und wird auf den Parameter-Basis-Typ getemplated"/>
@@ -84583,9 +84584,9 @@
 <icon BUILTIN="idea"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1793821761524" ID="ID_1238839484" MODIFIED="1794025548239" TEXT="Typ adaptierbar machen">
-<linktarget COLOR="#4c2daa" DESTINATION="ID_1238839484" ENDARROW="Default" ENDINCLINATION="-521;1085;" ID="Arrow_ID_26034140" SOURCE="ID_736758732" STARTARROW="None" STARTINCLINATION="521;58;"/>
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#338800" CREATED="1793821761524" ID="ID_1238839484" MODIFIED="1795049548527" TEXT="Typ adaptierbar machen">
+<linktarget COLOR="#2d47aa" DESTINATION="ID_1238839484" ENDARROW="Default" ENDINCLINATION="-521;1085;" ID="Arrow_ID_26034140" SOURCE="ID_736758732" STARTARROW="None" STARTINCLINATION="521;58;"/>
+<icon BUILTIN="button_ok"/>
 <node CREATED="1793822262266" ID="ID_1208794405" MODIFIED="1793822349987" TEXT="Grundlage: eine Provision exponiert eine Type-ID">
 <arrowlink COLOR="#3522d7" DESTINATION="ID_1784264843" ENDARROW="Default" ENDINCLINATION="-19;-1896;" ID="Arrow_ID_337374414" STARTARROW="None" STARTINCLINATION="-797;47;"/>
 </node>
@@ -84604,8 +84605,74 @@
 </node>
 </node>
 </node>
+<node CREATED="1795049712722" ID="ID_671995287" MODIFIED="1795049722584" TEXT="Frage: Kopierbarkeit">
+<node CREATED="1795049724924" ID="ID_1765578489" MODIFIED="1795049757001" TEXT="Klon per Konstruktur ist trivialerweise gegeben">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das erledigt bereits die Implementierungs-Basis durch PolymorphicValue
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="idea"/>
 </node>
-<node CREATED="1788125003779" ID="ID_1750350767" MODIFIED="1788125413347" TEXT="(dynamische) Provision">
+<node BACKGROUND_COLOR="#eea692" COLOR="#990033" CREATED="1795049760939" ID="ID_1526223329" MODIFIED="1795053395313" TEXT="Zuweisung ist problematisch">
+<linktarget COLOR="#6d233b" DESTINATION="ID_1526223329" ENDARROW="Default" ENDINCLINATION="-1359;130;" ID="Arrow_ID_223012940" SOURCE="ID_1944912553" STARTARROW="None" STARTINCLINATION="214;8;"/>
+<linktarget COLOR="#ef6267" DESTINATION="ID_1526223329" ENDARROW="Default" ENDINCLINATION="385;315;" ID="Arrow_ID_1900080970" SOURCE="ID_749340150" STARTARROW="None" STARTINCLINATION="216;8;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1795049972219" ID="ID_71110623" MODIFIED="1795050013791" TEXT="dieses Thema ist f&#xfc;r PolymorphicValue sehr komplex">
+<node CREATED="1795050015421" ID="ID_1829713324" MODIFIED="1795050040969" TEXT="die bisherige Implementierung ist unvollst&#xe4;ndig und ungeschickt aufgebaut"/>
+<node CREATED="1795050047721" ID="ID_132978831" MODIFIED="1795050072362" TEXT="inzwischen habe ich auch das Thema &#xbb;Virtual Copy Support&#xab; separat nochmal behandelt"/>
+<node CREATED="1795050074742" ID="ID_939184505" MODIFIED="1795050085886" TEXT="hier w&#xfc;rde beides in vollem Umfang ben&#xf6;tigt"/>
+</node>
+<node COLOR="#1f1254" CREATED="1795050110109" ID="ID_1904037133" MODIFIED="1795053192503" TEXT="eine vollst&#xe4;ndige L&#xf6;sung erfordert double-dispatch">
+<arrowlink COLOR="#2491af" DESTINATION="ID_174389664" ENDARROW="Default" ENDINCLINATION="-51;1143;" ID="Arrow_ID_1894783665" STARTARROW="None" STARTINCLINATION="-365;20;"/>
+<arrowlink COLOR="#7560dd" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="-932;-183;" ID="Arrow_ID_924732660" STARTARROW="None" STARTINCLINATION="-80;1049;"/>
+<arrowlink COLOR="#5860df" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-1414;55;" ID="Arrow_ID_608516757" STARTARROW="None" STARTINCLINATION="957;55;"/>
+<node CREATED="1795051001397" ID="ID_1144182742" MODIFIED="1795051019268" TEXT="durch das ohnehin vorhandene Typ-Konverter-Framework ist das leicht implementierbar"/>
+<node BACKGROUND_COLOR="#dac0c4" CREATED="1795051028255" HGAP="38" ID="ID_1316735199" MODIFIED="1795051084721" VSHIFT="-15">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      hier ist auch die <b>Anwendung der Scale</b>&#160;integriert
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795051120627" ID="ID_1322483752" MODIFIED="1795051139721" TEXT="Aus Konsistenz-Gr&#xfc;nden: direkte Zuweisung beschr&#xe4;nken">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1795051142588" ID="ID_1774417594" MODIFIED="1795051152992" TEXT="theoretisch k&#xf6;nnte man sie transparent implementieren"/>
+<node CREATED="1795051153983" ID="ID_1331087576" MODIFIED="1795051169976" TEXT="sie w&#xfc;rde dann auf Disposition::assignTo weiterleiten"/>
+<node COLOR="#5b280f" CREATED="1795051184588" ID="ID_1076158972" MODIFIED="1795051207937" TEXT="das w&#xfc;rde aber automatisches conforming mit einschlie&#xdf;en">
+<icon BUILTIN="stop-sign"/>
+</node>
+<node COLOR="#5b280f" CREATED="1795051214677" ID="ID_1562817457" MODIFIED="1795051348134" TEXT="keine gute Idee: dann soll der User bitte direkt Parameter::assignValueFrom(src) aufrufen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      von einem Zuweisungs-Operator kann man erwarten, da&#223; er <i>die gesamte Information &#252;bertr&#228;gt</i>&#160;&#8212; hier k&#246;nnte es jedoch zu drastischem Informationsverlust kommen; man denke nur an bool-Parameter, oder floatingpoint &#10230; integral, vielleicht dann sp&#228;ter mal sogar ein Quantiser
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="button_cancel"/>
+</node>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1795051392287" ID="ID_1347998967" MODIFIED="1795053101811" TEXT="L&#xf6;sung: der Zuweisungs-Operator pr&#xfc;ft den Typ">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1788125003779" ID="ID_1750350767" MODIFIED="1795049656046" TEXT="(dynamische) Overlay-Provision">
+<node CREATED="1795049665324" ID="ID_883023620" MODIFIED="1795049686089" TEXT="Zweck: Automation durch Verdrahtung auf eine Quelle">
+<icon BUILTIN="info"/>
+</node>
 <node CREATED="1788125418166" ID="ID_1175365111" MODIFIED="1788125431416" TEXT="erfordert weiteren &#xbb;Slot&#xab; f&#xfc;r ein Delegate"/>
 <node CREATED="1788125433044" ID="ID_1645927982" MODIFIED="1788125584627" TEXT="das k&#xf6;nnte man per Lookup-via-Index-ID einsparen">
 <icon BUILTIN="idea"/>
@@ -85324,9 +85391,10 @@
 </node>
 </node>
 <node CREATED="1788313220539" ID="ID_1678152846" MODIFIED="1788313251138" TEXT="Set mit Typ-Konversion &#x27f6;  spiegelblidlich auf dem Disposition-Inteface"/>
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f5c" CREATED="1792358370285" ID="ID_1574446364" MODIFIED="1792359173534" TEXT="opaque-value-assignment">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f5c" CREATED="1792358370285" ID="ID_1574446364" MODIFIED="1795053112526" TEXT="opaque-value-assignment">
 <linktarget COLOR="#813784" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="133;-336;" ID="Arrow_ID_1656229072" SOURCE="ID_142755827" STARTARROW="None" STARTINCLINATION="477;17;"/>
 <linktarget COLOR="#4849bd" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="-625;1892;" ID="Arrow_ID_1281949122" SOURCE="ID_1279370125" STARTARROW="None" STARTINCLINATION="1442;48;"/>
+<linktarget COLOR="#7560dd" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="-932;-183;" ID="Arrow_ID_924732660" SOURCE="ID_1904037133" STARTARROW="None" STARTINCLINATION="-80;1049;"/>
 <icon BUILTIN="idea"/>
 <node CREATED="1792358557788" ID="ID_1591435616" MODIFIED="1792358595555" TEXT="das Schema wurde schon auf class Domain / BaseDoman&lt;T&gt; implementiert"/>
 <node COLOR="#5b280f" CREATED="1792358596815" ID="ID_306298895" MODIFIED="1792358779422" TEXT="leider ist diese Implementierung nicht brauchbar...">
@@ -85782,6 +85850,12 @@
 </node>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#81023f" CREATED="1792359053065" ID="ID_1025171264" MODIFIED="1792359071355" TEXT="(ob man das jemals braucht?)">
 <font NAME="SansSerif" SIZE="10"/>
+<node COLOR="#435e98" CREATED="1795050501753" HGAP="81" ID="ID_1704237127" MODIFIED="1795050524831" TEXT="oh ja ... und wie man das braucht !!" VSHIFT="8">
+<font NAME="SansSerif" SIZE="9"/>
+</node>
+</node>
+<node CREATED="1795050530039" ID="ID_1961113300" MODIFIED="1795050788292" TEXT="nach dem Umbau: Disposition::assignTo() als double-dispatch">
+<arrowlink COLOR="#2f4bc3" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-945;0;" ID="Arrow_ID_1996755677" STARTARROW="None" STARTINCLINATION="297;13;"/>
 </node>
 </node>
 <node COLOR="#435e98" CREATED="1788313267301" ID="ID_697595338" MODIFIED="1788313294222" TEXT="Provision: Zugriff auf den Value-Buffer  &#x27f6; cast und Assignment"/>
@@ -86188,9 +86262,9 @@
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792351451582" ID="ID_764735460" MODIFIED="1792351451582" TEXT="&#xbb;Identity&#xab; eines Parameters ist schwer zu bestimmen">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1792351451582" ID="ID_764735460" MODIFIED="1795053385338" TEXT="&#xbb;Identity&#xab; eines Parameters ist schwer zu bestimmen">
 <linktarget COLOR="#a80441" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-367;16;" ID="Arrow_ID_465475214" SOURCE="ID_1868507905" STARTARROW="None" STARTINCLINATION="289;-20;"/>
-<linktarget COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" SOURCE="ID_1944912553" STARTARROW="None" STARTINCLINATION="401;15;"/>
+<linktarget COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" SOURCE="ID_1944912553" STARTARROW="None" STARTINCLINATION="383;14;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1792351593107" ID="ID_381001258" MODIFIED="1792351643668" TEXT="ist es rein die einzelnen Instanz?">
 <icon BUILTIN="help"/>
@@ -90712,6 +90786,25 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#fe5d2a" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="646;29;" ID="Arrow_ID_357652537" STARTARROW="None" STARTINCLINATION="559;23;"/>
 <icon BUILTIN="button_cancel"/>
 </node>
+<node COLOR="#338800" CREATED="1795050613537" ID="ID_998746044" MODIFIED="1795051387453" TEXT="Disposition::assignTo() leitet double-Dispatch in den Setter ein">
+<linktarget COLOR="#2f4bc3" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-945;0;" ID="Arrow_ID_1996755677" SOURCE="ID_1961113300" STARTARROW="None" STARTINCLINATION="297;13;"/>
+<linktarget COLOR="#5860df" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-1414;55;" ID="Arrow_ID_608516757" SOURCE="ID_1904037133" STARTARROW="None" STARTINCLINATION="957;55;"/>
+<icon BUILTIN="button_ok"/>
+<node CREATED="1795050820626" ID="ID_411265820" MODIFIED="1795050830989" TEXT="damit habe ich schlie&#xdf;lich den Knoten aufl&#xf6;sen k&#xf6;nnen"/>
+<node COLOR="#435e98" CREATED="1795050832201" ID="ID_1022718380" MODIFIED="1795050965162" TEXT="Setter und virtuelles Assignment verwenden den gleichen zweiten Schritt">
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1795050856222" ID="ID_1655107736" MODIFIED="1795050961133" TEXT="das virtuelle Assignment deflektiert zun&#xe4;chst &#xfc;ber die Quelle und von dort auf den Setter">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      durch die erste Indirektion in die Quelle ist dort, auf Implementierungs-Ebene, der konkrete Typ des Quellwerts bekannt. Damit k&#246;nnen wir direkt in die generische Setter-Funktion einsteigen, welche entweder direkt durchgreift (wenn das Ziel die gleiche Typ-ID hat), oder andernfalles eine Indirektion &#252;ber die Typ-Konverter-Interfaces macht
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
 </node>
 </node>
 </node>
@@ -90830,7 +90923,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node COLOR="#41375d" CREATED="1793821413847" ID="ID_1193997111" MODIFIED="1794630863123" TEXT="forType(Provision::TypeID)">
 <font BOLD="true" NAME="SansSerif" SIZE="12"/>
 <node CREATED="1793821741647" ID="ID_736758732" MODIFIED="1794025548239" TEXT="Hinweis: Typ-Adaptionen">
-<arrowlink COLOR="#4c2daa" DESTINATION="ID_1238839484" ENDARROW="Default" ENDINCLINATION="-521;1085;" ID="Arrow_ID_26034140" STARTARROW="None" STARTINCLINATION="521;58;"/>
+<arrowlink COLOR="#2d47aa" DESTINATION="ID_1238839484" ENDARROW="Default" ENDINCLINATION="-521;1085;" ID="Arrow_ID_26034140" STARTARROW="None" STARTINCLINATION="521;58;"/>
 </node>
 <node CREATED="1793822938967" ID="ID_164339360" MODIFIED="1793823017901" TEXT="ein Teil der Komplexit&#xe4;t wird damit auf den User verschoben">
 <richcontent TYPE="NOTE"><html>
@@ -93667,10 +93760,11 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
-<node COLOR="#5b280f" CREATED="1792351426977" ID="ID_1944912553" MODIFIED="1792359245394" TEXT="weiteres Problem: Zuweisung von Parametern mit intern verschiedenem Typ">
-<arrowlink COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" STARTARROW="None" STARTINCLINATION="401;15;"/>
+<node COLOR="#5b280f" CREATED="1792351426977" ID="ID_1944912553" MODIFIED="1795053395312" TEXT="weiteres Problem: Zuweisung von Parametern mit intern verschiedenem Typ" VSHIFT="-3">
+<arrowlink COLOR="#ff2300" DESTINATION="ID_764735460" ENDARROW="Default" ENDINCLINATION="-343;18;" ID="Arrow_ID_1774401364" STARTARROW="None" STARTINCLINATION="383;14;"/>
+<arrowlink COLOR="#6d233b" DESTINATION="ID_1526223329" ENDARROW="Default" ENDINCLINATION="-1359;130;" ID="Arrow_ID_223012940" STARTARROW="None" STARTINCLINATION="214;8;"/>
 <icon BUILTIN="closed"/>
-<node CREATED="1792351714147" HGAP="43" ID="ID_1332779060" MODIFIED="1792359245394" TEXT="w&#xe4;re theoretisch machbar" VSHIFT="8">
+<node CREATED="1792351714147" HGAP="48" ID="ID_1332779060" MODIFIED="1795053390529" TEXT="w&#xe4;re theoretisch machbar" VSHIFT="30">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -93679,19 +93773,31 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
+<node COLOR="#5b280f" CREATED="1795053274899" HGAP="175" ID="ID_454181601" MODIFIED="1795053358184" TEXT="man k&#xf6;nnte auch unseren assignValueFrom() verwenden" VSHIFT="3">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      hab mich dagegen entschieden, weil das den Wert ver&#228;ndern kann
+    </p>
+  </body>
+</html></richcontent>
+<font NAME="SansSerif" SIZE="10"/>
+<icon BUILTIN="button_cancel"/>
+</node>
 </node>
 <node CREATED="1792351730457" HGAP="44" ID="ID_1129780588" MODIFIED="1795037733210" TEXT="wird aber von PolymorphicValue nicht unterst&#xfc;tzt">
 <arrowlink COLOR="#fee5de" DESTINATION="ID_628911314" ENDARROW="Default" ENDINCLINATION="-585;29;" ID="Arrow_ID_1845637963" STARTARROW="None" STARTINCLINATION="277;17;"/>
 <linktarget COLOR="#e20926" DESTINATION="ID_1129780588" ENDARROW="Default" ENDINCLINATION="47;3;" ID="Arrow_ID_758192168" SOURCE="ID_1150739043" STARTARROW="None" STARTINCLINATION="-30;-2;"/>
 </node>
-<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1795037567174" HGAP="42" ID="ID_1921353821" MODIFIED="1795037599868" STYLE="fork" TEXT="angemessene Fehlerbehandlung notwendig" VSHIFT="5">
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1795037567174" HGAP="42" ID="ID_1921353821" MODIFIED="1795053211460" STYLE="fork" TEXT="angemessene Fehlerbehandlung notwendig" VSHIFT="5">
 <font NAME="SansSerif" SIZE="12"/>
 <icon BUILTIN="broken-line"/>
 <node COLOR="#5b280f" CREATED="1795037610870" HGAP="29" ID="ID_1150739043" MODIFIED="1795037835637" TEXT="Polymorphic-Value hat nur einen Precondition-Check" VSHIFT="14">
 <arrowlink COLOR="#e20926" DESTINATION="ID_1129780588" ENDARROW="Default" ENDINCLINATION="47;3;" ID="Arrow_ID_758192168" STARTARROW="None" STARTINCLINATION="-30;-2;"/>
 <icon BUILTIN="closed"/>
 </node>
-<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1795037789592" HGAP="42" ID="ID_749340150" MODIFIED="1795038072620" TEXT="Exception notwendig aufgrund der dynamischen Natur von Parametern">
+<node BACKGROUND_COLOR="#dbbcaf" COLOR="#990033" CREATED="1795037789592" HGAP="42" ID="ID_749340150" MODIFIED="1795053239885" TEXT="Exception notwendig aufgrund der dynamischen Natur von Parametern">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -93700,7 +93806,11 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
+<arrowlink COLOR="#ef6267" DESTINATION="ID_1526223329" ENDARROW="Default" ENDINCLINATION="385;315;" ID="Arrow_ID_1900080970" STARTARROW="None" STARTINCLINATION="216;8;"/>
 </node>
+</node>
+<node COLOR="#338800" CREATED="1795053366815" ID="ID_1302076258" MODIFIED="1795053376337" TEXT="kann das jetzt im Test zeigen">
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1792358186470" ID="ID_1279370125" MODIFIED="1792359245394" TEXT="k&#xf6;nnte hier aber die Wert-Zuweisung zwischen opaque Parametern demonstrieren">
