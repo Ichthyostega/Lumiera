@@ -97,6 +97,8 @@ namespace par {
       VAL join (VAL const&, SRC const&, Scale<SRC> const&) const;
       VAL join (VAL const&, VAL const&)                    const;
       
+      template<typename SRC>
+      VAL adapt (SRC const&, Metric) const;
     };
   
   
@@ -390,6 +392,68 @@ namespace par {
                               : value + feed
                    );
   }
+  
+  
+  /**
+   * Adapt a value from a source metric to this Scale's domain and metric.
+   * @note performs value transformation between full domains, without \ref conform()
+   *     - input values are pre-clamped to the target domain
+   *     - linear-to-logarithm conversion maps non-positive values
+   *       to the smallest value in target domain.
+   *     - the smallest-in-domain values are mapped directly, as sentinel
+   *     - other than with the \ref join() operation, no base value
+   *       and notion of _number factor_ is applied.
+   */
+  template<typename VAL>
+  template<typename SRC>
+  inline VAL
+  Scale<VAL>::adapt (SRC const& srcVal, Metric srcMetric) const
+  {
+    constexpr SRC MIN_SRC = std::numeric_limits<SRC>::lowest();
+    constexpr VAL MIN_VAL = std::numeric_limits<VAL>::lowest();
+    
+    auto isLog = [](Metric m){ return m == DEC
+                                   or m == NAT
+                                   or m == BIN; };
+    VAL res{};
+    if (NOM == metric or NOM == srcMetric)
+      UNIMPLEMENTED ("nominal and ordinal scales");
+    if (LIN == metric)
+      {
+        if (isLog (srcMetric))
+          {
+            if (srcVal == MIN_SRC)
+              res = VAL(0);
+            else
+              assignConverted (res, expFactor<VAL> (srcMetric, srcVal));
+          }
+        else
+          assignConverted (res, srcVal);
+      }
+    else
+    if (isLog (metric))
+      {
+        if (isLog (srcMetric))
+          {
+            if (srcVal == MIN_SRC)
+              res = MIN_VAL;
+            else
+              assignConverted (res, baseScale<VAL,SRC> (metric,srcMetric) * srcVal);
+          }
+        else
+          {
+            if (SRC(0) < srcVal)
+              assignConverted (res, asLogarithm<VAL> (metric, srcVal));
+            else
+              res = MIN_VAL;
+          }
+      }
+    else
+      NOTREACHED ("Unexpected metric conversion case");
+    
+    return res;
+  }
+  
   
   
 }} // namespace lib::par

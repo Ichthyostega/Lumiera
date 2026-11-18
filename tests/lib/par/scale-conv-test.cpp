@@ -11,9 +11,8 @@
 
 * *****************************************************************/
 
-/** @file scale--conv-test.cpp
+/** @file scale-conv-test.cpp
  ** unit test \ref ScaleConv_test
- ** _test
  */
 
 
@@ -21,8 +20,7 @@
 #include "test/test-helper.hpp"
 #include "lib/par/param-type.hpp"
 #include "lib/par/scale-conv.hpp"
-
-//using test::roughEQ;
+#include "test/diagnostic-output.hpp"//////////TODO
 
 
 namespace lib {
@@ -31,14 +29,11 @@ namespace test{
   
   namespace {//Test helpers....
     
-//    template<typename NUM>
-//    constexpr NUM _MAX = std::numeric_limits<NUM>::max();
-//    
-//    template<typename NUM>
-//    constexpr NUM _MIN = std::numeric_limits<NUM>::lowest();
-//    
-//    template<floating_point FLO>
-//    constexpr FLO _EPSILON = std::numeric_limits<FLO>::epsilon();
+    template<typename NUM>
+    constexpr NUM _MAX = std::numeric_limits<NUM>::max();
+    
+    template<typename NUM>
+    constexpr NUM _MIN = std::numeric_limits<NUM>::lowest();
     
   }//(End)Test helpers
   
@@ -87,21 +82,73 @@ namespace test{
         }
       
       
-      /** @test 
-       * @todo WIP 11/26 🔁 define ⟶ 🔁 implement
+      /** @test convert scale definition to another base-type
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_TypeConv()
         {
+          Scale<float> fScale;
+          fScale.defVal =  1.5;
+          fScale.configureCyclicWrap(-2.5,+2.5);
+          CHECK (-2.5 == *fScale.minVal);
+          CHECK (+2.5 == *fScale.maxVal);
+          CHECK (0 < fScale.cyclicLim);
+          CHECK (fScale.cyclicLim < _MAX<float>);
+          CHECK (fScale.isCyclic());
+          
+          Scale<uint> uScale = convertScale<uint> (fScale);
+          CHECK (0 == *uScale.minVal);
+          CHECK (2 == *uScale.maxVal);
+          CHECK (1 == *uScale.defVal);
+          CHECK (uScale.isCyclic());
+          CHECK (uScale.cyclicLim == _MAX<uint>);
+          CHECK (LIN == uScale.metric);
+          
+          fScale.maxVal = 0.5;
+          VERIFY_FAIL ("cyclicWrap requires open interval minVal(0) < maxVal(0)"
+                      , convertScale<uint> (fScale) );
         }
       
       
-      /** @test 
-       * @todo WIP 11/26 🔁 define ⟶ 🔁 implement
+      /** @test mapping of scale definitions to another kind of metric
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_MetricConv()
         {
+          Scale<double> src;
+          src.minVal = -1.0;
+          src.defVal =  2.0;
+          src.maxVal =  8.0;
+          src.neutral = 1.0;
+          CHECK (src.metric == LIN);
+          
+          Scale<float> binScale = convertScale<float> (BIN, src);
+          CHECK (*binScale.minVal  == _MIN<float>);
+          CHECK (*binScale.defVal  == 1.0f       );
+          CHECK (*binScale.maxVal  == 3.0f       );
+          CHECK (*binScale.neutral == 0.0f       );
+          
+          Scale<int> decScale = convertScale<int> (DEC, binScale);
+          CHECK (*decScale.minVal  == _MIN<int>);
+          CHECK (*decScale.defVal  ==  3       );  // 2^1 ≈ 3dB
+          CHECK (*decScale.maxVal  ==  9       );
+          CHECK (*decScale.neutral ==  0       );
+          
+          Scale<uint64_t> uScale = convertScale<uint64_t> (LIN, decScale);
+          CHECK (*uScale.minVal  ==  0 );
+          CHECK (*uScale.defVal  ==  1 );    // note the effect of truncating
+          CHECK (*uScale.maxVal  ==  7 );
+          CHECK (*uScale.neutral ==  1 );
+          
+          decScale.cyclicLim = 1;
+          Scale<double> cycScale = convertScale<double> (DEC, decScale);
+          CHECK (cycScale.isCyclic());
+          CHECK (0 < cycScale.cyclicLim);
+          CHECK (cycScale.cyclicLim < _MAX<double>);
+          CHECK (*cycScale.minVal  == _MIN<double>);
+          CHECK (*cycScale.maxVal  ==  9.0 );
         }
     };
   

@@ -93202,18 +93202,20 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node COLOR="#338800" CREATED="1792337259878" ID="ID_1454710220" MODIFIED="1794894062336" TEXT="u.U. mu&#xdf; eine bestehende Scale vom Prototypen extrahiert werden">
 <icon BUILTIN="button_ok"/>
 </node>
-<node BACKGROUND_COLOR="#ccc0d9" COLOR="#594398" CREATED="1792337285663" ID="ID_1758926949" MODIFIED="1794894171408" TEXT="noch schlimmer: da kann eine Typ-Konvertierung notwendig werden">
+<node BACKGROUND_COLOR="#ccc0d9" COLOR="#594398" CREATED="1792337285663" ID="ID_1758926949" MODIFIED="1794972962886" TEXT="noch schlimmer: da kann eine Typ-Konvertierung notwendig werden">
 <linktarget COLOR="#6b00ff" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="541;-15;" ID="Arrow_ID_22131225" SOURCE="ID_1518841636" STARTARROW="None" STARTINCLINATION="476;23;"/>
-<linktarget COLOR="#921072" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="-479;19;" ID="Arrow_ID_1923199094" SOURCE="ID_96798321" STARTARROW="None" STARTINCLINATION="90;8;"/>
+<linktarget COLOR="#6a1092" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="-479;19;" ID="Arrow_ID_1923199094" SOURCE="ID_96798321" STARTARROW="None" STARTINCLINATION="90;8;"/>
 <icon BUILTIN="messagebox_warning"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1794796888153" HGAP="43" ID="ID_498677954" MODIFIED="1794796921318" TEXT="mehrere H&#xfc;rden zu &#xfc;berwinden..." VSHIFT="17">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#4e0f69" CREATED="1794796888153" HGAP="43" ID="ID_498677954" MODIFIED="1794972655266" TEXT="mehrere H&#xfc;rden zu &#xfc;berwinden..." VSHIFT="17">
 <icon BUILTIN="yes"/>
-<node CREATED="1794796923829" ID="ID_1540235896" MODIFIED="1794796991368" TEXT="die voll-getypte Scale des Prototype erlangen">
+<node COLOR="#338800" CREATED="1794796923829" ID="ID_1540235896" MODIFIED="1794972845799" TEXT="die voll-getypte Scale des Prototype erlangen">
+<icon BUILTIN="button_ok"/>
 <node CREATED="1794797030577" ID="ID_181082175" MODIFIED="1794797032763" TEXT="gegeben">
 <node CREATED="1794797033631" ID="ID_886370701" MODIFIED="1794797058591" TEXT="ein Protoype const&amp;"/>
 <node CREATED="1794797061563" ID="ID_1786033178" MODIFIED="1794797071319" TEXT="ein (m&#xf6;glicherweise) anderer expliziter Typ"/>
 </node>
-<node CREATED="1794798686467" ID="ID_23728881" MODIFIED="1794798708676" TEXT="gesucht: eine Visitor-Instanz von der ich die konvertierte Scale ziehen kann">
+<node COLOR="#435e98" CREATED="1794798686467" ID="ID_23728881" MODIFIED="1794972767616" TEXT="gesucht: eine Visitor-Instanz von der ich die konvertierte Scale ziehen kann">
+<icon BUILTIN="yes"/>
 <node CREATED="1794798716978" ID="ID_969929876" MODIFIED="1794798996402" TEXT="sofort klar: hier ist ein double-Dispatch notwendig">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -93238,7 +93240,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="idea"/>
 </node>
 </node>
-<node CREATED="1794801230950" ID="ID_212058584" MODIFIED="1794801247592" TEXT="Plan-Skizze: Aufruf-Anordnung">
+<node BACKGROUND_COLOR="#b2ccc2" COLOR="#435e98" CREATED="1794801230950" FOLDED="true" ID="ID_212058584" MODIFIED="1794972837713" TEXT="Plan-Skizze: Aufruf-Anordnung">
+<icon BUILTIN="edit"/>
 <node CREATED="1794801248884" ID="ID_1711047901" MODIFIED="1794801534104" TEXT="stelle fest: hier ist die Aufruf-Situation &#xbb;anders herum gepolt&#xab; (g&#xfc;nstiger?)">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -93260,7 +93263,8 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1794801735040" ID="ID_868409112" MODIFIED="1794801747598" TEXT="Ansatz: naive typ-getriebene statische Tabelle">
+<node COLOR="#2d660a" CREATED="1794801735040" ID="ID_868409112" MODIFIED="1794972816717" TEXT="Ansatz: naive typ-getriebene statische Tabelle">
+<icon BUILTIN="yes"/>
 <node CREATED="1794847274829" ID="ID_1678772734" MODIFIED="1794847324110" TEXT="Aufruf mit...">
 <node CREATED="1794847325374" ID="ID_1376078980" MODIFIED="1794847335718" TEXT="Zieltyp (statisch)"/>
 <node CREATED="1794847336684" ID="ID_1524521000" MODIFIED="1794847349132" TEXT="Quelltyp als run-time-ID"/>
@@ -93271,10 +93275,11 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1794847471976" ID="ID_1497555435" MODIFIED="1794847485884" TEXT="Basis: Generische Konverter-Funktion"/>
 </node>
-<node CREATED="1794847866190" ID="ID_602740990" MODIFIED="1794847876620" TEXT="Komplikation: TypeID ist opaque">
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1794847866190" ID="ID_602740990" MODIFIED="1794972825787" TEXT="Komplikation: TypeID ist opaque">
+<arrowlink COLOR="#4052e1" DESTINATION="ID_448055147" ENDARROW="Default" ENDINCLINATION="16;-70;" ID="Arrow_ID_1045981530" STARTARROW="None" STARTINCLINATION="-5;27;"/>
 <node CREATED="1794847881188" ID="ID_1920724399" MODIFIED="1794847894737" TEXT="Konsequenz: das Trampolin mu&#xdf; in die TypeID-Klasse"/>
 <node CREATED="1794848088701" ID="ID_1445500188" MODIFIED="1794848103679" TEXT="TypeID kann aber nur einen generischen Trampolin-Service bieten"/>
-<node CREATED="1794848118222" ID="ID_814040947" MODIFIED="1794848405744" TEXT="&#xdc;berlegung: auf FunTrampoline aufsetzen">
+<node CREATED="1794848118222" ID="ID_814040947" MODIFIED="1794972675251" TEXT="&#xdc;berlegung: auf FunTrampoline aufsetzen">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -93352,7 +93357,11 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1794921978001" ID="ID_448055147" MODIFIED="1794921998998" TEXT="nun die Aufgabe: in TypeID selber integrieren">
+</node>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1794921978001" ID="ID_448055147" MODIFIED="1794972704393" TEXT="nun die Aufgabe: in TypeID selber integrieren">
+<linktarget COLOR="#4052e1" DESTINATION="ID_448055147" ENDARROW="Default" ENDINCLINATION="16;-70;" ID="Arrow_ID_1045981530" SOURCE="ID_602740990" STARTARROW="None" STARTINCLINATION="-5;27;"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1794922775065" ID="ID_1104752905" MODIFIED="1794922784208" TEXT="dort mu&#xdf; es eine generische Einrichtung werden"/>
 <node CREATED="1794923835770" ID="ID_1294441265" MODIFIED="1794923880208" TEXT="Ansatz: ein generischer Funktor der eine Scale&lt;TY&gt; akzeptiert"/>
@@ -93364,7 +93373,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794927456286" ID="ID_89472951" MODIFIED="1794927480106" TEXT="Vorlage: tuple-idx-adaptor.hpp"/>
 <node CREATED="1794927517027" ID="ID_260080799" MODIFIED="1794927526677" TEXT="und ElmTypes&lt;SEQ&gt;::Apply"/>
 </node>
-<node CREATED="1794927368782" ID="ID_351972532" MODIFIED="1794929831964">
+<node CREATED="1794927368782" ID="ID_351972532" MODIFIED="1794973041599">
 <richcontent TYPE="NODE"><html>
   <head/>
   <body>
@@ -93400,14 +93409,48 @@ Prop.1: dist%3       1  2  0  1  2  0
       
     </p>
     <p>
-      Aber leider f&#228;llt mir nix Besseres ein; der Sachverhalt selber ist nun mal komplex, insofern hier Code statisch generiert werden mu&#223;, &#252;ber eine Typ-Sequenz
+      <b><font color="#5e2323">Aber leider f&#228;llt mir nix Besseres ein</font></b>; der Sachverhalt selber ist nun mal komplex, insofern hier Code statisch generiert werden mu&#223;, &#252;ber eine Typ-Sequenz
     </p>
   </body>
 </html></richcontent>
+<icon BUILTIN="smiley-angry"/>
 </node>
 </node>
+<node CREATED="1794945500366" ID="ID_1105254237" MODIFIED="1794945532251" TEXT="Invoker verwendet ScaleRegistry &#x27f9; mu&#xdf; in param-type.hpp">
+<node CREATED="1794945535040" ID="ID_1716040987" MODIFIED="1794945543492" TEXT="packe den Invoker in einen anon-namespace"/>
+<node CREATED="1794945544832" ID="ID_225397452" MODIFIED="1794945565623" TEXT="neue Funktion TypeID::invokeScale&lt;FUN&gt;()"/>
 </node>
-</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1794973081649" ID="ID_370476923" MODIFIED="1794973414035" TEXT="(Seufz) akzeptiere diese L&#xf6;sung nun als der Sache angemessen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Was <i>daf&#252;r spricht....</i>
+    </p>
+    <ul>
+      <li>
+        das Erstellen von Parameter-Prototypes halte ich f&#252;r eine wichtige Praktik (und das Design mit der Scale-Registry ist darauf ausgerichtet)
+      </li>
+      <li>
+        dieser Ansatz &#8222;alles wie, aber mit...&#8220; ist gradezu charakteristisch f&#252;r das Prototype-Pattern
+      </li>
+      <li>
+        ich hatte noch Gl&#252;ck da&#223; die Verh&#228;ltnisse (wenigstens) in diesem Fall so liegen, da&#223; ich einen Trampoline-Dispatch machen kann
+      </li>
+      <li>
+        der compile-Time-Code ist zwar sehr technisch, aber auch hinreichend penibel ausformuliert. Es konnten noch einige compile-time-Checks eingef&#252;gt werden
+      </li>
+      <li>
+        das API ist nun <i>so halbwegs generisch</i>&#160;&#8212; es ist nicht ein technischer Overkill f&#252;r einen einzigen Fall; vielmehr k&#246;nnte man nun <i>jeden Funktor verwenden,</i>&#160;der eine <font face="Monospaced" color="#482424">Scale&lt;VAL&gt;</font>&#160;akzeptiert.
+      </li>
+      <li>
+        und der Umbau hat auch dazu beigetragen, die Rolle der &#187;Scale-ID&#171; zu sch&#228;rfen; trotzdem konnte ich die TypeID weitgehend opaque erhalten
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="smily_bad"/>
 </node>
 </node>
 </node>
@@ -93426,6 +93469,32 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="forward"/>
 </node>
 </node>
+<node COLOR="#338800" CREATED="1794945618244" ID="ID_1012471863" MODIFIED="1794971329483" TEXT="&#xc4;ndern der Scale-Metrik">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#5b280f" CREATED="1794945654176" ID="ID_1369817556" MODIFIED="1794966078377" STYLE="fork" TEXT="hier kann nun tats&#xe4;chlich die Scale-join()-Implementierung verwendet werden">
+<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
+<icon BUILTIN="stop-sign"/>
+</node>
+<node CREATED="1794945683930" ID="ID_379709908" MODIFIED="1794945703357" TEXT="damit werden Scale-Grenzen und default-Werte konvertiert von/nach logarithmisch"/>
+<node COLOR="#5b280f" CREATED="1794945740156" ID="ID_269703553" MODIFIED="1794966031314" TEXT="Grenzf&#xe4;lle">
+<icon BUILTIN="stop-sign"/>
+<node CREATED="1794945748563" ID="ID_963862650" MODIFIED="1794945813822" TEXT="wenn die srcScale kein &#xbb;Faktor&#xab; ist (und die neue Metrik logarithmisch)"/>
+<node CREATED="1794945867163" ID="ID_1852867141" MODIFIED="1794945881741" TEXT="negative Werte &#x27f6; log"/>
+</node>
+<node CREATED="1794966036815" ID="ID_373514560" MODIFIED="1794966084586" TEXT="die join()-Implementierung ist nur bedingt f&#xfc;r diesen Zweck zu gebrauchen">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1794966086751" ID="ID_1954182753" MODIFIED="1794966102945" TEXT="sollte besser nur die dort aufgebaute Logik verwenden"/>
+<node CREATED="1794966103795" ID="ID_870850573" MODIFIED="1794966114756" TEXT="aber eine neue dedizierte Implementierung schaffen"/>
+<node CREATED="1794966115604" ID="ID_1792835208" MODIFIED="1794966130062" TEXT="einziger Zweck: Metrik-Transformation auf full-Domain"/>
+</node>
+<node COLOR="#338800" CREATED="1794971306585" ID="ID_343175788" MODIFIED="1794971326722" TEXT="Grenzf&#xe4;lle direkt als &#xbb;Sentinel&#xab; mappen auf numeric_limits::min()">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1794972923318" ID="ID_1012568017" MODIFIED="1794972991326" TEXT="Umschreiben der Scale nahtlos in den Parameter::Builder integriert">
+<arrowlink COLOR="#b1fec8" DESTINATION="ID_96798321" ENDARROW="Default" ENDINCLINATION="1243;106;" ID="Arrow_ID_1339941034" STARTARROW="None" STARTINCLINATION="-46;254;"/>
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 </node>
@@ -93502,8 +93571,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node COLOR="#435e98" CREATED="1788654074330" ID="ID_1439464964" MODIFIED="1792359245394" TEXT="von Prototyp bauen">
 <arrowlink COLOR="#c6386b" DESTINATION="ID_1807734347" ENDARROW="Default" ENDINCLINATION="29;104;" ID="Arrow_ID_1712704888" STARTARROW="None" STARTINCLINATION="176;0;"/>
 <icon BUILTIN="button_ok"/>
-<node COLOR="#435e98" CREATED="1794796125499" HGAP="30" ID="ID_96798321" MODIFIED="1794894266957" TEXT="auch mit Umschreiben der Scale" VSHIFT="18">
-<arrowlink COLOR="#921072" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="-479;19;" ID="Arrow_ID_1923199094" STARTARROW="None" STARTINCLINATION="90;8;"/>
+<node COLOR="#435e98" CREATED="1794796125499" HGAP="30" ID="ID_96798321" MODIFIED="1794972980708" TEXT="auch mit Umschreiben der Scale" VSHIFT="18">
+<arrowlink COLOR="#6a1092" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="-479;19;" ID="Arrow_ID_1923199094" STARTARROW="None" STARTINCLINATION="90;8;"/>
+<linktarget COLOR="#b1fec8" DESTINATION="ID_96798321" ENDARROW="Default" ENDINCLINATION="1243;106;" ID="Arrow_ID_1339941034" SOURCE="ID_1012568017" STARTARROW="None" STARTINCLINATION="-46;254;"/>
 </node>
 </node>
 </node>

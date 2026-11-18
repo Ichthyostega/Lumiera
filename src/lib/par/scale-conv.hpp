@@ -31,27 +31,16 @@
 #define LIB_PAR_SCALE_CONV_H
 
 
-//#include "lib/error.hpp"
+#include "lib/error.hpp"
 #include "lib/par/scale.hpp"
-//#include "lib/par/type-handler.hpp"
-#include "lib/meta/fun-trampoline.hpp"
-#include "lib/meta/variadic-helper.hpp"
-#include "lib/meta/common-result.hpp"
-//#include "lib/util-quant.hpp"
 #include "lib/nocopy.hpp"
-//#include "lib/format-string.hpp"
-//#include "lib/util.hpp"
-
-//#include <optional>
-
 
 namespace lib {
 namespace par {
-//  namespace err = lumiera::error;
+  namespace err = lumiera::error;
   
-//  using std::abs;
-//  using util::_Fmt;
-//  using std::optional;
+  
+  /** convert a Scale definition to a different base-type */
   template<par_basetype TAR, par_basetype SRC>
   inline Scale<TAR>
   convertScale (Scale<SRC> const& srcScale)
@@ -61,7 +50,38 @@ namespace par {
       resScale._PROP_ = preClamp<TAR> (*srcScale._PROP_);
     
     Scale<TAR> resScale;
+    resScale.metric = srcScale.metric;
+    MAYBE_ASSIGN (minVal);
     MAYBE_ASSIGN (maxVal);
+    MAYBE_ASSIGN (minUse);
+    MAYBE_ASSIGN (maxUse);
+    MAYBE_ASSIGN (neutral);
+    MAYBE_ASSIGN (defVal);
+#undef MAYBE_ASSIGN
+    
+    if (srcScale.isCyclic())
+      resScale.configureCyclicWrap (*resScale.minVal, *resScale.maxVal);
+    
+    return resScale;
+  }
+  
+  
+  /** convert a Scale definition to use a different scale metric.
+   * @remark this involves the conversion of the scale's settings
+   *         from / to logarithmic scales */
+  template<par_basetype TAR, par_basetype SRC>
+  inline Scale<TAR>
+  convertScale (Metric changedMetric, Scale<SRC> const& srcScale)
+  {
+    if (changedMetric == NOM or srcScale.metric == NOM)
+      throw err::Fatal{"Nominal Scales not yet implemented"
+                      ,LERR_(UNIMPLEMENTED)};
+    
+#define MAYBE_ASSIGN(_PROP_) \
+    if (srcScale._PROP_)      \
+      resScale._PROP_ = resScale.adapt (*srcScale._PROP_, srcScale.metric);
+    
+    Scale<TAR> resScale = {.metric = changedMetric};
     MAYBE_ASSIGN (minVal);
     MAYBE_ASSIGN (maxVal);
     MAYBE_ASSIGN (minUse);
