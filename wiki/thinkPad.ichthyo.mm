@@ -92880,7 +92880,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node CREATED="1788134884746" ID="ID_195532610" MODIFIED="1788134888546" TEXT="Builder-Notation">
+<node COLOR="#338800" CREATED="1788134884746" ID="ID_195532610" MODIFIED="1795038113656" TEXT="Builder-Notation">
+<linktarget COLOR="#6468db" DESTINATION="ID_195532610" ENDARROW="Default" ENDINCLINATION="-199;27;" ID="Arrow_ID_974170599" SOURCE="ID_900611719" STARTARROW="None" STARTINCLINATION="141;14;"/>
+<icon BUILTIN="button_ok"/>
 <node CREATED="1788134893182" ID="ID_1219540786" MODIFIED="1788134948392" TEXT="naheliegend: statischer Einsteieg vom Parameter-Frontend">
 <node CREATED="1788134968239" ID="ID_217011834" MODIFIED="1788134998930" TEXT="Parameter::from(prototype).build()"/>
 <node CREATED="1788135001263" ID="ID_1167839145" MODIFIED="1788135020288" TEXT="Parameter::forType&lt;T&gt;(). ... .build()"/>
@@ -93006,7 +93008,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#231672" CREATED="1788654131472" ID="ID_1807734347" MODIFIED="1792359213856" TEXT="Prototyp-Builder">
-<linktarget COLOR="#c6386b" DESTINATION="ID_1807734347" ENDARROW="Default" ENDINCLINATION="29;104;" ID="Arrow_ID_1712704888" SOURCE="ID_1439464964" STARTARROW="None" STARTINCLINATION="176;0;"/>
+<linktarget COLOR="#386bc6" DESTINATION="ID_1807734347" ENDARROW="Default" ENDINCLINATION="29;104;" ID="Arrow_ID_1712704888" SOURCE="ID_1439464964" STARTARROW="None" STARTINCLINATION="176;0;"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1788654157480" ID="ID_180727420" MODIFIED="1792335514862" TEXT="Problem: statische vs. dynamische Typisierung">
 <icon BUILTIN="broken-line"/>
 <node COLOR="#5b280f" CREATED="1788654460183" ID="ID_1493548979" MODIFIED="1788654476434" TEXT="mit dem bestehenden Builder-System nicht m&#xf6;glich">
@@ -93204,7 +93206,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#ccc0d9" COLOR="#594398" CREATED="1792337285663" ID="ID_1758926949" MODIFIED="1794972962886" TEXT="noch schlimmer: da kann eine Typ-Konvertierung notwendig werden">
 <linktarget COLOR="#6b00ff" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="541;-15;" ID="Arrow_ID_22131225" SOURCE="ID_1518841636" STARTARROW="None" STARTINCLINATION="476;23;"/>
-<linktarget COLOR="#6a1092" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="-479;19;" ID="Arrow_ID_1923199094" SOURCE="ID_96798321" STARTARROW="None" STARTINCLINATION="90;8;"/>
+<linktarget COLOR="#141092" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="-479;19;" ID="Arrow_ID_1923199094" SOURCE="ID_96798321" STARTARROW="None" STARTINCLINATION="90;8;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#4e0f69" CREATED="1794796888153" HGAP="43" ID="ID_498677954" MODIFIED="1794972655266" TEXT="mehrere H&#xfc;rden zu &#xfc;berwinden..." VSHIFT="17">
 <icon BUILTIN="yes"/>
@@ -93240,7 +93242,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="idea"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#b2ccc2" COLOR="#435e98" CREATED="1794801230950" FOLDED="true" ID="ID_212058584" MODIFIED="1794972837713" TEXT="Plan-Skizze: Aufruf-Anordnung">
+<node BACKGROUND_COLOR="#b9ccb2" COLOR="#437698" CREATED="1794801230950" FOLDED="true" ID="ID_212058584" MODIFIED="1795025323459" TEXT="Plan-Skizze: Aufruf-Anordnung">
 <icon BUILTIN="edit"/>
 <node CREATED="1794801248884" ID="ID_1711047901" MODIFIED="1794801534104" TEXT="stelle fest: hier ist die Aufruf-Situation &#xbb;anders herum gepolt&#xab; (g&#xfc;nstiger?)">
 <richcontent TYPE="NOTE"><html>
@@ -93454,7 +93456,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1794797013360" ID="ID_1563617445" MODIFIED="1794894522694" TEXT="Scale-conversion aller Settings">
+<node COLOR="#338800" CREATED="1794797013360" ID="ID_1563617445" MODIFIED="1795033814776" TEXT="Scale-conversion aller Settings">
+<arrowlink COLOR="#a4fea1" DESTINATION="ID_1012568017" ENDARROW="Default" ENDINCLINATION="17;-117;" ID="Arrow_ID_194241914" STARTARROW="None" STARTINCLINATION="-65;6;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1794800664055" ID="ID_1279149038" MODIFIED="1794800683850" TEXT="grunds&#xe4;tzlich sollte das nicht separat programmiert sein"/>
 <node COLOR="#5b280f" CREATED="1794800685295" ID="ID_1642110331" MODIFIED="1794894373442" TEXT="sondern die Scale-join() - Implementierung verwenden">
@@ -93470,6 +93473,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node COLOR="#338800" CREATED="1794945618244" ID="ID_1012471863" MODIFIED="1794971329483" TEXT="&#xc4;ndern der Scale-Metrik">
+<arrowlink COLOR="#bafe6f" DESTINATION="ID_1012568017" ENDARROW="Default" ENDINCLINATION="3;-9;" ID="Arrow_ID_1093271799" STARTARROW="None" STARTINCLINATION="-56;6;"/>
 <icon BUILTIN="button_ok"/>
 <node COLOR="#5b280f" CREATED="1794945654176" ID="ID_1369817556" MODIFIED="1794966078377" STYLE="fork" TEXT="hier kann nun tats&#xe4;chlich die Scale-join()-Implementierung verwendet werden">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
@@ -93492,8 +93496,10 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1794972923318" ID="ID_1012568017" MODIFIED="1794972991326" TEXT="Umschreiben der Scale nahtlos in den Parameter::Builder integriert">
+<node COLOR="#338800" CREATED="1794972923318" ID="ID_1012568017" MODIFIED="1795033868096" TEXT="Umschreiben der Scale nahtlos in den Parameter::Builder integriert">
 <arrowlink COLOR="#b1fec8" DESTINATION="ID_96798321" ENDARROW="Default" ENDINCLINATION="1243;106;" ID="Arrow_ID_1339941034" STARTARROW="None" STARTINCLINATION="-46;254;"/>
+<linktarget COLOR="#a4fea1" DESTINATION="ID_1012568017" ENDARROW="Default" ENDINCLINATION="17;-117;" ID="Arrow_ID_194241914" SOURCE="ID_1563617445" STARTARROW="None" STARTINCLINATION="-65;6;"/>
+<linktarget COLOR="#bafe6f" DESTINATION="ID_1012568017" ENDARROW="Default" ENDINCLINATION="3;-9;" ID="Arrow_ID_1093271799" SOURCE="ID_1012471863" STARTARROW="None" STARTINCLINATION="-56;6;"/>
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
@@ -93524,7 +93530,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#4d65b9" DESTINATION="ID_511934631" ENDARROW="Default" ENDINCLINATION="-379;20;" ID="Arrow_ID_927557846" STARTARROW="None" STARTINCLINATION="119;14;"/>
 <icon BUILTIN="full-1"/>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1788203400185" ID="ID_900611719" MODIFIED="1788307794257" TEXT="Builder-Notation schaffen">
+<node COLOR="#435e98" CREATED="1788203400185" ID="ID_900611719" MODIFIED="1795038113656" TEXT="Builder-Notation schaffen">
+<arrowlink COLOR="#6468db" DESTINATION="ID_195532610" ENDARROW="Default" ENDINCLINATION="-199;27;" ID="Arrow_ID_974170599" STARTARROW="None" STARTINCLINATION="141;14;"/>
 <icon BUILTIN="full-2"/>
 </node>
 <node COLOR="#435e98" CREATED="1788203422590" ID="ID_1249325546" MODIFIED="1788570267353" TEXT="Value-Konversionen einbinden">
@@ -93568,13 +93575,23 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <icon BUILTIN="button_ok"/>
 </node>
-<node COLOR="#435e98" CREATED="1788654074330" ID="ID_1439464964" MODIFIED="1792359245394" TEXT="von Prototyp bauen">
-<arrowlink COLOR="#c6386b" DESTINATION="ID_1807734347" ENDARROW="Default" ENDINCLINATION="29;104;" ID="Arrow_ID_1712704888" STARTARROW="None" STARTINCLINATION="176;0;"/>
+<node COLOR="#338800" CREATED="1788654074330" ID="ID_1439464964" MODIFIED="1795033994529" TEXT="von Prototyp bauen">
+<arrowlink COLOR="#386bc6" DESTINATION="ID_1807734347" ENDARROW="Default" ENDINCLINATION="29;104;" ID="Arrow_ID_1712704888" STARTARROW="None" STARTINCLINATION="176;0;"/>
 <icon BUILTIN="button_ok"/>
-<node COLOR="#435e98" CREATED="1794796125499" HGAP="30" ID="ID_96798321" MODIFIED="1794972980708" TEXT="auch mit Umschreiben der Scale" VSHIFT="18">
-<arrowlink COLOR="#6a1092" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="-479;19;" ID="Arrow_ID_1923199094" STARTARROW="None" STARTINCLINATION="90;8;"/>
+<node COLOR="#435e98" CREATED="1794796125499" HGAP="30" ID="ID_96798321" MODIFIED="1795030707870" TEXT="auch mit Umschreiben der Scale" VSHIFT="18">
+<arrowlink COLOR="#141092" DESTINATION="ID_1758926949" ENDARROW="Default" ENDINCLINATION="-479;19;" ID="Arrow_ID_1923199094" STARTARROW="None" STARTINCLINATION="90;8;"/>
 <linktarget COLOR="#b1fec8" DESTINATION="ID_96798321" ENDARROW="Default" ENDINCLINATION="1243;106;" ID="Arrow_ID_1339941034" SOURCE="ID_1012568017" STARTARROW="None" STARTINCLINATION="-46;254;"/>
 </node>
+<node COLOR="#338800" CREATED="1795033932896" HGAP="35" ID="ID_867966785" MODIFIED="1795033961813" TEXT="(Typ-Konvertierung und Log-Metric)" VSHIFT="-1">
+<font NAME="SansSerif" SIZE="10"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795034002838" ID="ID_1156824525" MODIFIED="1795034029013" TEXT="limitierte, zyklische und logarithmische Scale">
+<icon BUILTIN="button_ok"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1795037238776" ID="ID_1584177970" MODIFIED="1795037550043" TEXT="Ausblick: log-Scales und Parameter-Verkettung">
+<arrowlink COLOR="#fd2b47" DESTINATION="ID_275522728" ENDARROW="Default" ENDINCLINATION="-733;-60;" ID="Arrow_ID_211243826" STARTARROW="None" STARTINCLINATION="-431;25;"/>
+<icon BUILTIN="hourglass"/>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1788651832214" ID="ID_613414026" MODIFIED="1792350574134" TEXT="verify_Identity">
@@ -93663,8 +93680,27 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1792351730457" HGAP="44" ID="ID_1129780588" MODIFIED="1793052132485" TEXT="wird aber von PolymorphicValue nicht unterst&#xfc;tzt">
+<node CREATED="1792351730457" HGAP="44" ID="ID_1129780588" MODIFIED="1795037733210" TEXT="wird aber von PolymorphicValue nicht unterst&#xfc;tzt">
 <arrowlink COLOR="#fee5de" DESTINATION="ID_628911314" ENDARROW="Default" ENDINCLINATION="-585;29;" ID="Arrow_ID_1845637963" STARTARROW="None" STARTINCLINATION="277;17;"/>
+<linktarget COLOR="#e20926" DESTINATION="ID_1129780588" ENDARROW="Default" ENDINCLINATION="47;3;" ID="Arrow_ID_758192168" SOURCE="ID_1150739043" STARTARROW="None" STARTINCLINATION="-30;-2;"/>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1795037567174" HGAP="42" ID="ID_1921353821" MODIFIED="1795037599868" STYLE="fork" TEXT="angemessene Fehlerbehandlung notwendig" VSHIFT="5">
+<font NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="broken-line"/>
+<node COLOR="#5b280f" CREATED="1795037610870" HGAP="29" ID="ID_1150739043" MODIFIED="1795037835637" TEXT="Polymorphic-Value hat nur einen Precondition-Check" VSHIFT="14">
+<arrowlink COLOR="#e20926" DESTINATION="ID_1129780588" ENDARROW="Default" ENDINCLINATION="47;3;" ID="Arrow_ID_758192168" STARTARROW="None" STARTINCLINATION="-30;-2;"/>
+<icon BUILTIN="closed"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1795037789592" HGAP="42" ID="ID_749340150" MODIFIED="1795038072620" TEXT="Exception notwendig aufgrund der dynamischen Natur von Parametern">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Zwar hat sich herausgebildet, da&#223; das <i>Definieren von Parameter</i>&#160; mehr-oder-weniger in einem Kontext passieren mu&#223;, der den Value-type kennt. Trotzdem sind aber Parameter vom Design her darauf angelegt, gemischt, und ohne Kenntnis der intern gespeicherten Repr&#228;sentation verarbeitet zu werden. Insofern kann man nicht erwarten, da&#223; jede Fehlbehandlung bereits in einem Debug-Build und durch formalisiertes Testen gefunden wird. In einem Release-Build allerdings w&#252;rde der Precondigion-Check (&#8793; <font face="Monospaced" color="#522626">dynamic_cast</font>) nicht stattfinden; danach w&#252;rde ein force-downcast passieren, der die Repr&#228;sentation im Value-Buffer <font color="#b10909">korrumpiert</font>.
+    </p>
+  </body>
+</html></richcontent>
+</node>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1792358186470" ID="ID_1279370125" MODIFIED="1792359245394" TEXT="k&#xf6;nnte hier aber die Wert-Zuweisung zwischen opaque Parametern demonstrieren">
@@ -94070,6 +94106,19 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1793819805848" ID="ID_215300427" MODIFIED="1793819984974" TEXT="Verkettung von Konversionen">
 <arrowlink COLOR="#624c88" DESTINATION="ID_1259403567" ENDARROW="Default" ENDINCLINATION="-509;44;" ID="Arrow_ID_1193189652" STARTARROW="None" STARTINCLINATION="340;32;"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1795037387579" ID="ID_275522728" MODIFIED="1795037550043" TEXT="Problem: Faktoren und Logarithmen">
+<linktarget COLOR="#fd2b47" DESTINATION="ID_275522728" ENDARROW="Default" ENDINCLINATION="-733;-60;" ID="Arrow_ID_211243826" SOURCE="ID_1584177970" STARTARROW="None" STARTINCLINATION="-431;25;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1795037414328" ID="ID_693314554" MODIFIED="1795037433407" TEXT="dieses Feature ist noch nicht richtig durchdarcht">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1795037441596" ID="ID_808544698" MODIFIED="1795037498283" TEXT="sowohl in der Feature-Definition f&#xfc;r Scales">
+<icon BUILTIN="broken-line"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1795037459295" ID="ID_617979041" MODIFIED="1795037498283" TEXT="alsauch f&#xfc;r die Builder / Connection f&#xfc;r Param-Sources">
+<icon BUILTIN="broken-line"/>
+</node>
 </node>
 </node>
 </node>

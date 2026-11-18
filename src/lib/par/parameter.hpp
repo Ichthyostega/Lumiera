@@ -229,28 +229,19 @@ namespace par {
         }
       
       Builder&&
-      useLogScale()
+      useMetric (Metric newMetric)
         {
           maybeCloneScale();
-          scale_.metric = NAT;
+          Metric oldMetric{scale_.metric};
+          scale_ = convertScale<VAL> (newMetric, scale_);
+          initVal_ = scale_.adapt (initVal_, oldMetric);
           return std::move(*this);
         }
       
-      Builder&&
-      useBinLogScale()
-        {
-          maybeCloneScale();
-          scale_.metric = BIN;
-          return std::move(*this);
-        }
-      
-      Builder&&
-      useDecibelScale()
-        {
-          maybeCloneScale();
-          scale_.metric = DEC;
-          return std::move(*this);
-        }
+      Builder&& useLogMetric()    { return useMetric (NAT); }
+      Builder&& useBinLogMetric() { return useMetric (BIN); }
+      Builder&& useDecibelMetric(){ return useMetric (DEC); }
+      Builder&& useLinearMetric() { return useMetric (LIN); }
       
       Builder&&
       markAsFactor()
@@ -267,7 +258,7 @@ namespace par {
           if (not scaleID_) return;
           
           scale_ = ScaleRegistry::getScale (scaleID_);
-          scaleID_ = ScaleID<VAL>{}; // use explicitly defined scale instead
+          scaleID_ = ScaleID<VAL>{};     // clear to activate explicitly defined scale
         }
     };
   

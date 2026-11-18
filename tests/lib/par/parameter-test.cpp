@@ -19,6 +19,7 @@
 #include "test/run.hpp"
 #include "test/test-helper.hpp"
 #include "lib/par/parameter.hpp"
+#include "lib/par/param-source.hpp"
 #include "test/diagnostic-output.hpp"/////////////TODO
 
 //#include <utility>
@@ -39,6 +40,12 @@ namespace test{
 //  using lumiera::error::LUMIERA_ERROR_LOGIC;
   
   namespace {//Test fixture....
+    
+    template<typename NUM>
+    constexpr NUM _MAX = std::numeric_limits<NUM>::max();
+    
+    template<typename NUM>
+    constexpr NUM _MIN = std::numeric_limits<NUM>::lowest();
     
   }//(End)Test fixture
   
@@ -142,6 +149,7 @@ namespace test{
           p5.setVal (7.1);
           CHECK ( 7 == p5.getVal<uint64_t>());
           
+          
           // build a cyclic wrapping scale
           Parameter p6 = Parameter::forType<int>()
                                    .cyclicWrap(-180, 180)
@@ -153,7 +161,28 @@ namespace test{
           CHECK (-90 == p6.getVal<int>());
           p6.setVal (23.5);
           CHECK (23 == p6.getVal<uint64_t>());
+          
+          
+          // create a derived parameter with logarithmic scale
+          CHECK (-10 == p2.getVal<double>());
+          Parameter p7 = Parameter::from<float>(p2)      // note: first converting everything to float
+                                   .useBinLogMetric()    // then transform all settings to a 2-log scale
+                                   .build();
+          
+          CHECK (_MIN<float> == p7.getVal<float>());     // value -10 (from p2) can not be represented as logarithm
+          p7.setVal(10000);
+          CHECK (roughEQ (0.5f, p7.getVal<float>()));    // note: the maxVal ≡ √2 was transformed to log2
+          
+          // Metric is relevant for automation
+          Parameter p8 = Parameter::forValue(2.f)
+                                   .markAsFactor()
+                                   .build();
+          p7.connect(p8);/////////////////////////////////////////////OOO : 11/26 does not work as desired, since Scales are incompatible. How can I demonstrate the Scale-join here?
+          CHECK ( 2 == p8.getVal<int>());
+          CHECK (roughEQ (0.5f, p7.getVal<float>()));
+SHOW_EXPR (p7.pullAt<float>(Time::ZERO));
         }
+      
       
       
       /** @test equality and instance identity
