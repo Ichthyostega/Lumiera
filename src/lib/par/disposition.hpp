@@ -71,6 +71,12 @@ namespace par {
       template<par_basetype X>
       X pullAt (Time)  const;
       
+      Provision const*
+      getOverlay()  const
+        {
+          return overlay_;
+        }
+      
       Provision::TypeID
       getType()  const override
         {

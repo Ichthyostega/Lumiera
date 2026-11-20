@@ -100,6 +100,7 @@ namespace par {
       
       Parameter& assignValueFrom (Parameter const&);
       
+      Provision const* getSource()  const;
       bool connect (Provision const&);
       void disconnect();
       
@@ -348,6 +349,15 @@ namespace par {
     return *this;
   }
   
+  
+  /** @internal allows to pick up an optional overlay source
+   *   this Parameter is connected to; required for adapting as ParamSource
+   */
+  inline Provision const*
+  Parameter::getSource()  const
+  {
+    return getPayload().getOverlay();
+  }
   
   inline bool
   Parameter::connect (Provision const& overlayProvision)

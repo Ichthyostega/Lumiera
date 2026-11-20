@@ -70,6 +70,7 @@
 #include "lib/meta/function.hpp"
 #include "lib/par/provision.hpp"
 #include "lib/par/param-type.hpp"
+#include "lib/par/parameter.hpp"
 #include "lib/par/scale.hpp"
 #include "lib/nocopy.hpp"
 
@@ -183,6 +184,9 @@ namespace par {
       template<invocable<Time> FUN>
       friend auto wrapSource (FUN&&);
       
+      template<par_basetype VAL>
+      friend auto wrapSource (Parameter const&);
+      
       template<par_src CX>
       friend class ParamSource;
     };
@@ -276,14 +280,14 @@ namespace par {
         feedJoin (Time t, JOIN const& baseVal)  const
           {
             auto& feedScale = BAS::joinScale_;
-            Feed feed = BAS::feedJoin (t, feedScale.getDefault());
+            Feed feed = BAS::feedJoin (t, feedScale.getNeutral());
             return joinScale_.join (baseVal, feed, feedScale);
           }
         
         JOIN
         getValue()  const
           {
-            JOIN baseVal{joinScale_.getDefault()};
+            JOIN baseVal{joinScale_.getNeutral()};
             auto& feedScale = BAS::joinScale_;
             return joinScale_.join (baseVal, BAS::getValue(), feedScale);
           }
@@ -335,7 +339,7 @@ namespace par {
             Feed feed = BAS::feedJoin (t, baseVal);
             if (overlay_)
               { // evaluate overlay on its own scale, then convert to feedScale
-                OVL ovlVal = ovlScale_.getDefault();
+                OVL ovlVal = ovlScale_.getNeutral();
                 overlay_->joinAt(t, asValBuff(ovlVal), asValBuff(ovlVal));
                 feed = feedScale.join (feed, ovlVal, ovlScale_);
               }
@@ -441,7 +445,7 @@ namespace par {
               // pick up feed from preceding layer...
             Feed feed = BAS::feedJoin (t, baseVal);
             // evaluate overlay on its own scale, then convert to feedScale
-            Overlay ovlVal = chain_.feedJoin (t, ovlScale.getDefault());
+            Overlay ovlVal = chain_.feedJoin (t, ovlScale.getNeutral());
             return feedScale.join (feed, ovlVal, ovlScale);
           }
         
@@ -516,6 +520,92 @@ namespace par {
             baseVal_ = asValue<Feed> (opaqueVal);
           }
       };
+    
+    
+    /**
+     * Alternative Base Layer: embed a Parameter implementation as source.
+     * Similar to \ref Functor, this Layer provides the core functionality of a ParamSource:
+     * Evaluate a data feed at the given time and joint the result with a baseVal.
+     * @note the data of the Parameter is embedded directly and only the basic
+     *       functionality of a parameter is retained, notably its par::Scale.
+     */
+    template<par_basetype VAL>
+    class Parameter
+      : public Provision
+      {
+        VAL              val_;
+        Provision const* feed_;
+        Provision::TypeID type_;
+
+      protected:
+        using TypeID = Provision::TypeID;
+        
+        Scale<VAL> const& joinScale_;
+        
+        Parameter (TypeID feedType, VAL value, Provision const* feed)
+          : val_{}
+          , feed_{feed}
+          , type_{feedType}
+          , joinScale_{type_.getScale<VAL>()}
+          {
+            val_ = joinScale_.conform(value);
+          }
+        
+        /** Fundamental operation: pull an (optional) overlay Provision and then
+         *  join the stored value, using the #joinScale_ for the parameter's type. */
+        VAL
+        feedJoin (Time nominalTime, VAL const& baseVal)  const
+          {
+            if (feed_)
+              {
+                VAL feedVal = joinScale_.getNeutral();
+                feed_->joinAt (nominalTime, asValBuff(val_), asValBuff(feedVal));
+                return joinScale_.join (baseVal, feedVal);
+              }
+            else
+                return joinScale_.join (baseVal, val_);
+          }
+        
+        /** foundation for implementing the ["getter"](\ref Provision::retrieveInto):
+         *  return the stored parameter value. */
+        VAL
+        getValue()  const
+          {
+            return val_;
+          }
+        
+        
+      public: /* ======== Provision API implementation ======== */
+        
+        using Yield = VAL;
+        
+        
+        /** use the given _opaque value_ to change the _stored value_.
+         * @param opaqueValue reference to an opaque ValBuff,
+         *        assumed to hold a value of type \a VAL.
+         */
+        void
+        setValFrom (ValBuff const& opaqueVal)  override
+          {
+            val_ = asValue<VAL> (opaqueVal);
+          }
+        
+        bool
+        connect (Provision const& overlayProvision)  override
+          {
+            if (not type_.matches (overlayProvision.getType()))
+              return false;
+            
+            feed_ = & overlayProvision;
+            return true;
+          }
+        
+        void
+        disconnect()  override
+          {
+            feed_ = nullptr;
+          }
+      };
     //
   }//(End) namespace param_source (layer implementations)
   
@@ -558,6 +648,36 @@ namespace par {
   {
     return wrapSource ([](Time){ return VAL(0); })
               .withBaseVal (constant);
+  }
+  
+  /**
+   * Initial Builder: Copy the data and configuration from a given Parameter.
+   * @tparam VAL the actual value type packaged into the Parameter
+   * @remark it is mandatory to specify the actual value type, since the
+   *   data of the parameter and its Scale will be embedded into this source,
+   *   so that it can be adapted further with the chain-builders. As such,
+   *   a parameter will yield a constant value as »feed«. However, if the
+   *   parameter was connected to an _overlay Provision_ (i.e. another
+   *   ParamSource), then this delegate feed will be evaluated and
+   *   joined with the stored value. This overlay can be changed
+   *   dynamically, as can the stored parameter value.
+   */
+  template<par_basetype VAL>
+  inline auto
+  wrapSource (Parameter const& param)
+  {
+    using FeedCore  = param_source::Parameter<VAL>;
+    using NewSource = ParamSource<FeedCore>;
+    
+    Provision::TypeID paramType = static_cast<Provision const&>(param).getType();
+    if (not paramType.matches<VAL>())
+      throw err::Logic{"wrapSource(Parameter) : the nominal value-type TY "
+                       "given at compile-time does not match the run-time type-ID "
+                       "stored in the actual Parameter used for initialisation."};
+    
+    return NewSource{paramType
+                    ,param.getVal<VAL>()
+                    ,param.getSource()};
   }
   
   

@@ -93,6 +93,7 @@ namespace par {
       /* ===== conforming operations ===== */
       
       VAL getDefault()  const;
+      VAL getNeutral()  const;
       VAL conform (VAL const&)  const;
       
       template<typename SRC>
@@ -245,7 +246,14 @@ namespace par {
   Scale<VAL>::getDefault()  const
   {
     return defVal? *defVal
-         : neutral? *neutral
+         : getNeutral();
+  }
+  /** Retrieve the _neutral value_ for this scale. */
+  template<typename VAL>
+  inline VAL
+  Scale<VAL>::getNeutral()  const
+  {
+    return neutral? *neutral
          : conform (VAL{});
   }
   

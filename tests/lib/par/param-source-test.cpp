@@ -173,7 +173,7 @@ namespace test{
           CHECK (2 == testEval (sc3, time( 0), 2));
           
           
-           //------Case-3 : embed an additional base-value into the source
+           //------Case-4 : embed an additional base-value into the source
           //
           auto sc4 = wrapSource(fun).withBaseVal(3);
           CHECK (9 == testEval (sc4, time( 2), 4));       // 4 + 2 + 3
@@ -184,7 +184,7 @@ namespace test{
           CHECK (7 == testEval (sc4, time( 0), 2));       // 2 + 0 + 5
           
           
-           //------Case-4 : embed just a fixed value into the source
+           //------Case-5 : embed just a fixed value into the source
           //
           auto sc5 = wrapValue(2.3);
           CHECK (5.5 == testEval (sc5, time(1), 3.2));
@@ -192,6 +192,35 @@ namespace test{
           CHECK (6.6 == testEval (sc5, time(3), 4.3));
           sc5.setValFrom (asValBuff(5.5));
           CHECK (8.8 == testEval (sc5, time(3), 3.3));
+          
+          
+           //------Case-6 : embed a copy of a Parameter's data and configuration
+          //
+          Parameter srcP = Parameter::forValue(5u).maxVal(9).build();
+          //   build a source adapted to the precise type of Parameter srcP
+          auto sc61 = wrapSource(fun).forType<uint>(srcP);
+          srcP.connect(sc61);
+          CHECK (5 == srcP.getVal<uint>());
+          CHECK (6 == srcP.pullAt<uint>(time(1)));       // 5 + 1
+          CHECK (9 == srcP.pullAt<uint>(time(5)));       // 5 + 5 clamped to maxVal 9
+          
+          VERIFY_FAIL ("value-type TY given at compile-time does not match the run-time type-ID stored in the actual Parameter"
+                      , wrapSource<float>(srcP) );
+          
+          auto sc62 = wrapSource<uint>(srcP);
+          CHECK (6 == testEval (sc62, time(1), 0u));
+          CHECK (8 == testEval (sc62, time(1), 2u));     // baseVal 2 + (5 + time(1))
+          CHECK (9 == testEval (sc62, time(1), 4u));     // baseVal 4 + (5 + time(1)) clamped to maxVal 9
+          
+          // sc62 is really a copy of srcP's data
+          sc62.setValFrom (asValBuff(1u));
+          CHECK (1 == testEval (sc62, time(0), 0u));
+          CHECK (7 == testEval (sc62, time(2), 4u));     // baseVal 4 + (1 + time(2))
+          CHECK (5 == srcP.getVal<uint>());              // srcP still holds the original value 5
+          
+          sc62.disconnect();
+          CHECK (5 == testEval (sc62, time(2), 4u));     // baseVal 4 + (1 + no-overlay)
+          CHECK (7 == srcP.pullAt<uint>(time(2)));       // 5 + 2   (srcP is still connected to the source)
         }
       
       
