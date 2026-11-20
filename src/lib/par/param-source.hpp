@@ -187,6 +187,9 @@ namespace par {
       template<par_basetype VAL>
       friend auto wrapSource (Parameter const&);
       
+      template<par_basetype VAL>
+      friend auto wrapSource (Provision&);
+      
       template<par_src CX>
       friend class ParamSource;
     };
@@ -606,6 +609,67 @@ namespace par {
             feed_ = nullptr;
           }
       };
+    
+    
+    /**
+     * Alternative Base Layer: delegate functionality to another Provision by reference.
+     * Similar to \ref Functor, this Layer provides the base functionality of a ParamSource,
+     * and can be used to adapt and type-convert the referred source.
+     */
+    template<par_basetype VAL>
+    class ProxySource
+      : public Provision
+      {
+        Provision& delegate_;
+
+      protected:
+        using TypeID = Provision::TypeID;
+        Scale<VAL> const& joinScale_; ///< @remark provided for use by adaptor layers
+        
+        ProxySource (TypeID feedType, Provision& delegate)
+          : delegate_{delegate}
+          , joinScale_{feedType.getScale<VAL>()}
+          {
+            ENSURE (feedType.matches (delegate.getType()));
+          }
+        
+        /** Fundamental operation: pull the delegate Provision, passing the given base value */
+        VAL
+        feedJoin (Time nominalTime, VAL const& baseVal)  const
+          {
+            VAL result{joinScale_.getNeutral()};
+            delegate_.joinAt (nominalTime, asValBuff(baseVal), asValBuff(result));
+            return result;
+          }
+        
+        /** delegate the ["getter"](\ref Provision::retrieveInto) functionality */
+        VAL
+        getValue()  const
+          {
+            VAL result;
+            delegate_.retrieveInto (asValBuff(result));
+            return result;
+          }
+        
+        
+      public: /* ======== Provision API base implementation ======== */
+        
+        using Yield = VAL;
+        
+        /** use the given _opaque value_ to change the _stored value_.
+         * @param opaqueValue reference to an opaque ValBuff,
+         *        assumed to hold a value of type \a VAL.
+         */
+        void
+        setValFrom (ValBuff const& opaqueVal)  override
+          {
+            delegate_.setValFrom(opaqueVal);
+          }
+        
+        /** fallback implementation: can not connect to an overlay source */
+        bool connect (Provision const&) override { return false; }
+        void disconnect()               override { /* NOP */     }
+      };
     //
   }//(End) namespace param_source (layer implementations)
   
@@ -678,6 +742,27 @@ namespace par {
     return NewSource{paramType
                     ,param.getVal<VAL>()
                     ,param.getSource()};
+  }
+  
+  /**
+   * Initial Builder: configure a ParamSource to delegate all operations to another source.
+   * This setup can then be used to layer adaptations and further configuration on top.
+   * @tparam VAL the actual value type packaged into the delegate source
+   * @warning the given delegateSrc must stay at a stable memory location.
+   */
+  template<par_basetype VAL>
+  inline auto
+  wrapSource (Provision& delegateSrc)
+  {
+    using FeedCore  = param_source::ProxySource<VAL>;
+    using NewSource = ParamSource<FeedCore>;
+    
+    if (not delegateSrc.getType().matches<VAL>())
+      throw err::Logic{"wrapSource(Provision) : the nominal value-type TY "
+                       "given at compile-time does not match the run-time type-ID "
+                       "stored in the actual delegate source."};
+    
+    return NewSource{delegateSrc.getType(), delegateSrc};
   }
   
   

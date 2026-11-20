@@ -383,7 +383,7 @@ namespace par {
         if (feedScale.isLogarithmic())
           assignConverted (res, value * expFactor<VAL> (feedScale.metric, srcFeed));
         else
-        if (feedScale.isFactor())
+        if (feedScale.isFactor() or this->isFactor())
           assignConverted (res, JoinT(value) * JoinT(srcFeed));
         else
           assignConverted (res, JoinT(value) + JoinT(srcFeed));

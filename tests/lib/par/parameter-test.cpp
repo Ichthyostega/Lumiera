@@ -174,14 +174,14 @@ namespace test{
           CHECK (roughEQ (0.5f, p7.getVal<float>()));    // note: the maxVal ≡ √2 was transformed to log2
           
           // Metric is relevant for automation
-          Parameter p8 = Parameter::forValue(2.f)
-                                   .markAsFactor()
-                                   .build();
-          p7.connect(p8);/////////////////////////////////////////////OOO : 11/26 does not work as desired, since Scales are incompatible. How can I demonstrate the Scale-join here?
-          CHECK ( 2 == p8.getVal<int>());
-          CHECK (roughEQ (0.5f, p7.getVal<float>()));
-SHOW_EXPR (p7.pullAt<float>(Time::ZERO));
-        }
+          auto fixedValSource = wrapValue(0.5)           // build a ParamSource that yields a fixed value 2
+                                   .markAsFactor()       // mark it as numeric factor (so that it combines with logarithms)
+                                   .forType<float>(p7);  // add a type converter to the type/scale of Parameter p7
+
+          p7.connect(fixedValSource);                    // at this connection, factor 0.5 becomes binary log -1
+          CHECK (roughEQ ( 0.5f, p7.getVal<float>()));   // so the *value* of p7 is still 0.5
+          CHECK (roughEQ (-0.5f, p7.pullAt<float>(Time::ZERO)));
+        }                                                // yet the *evaluation* of the source yields an overlay of -1
       
       
       

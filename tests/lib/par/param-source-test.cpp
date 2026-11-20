@@ -221,6 +221,22 @@ namespace test{
           sc62.disconnect();
           CHECK (5 == testEval (sc62, time(2), 4u));     // baseVal 4 + (1 + no-overlay)
           CHECK (7 == srcP.pullAt<uint>(time(2)));       // 5 + 2   (srcP is still connected to the source)
+          
+          
+           //------Case-7 : delegate all functionality to another source
+          //
+          auto sc7 = wrapSource<uint>(sc62)              // connect per reference to sc62 from previous case
+                          .forType<float>();             // note: a type conversion to float layered on top
+          CHECK (5.0f == testEval (sc7, time(2), 4.0f)); // see above: delegates evaluation to sc62 but converts result to float
+          
+          // now manipulate the source....
+          sc62.setValFrom (asValBuff(2u));
+          CHECK (6.0f == testEval (sc7, time(2), 4.0f));
+          sc62.connect(sc61);
+          CHECK (8.0f == testEval (sc7, time(2), 4.0f)); // baseVal 4.0 + float( 2u + time(2) )
+          CHECK (9.0f == testEval (sc7, time(8),  0.f)); //         clamped to maxVal 9 in sc62
+          CHECK (9.0f == testEval (sc7, time(10), 0.f)); //         clamped to maxVal 9 already in the source sc61 connected to sc62
+          CHECK (12.f == testEval (sc7, time(2), 8.0f)); //     NOT clamped, since sc62 yields 4.0 (< maxVal); 8.0 is added in the float-converter (which has no maxVal)
         }
       
       
