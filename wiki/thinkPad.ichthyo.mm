@@ -83179,7 +83179,7 @@
 </html></richcontent>
 </node>
 </node>
-<node COLOR="#5b280f" CREATED="1783092344401" FOLDED="true" ID="ID_723247866" MODIFIED="1788648523828" TEXT="Provision">
+<node COLOR="#5b280f" CREATED="1783092344401" FOLDED="true" ID="ID_723247866" MODIFIED="1795096743722" TEXT="Provision">
 <icon BUILTIN="button_cancel"/>
 <node CREATED="1783092477119" ID="ID_1734714581" MODIFIED="1783092481906" TEXT="Interfaface">
 <node CREATED="1783092482966" ID="ID_1196126403" MODIFIED="1783092486026" TEXT="virtuell"/>
@@ -83238,6 +83238,10 @@
 <node CREATED="1788648164991" ID="ID_905673527" MODIFIED="1788648187809" TEXT="&quot;convertible&quot; &#x27f9; kann nun festgestellt werden da die Anzahl der Base-Typen fixiert wurde"/>
 <node CREATED="1788648200132" ID="ID_1556066485" MODIFIED="1788648238874" TEXT="die &quot;Buffer-Zugriffs-Mechanik&quot; ist nun tats&#xe4;chlich unter dem Titel &quot;Disposition&quot; implementiert"/>
 <node CREATED="1788648252665" ID="ID_1281488307" MODIFIED="1788648272755" TEXT="das &#xbb;virtuelle&#xab; Interface macht den Buffer-Typ komplett opaque"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1795096587595" ID="ID_1280131420" MODIFIED="1795096742417" TEXT="es spielt aber (11/26) eine zentrale Rolle f&#xfc;r Automation / Parameter-Sources">
+<arrowlink COLOR="#693559" DESTINATION="ID_189013853" ENDARROW="Default" ENDINCLINATION="-1832;-2486;" ID="Arrow_ID_1843412012" STARTARROW="None" STARTINCLINATION="-947;34;"/>
+<icon BUILTIN="forward"/>
+</node>
 </node>
 </node>
 </node>
@@ -84379,7 +84383,9 @@
 <node CREATED="1788044440539" ID="ID_502620590" MODIFIED="1788044462236" TEXT="bietet Accessoren f&#xfc;r die Scale">
 <node CREATED="1788045165291" ID="ID_683197300" MODIFIED="1788045168614" TEXT="max()"/>
 <node CREATED="1788045169306" ID="ID_1539559822" MODIFIED="1788045172369" TEXT="min()"/>
-<node CREATED="1788045279891" ID="ID_1393283991" MODIFIED="1788045319373" TEXT="log() &#x27f6; enum {LIN, BIN, NAT, DEC}"/>
+<node CREATED="1788045279891" ID="ID_1393283991" MODIFIED="1795061685124" TEXT="log() &#x27f6; enum {LIN, BIN, NAT, DEC}">
+<linktarget COLOR="#6b7479" DESTINATION="ID_1393283991" ENDARROW="Default" ENDINCLINATION="1408;107;" ID="Arrow_ID_953925881" SOURCE="ID_815058026" STARTARROW="None" STARTINCLINATION="390;48;"/>
+</node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1788045365202" ID="ID_1760165048" MODIFIED="1788192733814" TEXT="k&#xf6;nnte Mappiing-Funktionen f&#xfc;r Nominal-Skala bieten">
 <icon BUILTIN="hourglass"/>
 </node>
@@ -84510,6 +84516,10 @@
 <icon BUILTIN="clanbomber"/>
 </node>
 </node>
+<node BACKGROUND_COLOR="#ecbf8c" COLOR="#8b0169" CREATED="1795096825515" ID="ID_678611882" MODIFIED="1795097007894" TEXT="Einsicht: Typ-Kompatibilit&#xfc;t ist implizit &#x2014; aber verbindlich">
+<linktarget COLOR="#ff1d10" DESTINATION="ID_678611882" ENDARROW="Default" ENDINCLINATION="483;22;" ID="Arrow_ID_966589959" SOURCE="ID_1817317815" STARTARROW="None" STARTINCLINATION="370;29;"/>
+<icon BUILTIN="clanbomber"/>
+</node>
 </node>
 </node>
 </node>
@@ -84606,7 +84616,7 @@
 </node>
 </node>
 <node CREATED="1795049712722" ID="ID_671995287" MODIFIED="1795049722584" TEXT="Frage: Kopierbarkeit">
-<node CREATED="1795049724924" ID="ID_1765578489" MODIFIED="1795049757001" TEXT="Klon per Konstruktur ist trivialerweise gegeben">
+<node CREATED="1795049724924" ID="ID_1765578489" MODIFIED="1795096922251" TEXT="Klon per Konstruktur ist trivialerweise gegeben">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -85393,8 +85403,8 @@
 <node CREATED="1788313220539" ID="ID_1678152846" MODIFIED="1788313251138" TEXT="Set mit Typ-Konversion &#x27f6;  spiegelblidlich auf dem Disposition-Inteface"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f5c" CREATED="1792358370285" ID="ID_1574446364" MODIFIED="1795053112526" TEXT="opaque-value-assignment">
 <linktarget COLOR="#813784" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="133;-336;" ID="Arrow_ID_1656229072" SOURCE="ID_142755827" STARTARROW="None" STARTINCLINATION="477;17;"/>
-<linktarget COLOR="#4849bd" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="-625;1892;" ID="Arrow_ID_1281949122" SOURCE="ID_1279370125" STARTARROW="None" STARTINCLINATION="1442;48;"/>
 <linktarget COLOR="#7560dd" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="-932;-183;" ID="Arrow_ID_924732660" SOURCE="ID_1904037133" STARTARROW="None" STARTINCLINATION="-80;1049;"/>
+<linktarget COLOR="#4849bd" DESTINATION="ID_1574446364" ENDARROW="Default" ENDINCLINATION="-625;1892;" ID="Arrow_ID_1281949122" SOURCE="ID_1279370125" STARTARROW="None" STARTINCLINATION="1442;48;"/>
 <icon BUILTIN="idea"/>
 <node CREATED="1792358557788" ID="ID_1591435616" MODIFIED="1792358595555" TEXT="das Schema wurde schon auf class Domain / BaseDoman&lt;T&gt; implementiert"/>
 <node COLOR="#5b280f" CREATED="1792358596815" ID="ID_306298895" MODIFIED="1792358779422" TEXT="leider ist diese Implementierung nicht brauchbar...">
@@ -85854,8 +85864,8 @@
 <font NAME="SansSerif" SIZE="9"/>
 </node>
 </node>
-<node CREATED="1795050530039" ID="ID_1961113300" MODIFIED="1795050788292" TEXT="nach dem Umbau: Disposition::assignTo() als double-dispatch">
-<arrowlink COLOR="#2f4bc3" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-945;0;" ID="Arrow_ID_1996755677" STARTARROW="None" STARTINCLINATION="297;13;"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1795050530039" ID="ID_1961113300" MODIFIED="1795060442235" TEXT="nach dem Umbau: Disposition::assignTo() als double-dispatch">
+<arrowlink COLOR="#2f4bc3" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-945;0;" ID="Arrow_ID_1996755677" STARTARROW="None" STARTINCLINATION="493;23;"/>
 </node>
 </node>
 <node COLOR="#435e98" CREATED="1788313267301" ID="ID_697595338" MODIFIED="1788313294222" TEXT="Provision: Zugriff auf den Value-Buffer  &#x27f6; cast und Assignment"/>
@@ -86309,12 +86319,37 @@
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1788900478144" ID="ID_1110588547" MODIFIED="1788900555619" TEXT="hier tut sich wieder das Problem der vorschnellen Univeral-Klassifikation auf">
+<node CREATED="1788900478144" ID="ID_1110588547" MODIFIED="1795095291747" TEXT="hier tut sich wieder das Problem der vorschnellen Univeral-Klassifikation auf">
+<arrowlink COLOR="#ff191f" DESTINATION="ID_991615591" ENDARROW="Default" ENDINCLINATION="-370;-9;" ID="Arrow_ID_884276781" STARTARROW="None" STARTINCLINATION="-384;15;"/>
 <linktarget COLOR="#cb051e" DESTINATION="ID_1110588547" ENDARROW="Default" ENDINCLINATION="-864;32;" ID="Arrow_ID_1562316330" SOURCE="ID_792919762" STARTARROW="None" STARTINCLINATION="506;47;"/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
+<node BACKGROUND_COLOR="#f0caac" CREATED="1795095326872" ID="ID_1335144605" MODIFIED="1795095464947" TEXT="Einordnung in den gr&#xf6;&#xdf;eren Rahmen beachten">
+<linktarget COLOR="#892311" DESTINATION="ID_1335144605" ENDARROW="Default" ENDINCLINATION="-425;763;" ID="Arrow_ID_1608987937" SOURCE="ID_1038594969" STARTARROW="None" STARTINCLINATION="-602;0;"/>
+<icon BUILTIN="forward"/>
+<node CREATED="1795095668635" ID="ID_709497737" MODIFIED="1795095677558" TEXT="Parameter sind Teil des Routing-Systems"/>
+<node CREATED="1795095710157" ID="ID_739805487" MODIFIED="1795095769777" TEXT="sie &#xfc;berspannen high/low-Level - Modellierung"/>
+<node CREATED="1795095731521" ID="ID_1548126689" MODIFIED="1795095745925" TEXT="aber erf&#xfc;llen jeweils eine unterschiedliche Rolle">
+<node BACKGROUND_COLOR="#dda58c" COLOR="#690f14" CREATED="1795095819808" ID="ID_192071014" MODIFIED="1795095858321" TEXT="ihre Rolle ist noch weitgehend unbestimmt">
+<icon BUILTIN="clanbomber"/>
 </node>
-<node CREATED="1788897260383" FOLDED="true" ID="ID_806222537" MODIFIED="1788914749127" TEXT="im ersten Schritt jedoch &#xbb;einfach&#xab;">
+<node CREATED="1795095869512" ID="ID_1757698881" MODIFIED="1795095883464" TEXT="sie werden wohl im GUI eine Rolle spielen">
+<node CREATED="1795095888357" ID="ID_1466468313" MODIFIED="1795095894721" TEXT="als Settings / Properties"/>
+<node CREATED="1795095896193" ID="ID_1634601935" MODIFIED="1795095908639" TEXT="als Automations-Quellen"/>
+</node>
+<node CREATED="1795095913632" ID="ID_1701102086" MODIFIED="1795095931716" TEXT="es ist noch komplett unentschieden wie sie in der Session markiert werden"/>
+<node CREATED="1795095932920" ID="ID_953893136" MODIFIED="1795095966737" TEXT="klar ist: Parameter dienen als Steuer-Kanal in der Render-Node-Auswertung"/>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795095981138" ID="ID_807802956" MODIFIED="1795095994972" TEXT="was ich hier entwickle: eine Basis-Mechanik">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1795096004391" ID="ID_353423281" MODIFIED="1795096011745" TEXT="Wert-Kapsel"/>
+<node CREATED="1795096012749" ID="ID_255460574" MODIFIED="1795096021930" TEXT="low-level-Typisierung"/>
+<node CREATED="1795096023044" ID="ID_1337864349" MODIFIED="1795096041589" TEXT="Funktions-Pull als Overlay"/>
+</node>
+</node>
+</node>
+<node CREATED="1788897260383" FOLDED="true" ID="ID_806222537" MODIFIED="1795121703213" TEXT="im ersten Schritt jedoch &#xbb;einfach&#xab;">
 <icon BUILTIN="yes"/>
 <node CREATED="1788897268719" ID="ID_1742479107" MODIFIED="1788898332115" TEXT="Einschr&#xe4;nkung des Wertebereichs innerhalb der Domain">
 <richcontent TYPE="NOTE"><html>
@@ -86384,10 +86419,13 @@
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1788913085119" ID="ID_321653591" MODIFIED="1788913092162" TEXT="Zahlenwert-artige Skalen"/>
-<node CREATED="1788913092842" ID="ID_183664407" MODIFIED="1788913099119" TEXT="Nominal- und Ordinalskalen"/>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1788913092842" ID="ID_183664407" MODIFIED="1795121584703" TEXT="Nominal- und Ordinalskalen">
+<icon BUILTIN="hourglass"/>
+</node>
 <node CREATED="1788913108257" ID="ID_1978508484" MODIFIED="1788913129045" TEXT="sinnvolle Typisierung der Dom&#xe4;ne"/>
 <node CREATED="1788913235538" ID="ID_1938858556" LINK="#ID_1393283991" MODIFIED="1789085352868" TEXT="Klassifikation der Metrik"/>
-<node CREATED="1788918860534" ID="ID_1509977565" MODIFIED="1788918873592" TEXT="optionale Quantisierung">
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1788918860534" ID="ID_1509977565" MODIFIED="1795121570768" TEXT="optionale Quantisierung">
+<icon BUILTIN="hourglass"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1788919824772" HGAP="50" ID="ID_1304551002" MODIFIED="1788920186012" TEXT="ein sehr komplexes Thema &#x2014; Zusammenhang mit Zeit-Entit&#xe4;ten unklar" VSHIFT="1">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -86400,6 +86438,13 @@
 <arrowlink COLOR="#ea5e5f" DESTINATION="ID_768555857" ENDARROW="Default" ENDINCLINATION="2799;0;" ID="Arrow_ID_1670650996" STARTARROW="None" STARTINCLINATION="980;41;"/>
 <font NAME="SansSerif" SIZE="11"/>
 <icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1795121598860" ID="ID_773633457" MODIFIED="1795121612397" TEXT="optionaler Skalenfaktor">
+<icon BUILTIN="hourglass"/>
+<node COLOR="#690f2b" CREATED="1795116686249" HGAP="62" ID="ID_1481766601" MODIFIED="1795121688651" TEXT="hier erst mal nur als Platzhalter vermerkt &#x2014; Relevanz nicht klar" VSHIFT="3">
+<arrowlink COLOR="#654c75" DESTINATION="ID_1931107833" ENDARROW="Default" ENDINCLINATION="196;27;" ID="Arrow_ID_1838970846" STARTARROW="None" STARTINCLINATION="-56;526;"/>
+<font NAME="SansSerif" SIZE="11"/>
 </node>
 </node>
 <node CREATED="1788913390558" ID="ID_1918141314" MODIFIED="1788913424326" TEXT="optionale Wertgrenzen"/>
@@ -86422,11 +86467,30 @@
 <node CREATED="1788913324214" ID="ID_1114697487" MODIFIED="1788913329534" TEXT="optionale Zyklizit&#xe4;t"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1788914733259" FOLDED="true" ID="ID_1024480560" MODIFIED="1792359326107" TEXT="Funktionalit&#xe4;t definieren">
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1788914733259" ID="ID_1024480560" MODIFIED="1795059402332" TEXT="Funktionalit&#xe4;t definieren">
 <icon BUILTIN="yes"/>
 <node CREATED="1788914766575" ID="ID_1913361537" MODIFIED="1788915158752" TEXT="Unterst&#xfc;tzung der Domain-Operationen">
 <linktarget COLOR="#66299e" DESTINATION="ID_1913361537" ENDARROW="Default" ENDINCLINATION="-1137;-2314;" ID="Arrow_ID_1874303468" SOURCE="ID_1943514908" STARTARROW="None" STARTINCLINATION="-699;38;"/>
-<node CREATED="1788915235881" ID="ID_1781182087" MODIFIED="1788915260680" TEXT="hier mu&#xdf; die Domain::applyLimit() speziell (delegierend) implementiert werden"/>
+<node COLOR="#5b280f" CREATED="1788915235881" ID="ID_1781182087" MODIFIED="1795094727788" TEXT="hier mu&#xdf; die Domain::applyLimit() speziell (delegierend) implementiert werden">
+<icon BUILTIN="button_cancel"/>
+<node CREATED="1795095197608" ID="ID_1219921474" MODIFIED="1795095207214" TEXT="ist keine API-Funktion mehr">
+<icon BUILTIN="info"/>
+</node>
+<node CREATED="1795094888946" ID="ID_199253635" MODIFIED="1795094901464" TEXT="das habe ich dann aber sp&#xe4;ter anders gel&#xf6;st"/>
+<node CREATED="1795094904712" ID="ID_1037674086" MODIFIED="1795095100508" TEXT="die Anwendung der Scale wandert &#xbb;nach unten&#xab; im Implementierungs-Stack">
+<arrowlink COLOR="#7d1733" DESTINATION="ID_849751624" ENDARROW="Default" ENDINCLINATION="-654;-38;" ID="Arrow_ID_1182095927" STARTARROW="None" STARTINCLINATION="-559;21;"/>
+</node>
+<node CREATED="1795095126091" ID="ID_1177256402" MODIFIED="1795095220436" TEXT="sie liegt ganz unten &#x2014; im Setter-Codepfad / bzw pullAt(Time)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      die Scale wird grunds&#228;tzlich angewendet, wenn ein neuer Wert gesetzt wird, oder beim Automatios-pull()
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
 <node CREATED="1788915261413" ID="ID_13399317" MODIFIED="1788915458135">
 <richcontent TYPE="NODE"><html>
   <head/>
@@ -86524,9 +86588,35 @@
 </html></richcontent>
 <node CREATED="1788917882892" ID="ID_52090158" MODIFIED="1788917894364" TEXT="von der Metrik des Ergebnis-Parameters"/>
 <node CREATED="1788917904223" ID="ID_1099728874" MODIFIED="1788917932855" TEXT="ggfs von einer abweichenden Scale der Automations-Provision"/>
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1789164533222" FOLDED="true" ID="ID_1017590695" MODIFIED="1789164533222" TEXT="Problem: kann auch vom Typ des Beitrags (und des Basis-Werts) abh&#xe4;ngen">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1789164533222" FOLDED="true" ID="ID_1017590695" MODIFIED="1795059499023" TEXT="Problem: kann auch vom Typ des Beitrags (und des Basis-Werts) abh&#xe4;ngen">
 <icon BUILTIN="messagebox_warning"/>
-<node CREATED="1789164561486" ID="ID_376197998" MODIFIED="1789164593909" TEXT="bedeutet: die darauf aufbauende Provision mu&#xdf; ggfs. einen double-Dispatch machen"/>
+<node COLOR="#5b280f" CREATED="1789164561486" ID="ID_376197998" MODIFIED="1795059927661" TEXT="bedeutet: die darauf aufbauende Provision mu&#xdf; ggfs. einen double-Dispatch machen">
+<icon BUILTIN="button_cancel"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795060797132" ID="ID_1670413802" MODIFIED="1795060817843" TEXT="Nein! definitiv kein double-dispatch hier!">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1795059934508" ID="ID_366694735" MODIFIED="1795094752802" TEXT="das hab ich ausgeschlossen / vermieden / nach oben velegt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das ist passiert im Zuge der ausformulierung was eine &#187;Parameter-Source&#171; sein soll. Dabei ist mir immer st&#228;rker die &#187;selbst-&#196;hnlichkeit&#171; in den Basis-APIs aufgefallen &#10233; habe dann beschlossen da&#223; par::Provision <i>bereits alles &#252;ber einen Parameter aussagt.</i>&#160;Dem entsprechend sitzt auch die Automation-pull-Schnittstelle hier. <b>Aber gleichzeitig</b>&#160;wollte ich mit einem Minimum an Indirektionen auskommen. <i>Dem entsprechend</i>&#160;&#160;ist das Provision-API auf eigent&#252;mliche Weise &#187;r&#252;ckw&#228;rts&#171; formuliert, so da&#223; sich die tats&#228;chliche Wert-Zusammenf&#252;hrung mit <b>einer einzigen <font color="#675757" face="Monospaced">Scale::join()</font>-Operation</b>&#160;bereits darstellen l&#228;&#223;t: der Aufrufer liefert den &#187;base-value&#171; mit, sozusagen <i>r&#252;ckw&#228;rts</i>&#160; in den Funktionswert; damit kann das Zusammenf&#252;hren <i>in der Quell-Provision erfolgen. </i>
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Um diesen minimalen Indirektions-Overhead dann auch tats&#228;chlich nutzen zu k&#246;nnen, habe ich aus dem eigentlichen Parameter (und damit der Semantik des Provision-Interfaces) die <b>Typ-Adaptierung entfernt</b>. Sie mu&#223; nun stets in der Quelle erolgen, und die Quelle exportiert &#8212; eigens f&#252;r diesen Zweck &#8212; eine opaque Type-ID (was sich dann im Nachhinein als eine gef&#228;hrliche Schwachstelle im Design herausgestellt hat)
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#612fa6" DESTINATION="ID_1035972011" ENDARROW="Default" ENDINCLINATION="-211;-419;" ID="Arrow_ID_502002571" STARTARROW="None" STARTINCLINATION="-873;40;"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1795061286976" ID="ID_1784251453" MODIFIED="1795061308561" TEXT="bedeutet: Scale::join() sieht beide Scales und mu&#xdf; sie abschlie&#xdf;end handhaben">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
 <node CREATED="1789165221192" ID="ID_388299163" MODIFIED="1789687877259" TEXT="die Basis-Implementierung mu&#xdf; dann generisch sein und von Scale bereitgestellt werden">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -86562,19 +86652,19 @@
 <node CREATED="1789679178010" ID="ID_641923682" MODIFIED="1789679196411" TEXT="dazu gen&#xfc;gt die preClamp-Funktion (generisch, mit Varianten)"/>
 <node CREATED="1789679234347" ID="ID_562560611" MODIFIED="1789679253968" TEXT="diese h&#xe4;ngt aber (mit diversen weiteren Funktionen) in param-type.hpp"/>
 <node COLOR="#435e98" CREATED="1789679364793" ID="ID_1241002579" MODIFIED="1789690095158" STYLE="fork" TEXT="extrahieren in type-handler.hpp">
-<arrowlink COLOR="#3f4b72" DESTINATION="ID_517472625" ENDARROW="Default" ENDINCLINATION="368;-30;" ID="Arrow_ID_914959509" STARTARROW="None" STARTINCLINATION="-199;17;"/>
+<arrowlink COLOR="#3f4b72" DESTINATION="ID_517472625" ENDARROW="Default" ENDINCLINATION="70;-154;" ID="Arrow_ID_914959509" STARTARROW="None" STARTINCLINATION="-97;8;"/>
 <icon BUILTIN="yes"/>
 </node>
 </node>
-<node CREATED="1789165444623" ID="ID_1649021234" MODIFIED="1789165459491" TEXT="vereinfachte Variante f&#xfc;r identische Scale"/>
+<node CREATED="1789165444623" ID="ID_1649021234" MODIFIED="1795061268898" TEXT="es gibt eine vereinfachte Variante f&#xfc;r identische Scale"/>
 </node>
 </node>
-<node CREATED="1788918491304" ID="ID_991615591" MODIFIED="1788918491304" TEXT="Beschlu&#xdf;: hier Heuristik &#x2014; keine eigene Taxonomie">
+<node CREATED="1788918491304" ID="ID_991615591" MODIFIED="1795118850117" TEXT="Beschlu&#xdf;: hier Heuristik &#x2014; keine eigene Taxonomie">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
     <p>
-      Grunds&#228;tzlich soll hier im Bereich der Scale nur <i>eine Codierung</i>&#160;gehandhabt werden &#8212; es besteht die Gefahr, doch noch &#8222;durch die Hintert&#252;r&#8220; eine universelle Wert-Ontologie einzuf&#252;hren.
+      Grunds&#228;tzlich soll hier im Bereich der Scale nur <i>eine Codierung</i>&#160;gehandhabt werden &#8212; es besteht die Gefahr, doch noch &#8222;durch die Hintert&#252;r&#8220; eine universelle Wert-Ontologie einzuf&#252;hren. Insofern versuche ich, mich auf ein &#187;Vokabular&#171; zu beschr&#228;nken, welches ausreichend ist, um die Angaben aus einer konkreten Domain-Ontology durch die Engine durchzureichen
     </p>
     <ul>
       <li>
@@ -86586,12 +86676,653 @@
     </ul>
   </body>
 </html></richcontent>
+<linktarget COLOR="#ff191f" DESTINATION="ID_991615591" ENDARROW="Default" ENDINCLINATION="-370;-9;" ID="Arrow_ID_884276781" SOURCE="ID_1110588547" STARTARROW="None" STARTINCLINATION="-384;15;"/>
 <icon BUILTIN="yes"/>
+<node CREATED="1795061342660" ID="ID_1754512259" MODIFIED="1795061397632" TEXT="das gesamte Thema &#xbb;Typ/Scale-Adapter&#xab; b&#xfc;ndelt sich in der Scale::join()-Implementierung"/>
+<node CREATED="1795061426889" ID="ID_1298003519" MODIFIED="1795061438919" TEXT="es wird zur&#xfc;ckgef&#xfc;hrt auf....">
+<node CREATED="1795061440215" ID="ID_601695183" MODIFIED="1795061518474">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      compile-Time-Typen (incl. <font color="#8c505c" face="Monospaced"><b>NumberJoinType</b></font><font color="#65533c" face="Monospaced">&lt;</font><font color="#a34649" face="Monospaced"><b><u>VAL</u></b></font><font color="#65533c" face="Monospaced">,</font><font color="#a34649" face="Monospaced"><b><u>SRC</u></b></font><font color="#65533c" face="Monospaced">&gt;</font>)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795061527787" ID="ID_815058026" MODIFIED="1795061685123" TEXT="die &#xbb;Metrik&#xab; der Scale">
+<arrowlink COLOR="#6b7479" DESTINATION="ID_1393283991" ENDARROW="Default" ENDINCLINATION="1408;107;" ID="Arrow_ID_953925881" STARTARROW="None" STARTINCLINATION="390;48;"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1795059722586" ID="ID_1015939430" MODIFIED="1795176245536" TEXT="wegen Log-Scales ist aber doch ein Intentions-Marker notwendig">
+<linktarget COLOR="#a25d67" DESTINATION="ID_1015939430" ENDARROW="Default" ENDINCLINATION="33;466;" ID="Arrow_ID_1366465101" SOURCE="ID_808544698" STARTARROW="None" STARTINCLINATION="407;27;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1795061720473" ID="ID_736846999" MODIFIED="1795061957661" TEXT="und zwar m&#xfc;ssen wir wissen ob ein Zahlenwert als &#xbb;Faktor&#xab; (multiplikativ) zu verstehen ist">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Nur ein Faktor bzw. eine Verh&#228;ltniszahl kann als Logarithmus ausgedr&#252;ckt werden. Dem enstpricht auch die Einschr&#228;nkung auf positive Zahlenwerte.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Relevant wird das, sobald wir eine Log-Scale mit einer linearen Datenquelle verbinden wollen. Wenn wir diese Quelle nicht multiplikativ behandeln, w&#252;rde die Nachjustierbarkeit (per base-value) verloren gehen.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795061705397" ID="ID_518582218" MODIFIED="1795061719045" TEXT="damit taucht hier doch ein (minimales) Element einer Taxonomie auf"/>
+<node COLOR="#435e98" CREATED="1795061959201" ID="ID_88869709" MODIFIED="1795176295526" TEXT="Frage: wie weit soll diese Eigenschaft &#xbb;multiplikativ&#xab; reichen?">
+<linktarget COLOR="#5623d2" DESTINATION="ID_88869709" ENDARROW="Default" ENDINCLINATION="136;196;" ID="Arrow_ID_1481721850" SOURCE="ID_1260976708" STARTARROW="None" STARTINCLINATION="291;15;"/>
+<icon BUILTIN="help"/>
+<node COLOR="#435e98" CREATED="1795061995316" ID="ID_1524769790" MODIFIED="1795176052382" TEXT="soll ein &#xbb;Faktor&#xab;-Basiswert anders angewandt werden?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      n&#228;mlich per Mulitiplikation mit dem Datenfeed, und nicht durch Hinzuaddieren
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="help"/>
+<node CREATED="1795092252969" ID="ID_996099573" MODIFIED="1795092265900" TEXT="hier kann man wohl beide Richtungen argumentieren">
+<icon BUILTIN="smiley-neutral"/>
+</node>
+<node CREATED="1795092319825" ID="ID_1872789657" MODIFIED="1795092420517" TEXT="&#xbb;contra&#xab; &#x27f8; Metadaten sind conclusiv">
+<node CREATED="1795092423403" ID="ID_303514822" MODIFIED="1795092448888" TEXT="Typ-Metadaten einer Parameter-Provision &#xe4;ndern sich nicht durch Connectivity"/>
+<node CREATED="1795092480758" ID="ID_1033255006" MODIFIED="1795092491956" TEXT="was nicht als &#xbb;Faktor&#xab; gekennzeichnet ist, ist auch keiner"/>
+<node CREATED="1795092454175" ID="ID_250107118" MODIFIED="1795093292552" TEXT="hei&#xdf;t auch: es gibt keine partielle Information">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Jeder Typ ist als ein Gesamtpaket zu interpretieren; er ist abgeschlossen. Wenn ein Merkmal nicht markiert ist, gilt die Negation.
+    </p>
+    <ul>
+      <li>
+        wenn eine Scale nicht als &#187;nominal&#171; gekennzeichnet ist, dann ist sie metrisch
+      </li>
+      <li>
+        wenn kein Quantiser konfiguriert wird, dann findet keine Quantisierung statt
+      </li>
+      <li>
+        wenn eine Scale <i>logarithmisch</i>&#160;ist, dann ist <b>zwingend</b>&#160;neutral &#8801; 0
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#d50728" DESTINATION="ID_744856480" ENDARROW="Default" ENDINCLINATION="-28;-74;" ID="Arrow_ID_1647166901" STARTARROW="None" STARTINCLINATION="-273;16;"/>
+</node>
+<node COLOR="#5b280f" CREATED="1795092529967" ID="ID_1427901469" MODIFIED="1795092578223" TEXT="im Bereich ParamSource nicht durchf&#xfc;hrbar">
+<icon BUILTIN="closed"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#a0012a" CREATED="1795094393433" ID="ID_790942222" MODIFIED="1795095614983" TEXT="&#x2b4d; generell nicht gewollt und durchf&#xfc;hrbar">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Mein Ausgangspunkt war: ich will hier keine generelle Taxonomie einf&#252;hren, weil das eine &#8222;Wert-Ontologie durch die Hintert&#252;r&#8220; w&#228;re. Aber auch schon auf einer rein praktischen Ebene m&#252;&#223;te man dieses System anders designen, wenn man das wollte: dann m&#252;&#223;te es tats&#228;chlich eine Inferenz und Propagierung geben; beispielsweise m&#252;&#223;te man dann am End-Parameter sehen, ob er quantisiert ist
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#ffe5c9" DESTINATION="ID_1160193539" ENDARROW="Default" ENDINCLINATION="67;-8;" ID="Arrow_ID_123035724" STARTARROW="None" STARTINCLINATION="-76;5;"/>
+</node>
+</node>
+<node CREATED="1795092291372" ID="ID_303670970" MODIFIED="1795093366545" TEXT="&#xbb;pro&#xab; &#x27f9; R&#xfc;ckw&#xe4;rts-Inferenz">
+<node CREATED="1795093314292" ID="ID_1984441724" MODIFIED="1795093612829" TEXT="w&#xfc;rde bedeuten: Scales werden im Kontext interpretiert"/>
+<node CREATED="1795093547413" ID="ID_1197581472" MODIFIED="1795093624423" TEXT="k&#xf6;nnte aber auch hei&#xdf;en: Scales haben nur eine operationale Bedeutung"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795096139276" ID="ID_611430727" MODIFIED="1795096170290" TEXT="Konsequenz: ich kann hier die plausibelste L&#xf6;sung w&#xe4;hlen">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="forward"/>
+</node>
+<node CREATED="1795097570694" ID="ID_533996973" MODIFIED="1795098080296" TEXT="zwei Modelle stehen zur Disposition">
+<arrowlink COLOR="#b4014b" DESTINATION="ID_1850876487" ENDARROW="Default" ENDINCLINATION="-30;-70;" ID="Arrow_ID_1185891809" STARTARROW="None" STARTINCLINATION="4;35;"/>
+<node CREATED="1795097598802" ID="ID_716338759" MODIFIED="1795098015299" TEXT="Faktor ist eine &#xbb;multiplikative&#xab; Dom&#xe4;ne">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Da ein Faktor anders wirkt als ein additiver Overlay, mu&#223; auch, rekursiv, jeder Overlay auf diesen Faktor aufmultipliziert werden. Dieses Argument ist die Fortsetzung des Arguments f&#252;r Logarithmen: was kein Faktor ist und kein Logarithmus, kann auf eine logarithmische Scale nicht angewandt werden (derzeit so implementiert)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795097611719" ID="ID_249678982" MODIFIED="1795097714931" TEXT="Faktor sagt lediglich wie diese Provision als Overlay wirkt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das w&#228;re dann die rein operative Semantik: wenn ein Overlay in der Scale als &#187;isFactor&#171; markiert ist, dann wird er auf den Basiswert multipliziert &#8212; sonst wird er addiert
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1795175989247" ID="ID_707371222" MODIFIED="1795176046786" TEXT="Ergebnis: nein ... nicht sinnvoll">
+<arrowlink COLOR="#ab4c4d" DESTINATION="ID_377368780" ENDARROW="Default" ENDINCLINATION="-341;-22;" ID="Arrow_ID_391623464" STARTARROW="None" STARTINCLINATION="123;433;"/>
+<icon BUILTIN="forward"/>
+</node>
+</node>
+<node COLOR="#5b280f" CREATED="1795062063356" ID="ID_1536816712" MODIFIED="1795176118781" TEXT="pflanzt sich ein &#xbb;Faktor&#xab;-Tag fort?">
+<linktarget COLOR="#a80110" DESTINATION="ID_1536816712" ENDARROW="Default" ENDINCLINATION="520;0;" ID="Arrow_ID_1948674268" SOURCE="ID_803336969" STARTARROW="None" STARTINCLINATION="-363;19;"/>
+<icon BUILTIN="button_cancel"/>
+<node BACKGROUND_COLOR="#e0b59c" COLOR="#990033" CREATED="1795093229672" ID="ID_744856480" MODIFIED="1795176069015">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      was bedeutet: eine Scale ist <b>kein</b>&#160;Faktor?
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#d50728" DESTINATION="ID_744856480" ENDARROW="Default" ENDINCLINATION="-28;-74;" ID="Arrow_ID_1647166901" SOURCE="ID_250107118" STARTARROW="None" STARTINCLINATION="-273;16;"/>
+<icon BUILTIN="forward"/>
+<icon BUILTIN="help"/>
+<node BACKGROUND_COLOR="#f3dbaa" COLOR="#690f14" CREATED="1795096214742" ID="ID_635654509" MODIFIED="1795096248208" TEXT="Achtung: es gibt zweierlei Bedeutungs-Kontext">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1795096253981" ID="ID_651455238" MODIFIED="1795096264111" TEXT="Scale als Teil der Parameter-Typ-Metadaten"/>
+<node CREATED="1795096265291" ID="ID_184919157" MODIFIED="1795096272734" TEXT="Scale in der Automations-Auswertung"/>
+</node>
+<node CREATED="1795097166512" ID="ID_521925269" MODIFIED="1795097203234" TEXT="da ich &#xbb;Taxonomie&#xab; eigentlich ausschlie&#xdf;e &#x27f9; nur f&#xfc;r Automations-Overlay relevant"/>
+<node CREATED="1795118550528" ID="ID_681293001" MODIFIED="1795118581011" TEXT="mu&#xdf; aber eingestehen da&#xdf; es &#x201e;im Hintergrund&#x201c; durchaus eine Dom&#xe4;ne gibt">
+<node CREATED="1795118589611" ID="ID_243234801" MODIFIED="1795118612410" TEXT="es geht um Medien-Verarbeitung"/>
+<node CREATED="1795118615911" ID="ID_1017780109" MODIFIED="1795118693460" TEXT="dort gibt es eine mathematisches Grundverst&#xe4;ndnis">
+<arrowlink COLOR="#717880" DESTINATION="ID_1437364713" ENDARROW="Default" ENDINCLINATION="85;0;" ID="Arrow_ID_896124167" STARTARROW="None" STARTINCLINATION="91;5;"/>
+</node>
+<node CREATED="1795118705291" ID="ID_206435218" MODIFIED="1795118734084" TEXT="demnach: kein Faktor &#x27f9; Gr&#xf6;&#xdf;e mit impliziter Dimension"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#e5d6b0" COLOR="#484398" CREATED="1795096308925" ID="ID_1754633576" MODIFIED="1795097037653" TEXT="&#xbb;Fortpflanzung&#xab; findet nur statt per Typ-Adaptierung in Quellen">
+<icon BUILTIN="idea"/>
+<node CREATED="1795097228899" ID="ID_1210045082" MODIFIED="1795097254333" TEXT="in diesem begrenzten Rahmen k&#xf6;nnte es aber schon eine &#xbb;Inferenz&#xab; geben">
+<icon BUILTIN="help"/>
+</node>
+<node CREATED="1795098033742" ID="ID_1850876487" MODIFIED="1795098118477" TEXT="ich sehe hier einen Konflikt im &#xbb;Framing&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Also das, als was ich das Ding hier sehe, wie ich es verstanden haben m&#246;chte
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#b4014b" DESTINATION="ID_1850876487" ENDARROW="Default" ENDINCLINATION="-30;-70;" ID="Arrow_ID_1185891809" SOURCE="ID_533996973" STARTARROW="None" STARTINCLINATION="4;35;"/>
+<node CREATED="1795098168158" ID="ID_1437364713" MODIFIED="1795118685572" TEXT="die bestehende Implementierung neigt eben doch einer &#xbb;Taxonomie&#xab; zu">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und zwar sch&#246;pft das aus meinem Dom&#228;nen-Wissen: eine &#187;logarithmische Gr&#246;&#223;e&#171; ist eben etwas Spezielles, und h&#228;ngt mit der menschlichen Wahrnehmung zusammen (sie steht in einem implziten Verh&#228;ltnis zu einem Bezugs-Frame, wie beispielsweise &#187;Vollaussteuerung&#171;)
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#717880" DESTINATION="ID_1437364713" ENDARROW="Default" ENDINCLINATION="85;0;" ID="Arrow_ID_896124167" SOURCE="ID_1017780109" STARTARROW="None" STARTINCLINATION="91;5;"/>
+</node>
+<node CREATED="1795098186074" ID="ID_357832608" MODIFIED="1795098204560" TEXT="auch wenn ich andauernd das Gegenteil affirmiere">
+<icon BUILTIN="smiley-oh"/>
+</node>
+<node CREATED="1795098392410" ID="ID_1465733865" MODIFIED="1795098414265" TEXT="&#xbb;Operationalisierung&#xab; vertagt legiglich die Frage">
+<node CREATED="1795098864206" ID="ID_552917334" MODIFIED="1795098880603" TEXT="k&#xf6;nnte gut sein: auf einer h&#xf6;heren Ebene hat man andere M&#xf6;glichkeiten"/>
+<node CREATED="1795098881761" ID="ID_813565716" MODIFIED="1795098905380" TEXT="k&#xf6;nnte aber auch unsinnig sein (wenn das Problem fundamental ist)"/>
+</node>
+<node CREATED="1795098939087" ID="ID_805385528" MODIFIED="1795098952663" TEXT="letzteres zeigt mir: hier geht es um das &#xbb;Vokabular&#xab;">
+<node CREATED="1795098977996" ID="ID_132749720" MODIFIED="1795128811259" TEXT="das ist eine &#xbb;Grat-Wanderung&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      denn letztlich steckt in jedem Vokabular eben doch eine Ontologie, zumindest eine Fundamentale &#8212; aber man versucht, mit dieser nicht zu kollidieren und sich darin nicht zu verstricken &#8212; so da&#223; &#252;ber das Vokabular letztlich die Strukturen aus der jeweilgen Domain &#187;durchgereicht&#171; werden k&#246;nnen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795099048904" ID="ID_796910127" MODIFIED="1795099329580" TEXT="dieser Ansatz ist hier aber conditio sine qua non">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Meine Vision f&#252;r Lumiera sieht ein <i>offenes System</i>&#160;&#8212; welches sich eben grade nicht aus einem konkreten und bereits vorgegebenen Nutzen abgeleitet hat. Sobald ich auch nur an einer einzigen, zentralen Stelle &quot;pragmatisch&quot; klein bei gebe, und erst mal einen &#187;konkreten&#171; Fall durchimplementiere <b>mit gewaltsamer Reduktion der Komplexit&#228;t</b>, ist diese Vision zerst&#246;rt; es bleibt dann nur noch eine <i>zuf&#228;llige Offenheit</i>&#160;&#8212; insofern die gew&#228;hlte Ontologie vielleicht selber in-sich widerspr&#252;chlich ist, und somit Gestaltungsspielr&#228;ume l&#228;&#223;t.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+<node CREATED="1795128885654" ID="ID_1539638777" MODIFIED="1795128972821" TEXT="Konsequenz: die getroffenen Festlegungen m&#xfc;ssen mit der Join-Operation konsistent sein">
+<arrowlink COLOR="#3a85df" DESTINATION="ID_834004908" ENDARROW="Default" ENDINCLINATION="72;-828;" ID="Arrow_ID_602621002" STARTARROW="None" STARTINCLINATION="-425;14;"/>
+</node>
+<node CREATED="1795129382225" ID="ID_618943854" MODIFIED="1795129398663" TEXT="erneute Diskussion auf dieser nun gekl&#xe4;rten Grundlage">
+<icon BUILTIN="forward"/>
+<node CREATED="1795129414762" ID="ID_803336969" MODIFIED="1795176118781" TEXT="Propagation im eigentlichen Sinn ist ausgeschlossen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Aus mehrerlei Gr&#252;nden, welche auf verschiedenen Ebenen liegen...
+    </p>
+    <ul>
+      <li>
+        da die Scale, per Beschlu&#223;, nicht als eine Taxonomie verstanden werden soll, sondern als ein Vokabular, kann es auch keine Inferenz geben; vielmehr mu&#223; das gegebene Vokabular gem&#228;&#223; eines festen Schematismus kombiniert oder weitergereicht werden
+      </li>
+      <li>
+        soweit er nun festgelegt ist, gr&#252;ndet dieser Schematismus auf der Join-Operation, welche wiederum durch eine vorgelagerte Betstimmung einer Scale-Konfiguration bedingt ist; dieses Schema sieht keine Dynamik vor (und es ist auch kein Sinn einer solchen Dynamik erkennbar &#8212; egal was ein &#187;Parameter&#171; sonst noch und im Allgemeinen sein soll)
+      </li>
+      <li>
+        Automation soll ohne Seiteneffekte auszuwerten sein. Das Herstellen einer Verbindung darf deshalb niemals die Eigenschaften &#228;ndern, welche f&#252;r andere, bereits bestehende Verbindungen sichtbar sind.
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#a80110" DESTINATION="ID_1536816712" ENDARROW="Default" ENDINCLINATION="520;0;" ID="Arrow_ID_1948674268" STARTARROW="None" STARTINCLINATION="-363;19;"/>
+</node>
+<node CREATED="1795130413021" ID="ID_1838142890" MODIFIED="1795130811376" TEXT="Aber eine neue Einsicht ist: die Join-Operation wird durch beide Scales gleicherma&#xdf;en bedingt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Wirklich <i>neu</i>&#160;ist diese Einsicht nicht, aber die Formulierung im Code legt nahe, da&#223; die Join-Operation von der Join-Scale getragen wird; daraus k&#246;nnte man ein Wirkrichtung ableiten. Die erneute Betrachtung hat mir aber gezeigt, da&#223; dieser Schlu&#223; nicht notwendig ist, und da&#223; die Konsequenzen der einmal getroffenen Definition einen Einflu&#223; beider Operanden auf die Operation bedingen.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795130816400" ID="ID_1650104548" MODIFIED="1795130826660" TEXT="in diesem Rahmen sind drei Auslegungen m&#xf6;glich">
+<node CREATED="1795130980748" ID="ID_1169902533" MODIFIED="1795132295519" TEXT="die Feed-Scale bestimmt die Art der Verkn&#xfc;pfung im Join &#x2014; ohne Wenn und Aber">
+<icon BUILTIN="forward"/>
+</node>
+<node COLOR="#5b280f" CREATED="1795131016661" ID="ID_1800284139" MODIFIED="1795132291616" TEXT="nur eine Verkettung multiplikativer Scales ist sinnvoll &#x2014; Addition wird abgelehnt">
+<icon BUILTIN="button_cancel"/>
+</node>
+<node COLOR="#5b280f" CREATED="1795131182135" ID="ID_1626232888" MODIFIED="1795132291615" TEXT="sobald ein Operand &#xbb;multiplikativ&#xab; ist, wird stets multipliziert">
+<icon BUILTIN="button_cancel"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#63127c" CREATED="1795132261304" ID="ID_377368780" MODIFIED="1795176038408" TEXT="Entscheidung: die zweite und dritte Auslegung wird abgelehnt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Als Begr&#252;ndung gebe ich an, da&#223; beide jeweils einen Vorgrif auf die inhaltliche Bedeutung der Operation machen, welche &#252;ber die Eigenschaften der Addition, Multiplikation und der Logarithmen hinausgeht. Da hier nur ein Vokabular bereitgestellt werden soll, obliegen solche Entscheidungen demjenigen, der die Scale konfiguriert (und das geschieht in einer Domain-Ontology).
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#ab4c4d" DESTINATION="ID_377368780" ENDARROW="Default" ENDINCLINATION="-341;-22;" ID="Arrow_ID_391623464" SOURCE="ID_707371222" STARTARROW="None" STARTINCLINATION="123;433;"/>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1795132479170" ID="ID_1924942669" MODIFIED="1795132485838" TEXT="weitere &#xdc;berlegungen">
+<node CREATED="1795132493416" ID="ID_1478780577" MODIFIED="1795132872722" TEXT="theoretisch w&#xe4;re mit dieser Begr&#xfc;ndung auch der bisher ausgeschlossene Fall zul&#xe4;ssig">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Gemeint ist der Fall &quot;Logarithmus &#8853; LIN-additiv&quot;
+    </p>
+    <p>
+      Um ehrlich zu sein: ich hatte diesen Fall ausgeschlossen, weil ich daf&#252;r eine komplett neue und nicht grade einfache Funktion schreiben m&#252;&#223;te: den Logarithmus de-logarithmieren, dann den LIN-Offset aufschlagen, und das Resultat re-logarithmieren. Und das f&#252;r einen Fall, den ich f&#252;r <i>rein theoretisch</i>&#160;halte.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#800b73" CREATED="1795132888892" ID="ID_1920640909" MODIFIED="1795133008626" TEXT="das war jetzt eine stundenlange Reflexion mit dem Ergebnis, nichts zu tun">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Und ich hab das als &quot;qu&#228;lend&quot; empfunden &#8212; mu&#223;te aber durch die ganze Reflexion gehen, da ich die Frage unmittelbar, zu Beginn, nicht entscheiden konnte. Die Reflexion hat auch gezeigt, warum: der Sachverhalt war nicht gekl&#228;rt, sondern ich hatte mich von der Implementierung leiten lassen.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="ksmiletris"/>
+</node>
+<node COLOR="#5b280f" CREATED="1795134246989" ID="ID_1429863519" MODIFIED="1795172823736">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      es g&#228;be weitere Fall-Varianten die nicht abgedeckt sind: Multiplikation <i>im</i>&#160;Logarithmus
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Die Konstellation Log &#8853; LIN.Factor deuten wir bisher so, da&#223; LIN.Factor logarithmiert wird, und dann zum Wert auf der Log-Scale hinzuaddiert. Das ist so auch plausibel, und d&#252;rfte in der Praxis durchaus auftreten. Allerdings g&#228;be es noch eine zweite Leseart: den Logarithmus direkt mit dem Faktor multiplizieren &#10230; Potenz berechnen, d.h. der Feed geht in eine Exponentialfunktion mit dem base-Val als Basis. F&#252;r diese Alternative fehlen die Ausdrucksmittel.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Aber auch f&#252;r die spiegelbildliche Konstellation g&#228;be es sinngem&#228;&#223; eine zweite Leseart. LIN &#8853; Log deuten wir bisher so, da&#223; der Logarithmus in einen exponentiellen Faktor verwandelt wird. Hier g&#228;be es ein weiteres Ausdrucksmittel: LIN.Facor &#8853; Log k&#246;nnte als Multiplikation im Logarithmus gelesen werden. Damit w&#228;re der base-Val eine Potenz (z.B. 2 w&#252;rde quadrieren).
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
+<icon BUILTIN="stop-sign"/>
+<node COLOR="#5b280f" CREATED="1795172831150" ID="ID_1039326211" MODIFIED="1795172844239" TEXT="hierf&#xfc;r fehlt das Vokabular">
+<icon BUILTIN="closed"/>
+</node>
+<node CREATED="1795172846506" ID="ID_422909925" MODIFIED="1795173151943">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      beide F&#228;lle betrachte ich als zu <i>theoretisch</i>, um daf&#252;r die Scale-Definition zu erweitern
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      im bestehenden Framework habe ich alle sinnvollen Kombinationen bereits ausgesch&#246;pft. Der zweite Fall &quot;LIN.Facor &#8853; Log&quot; w&#228;re zwar formal darstellbar, w&#252;rde aber das semantische Schema brechen, weil das Ergebnis eine <i>logarithmische Scale</i>&#160;sein m&#252;&#223;te, die Join-Scale in diesem Fall aber zweifelsfrei als LIN markiert ist.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Beide F&#228;lle betrachte ich als Fallkombinationen, die sich aus einer schematischen Analyse ergeben; man k&#246;nnte damit gewisses funktionales Verhalten direkt als Scale-Adaption codieren, aber ich kann darin keinen Ausdruck von Strukturen einer hypothetischen Domain sehen &#8212; abgesehen davon, da&#223; man stets eine beliebige Funktion als Quelle verpacken kann. Mithin m&#246;chte ich den Beleg eines konkreten Nutzens in einer konkreten Domain-Ontology sehen, bevor ich &#8212; extra f&#252;r diesen Fall &#8212; eine zus&#228;tzliche Metadaten-Marke in die Scale-Definition aufnehme.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1795096337154" ID="ID_1817317815" MODIFIED="1795097044338" TEXT="Provision verlangt Kompatibilit&#xe4;t">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das gilt f&#252;r das gesamte Provision-Interface: die Kompatibilit&#228;t der Typen und Scales ist stets implizit, aber verbindlich. Sie obliegt der Anwendung des Interfaces. Sie wird stellenweise in der Implementierung enforced &#8212; aber die Art, wie das Provision-Interface gebaut ist, verhindert weitgehend eine stringente Kontrolle. Das ist aber kein tieferes Problem, denn daneben gibt es ein <i>dediziertes Nutz-API</i>&#160;auf der Parameter-Kapsel, und das ist &#187;wasserdicht&#171;
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#ff1d10" DESTINATION="ID_678611882" ENDARROW="Default" ENDINCLINATION="483;22;" ID="Arrow_ID_966589959" STARTARROW="None" STARTINCLINATION="370;29;"/>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f0e6ae" COLOR="#87023f" CREATED="1795095381882" ID="ID_1038594969" MODIFIED="1795176236262" TEXT="hier sto&#xdf;e ich wieder auf die &#xfc;bergeordnete Bedeutung">
+<arrowlink COLOR="#892311" DESTINATION="ID_1335144605" ENDARROW="Default" ENDINCLINATION="-425;763;" ID="Arrow_ID_1608987937" STARTARROW="None" STARTINCLINATION="-602;0;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1795095509961" ID="ID_1160193539" MODIFIED="1795095604968" TEXT="es geht hier nicht um Inferenz">
+<linktarget COLOR="#ffe5c9" DESTINATION="ID_1160193539" ENDARROW="Default" ENDINCLINATION="67;-8;" ID="Arrow_ID_123035724" SOURCE="ID_790942222" STARTARROW="None" STARTINCLINATION="-76;5;"/>
+</node>
+<node CREATED="1795095490610" ID="ID_286502040" LINK="#ID_1337864349" MODIFIED="1795096069800" TEXT="Scales verk&#xf6;rpern eine operationale Semantik"/>
+</node>
+<node COLOR="#338800" CREATED="1795062075762" ID="ID_865396246" MODIFIED="1795176216067" TEXT="kann man es einer Scale / einem Wert hinzuf&#xfc;gen?">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1795062092880" ID="ID_1122159614" MODIFIED="1795062099368" TEXT="das ist eine ganz praktische Frage"/>
+<node CREATED="1795062103366" ID="ID_582852389" MODIFIED="1795062113547" TEXT="angenommen, ich habe &#xbb;irgend eine Automationskurve&#xab;"/>
+<node CREATED="1795062115869" ID="ID_975607194" MODIFIED="1795062128815" TEXT="und nun m&#xf6;chte ich die auf einen logarithmischen Parameter anwenden"/>
+<node CREATED="1795062130249" ID="ID_676854422" MODIFIED="1795062141193" TEXT="oder aber, genauso gut, auf einen lijnearen Parameter"/>
+<node COLOR="#435e98" CREATED="1795062161398" ID="ID_1132443996" MODIFIED="1795176138621" TEXT="an welcher Stelle, wie, und von wem wird diese Faktor-Marke gesetzt?">
+<icon BUILTIN="help"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795176141854" ID="ID_1313453948" MODIFIED="1795176163820" TEXT="es mu&#xdf; stets explizit durch den User erfolgen">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1795091967769" ID="ID_599467821" MODIFIED="1795091984865" TEXT="klar ist: wenn ein Parameter neu als &#xbb;Faktor&#xab; definiert wurde"/>
+<node CREATED="1795092011347" ID="ID_1478515022" MODIFIED="1795092023017" TEXT="klar ist auch was fehlt...">
+<node COLOR="#435e98" CREATED="1795092034446" ID="ID_1670267723" MODIFIED="1795176259534" TEXT="eine Quelle als &#xbb;Faktor&#xab; kennzeichnen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Da dieses Design grundlegend die Automation auf eine <i>reine Funktion</i>&#160;reduziert, f&#228;llt dann der Param-Source die Rolle zu, den ben&#246;tigten weiteren Kontext beizustellen.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Es gibt &#252;brgens noch ein weiteres, hier <b>eng verwandtes Thema</b>: wie integrieren wir Automation mit dem Frame-Grid? Da habe ich bereits durchdacht und bewu&#223;t &#187;nach innen&#171; weggefaltet (weil es keine andere sinnvolle L&#246;sung gibt)
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#963ed7" DESTINATION="ID_790585561" ENDARROW="Default" ENDINCLINATION="906;-89;" ID="Arrow_ID_1620760975" STARTARROW="None" STARTINCLINATION="359;24;"/>
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1795097438639" ID="ID_720037247" MODIFIED="1795171935550">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      und: einen Parameter <i>als Quelle</i>&#160;adaptieren
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      implementiert ist nur: eine andere Provision als Overlay auf eine Quelle aufschalten
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#d248e4" DESTINATION="ID_1029930262" ENDARROW="Default" ENDINCLINATION="877;-86;" ID="Arrow_ID_1755984178" STARTARROW="None" STARTINCLINATION="262;15;"/>
+<icon BUILTIN="yes"/>
+</node>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1795176186546" ID="ID_1477999808" MODIFIED="1795176211163" TEXT="Fazit: man mu&#xdf; hierf&#xfc;r einen Typ-Konverter konfigurieren (als ParamSource)">
+<icon BUILTIN="forward"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1795176299079" ID="ID_769980883" MODIFIED="1795176630150">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <u>Antwort</u>: sie wirkt auf den links stehenden Join operator (nie weiter)
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Ergebnis einer gundlegenden Analyse...
+    </p>
+    <ul>
+      <li>
+        Scales sind <b>Vokabular</b>&#160;und <i><font color="#591717">keine Taxonomie</font></i>.
+      </li>
+      <li>
+        die Semantik ist operational: sie bestimmt die conform() und join()-Operationen
+      </li>
+      <li>
+        die join()-Operation verkn&#252;pft zwei Scales (val join feed) und wird von beiden Scales bestimmt
+      </li>
+      <li>
+        die &#187;isFactor&#171;-Eigenschaft betrifft die feed-Scale (rechter Operand) und bewirkt multiplikative Verkn&#252;pfung bzw. Einrechnen in einen Logarithmus
+      </li>
+      <li>
+        alle weiter reichenden Ideen wurden verworfen. Im Besonderen wird eine &#187;multiplikative Domain&#171; abgelehnt.
+      </li>
+      <li>
+        es obliegt ausschlie&#223;lich dem <i>User der Parameter,</i>&#160;wie die Scales configuriert werden; diese Entscheidung erfolgt dann <i>innerhalb und im Rahmen einer spezifischen Domain-Ontology</i>
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<icon BUILTIN="forward"/>
+</node>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f3d599" COLOR="#531f13" CREATED="1795115268470" ID="ID_200070130" MODIFIED="1795176667382" TEXT="Festlegung der Bedeutungen">
+<icon BUILTIN="forward"/>
+<node CREATED="1795115368788" ID="ID_278301905" MODIFIED="1795115377907" TEXT="durch die Scale bestimmt sich....">
+<node CREATED="1795115379543" ID="ID_581973205" MODIFIED="1795115389825" TEXT="f&#xfc;r einen Wert">
+<node CREATED="1795115471175" ID="ID_1007402830" MODIFIED="1795115505514" TEXT="seine Konformit&#xe4;t">
+<node CREATED="1795115560675" ID="ID_962260684" MODIFIED="1795115565728" TEXT="der Basis-Typ"/>
+<node CREATED="1795115542947" ID="ID_1747323478" MODIFIED="1795115558749" TEXT="die Grenzen des Werbereichs"/>
+<node CREATED="1795115610457" ID="ID_455451687" MODIFIED="1795115624935" TEXT="(geplant) Codierung von Nominal-Werten"/>
+<node CREATED="1795116654725" ID="ID_1544502395" MODIFIED="1795116666208" TEXT="(geplant) Anwendung eines Skalenfaktors">
+<node COLOR="#690f2b" CREATED="1795116686249" HGAP="49" ID="ID_852769849" MODIFIED="1795120426373" TEXT="was immer das auch sein mag...?" VSHIFT="1">
+<arrowlink COLOR="#5a5d91" DESTINATION="ID_1931107833" ENDARROW="Default" ENDINCLINATION="196;27;" ID="Arrow_ID_129099567" STARTARROW="None" STARTINCLINATION="-73;218;"/>
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+</node>
+<node CREATED="1795116126147" ID="ID_1907993774" MODIFIED="1795116148253" TEXT="(geplant) Quantisierung des Resultats"/>
+<node CREATED="1795115567950" ID="ID_948675423" MODIFIED="1795115578982" TEXT="jede neu-Festsetzung konditioniert den Wert"/>
+</node>
+<node CREATED="1795118305977" ID="ID_514798995" MODIFIED="1795118311697" TEXT="seine Bedeutung und Codierung">
+<node CREATED="1795118319043" ID="ID_1527059523" MODIFIED="1795118392561" TEXT="die Metrik legt fest wie er zu hanhaben ist">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Linear, logarithmisch (und welcher Art)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795118400181" ID="ID_1260976708" MODIFIED="1795118468593" TEXT="es wird zwischen Absolutwert und Faktor unterschieden">
+<arrowlink COLOR="#5623d2" DESTINATION="ID_88869709" ENDARROW="Default" ENDINCLINATION="136;196;" ID="Arrow_ID_1481721850" STARTARROW="None" STARTINCLINATION="291;15;"/>
+</node>
+</node>
+</node>
+<node CREATED="1795120052545" ID="ID_446793479" MODIFIED="1795120057067" TEXT="f&#xfc;r einen Feed">
+<node CREATED="1795120069975" ID="ID_733959085" MODIFIED="1795120089472" TEXT="jede Auswertung eines Feeds generiert einen Wert"/>
+<node CREATED="1795120101414" ID="ID_870611855" MODIFIED="1795120116884" TEXT="dieser Feed-Wert ist zur Feed-Scale konform"/>
+<node CREATED="1795120241968" ID="ID_1537012678" MODIFIED="1795120303695" TEXT="aus (Wert-Scale ; Feed-Scale) bestimmt sich wie ein Feed angewendet wird (&#xbb;join&#xab;)"/>
+<node CREATED="1795120345378" ID="ID_1245195750" MODIFIED="1795120371602" TEXT="das Ergebnis dieser Auswertung &#x27f6; ein Wert der Join-Scale"/>
+<node CREATED="1795120381382" ID="ID_1328259820" MODIFIED="1795120404455" TEXT="per Konvention: Wert-Scale &#x2259; Join-Scale"/>
+</node>
+</node>
+<node CREATED="1795126986137" ID="ID_834004908" MODIFIED="1795128959926" TEXT="Join-Operation">
+<linktarget COLOR="#3a85df" DESTINATION="ID_834004908" ENDARROW="Default" ENDINCLINATION="72;-828;" ID="Arrow_ID_602621002" SOURCE="ID_1539638777" STARTARROW="None" STARTINCLINATION="-425;14;"/>
+<node CREATED="1795127018749" ID="ID_1867764513" MODIFIED="1795127027191" TEXT="h&#xe4;ngt von beiden beteilgten Scales ab"/>
+<node CREATED="1795127029131" ID="ID_299567524" MODIFIED="1795127167988" TEXT="Join(Val, Feed) &#x2254; conform ( Val &#x2295; transform(Feed) )"/>
+</node>
+<node CREATED="1795126024233" ID="ID_902730661" MODIFIED="1795126030723" TEXT="neutral-Wert">
+<node CREATED="1795126037791" ID="ID_1695771778" MODIFIED="1795126216195" TEXT="definiert als das neutrale Element der Join-Operation">
+<node CREATED="1795126464845" ID="ID_67892232" MODIFIED="1795126502003" TEXT="Val join &#x2205; &#x27fc; Val"/>
+<node CREATED="1795126428435" ID="ID_1395004896" MODIFIED="1795126458571" TEXT="&#x2205; join Feed &#x27fc; transform(Feed)"/>
+</node>
+<node CREATED="1795126159631" ID="ID_1773881354" MODIFIED="1795126204912" TEXT="Join mit dem neutralen Element &#x27f6; reine Skalen-Tranformation"/>
+<node CREATED="1795126326193" ID="ID_1303678529" MODIFIED="1795126343648" TEXT="Schlu&#xdf;folgerung: wird definiert durch die Join-Scale"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1795127295231" ID="ID_1825743578" MODIFIED="1795127304925" TEXT="offene Fragen">
+<font NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="help"/>
+<node CREATED="1795127308277" ID="ID_647612068" MODIFIED="1795127737921" TEXT="mu&#xdf; die transform()-Operation die neutral-Elemente aufeinander abbilden?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      mathematisch-logischerweise w&#228;re das der Fall. Was machen wir, wenn es nicht gilt?
+    </p>
+    <p>
+      mu&#223; dann eine Korrektur in die transform()-Operation eingebaut werden, so da&#223;....?
+    </p>
+    <p>
+      <font color="#150b9b">transform(Feed.&#8709;)&#8853; adjustment &#8801; Join.&#8709;</font>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795127497608" ID="ID_598543321" MODIFIED="1795127517472" TEXT="aktueller Stand: das neutral-Element der Feed-Scale wird einfach ignoriert">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1795127820081" ID="ID_1854697644" MODIFIED="1795127855823">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      Wirkt der Value eigentlich wie ein <b>Koordinaten-Ursprung</b>?
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795127892696" ID="ID_814399989" MODIFIED="1795128103141" TEXT="kann der neutral-Wert etwas anderes sein als 0 oder 1 ?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Bisher gibt es zwar dieses Feld in class Scale, aber keine Param-Builder-Operation, nur die markAsFactor()
+    </p>
+    <p>
+      Wenn man hier andere Werte zul&#228;&#223;t, dann w&#228;re das so etwas wie ein eingebauter Koordinaten-Ursprung. Dann ergibt sich aber sofort ein Widerspruch, da man dann den Wert 1 ausschlie&#223;en m&#252;&#223;te, oder eine separate Faktor/multiplikativ-Flag einf&#252;hren
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="66" ID="ID_1998505181" MODIFIED="1795128663222" STYLE="bubble" TEXT="ungel&#xf6;st: Interpretation der Scale als Koordinaten-System" VSHIFT="55">
+<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
+<arrowlink COLOR="#fe512a" DESTINATION="ID_930608832" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1029939456" STARTARROW="None" STARTINCLINATION="-1428;64;"/>
+<icon BUILTIN="bell"/>
+<node CREATED="1721239003353" ID="ID_938878430" MODIFIED="1795128586151" STYLE="fork" TEXT="eine mathematisch-konsistente Definition jenseits der operationalen Semantik">
+<font NAME="SansSerif" SIZE="8"/>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1795118199096" ID="ID_459211274" MODIFIED="1795118203096" TEXT="Weiterungen">
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1795118206279" ID="ID_1931107833" MODIFIED="1795121671384" TEXT="Skalenfaktor">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Zun&#228;chst halte ich nur fest, da&#223; ein &#187;Skalenfaktor&#171; eine naheliegende Eigenschaft einer &#187;Scale&#171; w&#228;re...
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Um die Semantik zu bestimmen, m&#252;&#223;te man die Frage beantworten: <i>was ist ein Parameter? </i>und: <i>wie wird der Wert eines Parameters &#187;codiert&#171;?</i>&#160;&#160;Rein vorl&#228;ufig (und ohne bindende Wirkung) gebe ich hier nur eine Richtung an: Eine <i>Millisekunden-Skala</i>&#160;enth&#228;lt Werte, die in der Einheit &quot;ms&quot; notiert sind; ist in dem Parameter die Zahl 20 gespeichert, so <i>bedeutet</i>&#160;der Parameter-Wert &quot;20 ms&quot;. Dem entsprechend k&#246;nnte dann automatisch in eine &quot;Sekunden-Skala&quot; &#252;bersetzt werden. Um ein solches Feature &#252;berhaupt sinnvoll implementieren zu k&#246;nnen, m&#252;&#223;te die Bedeutung des base-value konkretisiert werden, und au&#223;erdem w&#228;re ein Quantiser (incl. Rundung) notwendig, um das sauber auf Integralzahlen abbilden zu k&#246;nnen. Im Skalen-&#220;bergang w&#252;rde dann in den CommonComputeType umgewandelt und dort mit einem Verh&#228;ltnis der Skalen-Faktoren multipliziert; das Ergebnis &#252;bernimmt dann der Quantiser der Ziel-Skala, der folglich bereits in der assignConverted()-Funktion sitzen m&#252;&#223;te.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Nun sehen wir aber (bisher) nicht vor, auch eine Ma&#223;einheit zu markieren. Komplett ausschlie&#223;en m&#246;chte ich in solches Feature jedoch nicht: da wir die Scale de-duplizieren, w&#252;rde es keinen gro&#223;en Overhead bedeuten, auch einen nominalen Dimensions-Marker dort zu speichern. Mit diesem Schritt w&#228;ren wir aber <i>definitiv </i>in einer Ontologie der Ma&#223;zahlen angekommen. Diese w&#252;rde ich jedoch &#8212; sofern m&#246;glich &#8212; lieber implizit in einer Domain-Ontology belassen. Denn in der Regel wird &quot;ein Parameter&quot; durch die Engine nur durchgereicht, und kommt letztlich bei einer Processing-Unit an, die wiederum in der Domain-Ontology verankert ist. Sieht man von dem Mapping und der Integration mehrerer Dom&#228;nen ab (was jeweils <i>in einer Dom&#228;ne</i>&#160;zu regeln w&#228;re), bleibt nur der Fall expliziter &#187;processing instructions&#171;, also eines Parameter-Wertes der <i>von der Lumiera-Engine selber</i>&#160;ausgewertet und angewendet wird. Ich kann mir im Moment hierf&#252;r kein Beispiel ausdenken &#8212; ausschlie&#223;en m&#246;chte ich es trotzdem nicht. (Anmerkung: das Frame-Grid ist <i>in einer Dom&#228;ne verankert; </i>der jeweils konfigurierte Quantiser &#252;bersetzt entweder in nominal-time oder eine Frame-Nr oder einen Time-Code)
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#5a5d91" DESTINATION="ID_1931107833" ENDARROW="Default" ENDINCLINATION="196;27;" ID="Arrow_ID_129099567" SOURCE="ID_852769849" STARTARROW="None" STARTINCLINATION="-73;218;"/>
+<linktarget COLOR="#654c75" DESTINATION="ID_1931107833" ENDARROW="Default" ENDINCLINATION="196;27;" ID="Arrow_ID_1838970846" SOURCE="ID_1481766601" STARTARROW="None" STARTINCLINATION="-56;526;"/>
+<icon BUILTIN="idea"/>
+<icon BUILTIN="hourglass"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1795124710969" ID="ID_1876936530" MODIFIED="1795126018377" TEXT="Quantisierung">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Jeder anfallende Wert wird unmittelbar in ein Raster gezwungen &#8212; unter Anwendung einer <i>Quantisierungs-Regel</i>&#160;(z.B. truncating, kaufm&#228;nnische Rundung)
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="hourglass"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1795121344795" ID="ID_1261518996" MODIFIED="1795124664036" TEXT="Nominalskala">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      hierf&#252;r wird nur <i>eine Codierung im Wert gespeichert.</i>&#160;Zur &#220;bersetzung gibt es eine Mapping-Tabelle, implementiert als par::NomSet (derzeit Platzhalter-Code). Es wird ein zus&#228;tzliches Interface geben m&#252;ssen, um auf diese (De)Codierung zuzugreifen. Die (vorl&#228;ufige) Intention ist, die Mapping-Tabelle &#252;ber eine Registry einzubinden, und von der Scale aus zu verlinken; somit wird diese Enumeratoren-Registry (&#228;hnlich wie die Scale-Registry) nur anwachsen; denkbar ist, sie an gewissen &#187;quiescence-points&#171; (Terminus von Claude vorgeschlagen) komplett zu verwerfen, also z.B. wenn man eine neue Session &#246;ffnet.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Dieses Thema wurde bewu&#223;t aus dem Design-Fokus herausgenommen, da es sonst die Tendenz h&#228;tte, das gesamte Design zu &#252;berformen, aufgrund der Komplexit&#228;t des Themas. Zwar treten solche Nominal- / Ordinal-Skalen definitiv in der fachlichen Dom&#228;ne auf (z.B. Mix-Modes) &#8212; jedoch sehe ich sie nicht im Kern unserer Funktionalit&#228;t.
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#6a69b1" DESTINATION="ID_65698909" ENDARROW="Default" ENDINCLINATION="153;-159;" ID="Arrow_ID_852535708" STARTARROW="None" STARTINCLINATION="187;28;"/>
+<icon BUILTIN="hourglass"/>
+</node>
+</node>
 </node>
 <node COLOR="#338800" CREATED="1789681257536" FOLDED="true" ID="ID_1700836715" MODIFIED="1792278592842" TEXT="Implementierung">
 <icon BUILTIN="button_ok"/>
 <node COLOR="#338800" CREATED="1789681263702" ID="ID_517472625" MODIFIED="1789690087703" TEXT="type-handler.hpp verwenden">
-<linktarget COLOR="#3f4b72" DESTINATION="ID_517472625" ENDARROW="Default" ENDINCLINATION="368;-30;" ID="Arrow_ID_914959509" SOURCE="ID_1241002579" STARTARROW="None" STARTINCLINATION="-199;17;"/>
+<linktarget COLOR="#3f4b72" DESTINATION="ID_517472625" ENDARROW="Default" ENDINCLINATION="70;-154;" ID="Arrow_ID_914959509" SOURCE="ID_1241002579" STARTARROW="None" STARTINCLINATION="-97;8;"/>
 <icon BUILTIN="button_ok"/>
 </node>
 <node CREATED="1789690189866" ID="ID_1376240578" MODIFIED="1789690197006" TEXT="Einzelf&#xe4;lle...">
@@ -86783,7 +87514,8 @@
 </node>
 <node COLOR="#338800" CREATED="1789002587495" FOLDED="true" ID="ID_509669988" MODIFIED="1792359299282" TEXT="Design nochmal reflektieren">
 <icon BUILTIN="button_ok"/>
-<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1789002597684" ID="ID_65698909" MODIFIED="1793917719331" TEXT="die Frage ist: wie sehr mu&#xdf; ich mich aktuell um die Nominal/Ordinal-Skalen k&#xfc;mmern?">
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1789002597684" ID="ID_65698909" MODIFIED="1795124172655" TEXT="die Frage ist: wie sehr mu&#xdf; ich mich aktuell um die Nominal/Ordinal-Skalen k&#xfc;mmern?">
+<linktarget COLOR="#6a69b1" DESTINATION="ID_65698909" ENDARROW="Default" ENDINCLINATION="153;-159;" ID="Arrow_ID_852535708" SOURCE="ID_1261518996" STARTARROW="None" STARTINCLINATION="187;28;"/>
 <icon BUILTIN="help"/>
 <icon BUILTIN="hourglass"/>
 <node CREATED="1789072181799" ID="ID_961319455" MODIFIED="1789072203699" TEXT="konzeptionell sollten sie explizit in der Scale-Definition markiert sein"/>
@@ -90046,6 +90778,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="pencil"/>
 <node CREATED="1792603182810" ID="ID_189013853" MODIFIED="1793825440059" TEXT="ich will da&#xdf; ParamSource eine Provision ist">
 <arrowlink COLOR="#810a27" DESTINATION="ID_1104316464" ENDARROW="Default" ENDINCLINATION="-79;190;" ID="Arrow_ID_1337518083" STARTARROW="Default" STARTINCLINATION="-77;-368;"/>
+<linktarget COLOR="#693559" DESTINATION="ID_189013853" ENDARROW="Default" ENDINCLINATION="-1832;-2486;" ID="Arrow_ID_1843412012" SOURCE="ID_1280131420" STARTARROW="None" STARTINCLINATION="-947;34;"/>
 <node CREATED="1792603259283" ID="ID_117917037" MODIFIED="1792603274461" TEXT="das sollte dann als Interface auch bereits gen&#xfc;gen"/>
 <node CREATED="1792603275678" ID="ID_276154766" MODIFIED="1792603330814" TEXT="insofern dann die connect(Provision) scheitern kann"/>
 <node CREATED="1792603355752" ID="ID_1520644809" MODIFIED="1792604110612" TEXT="das impliziert einen Algorithmus f&#xfc;r generische Verschaltung">
@@ -90257,6 +90990,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node CREATED="1792625166561" ID="ID_1035972011" MODIFIED="1792625254379" TEXT="Typ-Handhabung und Kompatibilit&#xe4;t">
 <linktarget COLOR="#fd1e42" DESTINATION="ID_1035972011" ENDARROW="Default" ENDINCLINATION="-893;64;" ID="Arrow_ID_1039932043" SOURCE="ID_343492893" STARTARROW="None" STARTINCLINATION="478;23;"/>
+<linktarget COLOR="#612fa6" DESTINATION="ID_1035972011" ENDARROW="Default" ENDINCLINATION="-211;-419;" ID="Arrow_ID_502002571" SOURCE="ID_366694735" STARTARROW="None" STARTINCLINATION="-873;40;"/>
 <node CREATED="1792625310886" ID="ID_1080549531" MODIFIED="1792625426826" TEXT="ben&#xf6;tigter Template-Parameter">
 <node CREATED="1792625331131" ID="ID_1572300702" MODIFIED="1792625345079" TEXT="es handelt sich um einen generischen Wrapper"/>
 <node CREATED="1792625350705" ID="ID_294634587" MODIFIED="1792625372417" TEXT="insofern gen&#xfc;gt der Objekt-Typ des eingebetteten Invocable"/>
@@ -90759,7 +91493,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </html></richcontent>
 <icon BUILTIN="yes"/>
 </node>
-<node COLOR="#330f5b" CREATED="1793667305881" ID="ID_849751624" MODIFIED="1793735942874" TEXT="applyLimit() f&#xe4;llt ersatzlos weg">
+<node COLOR="#330f5b" CREATED="1793667305881" ID="ID_849751624" MODIFIED="1795095100508" TEXT="applyLimit() f&#xe4;llt ersatzlos weg">
+<linktarget COLOR="#7d1733" DESTINATION="ID_849751624" ENDARROW="Default" ENDINCLINATION="-654;-38;" ID="Arrow_ID_1182095927" SOURCE="ID_1037674086" STARTARROW="None" STARTINCLINATION="-559;21;"/>
 <icon BUILTIN="button_cancel"/>
 </node>
 </node>
@@ -90786,9 +91521,9 @@ Prop.1: dist%3       1  2  0  1  2  0
 <arrowlink COLOR="#fe5d2a" DESTINATION="ID_1990972052" ENDARROW="Default" ENDINCLINATION="646;29;" ID="Arrow_ID_357652537" STARTARROW="None" STARTINCLINATION="559;23;"/>
 <icon BUILTIN="button_cancel"/>
 </node>
-<node COLOR="#338800" CREATED="1795050613537" ID="ID_998746044" MODIFIED="1795051387453" TEXT="Disposition::assignTo() leitet double-Dispatch in den Setter ein">
-<linktarget COLOR="#2f4bc3" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-945;0;" ID="Arrow_ID_1996755677" SOURCE="ID_1961113300" STARTARROW="None" STARTINCLINATION="297;13;"/>
+<node COLOR="#338800" CREATED="1795050613537" ID="ID_998746044" MODIFIED="1795060433481" TEXT="Disposition::assignTo() leitet double-Dispatch in den Setter ein">
 <linktarget COLOR="#5860df" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-1414;55;" ID="Arrow_ID_608516757" SOURCE="ID_1904037133" STARTARROW="None" STARTINCLINATION="957;55;"/>
+<linktarget COLOR="#2f4bc3" DESTINATION="ID_998746044" ENDARROW="Default" ENDINCLINATION="-945;0;" ID="Arrow_ID_1996755677" SOURCE="ID_1961113300" STARTARROW="None" STARTINCLINATION="493;23;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1795050820626" ID="ID_411265820" MODIFIED="1795050830989" TEXT="damit habe ich schlie&#xdf;lich den Knoten aufl&#xf6;sen k&#xf6;nnen"/>
 <node COLOR="#435e98" CREATED="1795050832201" ID="ID_1022718380" MODIFIED="1795050965162" TEXT="Setter und virtuelles Assignment verwenden den gleichen zweiten Schritt">
@@ -91040,6 +91775,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node CREATED="1794620564778" ID="ID_765358837" MODIFIED="1794620576245" TEXT="hier wird die Overlay-Source direkt mit eingebettet"/>
 <node CREATED="1794620580138" ID="ID_1442116644" MODIFIED="1794625302491" TEXT="letztlich blo&#xdf; ein weiterer Funktor-mit-Adaptor-Kette"/>
 <node CREATED="1794625360183" ID="ID_633117359" MODIFIED="1794625386255" TEXT="Overload-Resolution: LAY mu&#xdf; selber das Concept par_src erf&#xfc;llen"/>
+</node>
+<node COLOR="#41375d" CREATED="1795173660168" ID="ID_668701678" MODIFIED="1795175931295" STYLE="fork" TEXT="markAsFactor()">
+<edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
+<arrowlink COLOR="#584e64" DESTINATION="ID_19708799" ENDARROW="Default" ENDINCLINATION="-668;-74;" ID="Arrow_ID_1220896216" STARTARROW="None" STARTINCLINATION="-466;74;"/>
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
+<node CREATED="1795173811557" ID="ID_940986166" MODIFIED="1795173830271" TEXT="Variante eines Typ-Adaptors"/>
+<node CREATED="1795173831434" ID="ID_1722957139" MODIFIED="1795173850987" TEXT="die bestehende Scale wird extrahiert, als &#xbb;Factor&#xab; markiert und neu registriert"/>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1793846412212" ID="ID_1736772574" MODIFIED="1794630882118" TEXT="&#xdc;berlegungen zum Aufbau">
@@ -92886,6 +93628,86 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1795171491317" ID="ID_1783355611" MODIFIED="1795175912498" TEXT="Feature-Nachtr&#xe4;ge ben&#xf6;tigt">
+<icon BUILTIN="yes"/>
+<node COLOR="#338800" CREATED="1795171535182" ID="ID_790585561" MODIFIED="1795175906001" TEXT="Quelle als &#xbb;Factor&#xab; markieren">
+<linktarget COLOR="#963ed7" DESTINATION="ID_790585561" ENDARROW="Default" ENDINCLINATION="906;-89;" ID="Arrow_ID_1620760975" SOURCE="ID_1670267723" STARTARROW="None" STARTINCLINATION="359;24;"/>
+<icon BUILTIN="button_ok"/>
+<node CREATED="1795172070799" ID="ID_502238430" MODIFIED="1795172465259" TEXT="warum notwendig?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Diese Markierung dr&#252;ckt eine semantische Variation aus und geh&#246;rt damit zum Basis-Vokabular; die Analyse der Scale-Semantik und Join-Operation hat best&#228;tigt da&#223; sich diese Marke nicht implizit ergeben kann, sondern stets durch eine explizite Instruktion gesetzt werden mu&#223;. Da aber Quellen grunds&#228;tzlich von einer reinen Funktion ausgen, von der nur die Basis-Domain abgeleitet wird, bliebe nur die umst&#228;ndliche Alternative &#252;ber einen Prototype, von dem eine Scale mit &#187;Factor&#171;-Markierung abgeleitet wird. Allein schon f&#252;r einen einfachen Testfall ist daher die M&#246;glichkeit erw&#252;nscht, direkt diese Marke anzubringen. Unter Anwendung des Optimisers sollte zur Laufzeit kein Overhead entstehen; es wird lediglich die Scale-Referenz ausgetauscht (auf eine neu registrierte Scale allerdings).
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795172050422" ID="ID_667062902" MODIFIED="1795172064560" TEXT="hier geht es lediglich um ein vereinfachtes front-End">
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1795173408233" ID="ID_11203698" MODIFIED="1795173557701" TEXT="allerdings mit einer neu konstruierten und registrierten Scale">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...das ist hier der spezielle &#187;twist&#171;, der den Fall von einem Scale-Adapter-Builder unterscheidet; es mu&#223; unsere aktuelle joinScale explizit extrahiert, modifiziert und als neue Scale registriert werden. Daraus ergibt sich ein neuer param-Type, f&#252;r den dann die bereits existierende Implementierung eines Scale-Adaptors angesetzt werden kann.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node COLOR="#435e98" CREATED="1795173568301" ID="ID_946669652" MODIFIED="1795175917907" TEXT="Implementierung">
+<node COLOR="#338800" CREATED="1795173596009" ID="ID_1801986024" MODIFIED="1795175920640" TEXT="adaptierte Scale registrieren">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1795174342136" ID="ID_81348694" MODIFIED="1795174363785" TEXT="kann direkt die zuoberst liegende joinScale kopieren">
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1795174365944" ID="ID_1380719636" MODIFIED="1795174483140" TEXT="sollte die Anpassungsfunktion Scale:.markAsFactor() neu schaffen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      bisher haben wir das, im ParamBuilder, einfach durch direkte Manipulation gemacht; das ist nicht gut, denn das <i>encoding dieses Merkmals</i>&#160;ist definitiv ein internes Detail (und zudem recht fragw&#252;rdig)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795173622550" ID="ID_19708799" MODIFIED="1795175931295" TEXT="Builder markAsFactor()">
+<linktarget COLOR="#584e64" DESTINATION="ID_19708799" ENDARROW="Default" ENDINCLINATION="-668;-74;" ID="Arrow_ID_1220896216" SOURCE="ID_668701678" STARTARROW="None" STARTINCLINATION="-466;74;"/>
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1795171555569" ID="ID_1029930262" MODIFIED="1795171925958" TEXT="Parameter in Quelle packen">
+<linktarget COLOR="#d248e4" DESTINATION="ID_1029930262" ENDARROW="Default" ENDINCLINATION="877;-86;" ID="Arrow_ID_1755984178" SOURCE="ID_720037247" STARTARROW="None" STARTINCLINATION="262;15;"/>
+<icon BUILTIN="flag-yellow"/>
+<node CREATED="1795172479798" ID="ID_1593500631" MODIFIED="1795172668435" TEXT="warum notwendig?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Weil Parameter (und Provisions) explizt nur Verbindungen auf <i>kompatible</i>&#160; Quelle zulassen, ist der ParamSource-Builder derzeit die einzige M&#246;glichkeit, einen Typ-Adapter zu konstruieren. Zwar gibt es schon Funktionalit&#228;t zum Einbetten oder Verlinken einer Quelle <i>als Overlay</i>&#160;&#8212; nicht jedoch f&#252;r die Verwendung als Ursprung. Damit w&#252;rde tats&#228;chlich die M&#246;glichkeit geschaffen, eine Quelle zu konstruieren <i>ohne einen Funktor anzugeben</i>.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795172671596" ID="ID_366508087" MODIFIED="1795172786410" TEXT="sinnvollerweise als neuer Basis-Layer zu definieren">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...denn das Verhalten ist definitiv anders hier: beide interne Verkettungs-Funktionen delegieren direkt auf den Parameter bzw. die Provision. Zwar k&#246;nnte man das mit einem Overlay &#187;hinbiegen&#171; und dann auf den Optimiser hoffen &#8212; so will ich aber nicht arbeiten.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1795171848195" ID="ID_1877021789" MODIFIED="1795171868834" TEXT="delegierende Proxy-Quelle">
+<icon BUILTIN="flag-yellow"/>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1792631924285" ID="ID_979107237" MODIFIED="1792631932057" TEXT="Automations-Quellen">
@@ -94223,7 +95045,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="messagebox_warning"/>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1795037414328" ID="ID_693314554" MODIFIED="1795037433407" TEXT="dieses Feature ist noch nicht richtig durchdarcht">
 <icon BUILTIN="yes"/>
-<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1795037441596" ID="ID_808544698" MODIFIED="1795037498283" TEXT="sowohl in der Feature-Definition f&#xfc;r Scales">
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1795037441596" ID="ID_808544698" MODIFIED="1795059914462" TEXT="sowohl in der Feature-Definition f&#xfc;r Scales">
+<arrowlink COLOR="#a25d67" DESTINATION="ID_1015939430" ENDARROW="Default" ENDINCLINATION="33;466;" ID="Arrow_ID_1366465101" STARTARROW="None" STARTINCLINATION="407;27;"/>
 <icon BUILTIN="broken-line"/>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1795037459295" ID="ID_617979041" MODIFIED="1795037498283" TEXT="alsauch f&#xfc;r die Builder / Connection f&#xfc;r Param-Sources">
@@ -94410,6 +95233,29 @@ Prop.1: dist%3       1  2  0  1  2  0
 <linktarget COLOR="#fe512a" DESTINATION="ID_1848612887" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_79333885" SOURCE="ID_774038603" STARTARROW="None" STARTINCLINATION="-804;52;"/>
 <linktarget COLOR="#fe512a" DESTINATION="ID_1848612887" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1848570299" SOURCE="ID_1255943604" STARTARROW="None" STARTINCLINATION="-799;81;"/>
 <linktarget COLOR="#fe512a" DESTINATION="ID_1848612887" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1169133505" SOURCE="ID_1539001135" STARTARROW="None" STARTINCLINATION="-849;57;"/>
+<icon BUILTIN="bell"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_930608832" MODIFIED="1795128663222" TEXT="Aufgabe: Scale als Koordinaten-System spezifizieren">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Hier steht einiges an Begriffs- und Definitions-Arbeit aus &#8212; welche derzeit nicht geleistet werden kann, da der Sinn und Nutzen von Parametern noch v&#246;llig &#187;in der Luft h&#228;ngt&#171;...
+    </p>
+    <p>
+      Ohne diese Kl&#228;rungen ist es nicht m&#246;glich...
+    </p>
+    <ul>
+      <li>
+        einen Skalenfaktor einzuf&#252;hren (z.B: Millisekunden-Skala)
+      </li>
+      <li>
+        ein non-Standard-Koordinatensystem darzustellen, wie z.B. ein Fader der bei -6dB verankert ist
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#fe512a" DESTINATION="ID_930608832" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1029939456" SOURCE="ID_1998505181" STARTARROW="None" STARTINCLINATION="-1428;64;"/>
 <icon BUILTIN="bell"/>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_1719134265" MODIFIED="1793841846033" TEXT="Schwierigkeit: Registry-IDs sind abh&#xe4;ngig vom Typ">

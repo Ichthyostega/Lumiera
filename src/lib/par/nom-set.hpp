@@ -20,7 +20,18 @@
  ** may limit the value range, provide hints for the UI representation -- yet may possibly also
  ** encompass nominal scales that comprise a selection of ID values.
  ** 
- ** @todo WIP-WIP-WIP can be considered an initial draft and placeholder, as of 2026
+ ** @todo in Autumn 2026, the decision was made to postpone the topic of »nominal scales«.
+ **       The following points are hereby acknowledged:
+ **       - Nominal and ordinal scales are a reality in our domain and must be supported.
+ **       - we need the ability to represent the selection of an enumerator as "parameter" / "setting"
+ **       - furthermore, automation must also support a dynamic selection / toggle of such settings
+ **       - the parameter will only store the encoding, yet somehow link to a [mapping table](\ref par::NomSet)
+ **       - As it stands, the both the fundamental interface (par::Provision) as well as the actual
+ **         usage interface par::Parameter are focused on _value like data_; a separate and extended
+ **         interface will be necessary to handle the encoding / decoding of nominal enumerators.
+ **       - The question how such an interface can be integrated was deliberately ignored in the design!
+ **       - A hard requirement is the ability to add nominal scales and mapping tables dynamically,
+ **         within the scope of a project and to derive a stable persistent representation.
  */
 
 
@@ -40,6 +51,8 @@ namespace par {
    * Interface: describe the properties of a value scale to use for parameters,
    * including range limits and metric (linear, logarithmic). The core operation
    * is to conform a value to this specific scale.
+   * @remark as of 09/2026, the preliminary understanding is that this is a mapping table
+   *         that allows to encode/decode enumerators into a integral-value representation.
    * @todo not clear if we want a virtual interface here....?
    */
   class NomSet

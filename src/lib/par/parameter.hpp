@@ -261,7 +261,7 @@ namespace par {
       markAsFactor()
         {
           maybeCloneScale();
-          scale_.neutral = VAL(1);
+          scale_.markAsFactor();
           return move(*this);
         }
       

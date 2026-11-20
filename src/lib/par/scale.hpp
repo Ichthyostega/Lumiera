@@ -79,6 +79,8 @@ namespace par {
       VAL cyclicLim =0;
       void configureCyclicWrap (VAL,VAL);
       
+      void markAsFactor();
+      
       /* ===== information functions ===== */
       
       bool empty()    const;
@@ -218,6 +220,21 @@ namespace par {
     ENSURE (isCyclic());
   }
   
+  /**
+   * Manipulator to add a marking of this Scale as numeric factor.
+   * @remark as of 11/2026, this is encoded by setting the neutral element to one,
+   *         and can only be applied to linear scales; log scales are implicitly
+   *         treated as number factors, while Nominal scales raise an error.
+   */
+  template<typename VAL>
+  inline void
+  Scale<VAL>::markAsFactor()
+  {
+    if (metric == NOM)
+      throw err::Invalid{"attempt to use a nominal/ordinal scale as number factor"};
+    if (metric == LIN)
+      neutral = VAL(1);
+  }
   
   
   /* ===== conforming operations ===== */

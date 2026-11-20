@@ -167,6 +167,8 @@ namespace par {
       
       auto withBaseVal (Yield value =Yield(0));
       
+      auto markAsFactor();
+      
       
     private:
       template<typename...INIT>
@@ -607,6 +609,23 @@ namespace par {
   ParamSource<CONF>::forScale(ScaleID<TY> scaleID)
   {
     return forType<TY> (Provision::TypeID{scaleID});
+  }
+  
+  /**
+   * Chain-Builder: rebuild this ParamSource to change the result Scale,
+   * so that it is marked _as numeric factor_, which becomes relevant when
+   * combining with logarithmic scales.
+   * @warning this object is defunct after invoking this chain-builder.
+   * @throws err::Invalid when applied to a feed with nominal scale
+   */
+  template<par_src CONF>
+  inline auto
+  ParamSource<CONF>::markAsFactor()
+  {
+    Scale<Yield> adaptedScale{CONF::joinScale_};
+    adaptedScale.markAsFactor();
+    auto newID = ScaleRegistry::registerScale (adaptedScale);
+    return forScale<Yield> (newID);
   }
   
   

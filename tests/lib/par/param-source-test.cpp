@@ -517,6 +517,17 @@ namespace test{
           CHECK (-1 == pullAt (s3, Time::MAX));       // demonstrates type conversion with value-clamping
           CHECK ( 3 == (_MAX<int> - 4) % 8);
           CHECK (int64_t(_MAX<int>) < seconds<int64_t>(Time::MAX));
+          
+          // adapt the feed scale to be marked as number factor
+          auto s4 = wrapSource(f).markAsFactor();
+          CHECK (type(s4) == "double"_expect );
+          ScaleID<double> s1ID = s1.getType().getScaleID<double>();
+          ScaleID<double> s4ID = s4.getType().getScaleID<double>();
+          CHECK (s4ID != s1ID);
+          Scale<double> const& s1scale = ScaleRegistry::getScale(s1ID);
+          Scale<double> const& s4scale = ScaleRegistry::getScale(s4ID);
+          CHECK (not s1scale.isFactor());
+          CHECK (    s4scale.isFactor());
         }
       
       
