@@ -17,29 +17,23 @@
 
 
 #include "test/run.hpp"
-//#include "test/test-helper.hpp"
+#include "test/test-helper.hpp"
 #include "lib/par/param-source.hpp"
 #include "lib/par/parameter.hpp"
 #include "lib/time/timevalue.hpp"
-#include "test/test-helper.hpp"
-#include "test/diagnostic-output.hpp"////////////////////TODO
 
-//#include <utility>
-//#include <string>
-//#include <vector>
+#include <string>
 #include <limits>
 
 using test::showType;
-//using std::string;
-//using std::vector;
-//using std::swap;
+using test::roughEQ;
+using std::string;
 
 
 namespace lib {
 namespace par {
 namespace test{
   
-//  using lumiera::error::LUMIERA_ERROR_LOGIC;
   using lib::time::Time;
   using lib::time::TimeVar;
   using lib::time::FSecs;
@@ -80,9 +74,11 @@ namespace test{
   
   
   /**************************************************************************//**
-   * @test verify generation of (Automation)sources as attached to a consumer,
-   *       which is itself a \ref Provision, either from a Parameter proper,
-   *       or by itself a ParamSource:
+   * @test verify buildup of (Automation)sources that implement the Provision
+   *       interface and can be attached to a consumer, possibly in chains.
+   *     - demonstrate the possible variations of the builder API
+   *     - verify connection to a ParamSource and connection chains
+   *     - verify type and scale conversions within a source.
    */
   class ParamSource_test : public Test
     {
@@ -122,12 +118,12 @@ namespace test{
         }
       
       
-      /** @test demonstrate variants how to build a ParamSource
+      /** @test Illustrate different ways of creating a ParamSource:
        *      - wrap a function of time
        *      - chain-builder to attach to a secondary ParamSource
        *      - chain-builder to embed a secondary evaluation side-chain
        *      - chain-builder to add a (configurable) baseValue
-       * @todo WIP 11/26 🔁 define ⟶ ✔ implement
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Builder()
@@ -240,8 +236,9 @@ namespace test{
         }
       
       
+      
       /** @test verify connecting sources and parameters,
-       *        and how to chain and combine several ParamSoruce
+       *        and how to chain and combine several ParamSource.
        *      - pulling (evaluating) a parameter without source will yield the constant paramVal.
        *      - since a Parameter implements the par::Provision interface, it can be used as
        *        "source", allowing to chain parameters and propagate automation through the chain.
@@ -441,7 +438,7 @@ namespace test{
           // now there are two distinct adjustable values in the chain...
           CHECK (10.0f == p1.getVal<float>());
           ValStorage buffer;
-          sv.retrieveInto (buffer);
+          sv.extractInto (buffer);
           CHECK ( 5.0f == asValue<float>(buffer));               // note: treated by the float-conversion
                                                                 //    ╭──────────────────────────────────  param-value from p1 (float)
                                                                //     │      ╭───────────────────────────  baseVal layer (double)
@@ -465,7 +462,7 @@ namespace test{
        *      - only sources with matching value type (and Scale) can be connected
        *      - the usual conversion machinery also works for the joined function results
        *      - several type conversions can be chained and will be processed in order of definition
-       * @todo WIP 11/26 🔁 define ⟶ ✔ implement
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_TypeHandling()
@@ -506,13 +503,17 @@ namespace test{
           auto s5 = wrapSource(f1).forType<float>().withOverlay<float>(s2);
           CHECK (p2.connect(s5));                                // now f1 is converted to float prior to applying overlay s2
           CHECK (3.0f == p2.pullAt<float> (Time{FSecs(1)}));
-          CHECK (3.5f == p2.pullAt<float> (Time{FSecs(3,2)}));   // 1.0f + float(uint64t(1½)) + 1.5f 
+          CHECK (3.5f == p2.pullAt<float> (Time{FSecs(3,2)}));   // 1.0f + float(uint64t(1½)) + 1.5f
         }
       
       
       /** @test verify that par::Scale conversions are applied in ParamSource evaluation
        *      - add converter to another base type (full domain)
-       * @todo WIP 10/26 🔁 define ⟶ ✔ implement
+       *      - use a Parameter with complex Scale definition as _prototype_
+       *      - adapt a source to mark it as _number factor_
+       *      - mark a source as logarithmic and then chain with a further
+       *        conversion to transform into an exponential factor.
+       * @todo WIP 10/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_ScaleConversion()
@@ -522,8 +523,9 @@ namespace test{
                           (SRC const& src, Time t)
                           {
                             using Res = SRC::Yield;
+                            Res neutral = src.getType().template getScale<Res>().getNeutral();
                             Res res;
-                            src.joinAt (t, asValBuff(Res(0)), asValBuff(res));
+                            src.joinAt (t, asValBuff(neutral), asValBuff(res));
                             return res;
                           };
           auto type = [&](auto& src) { return showType<decltype( pullAt(src, Time::ZERO) )>(); };
@@ -551,6 +553,7 @@ namespace test{
                                   .cyclicWrap(-4, +4)
                                   .build();
           
+          // use this parameter as "prototype" for a type conversion
           auto s3 = wrapSource(f).forType<int>(p);
           CHECK (type(s3) == "int"_expect );
           CHECK ( 3 == pullAt (s3, time(-2)));        // -5 wrapped
@@ -573,15 +576,381 @@ namespace test{
           Scale<double> const& s4scale = ScaleRegistry::getScale(s4ID);
           CHECK (not s1scale.isFactor());
           CHECK (    s4scale.isFactor());
+          
+          // register scales with binary log values and another as uint number factor
+          auto binLog = ScaleRegistry::registerScale(Scale<double>{.metric = BIN});
+          auto linFak = ScaleRegistry::registerScale(Scale<uint>{.neutral = 1u});
+          // create a logarithmic feed and then convert to exponentials
+          auto s5 = wrapSource(f)
+                        .markAs(binLog)               // marks raw numbers as metric ≡ BIN
+                        .forScale(linFak);            // performs an actual conversion BIN -> LIN (and double -> uint)
+          CHECK (type(s5) == "uint"_expect );
+          CHECK (   1 == pullAt (s5, time(0)));       // time(0) ≡ 0   -> 2^0 ≡ 1
+          CHECK (   5 == pullAt (s5, time(1)));       // time(0) ≡ 2.5 -> 2^2.5 ≡ 5.656854 truncated to uint
+          CHECK (  32 == pullAt (s5, time(2)));       // time(0) ≡ 5   -> 2^5   ≡ 32
+          CHECK ( 181 == pullAt (s5, time(3)));
+          CHECK (1024 == pullAt (s5, time(4)));
         }
       
       
+      
       /** @test ensure that all flavours of ParamSource indeed implement the Provision interface
-       * @todo WIP 10/26 🔁 define ⟶ implement
+       *      - employ a λ-vocabulary that focuses on the characteristics of a Provision
+       *      - for each case verify the following aspects...
+       *        + the actual compile-time type (of the join operation)
+       *        + the Scale, as exposed at runtime via the TypeID
+       *        + perform the join() operation with several time values
+       *        + use the getter functionality
+       *        + check if the value can be changed
+       *        + possibly change connection to a overlay Provision
+       *      - the cases are selected such as to cover all relevant
+       *        top-level Layers of the ParamSource Layer stack:
+       *        + build a source to wrap a simple function
+       *        + add a converter layer
+       *        + use a conformer layer
+       *        + use an additional base value
+       *        + integrate a delegate chain-feed
+       *        + directly embed a chain-feed
+       *        + use a value as source (with setter)
+       *        + use a value with conversion layers
+       *        + copy and embed settings from a parameter
+       *        + proxy to another source
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Provision_interface()
-        {
+        { // provide a vocabulary
+          auto join  = []<par_src SRC>
+                       (SRC const& src, Time t, auto baseVal)
+                          {
+                            using Res = SRC::Yield;
+                            Res val(baseVal);
+                            Res res{};
+                            src.joinAt (t, asValBuff(val), asValBuff(res)); // ◁───────────────────┨ invoke the join()-operation at time t with a baseVal
+                            return res;
+                          };
+          auto scale = []<par_src SRC>
+                       (SRC const& src) -> string
+                          {
+                            using Res = SRC::Yield;
+                            Scale<Res> scale = src.getType().template getScale<Res>();
+                            return string(scale); // ◁─────────────────────────────────────────────┨ extract the Scale from the param-type and render to string
+                          };
+          auto get   = []<par_src SRC>
+                       (SRC const& src)
+                          {
+                            using Res = SRC::Yield;
+                            Res res{};
+                            src.extractInto (asValBuff(res)); // ◁─────────────────────────────────┨ invoke the getter operation Provision::extractInto()
+                            return res;
+                          };
+          auto mut   = []<par_src SRC>
+                       (SRC & src, auto change)
+                          {
+                            using Res = SRC::Yield;
+                            Res val(change);
+                            Res res{};
+                            src.setValFrom (asValBuff(val));  // ◁─────────────────────────────────┨ invoke the setter operation Provision::setvalFrom()
+                            src.extractInto (asValBuff(res));//  ◁─────────────────────────────────┨ then read back the "value" via the getter operation
+                            return res;
+                          };
+          auto type  = [&](auto& src) { return showType<decltype( join(src, Time::ZERO, 0) )>(); };
+          
+          
+          // use a function Time ⟼ double as automation source
+          auto f1 = [&](Time t){ return 1.5 * seconds<double>(t); };
+          auto f2 = [&](Time t){ return -.5 * seconds<double>(t); };
+          
+          Time time0  = Time::ZERO;
+          Time time1  = Time{0,1};
+          Time time2  = Time{0,2};
+          Time time3  = Time{0,3};
+          CHECK (  0 == f1(time0));
+          CHECK (1.5 == f1(time1));
+          CHECK (3.0 == f1(time2));
+          CHECK (4.5 == f1(time3));
+          CHECK (-.5 == f2(time1));
+          
+          
+            //-Case-0-----simple-function-----
+           //
+          auto src0 = wrapSource (f1);
+          
+          CHECK (type(src0) == "double"_expect);
+          CHECK (scale(src0) == "Scale<double>{LIN| ∅ }"_expect);
+          
+          CHECK (2.3 + 1.5*0 == join (src0, time0, 2.3));
+          CHECK (2.3 + 1.5*1 == join (src0, time1, 2.3));
+          CHECK (5.5 + 1.5*2 == join (src0, time2, 5.5));
+          
+          CHECK (0.0 == get (src0));
+          CHECK (not src0.canAdapt());
+          CHECK (not src0.connect(src0));
+          VERIFY_FAIL ("Parameter not adjustable"
+                      , mut(src0, 5) );
+          
+          
+            //-Case-1-----function-with-converter-----
+           //
+          auto p_int_cyc = Parameter::forType<int>()
+                                     .cyclicWrap(2,6)
+                                     .build();
+          CHECK (2 == p_int_cyc.getVal<int>());
+          p_int_cyc.setVal(7);
+          CHECK (3 == p_int_cyc.getVal<int>());
+          
+          // use that parameter as "prototype" to define a type conversion
+          auto src1 = wrapSource (f1)
+                        .forType<int>(p_int_cyc);
+          
+          CHECK (type(src1) == "int"_expect);
+          CHECK (scale(src1) == "Scale<int>{LIN| minVal:2 maxVal:6 cyclic}"_expect);
+          
+          CHECK (2 == join (src1, time0, 2));        // 2 + int(1.5*0) ⟼ 2
+          CHECK (3 == join (src1, time1, 2));        // 2 + int(1.5*1) ⟼ 3
+          CHECK (4 == join (src1, time2, 5));        // 5 + int(1.5*2) ⟼ 8 ↻ wrap to 2+2
+          
+          CHECK (4 == get (src1));                   // int(0.0)       ⟼ 2-2 ↻ wrap to 6-2 ≡ 4
+          CHECK (not src1.canAdapt());
+          CHECK (not src1.connect(src1));
+          VERIFY_FAIL ("Parameter not adjustable"
+                      , mut(src1, 5) );
+          
+          
+            //-Case-2-----function-with-conformer-----
+           //
+          auto p_dec_min = Parameter::forType<double>()
+                                     .useDecibelMetric()
+                                     .minVal(3)
+                                     .build();
+          CHECK (3.0 == p_dec_min.getVal<int>());
+          p_int_cyc.setVal(-5);
+          CHECK (3.0 == p_dec_min.getVal<int>());
+          CHECK (DEC == static_cast<Provision&>(p_dec_min).getType().getScale<double>().metric);
+          
+          // define a source that is just _marked_ with this scale
+          auto src2 = wrapSource(f1)
+                        .markAs (p_dec_min);
+          
+          CHECK (type(src2) == "double"_expect);
+          CHECK (scale(src2) == "Scale<double>{DEC| minVal:3}"_expect);
+          
+          CHECK (3.0         == join (src2, time0, 2.3));  // overruled by the minVal
+          CHECK (2.3 + 1.5*1 == join (src2, time1, 2.3));
+          CHECK (5.5 + 1.5*2 == join (src2, time2, 5.5));
+          
+          CHECK (3.0 == get (src2));
+          CHECK (not src2.canAdapt());
+          CHECK (not src2.connect(src2));
+          VERIFY_FAIL ("Parameter not adjustable"
+                      , mut(src2, 5) );
+          
+          // as aside : what can be done with this setup?
+          auto p_double = Parameter::forValue(1.0).markAsFactor().build();
+          auto src2a = wrapSource(src2).forType<double>(p_double);
+          CHECK (p_double.connect(src2a));
+          CHECK (p_double.getVal<double>()      ==  1.0               ); // here the "value" is a base factor
+          CHECK (p_double.pullAt<double>(time0) == "1.9952623"_expect ); // +3dB (clamped by minVal)
+          CHECK (p_double.pullAt<double>(time1) == "1.9952623"_expect );
+          CHECK (p_double.pullAt<double>(time2) == "1.9952623"_expect );
+          CHECK (p_double.pullAt<double>(time3) == "2.8183829"_expect ); // +4.5dB ≙ 10^0.45
+          
+          
+            //-Case-3-----apply-base-value------
+           //
+          auto src3 = wrapSource(f1)
+                        .withBaseVal(5.5);
+          
+          CHECK (type(src3) == "double"_expect);
+          CHECK (scale(src3) == "Scale<double>{LIN| ∅ }"_expect);
+          
+          CHECK (2.3 + 5.5 + 1.5*0 == join (src3, time0, 2.3));
+          CHECK (2.3 + 5.5 + 1.5*1 == join (src3, time1, 2.3));
+          CHECK (2.3 + 5.5 + 1.5*2 == join (src3, time2, 2.3));
+          
+          CHECK (5.5 == get (src3));
+          CHECK (src3.canAdapt());
+          CHECK (8.8 == mut (src3, 8.8));
+          CHECK (2.3 + 8.8 + 1.5*1 == join (src3, time1, 2.3));
+          CHECK (2.3 + 8.8 + 1.5*2 == join (src3, time2, 2.3));
+          CHECK (6.7 + 8.8 + 1.5*3 == join (src3, time3, 6.7));
+          
+          CHECK (not src3.connect(src3));
+          
+          
+            //-Case-4-----delegate-chain-feed-----
+           //
+          auto chain = wrapSource(f2)
+                         .withBaseVal(4.2);
+          auto src4  = wrapSource(f1)
+                         .withOverlay<double>(chain);
+          
+          CHECK (type(src4) == "double"_expect);
+          CHECK (type(chain) == "double"_expect);
+          CHECK (scale(src4) == "Scale<double>{LIN| ∅ }"_expect);
+          
+          CHECK (4.2 - 0.5*0 == join (chain, time0, 0 ));
+          CHECK (4.2 - 0.5*1 == join (chain, time1, 0 ));
+          CHECK (4.2 - 0.5*2 == join (chain, time2, 0 ));
+          
+          CHECK (2.3 + 1.5*0 + 4.2 - 0.5*0 == join (src4, time0, 2.3));
+          CHECK (2.3 + 1.5*1 + 4.2 - 0.5*1 == join (src4, time1, 2.3));
+          CHECK (2.3 + 1.5*2 + 4.2 - 0.5*2 == join (src4, time2, 2.3));
+          
+          CHECK (chain.canAdapt());
+          CHECK (5.5         == mut (chain, 5.5));
+          CHECK (5.5 - 0.5*2 == join (chain, time2, 0 ));
+          
+          CHECK (2.3 + 1.5*2 + 5.5 - 0.5*2 == join (src4, time2, 2.3));
+          CHECK (2.3 + 1.5*3 + 5.5 - 0.5*3 == join (src4, time3, 2.3));
+          CHECK (8.8 + 1.5*3 + 5.5 - 0.5*3 == join (src4, time3, 8.8));
+
+          CHECK (5.5 == get (src4));
+          CHECK (5.5 == get (chain));
+          CHECK (1.1 == mut (chain, 1.1));
+          CHECK (1.1 == get (chain));
+          CHECK (1.1 == get (src4));
+          CHECK (not src4.canAdapt());
+          VERIFY_FAIL ("Parameter not adjustable"
+                      , mut(src4, 5) );
+          
+          CHECK (src4.connect(src4));
+          // evaluating now would provoke a stackoverflow :-)
+          src4.disconnect();
+          // now it behaves like a simple function without overlay
+          CHECK (0.0         == get  (src4));
+          CHECK (2.3 + 1.5*0 == join (src4, time0, 2.3));
+          CHECK (2.3 + 1.5*1 == join (src4, time1, 2.3));
+          CHECK (2.3 + 1.5*2 == join (src4, time2, 2.3));
+          
+          CHECK (src4.connect(chain));
+          CHECK (1.1 == get  (src4));
+          CHECK (2.3 + 1.5*2 + 1.1 - 0.5*2 == join (src4, time2, 2.3));
+          CHECK (2.3 + 1.5*3 + 1.1 - 0.5*3 == join (src4, time3, 2.3));
+          
+          auto px = Parameter::forValue(8.1).build();
+          CHECK (src4.connect(px));
+          CHECK (8.1 == get (src4));
+          CHECK (2.3 + 1.5*2 + 8.1 + 0     == join (src4, time2, 2.3));
+          CHECK (2.3 + 1.5*3 + 8.1 + 0     == join (src4, time3, 2.3));
+          
+          
+            //-Case-5-----embedded-chain-feed-----
+           //
+          auto src5  = wrapSource(f1)
+                         .withOverlay(
+                           wrapSource(f2)
+                             .withBaseVal(4.2));
+          
+          CHECK (type(src5) == "double"_expect);
+          CHECK (scale(src5) == "Scale<double>{LIN| ∅ }"_expect);
+          
+          CHECK (2.3 + 1.5*0 + 4.2 - 0.5*0 == join (src5, time0, 2.3));
+          CHECK (2.3 + 1.5*1 + 4.2 - 0.5*1 == join (src5, time1, 2.3));
+          CHECK (2.3 + 1.5*2 + 4.2 - 0.5*2 == join (src5, time2, 2.3));
+          CHECK (7.7 + 1.5*3 + 4.2 - 0.5*3 == join (src5, time3, 7.7));
+          
+          CHECK (4.2 == get (src5));
+          CHECK (not src5.canAdapt());
+          CHECK (not src5.connect(src5));
+          VERIFY_FAIL ("Parameter not adjustable"
+                      , mut(src5, 5) );
+          
+          
+            //-Case-6-----embedded-value-----
+           //
+          auto src6 = wrapValue(5u);
+          
+          CHECK (type(src6) == "uint"_expect);
+          CHECK (scale(src6) == "Scale<uint>{LIN| ∅ }"_expect);
+
+          CHECK (3 + 5u == join (src6, time0, 3 ));
+          CHECK (3 + 5u == join (src6, time1, 3 ));
+          
+          CHECK (5u == get (src6));
+          CHECK (src6.canAdapt());
+          CHECK (8u == mut (src6, 8));
+          CHECK (3 + 8u == join (src6, time2, 3 ));
+          
+          CHECK (not src6.connect(src6));
+          
+          
+            //-Case-7-----embedded-value-with-converter-----
+           //
+          auto src7 = wrapValue(6.0)
+                        .markAs (p_dec_min)
+                        .forType<double>(p_double);
+          
+          CHECK (type(src7) == "double"_expect);
+          CHECK (scale(src7) == "Scale<double>{FAC|}"_expect);
+          
+          CHECK (roughEQ (3.9810717, join(src7, time0, 1.0)));   // +6dB
+          CHECK (roughEQ (3.9810717, join(src7, time1, 1.0)));   //  (and not time dependent)
+          
+          CHECK (roughEQ (3.9810717, get (src7)));
+          CHECK (src7.canAdapt());
+          CHECK (roughEQ (7.9432823, mut (src7, 9)));            // set to +9dB ≈ factor 8
+          CHECK (roughEQ (7.9432823, join(src7, time1, 1.0)));   //
+          CHECK (roughEQ (1.9952623, mut (src7, 0)));            // here the minVal activates, so we get +3dB ≈ factor 2
+          
+          CHECK (not src7.connect(src7));
+          
+          
+            //-Case-8-----copy-of-parameter-config-----
+           //
+          auto parD = Parameter::forType<double>().build();
+          auto src8 = wrapSource<double> (parD);
+          
+          CHECK (type(src5) == "double"_expect);
+          CHECK (scale(src5) == "Scale<double>{LIN| ∅ }"_expect);
+          
+          CHECK (2.3 == join(src8, time1, 2.3));
+          CHECK (0.0 == get (src8));
+          CHECK (src8.canAdapt());
+          CHECK (3.2 == mut(src8, 3.2));
+          CHECK (5.5 == join(src8, time1, 2.3));
+          // note: src8 holds an independent copy...
+          CHECK (0.0 == parD.getVal<double>());
+          
+          // can connect to another source...
+          CHECK (src8.connect(src0));
+          CHECK (2.3 + 3.2 + 1.5*0 == join (src8, time0, 2.3));
+          CHECK (2.3 + 3.2 + 1.5*1 == join (src8, time1, 2.3));
+          CHECK (2.3 + 3.2 + 1.5*2 == join (src8, time2, 2.3));
+          // ...while the original p8 is not connected to anything
+          CHECK (not parD.getSource());
+          src8.disconnect();
+          CHECK (2.3 + 3.2         == join (src8, time1, 2.3));
+          
+          
+            //-Case-9-----proxy-source-----
+           //
+          auto src9 = wrapSource(src8);
+          
+          CHECK (type(src9) == "double"_expect);
+          CHECK (scale(src9) == "Scale<double>{LIN| ∅ }"_expect);
+          
+          CHECK (2.3 + 3.2         == join (src9, time1, 2.3));
+          CHECK (src8.connect(src0));
+          CHECK (2.3 + 3.2 + 1.5*0 == join (src9, time0, 2.3));
+          CHECK (2.3 + 3.2 + 1.5*1 == join (src9, time1, 2.3));
+          CHECK (2.3 + 3.2 + 1.5*2 == join (src9, time2, 2.3));
+          
+          CHECK (3.2 == get (src9));
+          CHECK (not src9.canAdapt());
+          VERIFY_FAIL ("Parameter not adjustable"
+                      , mut(src9, 5.5));
+          
+          src9.disconnect();
+          CHECK (0.0 == get (src9));
+          CHECK (2.3 == join (src9, time1, 2.3));
+          
+          CHECK (src9.connect(chain));
+          CHECK (1.1 == get(chain));
+          CHECK (1.1 == get (src9));
+          CHECK (2.3 + 1.1 - 0.5*0 == join (src9, time0, 2.3));
+          CHECK (2.3 + 1.1 - 0.5*1 == join (src9, time1, 2.3));
+          CHECK (2.3 + 1.1 - 0.5*2 == join (src9, time2, 2.3));
         }
     };
   

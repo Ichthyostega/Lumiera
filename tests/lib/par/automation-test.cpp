@@ -19,29 +19,14 @@
 #include "test/run.hpp"
 #include "test/test-helper.hpp"
 #include "lib/par/parameter.hpp"
-#include "test/diagnostic-output.hpp"/////////////TODO
+#include "lib/par/param-source.hpp"
 
-//#include <utility>
-//#include <string>
-//#include <vector>
-
-//using std::string;
-//using std::vector;
-//using std::swap;
 using test::roughEQ;
 
 
 namespace lib {
 namespace par {
 namespace test{
-  
-//  using lumiera::error::LUMIERA_ERROR_LOGIC;
-  
-  namespace {//Test fixture....
-    
-  }//(End)Test fixture
-  
-  
   
   
   
@@ -51,6 +36,9 @@ namespace test{
   
   /***********************************************************************//**
    * @test verify automation sources and their connection with parameters.
+   * @todo 11/2026 only the foundations of Parameters and ParamSource was developed;
+   *       the actual framework for handling automation curves and time grids in a
+   *       realistic setting is future work.
    */
   class Automation_test : public Test
     {
@@ -58,34 +46,18 @@ namespace test{
       virtual void
       run (Arg)
         {
-          simpleUsage();
-          verify_Connection();
           demonstrate_AutomationExample();
         }
       
-      
-      void
-      simpleUsage()
-        {
-        }
-      
-      
-      /** @test cover how a parameter can connect to an automation source...
-       * @todo WIP 10/26 🔁 define ⟶ implement
-       */
-      void
-      verify_Connection()
-        {
-        }
-      
-      
-      /** @test
-       * @todo NOT CLEAR YET what can be demonstrated here
-       * @todo WIP 10/26 🔁 define ⟶ implement
+      /** @test real-world example of parameter automation
+       *      - (PLANNED) how an automation function can refer to the frame grid
+       *      - (PLANNED) maybe a spline curve?
+       * @todo 2026 NOT CLEAR YET what can be demonstrated here
        */
       void
       demonstrate_AutomationExample()
         {
+          UNIMPLEMENTED ("anything beyond what is demonstrated in Parameter_test and ParamSource_test");
         }
     };
   

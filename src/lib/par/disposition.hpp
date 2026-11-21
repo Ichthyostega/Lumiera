@@ -38,14 +38,6 @@ namespace par {
 
   using ValStorage = ValBuffStorage<BASETYPE_MAX_SIZ>;
   
-  namespace {
-    inline void
-    assignBuff (ValBuff& target, ValBuff const& source)
-    {
-      asValue<LargestBaseType>(target) = asValue<LargestBaseType>(source);
-    }
-  }
-  
   
   /**
    * Implementation-Service: complete Parameter functionality.
@@ -85,7 +77,6 @@ namespace par {
       
       
       /* === Provision Interface === */
-      void joinAt (Time, ValBuff const&, ValBuff&) const override;
       bool connect (Provision const&)                    override;
       void disconnect()                                  override;
       
@@ -124,7 +115,6 @@ namespace par {
         }
       
       // shortcut (performance optimisation)
-      ValBuff      & exposeBuffer();
       ValBuff const& exposeBuffer() const;
     };
   
@@ -160,14 +150,13 @@ namespace par {
       
       /* === Provision Interface === */
       void joinAt (Time, ValBuff const&, ValBuff&) const override final;
-      void retrieveInto (ValBuff&)                 const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
+      void extractInto (ValBuff&)                  const override final;    ///< @note is sometimes invoked non-virtually for sake of optimisation
       void setValFrom (ValBuff const&)                   override final;
       bool canAdapt()                              const override final;
       
       void assignTo (Disposition& target) const override;
       
       // shortcut (performance optimisation)
-      ValBuff      & exposeBuffer();
       ValBuff const& exposeBuffer() const;
     };
   
@@ -179,7 +168,7 @@ namespace par {
   
   template<par_basetype VAL, class IFA>
   inline void
-  ParamData<VAL, IFA>::retrieveInto (ValBuff& target)  const
+  ParamData<VAL, IFA>::extractInto (ValBuff& target)  const
   {
     asValue<VAL>(target) = val_;
   }
@@ -188,7 +177,9 @@ namespace par {
   inline void
   ParamData<VAL, IFA>::setValFrom (ValBuff const& newVal)
   {
-    val_ = this->conformScale (asValue<VAL> (newVal));
+    val_ = asValue<VAL> (newVal);
+    REQUIRE (val_ == this->conformScale (val_)
+            ,"setValFrom invoked with a value that is not Scale-conform" );
   }
   
   template<par_basetype VAL, class IFA>
@@ -213,34 +204,49 @@ namespace par {
    * @warning this function must not be used other then to pass the reference
    *   to another API function which is explicitly known to ensure proper typing.
    */
-  inline ValBuff&
-  Disposition::exposeBuffer()
-  {
-    static_assert (BASETYPE_MAX_SIZ <= sizeof(int64_t));
-    auto& paramData = * static_cast<SimpleData<int64_t>*> (this);
-    return paramData.exposeBuffer();
-  }
-  
   inline ValBuff const&
   Disposition::exposeBuffer()  const
   {
-    return util::unConst(this)->exposeBuffer();
-  }
-  
-  template<par_basetype VAL, class IFA>
-  inline ValBuff&
-  ParamData<VAL,IFA>::exposeBuffer()
-  {
-    return asValBuff(val_);
+    static_assert (BASETYPE_MAX_SIZ <= sizeof(int64_t));
+    auto const& paramData = * static_cast<SimpleData<int64_t> const*> (this);
+    return paramData.exposeBuffer();
   }
   
   template<par_basetype VAL, class IFA>
   inline ValBuff const&
   ParamData<VAL,IFA>::exposeBuffer() const
   {
-    return util::unConst(this)->exposeBuffer();
+    return asValBuff(val_);
   }
   
+  /**
+   * (possibly) delegating implementation of overlay evaluation, but also joining the parameter value.
+   * @remark this implementation provides the full functionality as implied by the par::Provision interface,
+   *   which implies to first join the evaluated automation function result with the parameter value, and
+   *   then, in a second step, to join this result on top of the externally given \a baseVal. The purpose
+   *   of this function is to use one parameter _as overlay source for another parameter_.
+   * @note usually you'd access the automation evaluation rather directly as #pullAt, without the additional
+   *   indirection that is incurred by invoking `joinAt` through the VTable. Yet `pullAt()` handles the
+   *   _base value_ (i.e. the value data held within this parameter) in a different way: it joins this value
+   *   directly with the pulled function.
+   */
+  template<par_basetype VAL, class IFA>
+  inline void
+  ParamData<VAL, IFA>::joinAt (Time nominalTime, ValBuff const& baseValSrc, ValBuff& result)  const
+  {  // set aside the given input, since it is common practice
+    //  to self-assign the join() operation to a work buffer...
+    VAL baseVal{asValue<VAL>(baseValSrc)};
+    
+     // Step-1 : possibly evaluate delegate and join with param value -> overwrite result
+    Provision const* overlay = Disposition::getOverlay();
+    if (overlay)
+      overlay->joinAt (nominalTime, this->exposeBuffer(), result);
+    else
+      asValue<VAL>(result) = val_;
+    
+     // Step-2 : then use our configured scale to join the externally given baseVal on top
+    TypedEntity<VAL,IFA>::scale_joinVal (asValBuff(baseVal), result);
+  }
   
   
   
@@ -260,45 +266,6 @@ namespace par {
     overlay_ = nullptr;
   }
   
-  /** (possibly) delegating implementation of overlay evaluation
-   * @remark this implementation adds the ability to hand-off to a delegate Provision;
-   *   yet it does not assume a value buffer that should be joined in.
-   * @see ParamData<VAL, IFA>::joinAt() for the full functionality including the value buffer.
-   */
-  inline void
-  Disposition::joinAt (Time nominalTime, ValBuff const& baseVal, ValBuff& result)  const
-  {
-    if (overlay_)
-      overlay_->joinAt(nominalTime, baseVal, result);
-    else
-      assignBuff (result, baseVal);
-  }
-  
-  
-  /** (possibly) delegating implementation of overlay evaluation, but also joining the parameter value.
-   * @remark this implementation provides the full functionality as implied by the par::Provision interface,
-   *   which implies to first join the evaluated automation function result with the parameter value, and
-   *   then, in a second step, to join this result on top of the externally given \a baseVal. The purpose
-   *   of this function is to use one parameter _as overlay source for another parameter_.
-   * @note usually you'd access the automation evaluation rather directly as #pullAt, without the additional
-   *   indirection that is incurred by invoking `joinAt` through the VTable. Yet `pullAt()` handles the
-   *   _base value_ (i.e. the value data held within this parameter) in a different way: it joins this value
-   *   directly with the pulled function.
-   */
-  template<par_basetype VAL, class IFA>
-  inline void
-  ParamData<VAL, IFA>::joinAt (Time nominalTime, ValBuff const& baseValSrc, ValBuff& result)  const
-  {
-    ValStorage baseVal;                // set aside the given input, since it is common practice
-    assignBuff (baseVal, baseValSrc); //  to self-assign the join() operation to a work buffer...
-    
-     // Step-1 : possibly evaluate delegate and join with param value -> overwrite result
-    Disposition::joinAt (nominalTime, this->exposeBuffer(), result);
-     // Step-2 : then use our configured scale to join with the externally given baseVal
-    TypedEntity<VAL,IFA>::scale_joinVal (baseVal, result);
-  }
-  
-  
   
   
   
@@ -307,7 +274,7 @@ namespace par {
    *   when the baseTypeID in the IDRecord matches the type \a X.
    *   It is assumed in this case that the actual implementation of
    *   the Disposition interface is a ParamData<X>, allowing to side-step
-   *   any virtual dispatch; since the implementation of #retrieveInto and
+   *   any virtual dispatch; since the implementation of #extractInto and
    *   #setValFrom is defined in the same source file, the optimiser will
    *   inline the call, resulting in a direct value access.
    */
@@ -320,7 +287,7 @@ namespace par {
     if (isBaseDomainMatch<X>())
       { // short-circuit by direct force-cast, bypassing virtual dispatch
         auto& paramData = * static_cast<SimpleData<X> const *> (this);
-        paramData.SimpleData<X>::retrieveInto (asValBuff (result));
+        paramData.SimpleData<X>::extractInto (asValBuff (result));
       }
     else
       { // run full type-conversion dispatch
@@ -360,13 +327,14 @@ namespace par {
     if (isBaseDomainMatch<X>())
       { // short-circuit by direct force-cast, bypassing virtual dispatch
         auto& paramData = * static_cast<SimpleData<X>*> (this);
+        changedVal = paramData.conformScale (changedVal);
         paramData.SimpleData<X>::setValFrom (asValBuff (changedVal));
       }
     else
       { // run full type-conversion dispatch
         ValStorage valueBuffer;
-        this->conform (valueBuffer, changedVal);   // clamping and type-conversion
-        this->setValFrom (valueBuffer);           //  apply Scale and write into buffer
+        this->conform (valueBuffer, changedVal);   // type-conversion and Scale application
+        this->setValFrom (valueBuffer);           //  write into internal value buffer
       }
   }
   

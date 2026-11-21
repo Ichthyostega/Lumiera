@@ -92,7 +92,7 @@ namespace par {
       
       /** policy/extension point: value conditioning. */
       template<typename X>
-      X conformVal (X const& rawVal) { return rawVal; }
+      X conformScale (X const& rawVal) { return rawVal; }
     };
   
   

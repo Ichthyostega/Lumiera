@@ -20,26 +20,17 @@
 #include "test/test-helper.hpp"
 #include "lib/par/parameter.hpp"
 #include "lib/par/param-source.hpp"
-#include "test/diagnostic-output.hpp"/////////////TODO
 
-//#include <utility>
-//#include <string>
-//#include <vector>
-
-//using std::string;
-//using std::vector;
-//using std::swap;
 using test::roughEQ;
 using util::isSameObject;
+using lib::time::FSecs;
 
 
 namespace lib {
 namespace par {
 namespace test{
   
-//  using lumiera::error::LUMIERA_ERROR_LOGIC;
-  
-  namespace {//Test fixture....
+  namespace { // Notation helpers....
     
     template<typename NUM>
     constexpr NUM _MAX = std::numeric_limits<NUM>::max();
@@ -47,18 +38,18 @@ namespace test{
     template<typename NUM>
     constexpr NUM _MIN = std::numeric_limits<NUM>::lowest();
     
-  }//(End)Test fixture
+  }//(End)helpers
   
   
   
   
   
   
-  
-  
-  
-  /**************************************************************************//**
+  /********************************************************//**
    * @test cover properties of generic parameter containers.
+   *     - the builder notation do define parameters
+   *     - the (opaque) type and type conversions
+   *     - how parameter automation is integrated
    */
   class Parameter_test : public Test
     {
@@ -92,7 +83,7 @@ namespace test{
       
       
       /** @test explore ways to define a parameter...
-       * @todo WIP 11/26 🔁 define ⟶ ✔ implement
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Builder()
@@ -189,7 +180,7 @@ namespace test{
        *      - demonstrate copy and assignment
        *      - validate that copies have independent state
        * @todo planned as of 10/26 : can attach an ID and metadata
-       * @todo WIP 10/26 🔁 define ⟶ 🔁 implement
+       * @todo WIP 10/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_Identity()
@@ -296,12 +287,61 @@ namespace test{
         }
       
       
-      /** @test
-       * @todo WIP 10/26 🔁 define ⟶ implement
+      /** @test demonstrate basics of parameter automation
+       *      - based on functions of time
+       *      - wrap these into a ParamSource, with type adaptor
+       *      - can connect a parameter to a ParamSource
+       *      - can then both read the _value_ and _pull_ the parameter
+       *      - the value acts as base origin and automation is applied on top
+       *      - can connect to any par::Provision -- thus also to another Parameter
+       *      - each Parameter in the chain adds its own value
+       *      - can disconnect and rewire dynamically
+       *      - can only connect to a compatible source
+       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Automation()
-        {
+        {                            // this is a hack for the test, do not handle Time this way! 
+          auto fun = [](Time t){ return double(_raw(t)) / Time::SCALE; };
+          
+          Parameter p1 = Parameter::forValue(5).build();
+          CHECK (5 == p1.getVal<int>());
+          
+          // create a ParamSource from the function
+          auto src = wrapSource(fun).forType<int>();
+          
+          // can connect the Parameter to the ParamSource
+          CHECK (p1.connect(src));
+          CHECK (5 == p1.getVal<int>());
+          CHECK (6 == p1.pullAt<int>(Time{FSecs(1)}));
+          CHECK (7 == p1.pullAt<int>(Time{FSecs(2)}));
+          p1.setVal(-1);
+          CHECK (-1 == p1.getVal<int>());
+          CHECK ( 2 == p1.pullAt<int>(Time{FSecs(3)}));
+          
+          // can connect several parameters
+          Parameter p2{p1};
+          p2.connect(p1);
+          CHECK (-1 == p2.getVal<int>());
+          CHECK ( 1 == p2.pullAt<int>(Time{FSecs(3)}));
+          p1.setVal(8);
+          CHECK (11 == p1.pullAt<int>(Time{FSecs(3)}));
+          CHECK (10 == p2.pullAt<int>(Time{FSecs(3)}));        // fun(3) + (val p1: 8) + (val p2: -1)
+          p1.disconnect();
+          CHECK ( 8 == p1.pullAt<int>(Time{FSecs(3)}));
+          CHECK ( 7 == p2.pullAt<int>(Time{FSecs(3)}));        // ⟘     + (val p1: 8) + (val p2: -1)
+          
+          // can only connect to completely compatible sources
+          auto src_double = wrapSource(fun);
+          Parameter p3 = Parameter::from<double>(p1).build();
+          CHECK (not p1.connect(src_double));
+          CHECK (not p1.connect(p3));
+          CHECK (not p3.connect(p1));
+          CHECK (    p3.connect(src_double));
+          CHECK (8.0 == p3.getVal<double>());
+          CHECK (5.0 == p3.pullAt<double>(Time{FSecs(-3)}));
+          CHECK (7.5 == p3.pullAt<double>(Time{FSecs(-1,2)}));
+          CHECK (7   == p3.pullAt<uint>  (Time{FSecs(-1,2)}));
         }
     };
   

@@ -103,6 +103,9 @@ namespace test {
       
       /** @test show how various combinations of types are handled
        *      - some types can not be reconciled
+       *      - simple types are exposed as RValue-ref, for the same reasons
+       *        why std::declval adds a RRef (so that non-instantiable or
+       *        non-copyable or incomplete types or arrays can be handled)
        *      - there is no common type for an empty sequence of types
        *      - result falls back to return by-value (or RRef),
        *        unless all involved types are given by LRef
@@ -124,7 +127,7 @@ namespace test {
           CHECK ((not CommonResult<>::value));                       // ¬ ∃ T∈{} |…
 //        using X = CommonResult_t<>;                                // does not compile
           
-          CHECK ((showType<CommonResult_t<string>>())                == "string &&"_expect );
+          CHECK ((showType<CommonResult_t<string>>())                == "string &&"_expect );          // note: RValue-ref due to using std::declval
           CHECK ((showType<CommonResult_t<const string>>())          == "const string &&"_expect );
           CHECK ((showType<CommonResult_t<volatile string>>())       == "string &&"_expect );
           CHECK ((showType<CommonResult_t<const volatile string>>()) == "const string &&"_expect );

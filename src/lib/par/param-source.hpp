@@ -142,7 +142,7 @@ namespace par {
         }
       
       void
-      retrieveInto (ValBuff& target)  const override final
+      extractInto (ValBuff& target)  const override final
       {
         asValue<Yield>(target) = CONF::getValue();
       }
@@ -152,7 +152,7 @@ namespace par {
       /* ======== Adapter Builder ======== */
       
       template<par_basetype TY>
-      auto forType (TypeID const& = TypeID{BaseTypeID<TY>()});
+      auto forType (TypeID = TypeID{BaseTypeID<TY>()});
       
       template<par_basetype TY>
       auto forType (Provision const&);
@@ -168,6 +168,9 @@ namespace par {
       
       auto withBaseVal (Yield value =Yield(0));
       
+      auto markAs (ScaleID<Yield>);
+      auto markAs (Provision const&);
+      auto markAs (Provision::TypeID);
       auto markAsFactor();
       
       
@@ -189,6 +192,9 @@ namespace par {
       
       template<par_basetype VAL>
       friend auto wrapSource (Provision&);
+      
+      template<par_src SRC>
+      friend auto wrapSource (SRC& delegateSrc);
       
       template<par_src CX>
       friend class ParamSource;
@@ -232,7 +238,7 @@ namespace par {
             return joinScale_.join (baseVal, feedFun_(t));
           }
         
-        /** foundation for implementing the ["getter"](\ref Provision::retrieveInto):
+        /** foundation for implementing the ["getter"](\ref Provision::extractInto):
          *  a simple ParamSource does not have an adjustable _base value_,
          *  and thus the getter just yields the Scale's neutral value */
         Feed
@@ -254,12 +260,13 @@ namespace par {
     
     
     /**
-     * Optional Layer-1 : Scale conversion.
+     * Optional Layer : Scale conversion.
      * Expose the full complexity of type and scale conversion, as available
      * through \ref par::Scale::join(Time,ValBuff const&, VallBuff&)
-     * @note retrieves a reference to a second, different #joinScale_
-     *       that must have been configured and registered beforehand
-     *       by means of a suitable parameter definition.
+     * @note the target Scale for the conversion is given through the
+     *       TypeID passed to the ctor, and must match the \a JOIN type.
+     *       The Scale thus must have been configured and registered
+     *       beforehand by means of a suitable parameter definition.
      */
     template<par_basetype JOIN, class BAS>
     class Converter
@@ -301,7 +308,52 @@ namespace par {
     
     
     /**
-     * Optional Layer-2 : delegate chain-feed
+     * Optional Layer : mark and conform to a Scale.
+     * No conversion is applied and the type remains the same, but
+     * the feed is conformed and marked with a given Scale.
+     * @note the Scale to apply is given through a TypeID.
+     */
+    template<class BAS>
+    class Conformer
+      : public BAS
+      {
+      protected:
+        using TypeID = Provision::TypeID;
+        using Feed = BAS::Yield;
+        
+        Scale<Feed> const& joinScale_;
+        
+        Conformer (TypeID joinType, BAS&& layerStack)
+          : BAS{move(layerStack)}
+          , joinScale_{joinType.getScale<Feed>()}
+          { }
+        
+        
+        /** Layer operation: conform each value and mark it with the #joinScale_
+         * @note other than for the Converter, here the join() operation treats
+         *       both baseVal and especially the feed as related to the joinScale_;
+         *       this causes the feed value to be marked without conversion. */
+        Feed
+        feedJoin (Time t, Feed const& baseVal)  const
+          {
+            auto& feedScale = BAS::joinScale_;
+            Feed feed = BAS::feedJoin (t, feedScale.getNeutral());
+            return joinScale_.join (baseVal, feed);
+          }
+        
+        Feed
+        getValue()  const
+          {
+            return joinScale_.conform (BAS::getValue());
+          }
+        
+      public:
+        using Yield = Feed;
+      };
+    
+    
+    /**
+     * Optional Layer : delegate chain-feed
      * This is a decorator that adapts a given source functor, so that an additional par::Provision
      * can be configured to be evaluated alongside the feed-functor in the source. Both results are
      * combined by a Scale::join() operation (with proper Scale conversion if necessary).
@@ -356,7 +408,7 @@ namespace par {
             if (overlay_)
               {
                 OVL ovlVal{};
-                overlay_->retrieveInto (asValBuff(ovlVal));
+                overlay_->extractInto (asValBuff(ovlVal));
                 
                 auto& feedScale = BAS::joinScale_;
                 baseVal = feedScale.join (baseVal, ovlVal, ovlScale_);
@@ -388,7 +440,7 @@ namespace par {
     
     
     /**
-     * Optional Layer-2b : embedded chain-feed
+     * Optional Layer : embedded chain-feed
      * This is a decorator that integrates a secondary data feed that is joined as overlay
      * on top of the primary feed-functor. Each data-pull will evaluate both feeds for the
      * same given point in time. The secondary feed is based on another ParamSource with
@@ -466,7 +518,7 @@ namespace par {
     
     
     /**
-     * Optional Layer-3 : adjustable base-value.
+     * Optional Layer : adjustable base-value.
      * This decoration layer attaches an adjustable value with
      * getter and setter, using the data type as implied by the
      * data feed picked up from the underlying layer.
@@ -522,6 +574,8 @@ namespace par {
           {
             baseVal_ = asValue<Feed> (opaqueVal);
           }
+        
+        bool canAdapt()  const override { return true; }
       };
     
     
@@ -569,7 +623,7 @@ namespace par {
                 return joinScale_.join (baseVal, val_);
           }
         
-        /** foundation for implementing the ["getter"](\ref Provision::retrieveInto):
+        /** foundation for implementing the ["getter"](\ref Provision::extractInto):
          *  return the stored parameter value. */
         VAL
         getValue()  const
@@ -592,6 +646,8 @@ namespace par {
           {
             val_ = asValue<VAL> (opaqueVal);
           }
+        
+        bool canAdapt()  const override { return true; }
         
         bool
         connect (Provision const& overlayProvision)  override
@@ -620,14 +676,16 @@ namespace par {
     class ProxySource
       : public Provision
       {
-        Provision& delegate_;
+        Provision const* delegate_;
+        Provision::TypeID feedType_;
 
       protected:
         using TypeID = Provision::TypeID;
         Scale<VAL> const& joinScale_; ///< @remark provided for use by adaptor layers
         
         ProxySource (TypeID feedType, Provision& delegate)
-          : delegate_{delegate}
+          : delegate_{&delegate}
+          , feedType_{feedType}
           , joinScale_{feedType.getScale<VAL>()}
           {
             ENSURE (feedType.matches (delegate.getType()));
@@ -637,17 +695,21 @@ namespace par {
         VAL
         feedJoin (Time nominalTime, VAL const& baseVal)  const
           {
+            if (not delegate_) return baseVal;
             VAL result{joinScale_.getNeutral()};
-            delegate_.joinAt (nominalTime, asValBuff(baseVal), asValBuff(result));
+            delegate_->joinAt (nominalTime, asValBuff(baseVal), asValBuff(result));
             return result;
           }
         
-        /** delegate the ["getter"](\ref Provision::retrieveInto) functionality */
+        /** delegate the ["getter"](\ref Provision::extractInto) functionality */
         VAL
         getValue()  const
           {
             VAL result;
-            delegate_.retrieveInto (asValBuff(result));
+            if (delegate_)
+              delegate_->extractInto (asValBuff(result));
+            else
+              result = joinScale_.getDefault();
             return result;
           }
         
@@ -656,19 +718,21 @@ namespace par {
         
         using Yield = VAL;
         
-        /** use the given _opaque value_ to change the _stored value_.
-         * @param opaqueValue reference to an opaque ValBuff,
-         *        assumed to hold a value of type \a VAL.
-         */
-        void
-        setValFrom (ValBuff const& opaqueVal)  override
+        bool
+        connect (Provision const& overlayProvision)  override
           {
-            delegate_.setValFrom(opaqueVal);
+            if (not feedType_.matches (overlayProvision.getType()))
+              return false;
+            
+            delegate_ = & overlayProvision;
+            return true;
           }
         
-        /** fallback implementation: can not connect to an overlay source */
-        bool connect (Provision const&) override { return false; }
-        void disconnect()               override { /* NOP */     }
+        void
+        disconnect()  override
+          {
+            delegate_ = nullptr;
+          }
       };
     //
   }//(End) namespace param_source (layer implementations)
@@ -765,6 +829,15 @@ namespace par {
     return NewSource{delegateSrc.getType(), delegateSrc};
   }
   
+  template<par_src SRC>
+  inline auto
+  wrapSource (SRC& delegateSrc)
+  {
+    using Yield = SRC::Yield;
+    ENSURE (delegateSrc.getType().template matches<Yield>());
+    Provision& srcProvision{delegateSrc};
+    return wrapSource<Yield> (srcProvision);
+  }
   
   /**
    * Chain-Builder: rebuild this ParamSource to accommodate to a given
@@ -790,7 +863,7 @@ namespace par {
   template<par_src CONF>
   template<par_basetype TY>
   inline auto
-  ParamSource<CONF>::forType(Provision::TypeID const& typeID)
+  ParamSource<CONF>::forType (Provision::TypeID typeID)
   {
     using TypeAdaptor = param_source::Converter<TY,CONF>;
     using NewSource   = ParamSource<TypeAdaptor>;
@@ -803,7 +876,7 @@ namespace par {
   template<par_src CONF>
   template<par_basetype TY>
   inline auto
-  ParamSource<CONF>::forType(Provision const& prototype)
+  ParamSource<CONF>::forType (Provision const& prototype)
   {
     return forType<TY> (prototype.getType());
   }
@@ -811,10 +884,48 @@ namespace par {
   template<par_src CONF>
   template<par_basetype TY>
   inline auto
-  ParamSource<CONF>::forScale(ScaleID<TY> scaleID)
+  ParamSource<CONF>::forScale (ScaleID<TY> scaleID)
   {
     return forType<TY> (Provision::TypeID{scaleID});
   }
+  
+  /**
+   * Chain-Builder: rebuild this ParamSource to mark and conform the
+   * feed values with a given Scale, without actually converting values.
+   * @warning this object is defunct after invoking this chain-builder.
+   * @note as the type remains the same, the scale must match this type.
+   */
+  template<par_src CONF>
+  inline auto
+  ParamSource<CONF>::markAs (ScaleID<Yield> scaleID)
+  {
+    return markAs (Provision::TypeID{scaleID});
+  }
+  
+  template<par_src CONF>
+  inline auto
+  ParamSource<CONF>::markAs (Provision::TypeID markType)
+  {
+    using ScaleAdaptor = param_source::Conformer<CONF>;
+    using NewSource    = ParamSource<ScaleAdaptor>;
+    
+    return NewSource{markType     // the given typeID defines the Scale to mark/apply
+                    ,move(*this) //  move current CONF (layer stack) into resulting source
+                    };
+  }
+  
+  template<par_src CONF>
+  inline auto
+  ParamSource<CONF>::markAs (Provision const& prototype)
+  {
+    TypeID markType = prototype.getType();
+    if (not markType.matches<Yield>())
+      throw err::Logic{"ParamSource::markAs(prototype) : the prototype given at runtime "
+                       "does not match the (compile time) feed datatype for this ParamSource."};
+    
+    return markAs (markType);
+  }
+  
   
   /**
    * Chain-Builder: rebuild this ParamSource to change the result Scale,
@@ -830,7 +941,7 @@ namespace par {
     Scale<Yield> adaptedScale{CONF::joinScale_};
     adaptedScale.markAsFactor();
     auto newID = ScaleRegistry::registerScale (adaptedScale);
-    return forScale<Yield> (newID);
+    return markAs (newID);
   }
   
   

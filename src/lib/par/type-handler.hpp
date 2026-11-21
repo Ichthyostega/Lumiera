@@ -94,8 +94,7 @@ _Pragma("GCC diagnostic pop")
   /** generic helper to conform into a common value domain
    * @tparam SUB the implied target value domain
    * @tparam BAS source data type
-   * @return a value in source data type,
-   *         yet conformed into the target data range
+   * @return a value clamped to the target data range
    */
   template<typename SUB, typename BAS>
   inline constexpr BAS
@@ -105,22 +104,27 @@ _Pragma("GCC diagnostic pop")
   }
   
   /** special case: clamp the source value into the target value domain.
-   * @remark tricky due to automatic conversions between signed/unsigned */
+   * @return the value properly clamped and already converted.
+   * @remark this task is surprisingly tricky due to automatic conversions
+   *         between signed/unsigned and the fact that the bounds can not
+   *         always be represented precisely in the source domain \a BAS;
+   *         for example float(INT_MAX) > INT_MAX
+   */
   template<typename SUB, typename BAS>   requires (sub_domain<SUB,BAS>
                                                    and not same_as<SUB,bool>)
-  inline constexpr BAS
+  inline constexpr SUB
   preClamp (BAS const& rawVal)
   {
     static_assert (std::is_constructible_v<BAS,SUB const&>
                   ,"Value domains must overlap at least partially "
                    "and values must be cross-constructible within overlap");
     
-    auto upperBound = numeric_limits<SUB>::max();
-    auto lowerBound = numeric_limits<SUB>::lowest();
+    SUB upperBound = numeric_limits<SUB>::max();
+    SUB lowerBound = numeric_limits<SUB>::lowest();
     
-    return isLarger_safe(rawVal, upperBound)? BAS(upperBound)
-         : isLower_safe (rawVal, lowerBound)? BAS(lowerBound)
-                                            : rawVal;
+    return isLarger_safe(rawVal, upperBound)? upperBound
+         : isLower_safe (rawVal, lowerBound)? lowerBound
+                                            : SUB(rawVal);
   }
   
   /** special case: trigger a bool at the 0.5 level */

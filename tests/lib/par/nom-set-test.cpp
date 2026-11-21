@@ -58,7 +58,9 @@ namespace test{
       run (Arg)
         {
           simpleUsage();
-          verify_typeMarker();
+          verify_enumSetDef();
+          verify_enumDecoding();
+          verify_NominalScale();
         }
       
       
@@ -69,12 +71,36 @@ namespace test{
         }
       
       
-      /** @test
-       * @todo WIP 9/26 🔁 define ⟶ implement
+      /** @test dynamically define a set of enumerator symbols and encodings
+       * @todo as of 11/2026 this feature was postponed until it is actually required
+       * @todo WIP X/YY 🔁 define ⟶ implement
        */
       void
-      verify_typeMarker()
+      verify_enumSetDef()
         {
+          UNIMPLEMENTED ("dynamically define a set of enumerator symbols and encodings");
+        }
+      
+      
+      /** @test resolve symbols into numeric encoding and vice versa
+       * @todo as of 11/2026 this feature was postponed until it is actually required
+       * @todo WIP X/YY 🔁 define ⟶ implement
+       */
+      void
+      verify_enumDecoding()
+        {
+          UNIMPLEMENTED ("resolve symbols into numeric encoding and vice versa");
+        }
+      
+      
+      /** @test define a nominal scale and demonstrate integration with parameters
+       * @todo as of 11/2026 this feature was postponed until it is actually required
+       * @todo WIP X/YY 🔁 define ⟶ implement
+       */
+      void
+      verify_NominalScale()
+        {
+          UNIMPLEMENTED ("define a nominal scale and demonstrate integration with parameters");
         }
     };
   

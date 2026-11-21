@@ -38,6 +38,7 @@
 //#include "lib/util.hpp"
 
 #include <optional>
+#include <string>
 
 
 namespace lib {
@@ -55,6 +56,17 @@ namespace par {
               ,DEC  ///< decibels (1/10 of 10-based log)
               ,NOM  ///< value encodes a nominal or ordinal scale
               };
+  
+  constexpr inline auto
+  show (Metric met)
+  {
+    return LIN == met? "LIN"
+         : BIN == met? "BIN"
+         : NAT == met? "NAT"
+         : DEC == met? "DEC"
+         : NOM == met? "NOM"
+         :             "WTF";
+  }
   
   /**
    * Interface: describe the properties of a value scale to use for parameters,
@@ -89,6 +101,7 @@ namespace par {
       bool isCyclic() const;
       bool isLimited() const;
       bool isLogarithmic() const;
+      operator std::string() const;
       
       /* ===== conforming operations ===== */
       
@@ -143,12 +156,34 @@ namespace par {
            ;
   }
   
+  template<typename VAL>
+  inline
+  Scale<VAL>::operator std::string()  const
+  {
+    #define SHOW_OPT(_OP_) (_OP_? " " STRINGIFY(_OP_) ":"+util::StringConv<VAL>::invoke(*_OP_) : "")
+      
+    return _Fmt{"Scale<%s>{%s|%s}"}
+               % meta::typeStr<VAL>()
+               % (isFactor()? "FAC" : show(metric))
+               % (SHOW_OPT(minVal)
+                 +SHOW_OPT(maxVal)
+                 +SHOW_OPT(minUse)
+                 +SHOW_OPT(maxUse)
+                 +SHOW_OPT(defVal)
+                 +(isCyclic()? " cyclic":"")
+                 +(   empty()? " ∅ ":"")
+                 )
+               ;
+    #undef SHOW_OPT
+  }
+  
   /** @return is this scale without any effect? */
   template<typename VAL>
   inline bool
   Scale<VAL>::empty()  const
   {
-    return not (isLimited()
+    return not (isFactor()
+               or isLimited()
                or isCyclic()
                or isLogarithmic()
                );
@@ -245,16 +280,18 @@ namespace par {
   inline VAL
   Scale<VAL>::getDefault()  const
   {
-    return defVal? *defVal
-         : getNeutral();
+    return conform (defVal? *defVal
+                          : getNeutral());
   }
-  /** Retrieve the _neutral value_ for this scale. */
+  /** Retrieve the _neutral value_ for this scale.
+   * @note this value is never _conformed_;
+   *       rather it is the real scale-netural */
   template<typename VAL>
   inline VAL
   Scale<VAL>::getNeutral()  const
   {
     return neutral? *neutral
-         : conform (VAL{});
+         : VAL{};
   }
   
   /**

@@ -33,6 +33,8 @@
  ** without any special adaptation rules. Furthermore, direct support for passing
  ** the selection of types in the form of a [Type Sequence](\ref typelist.hpp)
  ** is included.
+ ** @warning this reasoning often leads to exposing a RValue reference, which
+ **   can be dangerous when passing-on the return through a chain of functions.
  ** 
  ** @see CommonResult_test
  ** @see lib::iter_explorer::Expander
@@ -170,6 +172,11 @@ namespace meta {
    *    is only a reference when all results can be presented safely
    *    through such a reference; in most cases the result falls back
    *    to returning by-value.
+   * @warning `std::declval` is used as base technique, and this often
+   *    adds a RValue reference (to be able to handle non-standard types
+   *    that can not be instantiated, copied ore are incomplete). Beware
+   *    of storing the result without decay or passing the result through
+   *    a chain of functor invocations, leading to dangling references.
    * @note Concepts are provided to require that a selection of types
    *       is reconcilable, or even reconcilable into a reference type.
    * @see CommonResult_test

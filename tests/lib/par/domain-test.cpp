@@ -17,27 +17,17 @@
 
 
 #include "test/run.hpp"
-//#include "test/test-helper.hpp"
 #include "lib/par/domain.hpp"
 #include "lib/par/param-type.hpp"
-#include "lib/par/disposition.hpp"
-#include "test/diagnostic-output.hpp"////////////TODO
+#include "test/test-helper.hpp"
 
-//#include <utility>
-//#include <string>
-//#include <vector>
 #include <concepts>
-
-//using std::string;
-//using std::vector;
-//using std::swap;
 
 
 namespace lib {
 namespace par {
 namespace test{
   
-//  using lumiera::error::LUMIERA_ERROR_LOGIC;
   using std::floating_point;
   
   namespace {//Test helpers....
@@ -58,11 +48,8 @@ namespace test{
   
   
   
-  
-  
-  
-  /**************************************************************************//**
-   * @test cover properties of generic parameter containers.
+  /********************************************************************//**
+   * @test cover details of value domain conversions and range conforming.
    */
   class Domain_test : public Test
     {
@@ -79,10 +66,26 @@ namespace test{
         }
       
       
-      /** @todo 10/2026 is there a _fundamental idea_ that can be demonstrated succinctly? */
+      /** @test A domain can receive data from a fixed range of \ref BaseTypes
+       *        and conform the input to the supported value range and scale
+       *  @todo as of 11/2026 the Parameter framework is considered a design draft;
+       *        par::Domain as an API is neither really convincing and not easy to use.
+       */
       void
       basics()
         {
+          FullDomain<int> domInt;
+          Domain& dom{domInt};
+          int targetVal{0};
+          
+          dom.conform (asValBuff(targetVal), 23.55);
+          CHECK (23 == targetVal);
+          
+          dom.conform (asValBuff(targetVal), true);
+          CHECK ( 1 == targetVal);
+          
+          dom.conform (asValBuff(targetVal), _MAX<float>);
+          CHECK (_MAX<int> == targetVal);
         }
       
       
@@ -94,8 +97,8 @@ namespace test{
       void
       verify_valueLimits()
         {
-          // Generic check if the first (target) type can hold
-          // only a limited part of the second (source) type's domain
+           // Generic check if the first (target) type can hold only
+          //  a limited part of the second (source) type's domain
           CHECK ((sub_domain<uint,int> == true));
           CHECK ((sub_domain<int,uint> == true));
           CHECK ((sub_domain<short,long> ==  true));
@@ -109,16 +112,22 @@ namespace test{
           CHECK (preClamp<int> (-55) == -55);
           CHECK (preClamp<uint> (23) ==  23);
           CHECK (preClamp<uint>(-55) ==   0);
-
+          
           CHECK (preClamp<short> (_MAX<int64_t>) ==  32767);
           CHECK (preClamp<short> (_MIN<int64_t>) == -32768);
           
           CHECK (preClamp<ushort> (_MAX<float>)  == 65535);
           CHECK (preClamp<ushort> (_MIN<float>)  == 0    );
           
-          // the return value has the same type as the argument...
-          CHECK (preClamp<float> (_MAX<uint64_t>) == _MAX<uint64_t>);
-          CHECK (preClamp<float> (_MIN<double>) == double(_MIN<float>) );
+          CHECK (preClamp<int> (_MAX<float>)  == _MAX<int>);
+          CHECK (preClamp<int> (_MIN<float>)  == _MIN<int>);
+          
+          CHECK (preClamp<uint64_t> (_MAX<double>)  == _MAX<uint64_t>);
+          CHECK (preClamp<uint64_t> (_MIN<double>)  == _MIN<uint64_t>);
+          
+          // the return value is already converted to the target domain...
+          CHECK (preClamp<float> (_MAX<uint64_t>) == float(_MAX<uint64_t>));
+          CHECK (preClamp<float> (_MIN<double>)   == _MIN<float> );
           
           // Warning: the following is not standard C++, yet supported on GCC / CLang / libstdc++
           static_assert (_MAX<float> < _MAX<unsigned __int128>);
@@ -217,9 +226,9 @@ namespace test{
       /** @test base function to assign a directly given data value
        *        into an opaque buffer with known (yet different) type.
        * @remark since the type handler interface covers both reading
-       *  and writing, here the roles are reversed here, so that the
-       *  target of the assignment is the opaque buffer, whose actual
-       *  type remains hidden behind the #Domain interface.
+       *  and writing, he roles are reversed here, so that the target
+       *  of the assignment is the opaque buffer, whose actual type
+       *  remains hidden behind the #Domain interface.
        */
       void
       verify_valueSetting()

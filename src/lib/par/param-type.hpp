@@ -206,21 +206,23 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
     public:
       using ScaleID  = ScaleRegistry::ID<VAL>;
       
-    protected:
+      /** extended policy: conforming involves the registered Scale.
+       * @see Domain::conformScale */
       VAL
       conformScale (VAL const& rawVal)  const
         {
           ScaleID scaleID = IFA::template getScaleID<VAL>();
           return scaleID? ScaleRegistry::getScale(scaleID).conform (rawVal)
                         : VAL(rawVal);
-        }
+        }              // ^^^ this is the most common case and can be optimised
       
+    protected:
       void
       scale_joinVal (ValBuff const& baseVal, ValBuff& workBuffer)  const
         {
           ScaleID scaleID = IFA::template getScaleID<VAL>();
           Scale<VAL> const& scale{ScaleRegistry::getScale (scaleID)};
-          asValue<VAL>(workBuffer) = scale.join (asValue<VAL>(baseVal), asValue<VAL> (workBuffer));
+          asValue<VAL>(workBuffer) = scale.join (asValue<VAL>(baseVal), asValue<VAL>(workBuffer));
         }
       
       void
@@ -259,7 +261,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
             
             using AllInvoked = meta::ElmTypes<SEQ>::template Apply<FunInvokeRes>;
             static_assert (meta::reconcilable<AllInvoked>, "the functor must yield a reconcilable result type");
-            using ResType = meta::CommonResult_t<AllInvoked>;
+            using ResType = std::decay_t<meta::CommonResult_t<AllInvoked>>; // note: using RVO; avoid dangling refs
             
             using Functor = ResType(*)(IDRecord);
             
@@ -274,7 +276,8 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
                         {
                           ScaleRegistry::ID<ValType> scaleID{idr};
                           Scale<ValType> const& srcScale = ScaleRegistry::getScale (scaleID);
-                          ResType res = FUN{} (srcScale); //  ◁─────────────────────────────┨ generic functor invoked
+                          FUN action;
+                          ResType res = action(srcScale); //  ◁─────────────────────────────┨ generic functor invoked
                           return res;
                         };
               }
@@ -427,6 +430,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   {
     VAL& targetVal = asValue<VAL> (targetBuff);
     assignConverted (targetVal, srcVal);
+    targetVal = this->conformScale (targetVal);
   }
   
   

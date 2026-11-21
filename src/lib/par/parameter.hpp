@@ -148,6 +148,23 @@ namespace par {
             }
         }
       
+      template<typename VAL>
+      static Builder<VAL>
+      forType (TypeID prototype)
+        {
+          if (prototype.matches<VAL>())
+            return {prototype.getScale<VAL>().getDefault()
+                   ,prototype.getScaleID<VAL>()
+                   };
+          else
+            {
+              Scale<VAL> convertedScale{prototype.dispatchScale<ScaleConv<VAL>>()};
+              return {convertedScale.getDefault()
+                     ,convertedScale
+                     };
+            }
+        }
+      
       Parameter() = delete;
       Parameter(Parameter&&)      = default;
       Parameter(Parameter const&) = default;

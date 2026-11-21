@@ -126,7 +126,7 @@ namespace par {
       
       /** retrieve the _base value_ of this »parameter« */
       virtual void
-      retrieveInto (ValBuff&)  const
+      extractInto (ValBuff&)  const
         { /*NOP*/ }
       
       /** join a time-based overlay evaluation on top
