@@ -21,6 +21,7 @@
 #include "test/test-helper.hpp"
 #include "lib/allocation-cluster.hpp"
 #include "lib/iter-explorer.hpp"
+#include "lib/util-quant.hpp"
 #include "lib/util.hpp"
 
 #include <functional>
@@ -34,6 +35,7 @@ using test::showSizeof;
 using lib::explore;
 using util::getAdr;
 using util::isnil;
+using util::gaussSum;
 
 using std::numeric_limits;
 using std::function;
@@ -120,11 +122,6 @@ namespace test {
           invoker[rani (NUM_TYPES)] (clu, uchar(i));
       }
     
-    inline uint
-    sum (uint n)   ///< sum of integers 1...N
-    {
-      return n*(n+1) / 2;
-    }
   }
   
   
@@ -410,7 +407,7 @@ namespace test {
           CHECK (clu.numExtents() > 200);
           
           // verify the data in the first allocation is intact
-          CHECK (explore(vecI).resultSum() == sum(64));
+          CHECK (explore(vecI).resultSum() == gaussSum(64));
         }
       
       

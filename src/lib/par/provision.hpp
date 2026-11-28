@@ -13,7 +13,7 @@
 
 
 /** @file provision.hpp
- ** The fundamental and minimal representation of an opaque Parameter.
+ ** Interface: the fundamental and minimal representation of an opaque Parameter.
  ** Each parameter has a _base value_ and a time-based current value. The latter
  ** is retrieved by evaluating an automation function. Additionally, a connection
  ** can be made to another Provision, which is how Automation gets attached.
@@ -25,14 +25,24 @@
  ** regarding the required functionality and data values; Parameter types should
  ** be handled by defining _Prototypes_, while automation sources should be built
  ** and wired, and then kept at a stable location as long as needed. The actual
- ** management of the implementing entities reached beyond the scope of this
- ** fundamental concept.
+ ** management of the implementing entities reaches beyond the scope of this
+ ** fundamental concept. Notably, there is a »one-way route«: the setup must happen
+ ** from a scope that still knows the compile-time types, since there is no way back
+ ** from the opaque representation to the typed form.
  ** 
+ ** # Contract
+ ** Values are passed through opaque buffers (\ref ValBuff), and all arguments must match
+ ** the actual (undisclosed) value type of the Provision implementation. This is ensured
+ ** when making a connection, by checking the \ref Provision::TypeID, and then relied upon
+ ** on each access -- _checked at connect, trusted at pull._ Thus Provision is a powerful,
+ ** but _internal_ interface, acting as the universal glue between parameters and sources.
+ ** Clients should rather use the \ref Parameter front-end and the builders defined in
+ ** param-source.hpp, which ensure type compatibility. Connecting and disconnecting is
+ ** considered a structural change, to be performed during setup.
+ ** @warning there is deliberately **no synchronisation**.
  ** @see Provision_test
  ** 
- ** @todo WIP as of 11/2026, the framework for parameters and automation
- **       has been drafted, without validation by actual usage; it should be
- **       considered a prototypical feature placeholder.
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 
@@ -110,7 +120,7 @@ namespace par {
    * defines range limits and metric constraints.
    * @remark the value access and manipulation works _backwards_ from an implicit
    *         value that is conceptually located _within_ this provision towards
-   *         an ValBuff for external access. The reason for this indirect
+   *         a ValBuff for external access. The reason for this indirect
    *         formulation is that the »value« is assumed to comply to some data type,
    *         which however remains an opaque internal detail and is not disclosed.
    * @note Provision is the minimal conceptualisation of several features,

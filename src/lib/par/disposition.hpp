@@ -18,7 +18,21 @@
  ** stored within the _outer shell_ of a Parameter. The publicly visible interface
  ** of the latter is implemented by delegating to the constituents of the disposition.
  ** 
- ** @todo WIP 11/2026 initial draft without much actual usage yet.
+ ** # An integrated implementation stack
+ ** 
+ ** All participating concerns -- the Provision interface, type conversions, the type-ID
+ ** with the Scale, and the actual value storage -- are layered into a single inheritance
+ ** chain, sharing one VTable (the layer sequence is described in \ref param-type.hpp).
+ ** Under the tight memory budget of the Parameter container, and with the requirement
+ ** of a minimal standard access path, a VTable is the most efficient dispatch mechanism;
+ ** so there is only »one shot«, and a cleaner design based on composition and configuration
+ ** was ruled out. The ID-Record held here directly allows for optimised code paths, bypassing
+ ** the virtual dispatch when the requested type matches the stored type.
+ ** @remark the resulting implementation is correct and efficient, yet call paths
+ **         run through several layers, and the interfaces packed into this stack
+ **         each speak a different language -- considered debt of the prototype.
+ ** 
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 
@@ -162,7 +176,7 @@ namespace par {
   
   
   template<typename X>
-  using SimpleData = ParamData<X, polyvalue::CopySupport<Disposition>>;    //////////////////////////////////TICKET #1197 : get rid of the need to inject the CopySupprt API
+  using SimpleData = ParamData<X, polyvalue::CopySupport<Disposition>>;    //////////////////////////////////TICKET #1197 : get rid of the need to inject the CopySupport API
   
   
   

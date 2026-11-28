@@ -1,5 +1,5 @@
 /*
-  TupleClosure(Test)  -  appending, mixing and filtering typelists
+  TupleClosure(Test)  -  partial binding for construction of tuple-like records
 
    Copyright (C)
      2025,            Hermann Vosseler <Ichthyostega@web.de>
@@ -12,10 +12,10 @@
 * *****************************************************************/
 
 
-/** @file function-closure-test.cpp
+/** @file tuple-closure-test.cpp
  ** Unit test \ref TupleClosure_test demonstrates how to pre-bind
  ** some values for construction of _tuple-like_ objects.
- ** @see function-closure.hpp
+ ** @see tuple-closure.hpp
  ** @see NodeBuilder_test::build_Node_closedParam() "usage example"
  **
  */

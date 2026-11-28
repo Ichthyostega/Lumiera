@@ -1,5 +1,5 @@
 /*
-  TypeRegistry(Test)  -  verify nominal and ordinal scale enumerations
+  TypeRegistry(Test)  -  verify a generic static instance registry
 
    Copyright (C)
      2026,            Hermann Vosseler <Ichthyostega@web.de>
@@ -11,7 +11,7 @@
 
 * *****************************************************************/
 
-/** @file type-registry.cpp
+/** @file type-registry-test.cpp
  ** unit test \ref TypeRegistry_test
  */
 
@@ -24,6 +24,7 @@
 #include "lib/iter-explorer.hpp"
 #include "lib/sync-barrier.hpp"
 #include "lib/thread.hpp"
+#include "lib/util-quant.hpp"
 #include "lib/random.hpp"
 #include "lib/util.hpp"
 
@@ -31,6 +32,7 @@
 
 using lib::explore;
 using util::isSameObject;
+using util::gaussSum;
 using std::this_thread::yield;
 using std::this_thread::sleep_for;
 using std::chrono_literals::operator ""ms;
@@ -99,9 +101,9 @@ namespace test{
        *        previous Extent is filled completely
        *      - Exceptions during slot-allocation are absorbed,
        *        without blocking the slot or corrupting data
-       *      - the designate storage space can be utilised completely
+       *      - the designated storage space can be utilised completely
        *      - when the registry is full, further allocations are blocked
-       *      - but even a then the registry remains in sane state
+       *      - but even then the registry remains in a sane state
        *      - all destructors of all slots are invoked
        */
       void
@@ -205,7 +207,7 @@ namespace test{
         {
           TypeRegistry<uint> testRegistry;
           lib::SyncBarrier startTrigger{NUM_THREADS+1};
-          auto expectedSum = [](size_t n){ return n/2 * (n+1); }; // Σ 1...n
+          auto expectedSum = [](size_t n){ return gaussSum(n); }; // Σ 1...n
           
           auto genLoad = [&]{ return [&testRegistry
                                      ,&startTrigger

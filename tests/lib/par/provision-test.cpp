@@ -60,7 +60,7 @@ namespace test{
        *      - the API works in terms of a value buffer
        *      - value buffers imply forced casts and unchecked access
        *      - the Provision API allows to get and set "the value"
-       *      - and all these accesses are implicitly typed to an
+       *      - and all these accesses are implicitly typed to a
        *        non-disclosed, opaque internal type that must be
        *        used consistently (the user's responsibility!)
        *      - the _setter functionality_ is optional
@@ -91,7 +91,7 @@ namespace test{
           
           CHECK (pv.canAdapt());
           pv.setValFrom(lbuff);           // note: unchecked access with the internal type of the Parameter
-          CHECK (42 == p.getVal<int>()); //        in this case, it was accessed asValue<int>() because p1 holds int values
+          CHECK (42 == p.getVal<int>()); //        in this case, it was accessed asValue<int>() because p holds int values
           
           // not every Provision allows to set values
           FullDomain<double> ddom;
@@ -147,7 +147,7 @@ namespace test{
           CHECK (sb.isValid());
           CHECK (    sb.empty());
           CHECK (not sb.minVal);
-          CHECK (LIN  == sp.metric);
+          CHECK (LIN  == sb.metric);
           
           VERIFY_FAIL ("contradiction to the underlying parameter type"
                       , tb.getScale<int>() );
@@ -243,7 +243,7 @@ namespace test{
           CHECK (55+1 == result);        // ParamSource evaluated to int(1.5) ≡ 1
           
           // every Provision can be "evaluated" this way,
-          // yet might actually not have an function-overlay to evaluate
+          // yet might actually not have a function-overlay to evaluate
           ppar.extractInto(bRes);        // what was "joined" was just the param value 5
           CHECK (   5 == result);
           ppar.joinAt (time9, bVal, bRes);

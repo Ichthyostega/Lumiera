@@ -14,11 +14,9 @@
 
 /** @file nom-set.hpp
  ** Collection of identifiers to constitute the domain for a nominal or ordinal scale.
- ** The scale descriptor is used as delegate from the ParamType descriptor and maintained
- ** within a global registry for sake of deduplication. It is expected that a lot of parameters
- ** will share some common scales, like e.g. percentage values or decibels. The setup of a scale
- ** may limit the value range, provide hints for the UI representation -- yet may possibly also
- ** encompass nominal scales that comprise a selection of ID values.
+ ** A nominal scale comprises a selection of distinct ID values (enumerators); an ordinal
+ ** scale additionally defines an ordering. Parameters would store only the encoding,
+ ** while the mapping table defined here translates to and from the enumerators.
  ** 
  ** @todo in Autumn 2026, the decision was made to postpone the topic of »nominal scales«.
  **       The following points are hereby acknowledged:
@@ -26,7 +24,7 @@
  **       - we need the ability to represent the selection of an enumerator as "parameter" / "setting"
  **       - furthermore, automation must also support a dynamic selection / toggle of such settings
  **       - the parameter will only store the encoding, yet somehow link to a [mapping table](\ref par::NomSet)
- **       - As it stands, the both the fundamental interface (par::Provision) as well as the actual
+ **       - As it stands, both the fundamental interface (par::Provision) as well as the actual
  **         usage interface par::Parameter are focused on _value like data_; a separate and extended
  **         interface will be necessary to handle the encoding / decoding of nominal enumerators.
  **       - The question how such an interface can be integrated was deliberately ignored in the design!
@@ -48,11 +46,9 @@ namespace par {
   
   
   /**
-   * Interface: describe the properties of a value scale to use for parameters,
-   * including range limits and metric (linear, logarithmic). The core operation
-   * is to conform a value to this specific scale.
+   * Placeholder: mapping table for the enumerators of a nominal or ordinal scale.
    * @remark as of 09/2026, the preliminary understanding is that this is a mapping table
-   *         that allows to encode/decode enumerators into a integral-value representation.
+   *         that allows to encode/decode enumerators into an integral-value representation.
    * @todo not clear if we want a virtual interface here....?
    */
   class NomSet

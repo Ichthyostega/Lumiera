@@ -1,0 +1,204 @@
+Automation
+==========
+:Date: 2026-11-28
+:Author: Ichthyostega
+:toc:
+
+
+
+Automation means to vary the settings that govern processing in the course of time:
+the gain of a sound, the opacity of an overlay, the strength of a colour correction.
+In a media application, this is far more than a technicality -- the way automation
+is handled shapes the way the editor is able to work.
+
+[CAUTION]
+--
+This page outlines a design that is not implemented yet.
+
+It builds upon the treatment of parameters on the page
+link:Routing.html#parameters[Routing and Parametrisation],
+the low-level parameter handling in the render pipeline as implemented 2025
+and upon a design study conducted in 2026, which is documented in the
+link:/wiki/renderengine.html#ParamDesign[development wiki].
+
+Knowledge-Technology (»AI«) was used to collect and correlate that material.
+--
+
+
+.Automation and the nature of the workflow
+Editing is not a linear process. Cutting, refining the sound, adjusting the colours,
+watching the result and going back to the beginnings -- these steps are interwoven,
+and the creative loops between them are where a work takes shape. Automation, when
+implemented rigidly, cuts through these loops:
+
+- Many a traditional application treats automation merely as the recording of control
+  movements, replayed by machinery bolted on top of the mixer. Such a recording is
+  attached to the surface of the application, rather than to the material. As soon
+  as anything is remoulded or edited, it runs danger of drifting against the material.
+
+- And even if automation is handled in a way that is not quite so extraneous, inherently
+  it carries its own tendency towards closure, which is still to be applied at the end.
+
+- Often you cannot take hold of a fader while an automation curve is running on it.
+  The curve assumes and owns control. Thereby, the meticulous and painstaking manipulation
+  of control points constitutes the only form of agency left to the editor.
+
+- A correction that should apply to a whole scene or group must be entered into the
+  automation of each element, where any revision
+   means visiting all of them again.
+
+- Thus, once the fine-tuning of automation has started, the edit is pretty much ``baked''.
+  Going back to change the story-telling means redoing the automation work. In practice,
+  editors learn to postpone automation to the very end of a project -- and every last-minute
+  global adjustment becomes a nightmare.
+
+- And so a pattern of work is induced and reinforced, proceeding by master plan from
+  the big to the small -- giving rise to compulsive delineations that run counter the
+  nature of creative work.
+
+None of this is a necessary consequence of automation as such. It results from decisions
+taken prematurely, and treating automation as an afterthought and a separate faculty
+lies at the root of the confusion.
+
+
+[[material]]
+Automation belongs to the material
+----------------------------------
+
+In Lumiera, automation is not a mechanism that exists in isolation. A parameter can draw
+its value from various sources -- a fixed setting, a curve over time, a control operated
+by hand -- and the processing step that uses the value cannot tell which one is active. An
+automation is simply the case where the value is a function of time. It is typically
+described by a curve -- some kind of spline, or step-wise interpolation between points.
+
+And there can be many of these, working in layers. Such an automation is an element of the
+session like any other, and it is attached by _placement_. It belongs to the clip, the effect,
+a track or a group -- and when these are moved, trimmed or rearranged, the automation follows
+suite. The fade of a clip travels with the clip; the movement of a mix that relates to a scene
+stays with the scene.
+
+The placement also determines the _scope_ of the automation. Placements are inherited
+through the tree of the session: a correction attached to a group applies to all
+elements within this group, unless something more specific is defined locally.
+
+
+
+[[contributions]]
+A value and its contributions
+-----------------------------
+
+Every parameter holds a _base value_ of its own. This is the setting adjusted by hand,
+and it remains adjustable independently of any automation -- which does not _replace_ this value;
+it _contributes_ to it. And several contributions may apply to one parameter at the same time:
+
+- a value adjusted by hand on top of a running automation curve,
+- an automation defined locally for a clip,
+- a correction applied to the whole group or scene this clip belongs to.
+
+image:{ldoc}/devel/draw/Param.Contributions-1.svg["Several sources contribute to the effective value of a parameter"]
+
+The effective value is obtained by combining these contributions, one after another,
+akin to a chain. How they combine is defined by the _scale_ of the parameter, which is part
+of its type: contributions to a linear factor are multiplied, while contributions given in
+decibels will compound additively -- which amounts to the same. A contribution may also declare
+that it _replaces_ what the enclosing scope supplies, rather than combining with it, and control
+where it stands relative to the local contribution, since these operations do not generally commute.
+
+This is what dissolves the annoyances listed above. The fader can be taken hold of while
+the curve is running, since the hand adjusts the base value or adds a contribution of its
+own. A global adjustment late in the project is _one_ contribution at the appropriate
+scope, and leaves the fine-tuning of the individual elements intact. And since every
+contribution is attached to the material it belongs to, going back to change the
+order of things does not destroy the automation work.
+
+This scheme of combining contributions also offers a gain in quality. A scene-wide colour
+correction combined with a local adjustment can be computed _once_, as a single
+transformation, rather than as two effects in series which quantise the image twice. Not
+every operation composes this way, however: lookup tables or anything that clips or
+saturates must remain separate processing steps.
+
+
+
+[[editing]]
+Editing automation
+------------------
+
+Automation is edited like any other content of the session. Since contributions are layered,
+an edit must be written back into the layer it belongs to: changing the correction of a group
+alters the contribution attached to the group, without touching the automation of the
+individual clips. The user interface must therefore make visible which contributions are
+active at some point, and where they come from. Going beyond that, a tool to tweak within
+a time range is conceivable, where the impact of the tweak would be routed back into some
+appropriate automation source. This however poses yet another challenge in user interface
+design, with no clear path forged yet to address it.
+
+Like any other change to the session, editing of automation is recorded as an event. This
+allows to undo changes selectively, and to find out later why some value has changed -- and
+it is the reason why configuration rules governing the arrangement of the session may well
+influence _which_ contributions are connected, but never the values of the settings themselves.
+
+
+
+[[time]]
+Time and reproducibility
+------------------------
+
+Automation is defined as a function of the _nominal time_ in the timeline -- and not of the
+``wall clock time'' of playback, nor the time at which the computation happens to take place.
+Rendering in Lumiera is performed by many independent jobs, which may be computed out of order
+and in parallel. The value produced by an automation must thus be the same, irrespective of when
+and in which order it is computed: automation must be a _pure function,_ absolutely reproducible.
+
+This has ramifications for _interpolation_. Smoothing a value, or interpolating between points
+of a curve, requires some evaluation context, which needs to be anchored to the nominal time,
+and not to the history of the computation jobs. The same function of time can then serve the
+frames of a video and the samples of a sound alike, each sampled at its own rate.
+
+
+
+[[live]]
+Live adjustment and the final render
+------------------------------------
+
+While playing back, the editor may want to adjust a control by hand and watch or listen to the result.
+Such a live change is mapped onto the nominal time of the playback, slightly in advance of what is
+currently heard or seen, and smoothed by an exponential easing to avoid sudden jumps. For this to
+work, the parameter must be prepared to accept live changes already when the processing network is
+built; what is not prepared for change can be fixed at this point, which avoids carrying a multitude
+of parameters that are not changed dynamically most of the time. A control thus needs to be _engaged_
+for live adjustment, and this constitutes a model change, causing a Builder run to produce the proper
+control connections that allow such kinds of live adjustment. However, a change of settings during
+playback that were _not engaged_ will likewise trigger a Builder run -- and consequently, the effect
+will appear with a noticeable delay, possibly accompanied by a jerk or jump or flicker.
+
+For a final render, live changes are excluded. The render is based on a fixed snapshot of the
+session, taken when the render is started, so that it cannot be disturbed by accidentally
+touching anything in the user interface. Lumiera is not primarily aimed at live performance,
+and low latency is not a goal; yet a live data feed, e.g. from a camera, could still be
+integrated as a source of the model.
+
+
+
+[[frontier]]
+What is not settled
+-------------------
+
+The design of automation is at an early stage, and several questions are open:
+
+- the vocabulary to express how contributions combine -- replacing, combining, before or after
+  the local contribution -- and how this is presented to the user;
+- how an automation function can access the _time grid_ of the timeline, so that control points
+  can be defined with an internal offset and possibly aligned in relation to the frames, e.g.
+  to define the nominal position to sit at the centre of a frame's time spam.
+- how automation defined over nominal time behaves when material is retimed or nested;
+- automation of compound values -- colours, masks, shape keys -- and the selection from a set
+  of choices;
+- how parameter sources designate the parameters they contribute to, and how this designation
+  is matched reliably (-> link:Routing.html#frontier[What is not settled] on the routing page).
+
+'''''''''''
+[underline]#As of 2026#, the representation of a single parameter -- a compact value with its scale, to which
+sources can be connected as contributions -- has been
+link:/wiki/renderengine.html#ParamDesign[explored by a design prototype].
+Automation curves, interpolation, the attachment by placement and the combination of contributions
+by scope are not implemented yet.

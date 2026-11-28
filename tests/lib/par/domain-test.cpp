@@ -69,7 +69,7 @@ namespace test{
       /** @test A domain can receive data from a fixed range of \ref BaseTypes
        *        and conform the input to the supported value range and scale
        *  @todo as of 11/2026 the Parameter framework is considered a design draft;
-       *        par::Domain as an API is neither really convincing and not easy to use.
+       *        par::Domain as an API is neither really convincing nor easy to use.
        */
       void
       basics()
@@ -185,10 +185,10 @@ namespace test{
        *      - the base interface #Domain represents an opaque type
        *      - it exposes #TypeHandler interfaces for a fixed selection
        *        of common elementary #BaseTypes
-       *      - here we use a `BaseDomain<int>` as actual implementation,
+       *      - here we use a `FullDomain<int>` as actual implementation,
        *        yet knowledge regarding the type `int` is erased and any
        *        access is based solely on a `Domain&`
-       *      - an opaque source ValBuf is passed explicitly
+       *      - an opaque source ValBuff is passed explicitly
        * @remark this covers the value access capability of a
        *  type handler interface, working on external storage.
        */
@@ -226,7 +226,7 @@ namespace test{
       /** @test base function to assign a directly given data value
        *        into an opaque buffer with known (yet different) type.
        * @remark since the type handler interface covers both reading
-       *  and writing, he roles are reversed here, so that the target
+       *  and writing, the roles are reversed here, so that the target
        *  of the assignment is the opaque buffer, whose actual type
        *  remains hidden behind the #Domain interface.
        */

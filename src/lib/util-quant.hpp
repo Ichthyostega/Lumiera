@@ -13,7 +13,7 @@
 
 
 /** @file util-quant.hpp
- ** Utilities for quantisation (grid alignment) and comparisons.
+ ** Utilities for quantisation (grid alignment), comparisons and integral numerics.
  */
 
 
@@ -176,7 +176,7 @@ namespace util {
    *     ** we could compute PERIOD - (dist % PERIOD) -- but that would flip for dist ≡ PERIOD
    *     ** thus both arguments are shifted by -1, which keeps them in-range and computable as unsigned
    * @note the repeated casts `U(signed)` prevent C++ integer promotion to kick in (esp. by short and char)
-   * @remark Claude was used (9/26) to improve and then formally verify this solution.
+   * @remark Knowledge-Technology(Claude) was used (9/26) to improve and then formally verify this solution.
    */
   template<std::integral N>
   inline constexpr N
@@ -238,7 +238,7 @@ namespace util {
    *   and then before each computation of #cyclicWrap(), `std::abs (rawVal) <= limit` should be checked.
    *   It is recommended to fail with an hard error, since resolving theses settings typically requires
    *   an intervention by the user (parameters need to be adjusted).
-   * @remark Claude was used (9/26) to analyse the computation and derive a boundary criterion.
+   * @remark KT(Claude) was used (9/26) to analyse the computation and derive a boundary criterion.
    */
   template<std::floating_point F>
   inline constexpr F
@@ -366,7 +366,31 @@ namespace util {
   static_assert (1e-3  == ipow (10.0,-3));   // ◁───── exactly the nearest double to 0.001
   static_assert (0.25  == ipow ( 2.0,-2));
   static_assert (3125  == ipow ( 5.0, 5));
-
-
+  
+  
+  
+  /**
+   * Arithmetic series: sum of all integral numbers `1 + 2 + … + n`.
+   * Closed form »Gauß sum« `n·(n+1)/2`, which is required frequently in tests,
+   * to verify an accumulation that might have happened in arbitrary order.
+   * @note The seemingly equivalent `n/2 · (n+1)` is _wrong for odd n_ in integer arithmetic;
+   *       thus the division is applied here to whichever factor is even, so the result is exact
+   *       and the intermediary value does not overflow, as long as the result itself is representable.
+   */
+  template<std::integral I>
+  inline constexpr I
+  gaussSum (I n)
+  {
+    return n <= 0 ? 0
+         : n % 2 == 0? n/2 * (n+1)
+                     : n * ((n+1)/2);
+  }
+  
+  static_assert ( 0 == gaussSum (0));
+  static_assert ( 1 == gaussSum (1));
+  static_assert (10 == gaussSum (4));
+  static_assert (15 == gaussSum (5));
+  
+  
 } // namespace util
 #endif /*UTIL_QUANT_H*/

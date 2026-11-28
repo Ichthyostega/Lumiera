@@ -75,7 +75,7 @@ namespace fixture {
       ///////////////////////////////////////////////////////////////////////////////////////////////////////TICKET #573  who creates the fixture?
       
     public:
-      Auto<double>* getAutomation () ; ///< @todo: just a placeholder at the moment!!!
+      Auto<double>* getAutomation () ; ///< @deprecated 11/2026 superseded by lib::par::Parameter
       
       bool isValid()  const;
       

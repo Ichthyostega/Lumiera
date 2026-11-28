@@ -1,6 +1,6 @@
 <map version="1.0.1">
 <!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
-<node BACKGROUND_COLOR="#6666ff" CREATED="1434127882200" ID="ID_1452170048" MODIFIED="1795367378066" STYLE="fork" TEXT="Lumi">
+<node BACKGROUND_COLOR="#6666ff" CREATED="1434127882200" ID="ID_1452170048" MODIFIED="1795870840216" STYLE="fork" TEXT="Lumi">
 <font NAME="SansSerif" SIZE="25"/>
 <node CREATED="1434128046296" FOLDED="true" ID="ID_1900827283" MODIFIED="1679363052358" POSITION="right" TEXT="GUI">
 <font BOLD="true" NAME="SansSerif" SIZE="14"/>
@@ -81626,7 +81626,8 @@
 <linktarget COLOR="#ffddd1" DESTINATION="ID_186572947" ENDARROW="Default" ENDINCLINATION="-2120;127;" ID="Arrow_ID_1973029330" SOURCE="ID_1356465047" STARTARROW="None" STARTINCLINATION="-2063;146;"/>
 <icon BUILTIN="hourglass"/>
 </node>
-<node COLOR="#338800" CREATED="1795473764166" ID="ID_1939018576" LINK="https://issues.lumiera.org/ticket/1431" MODIFIED="1795473889789" TEXT=" #1431 prototyping of parameter descriptor">
+<node COLOR="#338800" CREATED="1795473764166" ID="ID_1939018576" LINK="https://issues.lumiera.org/ticket/1431" MODIFIED="1795868804823" TEXT=" #1431 prototyping of parameter descriptor">
+<linktarget COLOR="#4ffe72" DESTINATION="ID_1939018576" ENDARROW="Default" ENDINCLINATION="577;35;" ID="Arrow_ID_506992169" SOURCE="ID_1651861313" STARTARROW="None" STARTINCLINATION="-470;-20;"/>
 <icon BUILTIN="button_ok"/>
 </node>
 <node COLOR="#338800" CREATED="1795473727113" ID="ID_683616451" LINK="https://issues.lumiera.org/ticket/1439" MODIFIED="1795473888240" TEXT=" #1439 prototyping of automation invocation">
@@ -83534,7 +83535,7 @@
 </node>
 </node>
 <node COLOR="#338800" CREATED="1783101484020" ID="ID_1158137372" MODIFIED="1795473252927" TEXT="entwicklen per par::Domain_test">
-<linktarget COLOR="#08d109" DESTINATION="ID_1158137372" ENDARROW="Default" ENDINCLINATION="-161;632;" ID="Arrow_ID_1045740694" SOURCE="ID_1680765228" STARTARROW="None" STARTINCLINATION="-570;36;"/>
+<linktarget COLOR="#08d109" DESTINATION="ID_1158137372" ENDARROW="Default" ENDINCLINATION="-291;23;" ID="Arrow_ID_1045740694" SOURCE="ID_1680765228" STARTARROW="None" STARTINCLINATION="-570;36;"/>
 <icon BUILTIN="button_ok"/>
 <node COLOR="#984388" CREATED="1784502242602" ID="ID_635909141" MODIFIED="1784502276027" TEXT="okok .... das artet in Arbeit aus ....">
 <icon BUILTIN="smiley-oh"/>
@@ -84357,7 +84358,7 @@
   </body>
 </html></richcontent>
 </node>
-<node COLOR="#338800" CREATED="1787759996035" ID="ID_1779718376" LINK="#ID_1804668463" MODIFIED="1792359638897">
+<node COLOR="#338800" CREATED="1787759996035" FOLDED="true" ID="ID_1779718376" LINK="#ID_1804668463" MODIFIED="1792359638897">
 <richcontent TYPE="NODE"><html>
   <head/>
   <body>
@@ -84417,7 +84418,8 @@
 </node>
 </node>
 </node>
-<node CREATED="1787788954761" ID="ID_1680099011" MODIFIED="1787788962565" TEXT="was daf&#xfc;r gebraucht wird...">
+<node CREATED="1787788954761" ID="ID_1680099011" MODIFIED="1787788954761" TEXT="was daf&#xfc;r gebraucht wird...">
+<linktarget COLOR="#2537d7" DESTINATION="ID_1680099011" ENDARROW="Default" ENDINCLINATION="-177;19;" ID="Arrow_ID_117107170" SOURCE="ID_1437983551" STARTARROW="None" STARTINCLINATION="-62;-205;"/>
 <node CREATED="1787788982375" ID="ID_305230207" MODIFIED="1787788991772" TEXT="der Container (PolymorphicValue)"/>
 <node CREATED="1788013024334" FOLDED="true" ID="ID_1765558042" MODIFIED="1795289690570" TEXT="im Container...">
 <icon BUILTIN="info"/>
@@ -86687,6 +86689,7 @@
 </node>
 </node>
 <node COLOR="#338800" CREATED="1788897224786" FOLDED="true" HGAP="33" ID="ID_394337664" MODIFIED="1793917758908" TEXT="Erweiterung anlegen: Scale-Konfiguration" VSHIFT="4">
+<linktarget COLOR="#2d7ac0" DESTINATION="ID_394337664" ENDARROW="Default" ENDINCLINATION="-257;17;" ID="Arrow_ID_1192994023" SOURCE="ID_1240917342" STARTARROW="None" STARTINCLINATION="-140;-58;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1788897245579" FOLDED="true" ID="ID_435216261" MODIFIED="1795188841030" TEXT="erwarte hier in Zukunft erhebliche Komplexit&#xe4;ten">
 <richcontent TYPE="NOTE"><html>
@@ -86739,7 +86742,8 @@
 <node CREATED="1795095913632" ID="ID_1701102086" MODIFIED="1795095931716" TEXT="es ist noch komplett unentschieden wie sie in der Session markiert werden"/>
 <node CREATED="1795095932920" ID="ID_953893136" MODIFIED="1795095966737" TEXT="klar ist: Parameter dienen als Steuer-Kanal in der Render-Node-Auswertung"/>
 </node>
-<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795095981138" ID="ID_807802956" MODIFIED="1795095994972" TEXT="was ich hier entwickle: eine Basis-Mechanik">
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795095981138" ID="ID_807802956" MODIFIED="1795870992476" TEXT="was ich hier entwickle: eine Basis-Mechanik">
+<linktarget COLOR="#684a5c" DESTINATION="ID_807802956" ENDARROW="Default" ENDINCLINATION="-428;26;" ID="Arrow_ID_209451973" SOURCE="ID_1889034247" STARTARROW="None" STARTINCLINATION="729;-494;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1795096004391" ID="ID_353423281" MODIFIED="1795096011745" TEXT="Wert-Kapsel"/>
@@ -90417,7 +90421,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#3c0099" CREATED="1792525076110" FOLDED="true" ID="ID_533181530" MODIFIED="1795473146593" TEXT="M&#xf6;glichkeit einer Parameter-Quelle ausloten">
-<linktarget COLOR="#8c2f47" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-314;177;" ID="Arrow_ID_112527707" SOURCE="ID_467601123" STARTARROW="None" STARTINCLINATION="121;8;"/>
+<linktarget COLOR="#8c2f47" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-63;224;" ID="Arrow_ID_112527707" SOURCE="ID_467601123" STARTARROW="None" STARTINCLINATION="121;8;"/>
+<linktarget COLOR="#5943dd" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-221;13;" ID="Arrow_ID_102616628" SOURCE="ID_1925587056" STARTARROW="None" STARTINCLINATION="47;-248;"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1792525368701" ID="ID_648899873" MODIFIED="1792525381576" TEXT="Bedeutung">
 <node CREATED="1792525384791" ID="ID_1587957473" MODIFIED="1792525425739">
@@ -95391,8 +95396,8 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1795367563550" ID="ID_1680765228" MODIFIED="1795473252927" TEXT="Typkonvertierungen &#x27f6; siehe Domain_test">
-<arrowlink COLOR="#08d109" DESTINATION="ID_1158137372" ENDARROW="Default" ENDINCLINATION="-161;632;" ID="Arrow_ID_1045740694" STARTARROW="None" STARTINCLINATION="-570;36;"/>
+<node COLOR="#338800" CREATED="1795367563550" ID="ID_1680765228" MODIFIED="1796003921880" TEXT="Typkonvertierungen &#x27f6; siehe Domain_test">
+<arrowlink COLOR="#08d109" DESTINATION="ID_1158137372" ENDARROW="Default" ENDINCLINATION="-291;23;" ID="Arrow_ID_1045740694" STARTARROW="None" STARTINCLINATION="-570;36;"/>
 <icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1795387589974" ID="ID_913059786" MODIFIED="1795387698358" TEXT="an der Stelle bemerkt: das Refactoring zur Scale-Integration war gar nicht abgeschlossen">
 <arrowlink COLOR="#9079e2" DESTINATION="ID_1740217990" ENDARROW="Default" ENDINCLINATION="498;2008;" ID="Arrow_ID_969425186" STARTARROW="None" STARTINCLINATION="1541;-42;"/>
@@ -95623,7 +95628,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 <node COLOR="#338800" CREATED="1792524953793" ID="ID_458186376" MODIFIED="1795473050018" TEXT="Ansatzpunkt f&#xfc;r Automation festlegen">
 <icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#bcb6c8" COLOR="#435e98" CREATED="1792524992185" ID="ID_467601123" MODIFIED="1795189029031" TEXT="was sagt das bisher aufgebaute Design?">
-<arrowlink COLOR="#8c2f47" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-314;177;" ID="Arrow_ID_112527707" STARTARROW="None" STARTINCLINATION="121;8;"/>
+<arrowlink COLOR="#8c2f47" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-63;224;" ID="Arrow_ID_112527707" STARTARROW="None" STARTINCLINATION="121;8;"/>
 <icon BUILTIN="help"/>
 <node CREATED="1792602639152" HGAP="39" ID="ID_1392962903" MODIFIED="1795287823583" TEXT="Verbindung l&#xe4;uft &#xfc;ber eine frei stehende ParamSource" VSHIFT="17">
 <icon BUILTIN="info"/>
@@ -96319,6 +96324,999 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 </node>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1795866470336" FOLDED="true" ID="ID_1533054031" MODIFIED="1796003849026" TEXT="Projekt und Abschlu&#xdf; (Jun-Nov.2026)">
+<icon BUILTIN="list"/>
+<node CREATED="1795866758146" ID="ID_663802494" MODIFIED="1795868540491">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      bin in das Thema&#160;zun&#228;chst <i>hineingeglitten</i>&#160;&#8212; habe es dann <i>bewu&#223;t &#252;bernommen</i>
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Am Ende stand ein massives Projekt, in dem (trotz Unterbrechungen) mehrere Monate Arbeit stecken.
+    </p>
+    <p>
+      Angefangen hat allse (wie so oft) &#187;ganz harmlos&#171; : ein &#196;rgernis, eine L&#252;cke die ich nicht offen h&#228;ngen lassen wollte. Im Juni 2026, neben der Vorbereitung auf die LAC-26 in Maynooth (Irland), hatte ich bereits begonnen, das Thema &#187;Node-Invocation&#171; wieder aufzunehmen. Nach einer (rasch abgeschlossenen) Analyse-Runde war der Erfolg versprechende Pfad leicht identifiziert &#8212; und dieser Plan hat dem bisher fest vorgegebenen zweiten Parameter des <font color="#543838" face="Monospaced">TournoutSystem</font>&#160;die Existenzgrundlage entzogen. &#171;Man&#187; h&#228;tte es dabei bewenden lassen k&#246;nnten, und sich mit einem Map-Trick &#252;ber den Test und die Integration des &#187;Playback Vertical Slice&#171; retten k&#246;nnen &#8212; wohl wissend da&#223; das Thema mit dem 3.Vertial-Slice wieder auf die Tagesordnung kommt, aber selbst dort nicht gel&#246;st werden mu&#223;....
+    </p>
+    <p>
+      Allerdings, <i>ich kann so nicht arbeiten, es ist meine Lebenszeit.</i>&#160; Also wollte ich wenigstens wissen, wie die g&#252;ltige L&#246;sung aussehen wird und sich an einer derart zentralen Stelle einf&#252;gen wird. Die Antwort darauf zeichnete sich, nach der R&#252;ckkehr aus Irland, in kurzer Zeit ab; am 19.7.2026 h&#228;tte ich mit dem &quot;Vorentwurf(Zusammenfassung)&quot; praktisch abschlie&#223;en k&#246;nnen, mit einer Platzhalter-Implementierung.
+    </p>
+    <p>
+      Allerings war ich zu der Zeit mitten in den Vorbereitungen f&#252;r meinen &#187;io_uring&#171;-Vortrag auf der Froscon-26 (August), und zudem war bereits klar, da&#223; Wouter Verweijlen wieder zur Konferenz kommen w&#252;rde und wir Gelegenheit f&#252;r ein ausgedehntes Workflow-Seminar &#252;ber zwei Tage haben w&#252;rden. Und durch diesen Zusammenhang wurde mir klar, da&#223; das extrem wichtige Thema &#187;Automation&#171; nur in meinem Kopf existiert; ich hatte nicht einmal die fundamentalen Entscheidungen ausformuliert &#8212; abgesehen von einem sehr alten RfC &quot;DesignParamAutomation.txt&quot; von 2008. Der Grund war, da&#223; ich das Thema damit f&#252;r &#8222;geritzt&#8220; gehalten habe &#8212; wie so vieles in Lumiera, das &#8222;eigentlich trivial&#8220; ist und dann noch ein Jahrzehnt lang herumliegt. Und so ist <i>die Priorit&#228;t dieses Themas eskaliert.</i>&#160;&#160;Wobei mir immer v&#246;llig klar war, da&#223; es sich um ein <i>Neben-Thema handelt, das nicht auf der Agenda steht.</i>&#160;Es ist vielmehr definiert als eines der &#187;Focus Topics&#171;, siehe Ticket <font color="#603114">#1328</font>
+    </p>
+    <p>
+      Zun&#228;chst habe ich somit &#8212; erstmals f&#252;r ein solches &#252;bergreifendes Thema mit der Hilfe von Knowledge-Technology(Claude) &#8212; ein Design-Dokument synthetisiert und dann gr&#252;ndlich ausgearbeitet. Die Grundlage f&#252;r diese techologie-basierte Synthese waren meine Aufzeichnungen hier in der Mindmap genau zu diesem Thema der Parameter; ich habe von Claude die <i>latenten Strukturen bez&#252;glich Routing und Parametrisierung daraus extrahieren lassen.</i>&#160;Und die nachfolgende Workflow-Diskussion hat die Bedutung dieses Themas multipliziert: Nach der R&#252;ckkehr von der Froscon, Ende August, stand mit Ticket <font color="#600404">#1431</font>&#160;mein Beschlu&#223; fest: dies ist ein <b>exploratives Design-Projekt</b>&#160;und wird mit vollem Ernst zuende gebracht!
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795868701055" ID="ID_1651861313" LINK="https://issues.lumiera.org/ticket/1431" MODIFIED="1795868878114">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      Die Aufgabe ist formuliert als <font color="#77040f">#<b>1431</b></font>&#160;&#8212; mit einer Erweiterung durch <font color="#77040f">#<b>1439</b></font>
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#4ffe72" DESTINATION="ID_1939018576" ENDARROW="Default" ENDINCLINATION="577;35;" ID="Arrow_ID_506992169" STARTARROW="None" STARTINCLINATION="-470;-20;"/>
+<node CREATED="1795868932718" ID="ID_1437983551" MODIFIED="1795869634162" TEXT="der Hauptteil ist ein Parameter-Container">
+<arrowlink COLOR="#2537d7" DESTINATION="ID_1680099011" ENDARROW="Default" ENDINCLINATION="-177;19;" ID="Arrow_ID_117107170" STARTARROW="None" STARTINCLINATION="-62;-205;"/>
+<node CREATED="1795868950698" ID="ID_1240917342" MODIFIED="1795869706974" TEXT="mit der Ausarbeitung eines &#xbb;Scale&#xab;-Konzepts">
+<arrowlink COLOR="#2d7ac0" DESTINATION="ID_394337664" ENDARROW="Default" ENDINCLINATION="-257;17;" ID="Arrow_ID_1192994023" STARTARROW="None" STARTINCLINATION="-140;-58;"/>
+</node>
+<node CREATED="1795868977515" ID="ID_1521261187" MODIFIED="1795869001131" TEXT="zusammen mit einem Implemenierungs-Stack"/>
+<node CREATED="1795869007204" ID="ID_1231281052" MODIFIED="1795869022425" TEXT="und Konverter-Funktionen &#xfc;ber &#xbb;Basis-Typen&#xab;"/>
+</node>
+<node CREATED="1795869034882" ID="ID_1925587056" MODIFIED="1795869762719" TEXT="die Erweiterung hat ein Konstrukt f&#xfc;r Datenquellen / Automation ausgearbeitet">
+<arrowlink COLOR="#5943dd" DESTINATION="ID_533181530" ENDARROW="Default" ENDINCLINATION="-221;13;" ID="Arrow_ID_102616628" STARTARROW="None" STARTINCLINATION="47;-248;"/>
+</node>
+<node CREATED="1795870636558" ID="ID_1827980229" MODIFIED="1795870650144" TEXT="explizit ausgeschlossen">
+<node CREATED="1795870650940" ID="ID_1378060030" MODIFIED="1795870654975" TEXT="Nominal-Skalen"/>
+<node CREATED="1795870658716" ID="ID_423712722" MODIFIED="1795870668262" TEXT="Parameter-ID / Metadaten"/>
+<node CREATED="1795870683158" ID="ID_37515924" MODIFIED="1795870720127" TEXT="Rounding/Number-Quantisation"/>
+<node CREATED="1795870755348" ID="ID_1651034629" MODIFIED="1795870767198" TEXT="Interpolation und konkrete Spline-Kurven"/>
+<node CREATED="1795870770948" ID="ID_1309392223" MODIFIED="1795870790998" TEXT="Organisation und Management der &#xbb;Parameter-Provisions&#xab;"/>
+</node>
+</node>
+<node CREATED="1795869793388" ID="ID_1965501123" MODIFIED="1795870063674" TEXT="die Arbeitsweise war explorativ-entwerfend...">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <i>Entworfen</i>&#160;habe ich relativ bald ein begriffliches Grundger&#252;st: Dispositon &#8212; Type with Domain and Scale &#8212; Data Provision
+    </p>
+    <p>
+      Mit diesem Rahmen habe ich <i>die Fachlichkeit befragt, was sie braucht.</i>&#160; Und dann versucht, dieser Einsicht entsprechende Strukturen aufzubauen. Das hat &#8212; erwartungsgem&#228;&#223; &#8212; in ein Geflecht von Schwierigkeiten gef&#252;hrt, deren Gestaltung die eigentliche Leistung darstellt: Am Ende steht nun ein Design-Entwurf, der diese Bedingtheiten und Kr&#228;fte anordnet &#8212; und darauf wartet, sich in der Praxis zu bew&#228;hren.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795870077056" ID="ID_1945002813" MODIFIED="1795870112984" TEXT="f&#xfc;r den Abschlu&#xdf; habe ich ein Review und eine Design-Synthese mit KT(Claude) instruiert">
+<icon BUILTIN="wizard"/>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795721683355" ID="ID_1695866923" MODIFIED="1795721709114" TEXT="&#xbb;Executive Summary&#xab; &#x2014; where the effort stands">
+<icon BUILTIN="forward"/>
+<icon BUILTIN="wizard"/>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795721714449" ID="ID_42419018" MODIFIED="1795870913804" TEXT="Statistik">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <b>In numbers</b>:
+    </p>
+    <ul>
+      <li>
+        112 commits from 06-30 to 11-23
+      </li>
+      <li>
+        about 3 800 lines in src/lib/par/ and about 2 900 lines of tests.
+      </li>
+      <li>
+        Seven test suites are green; NomSet_test and Automation_test are PLANNED placeholders.
+      </li>
+      <li>
+        In the mindmap, about 3 500 nodes, and the finishing month of November produced the most (1 465).
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795721778347" ID="ID_1889034247" MODIFIED="1795871025377" TEXT="What it is">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <b>Your own words for the result</b>: &quot;eine Basis-Mechanik&quot; (a basic mechanism).
+    </p>
+    <p>
+      That fits. What exists is a <b>tested, library-grade core for number-like parameters</b>:
+    </p>
+    <ul>
+      <li>
+        runtime-opaque, shallow-copyable, at most 32 bytes;
+      </li>
+      <li>
+        a symbolic Scale whose composition law drives the join across types and metrics;
+      </li>
+      <li>
+        a universal Provision interface, so a constant, a parameter, a function of time and a proxy are all sources of the same kind;
+      </li>
+      <li>
+        ParamSource as a compile-time decorator chain that builds these sources (the &quot;heureka&quot; of 11-11).
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#684a5c" DESTINATION="ID_807802956" ENDARROW="Default" ENDINCLINATION="-428;26;" ID="Arrow_ID_209451973" STARTARROW="None" STARTINCLINATION="729;-494;"/>
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="wizard"/>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795721895199" ID="ID_148934886" MODIFIED="1795721973666" TEXT="What it answered: the NodeOpera question.">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      A &quot;map of further parameters&quot; for the render invocation is feasible, with pull semantics, a base value plus a time-dependent overlay, and copying that doesn't drag the source along.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="idea"/>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795721937993" ID="ID_1658961992" MODIFIED="1795722028217" TEXT="What it deliberately left open">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <b>What it deliberately left open</b>:
+    </p>
+    <p>
+      - automation proper: curves, time grid;
+    </p>
+    <p>
+      - compounding modes: operator, pre/post position, shadow;
+    </p>
+    <p>
+      - nominal scales;
+    </p>
+    <p>
+      - structured values, split off as ParamSet;
+    </p>
+    <p>
+      - parameter identity;
+    </p>
+    <p>
+      - source lifecycle and live updates;
+    </p>
+    <p>
+      - integration into invocation. Nothing in src/ uses lib/par yet.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="idea"/>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795722042991" ID="ID_1066693636" MODIFIED="1795722077497" STYLE="fork" TEXT="Testing found and fixed 5 Bugs">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      The tests found five real bugs during the finishing phase, among them a double-free and a write past a stack variable. That's a good sign for the completion method.
+    </p>
+  </body>
+</html></richcontent>
+<edge COLOR="#a48c8f" STYLE="sharp_bezier" WIDTH="thin"/>
+<icon BUILTIN="idea"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795722107067" ID="ID_1908527152" MODIFIED="1795722166703" TEXT="The main struggles during the project">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <font face="Monospaced" size="2">&#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9516;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Struggle&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Outcome&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Storage layout vs openness, July to early September (&quot;back to square one&quot;, then&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; Resolved&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; &quot;festgebissen und ganz stur reingebohrt&quot;)&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Where Provision belongs&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; Struck in summer; on 09-01 it became the root and the key to the rest&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; The join arithmetic, including the signed/unsigned and precision traps&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; Resolved&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Static vs dynamic typing in the prototype builder&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; Worked around (&quot;Einbahnstra&#223;e&quot;, one-way street) &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Layering of interfaces and implementation&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; Your Fazit: correct but &quot;&#252;ber 5 Ecken&quot; (round five corners), &quot;verfehlen die Natur der Sache&quot; (miss&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; the nature of the thing). Unresolved&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9524;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496;</font>
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+</node>
+<node BACKGROUND_COLOR="#dabcab" COLOR="#990033" CREATED="1795871471343" ID="ID_1872294602" MODIFIED="1795871587360">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      Claude formuliert <u>Fragen zum weiteren Design</u>&#160;&#10233; Umfangreiche <b>Design-Diskussion</b>&#160;im Dialog
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="help"/>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795729841237" ID="ID_22964237" MODIFIED="1795729881203" TEXT="Claude markiert Konsequenzen">
+<icon BUILTIN="wizard"/>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795729898471" ID="ID_832938777" MODIFIED="1795871629845" TEXT="the frame: write the open points down as tensions and don&apos;t force answers">
+<icon BUILTIN="yes"/>
+<icon BUILTIN="wizard"/>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795730071905" ID="ID_651977747" MODIFIED="1795871604829" TEXT="Library-grade, foundation, and the stakes">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <font size="4"><u>Library-grade, foundation, and the stakes</u></font>
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      With one distinction worth writing down. The numeric core inside the capsule is <i>library-grade:</i>
+    </p>
+    <ul>
+      <li>
+        type handling, signed/unsigned-safe clamping;
+      </li>
+      <li>
+        Scale with join and conform;
+      </li>
+      <li>
+        the TypeRegistry.
+      </li>
+    </ul>
+    <p>
+      
+    </p>
+    <p>
+      The outer seams are still prototype: the Provision contract, Scale identity, the builder's one-way route. Both are set out in the open now, which is what makes it a foundation.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795730339138" ID="ID_1288415915" MODIFIED="1795871706336">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <b>ParamProvider</b>&#160;: a name with a place but no design yet
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <font size="4"><u><b>ParamProvider</b>: a name with a place, but no design</u></font>
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      What helps here: the three strands found a group of responsibilities 
+      that have no owner. Each one points to the same missing entity:
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9516;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488; 
+      </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Responsibility without an 
+      owner&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Where it showed 
+      up&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; 
+      </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; A stable location, so nodes can hold pointers to parameters&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; 
+      code strand, open end 10&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; 
+      </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Source lifecycle (&quot;Lifecycle zur&#252;ckgestellt&quot;, lifecycle deferred) &#9474; 
+      08-31, ID_1724790941; code: &quot;lifetime is the client's responsibility&quot; &#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; 
+      </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Live updates: push via Builder, gated pull, double-buffer flip&#160;&#160;&#160;&#160;&#9474; 
+      ID_343414538&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; 
+      </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Identity: the 18-bit paramID exists but is never used&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; 
+      verify_Identity &#55357;&#56577;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; 
+      </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Parameter designations / control-feed matching&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; 
+      Routing frontier &#167;3; wiki ConManager TODO&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9500;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9532;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9508; 
+      </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9474; Attaching an automation source by placement&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; 
+      design; wiki AutomationData&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#9474; </font>
+    </p>
+    <p>
+      <font face="Monospaced" size="2">&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9524;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496; 
+      </font>
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      So I'd record ParamProvider as a placeholder name for the owner of these 
+      responsibilities, explicitly not a design. One tension belongs with it: 
+      the list spans both models. Attaching by placement is high-level; a 
+      stable location for nodes is low-level. It is open whether that ends up 
+      as one entity or two, like Placement versus Fixture.
+    </p>
+    <p>
+      
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+<node BACKGROUND_COLOR="#eccda0" COLOR="#690f14" CREATED="1795730458408" ID="ID_1724334491" MODIFIED="1795871846654" TEXT="bemerkenswerte Beobachtung am Rande: spans both Models">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      One tension belongs with it: the list <b>spans both models</b>. Attaching by placement is high-level; a stable location for nodes is low-level.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795730559940" ID="ID_1065538136" MODIFIED="1795730581500">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <b>Parameter Descriptor</b>: a tension between two readings
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Parameter Descriptor: a tension between two readings
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      parameter.hpp makes the claim itself: &quot;both a descriptor and an opaque container&quot;. At runtime that can hold, because a Parameter carries its TypeID (base type and scale) and has an identity slot. But the symbolic side has needs a Parameter can't serve:
+    </p>
+    <p>
+      - discovery: which parameters does an effect have?
+    </p>
+    <p>
+      - names, and ranges for widgets;
+    </p>
+    <p>
+      - rules that reason about parameters before any value exists.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      The one-way route sharpens this. The symbolic side cannot build a Parameter at all, because it doesn't hold the compile-time type. So the second reading is a symbolic descriptor, data such as a name and a scale spec, which a Domain Ontology turns into real Parameters. That would be the dual structure you mention. Both readings stay open; I'd write them down side by side with that argument.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795730649033" ID="ID_1326869185" MODIFIED="1795730703675" TEXT="The yardstick of the design">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <font size="4"><u>The yardstick: low indirection on the standard access path</u></font>
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Plausible, yes, and I think it can be argued better than gut feeling. It is not premature optimisation, because it concerns a different kind of cost:
+    </p>
+    <ul>
+      <li>
+        Reversibility is asymmetric. Premature optimisation spends effort on local speed before measuring, and that effort is wasted because it could be done later just as well. An indirection that is baked into the contract of a fundamental facility can't be removed later in one place. Every client has been built around it, so making it fast means changing the contract. The other way round, putting a direct path first and adding indirection where needed is a local change. Knuth's 97 % are local efficiencies. Costs fixed in a contract belong to the 3 % where he says not to pass up the opportunity.
+      </li>
+      <li>
+        Cost multiplies. The secondary network grows with the media network: parameters per node, times nodes, times frames, and for audio possibly per block. A small cost per access is multiplied by the whole render.
+      </li>
+      <li>
+        Predictability. Render jobs run under deadlines in the scheduler. Bounded cost matters more there than average cost: no allocation, no lock, a fixed number of hops. Keeping the value inline in 32 bytes also keeps it in cache.
+      </li>
+      <li>
+        Coherence with the design claim. If the parameter network is where the runtime flexibility lives, its access path is the hot path of that flexibility.
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+<node BACKGROUND_COLOR="#d0eef6" COLOR="#19387f" CREATED="1795730720311" ID="ID_1440489307" MODIFIED="1795731434282" STYLE="fork" TEXT="&quot;Performance yardstick&quot; and the &quot;one-way-route&quot; belong together">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      the yardstick and the one-way route are the same decision seen from two sides. The compile-time type is kept at the ends so that the standard path stays direct. The price shows up as the five-corner conversion path, the spreading encapsulation (ID_353754363) and the template bloat (#1442). Many decisions follow from the yardstick, so it should be written down as an explicit design constraint with its rationale. Otherwise a later reader sees only the liabilities and not what they bought.
+    </p>
+  </body>
+</html></richcontent>
+<edge COLOR="#a48c8f" STYLE="sharp_bezier" WIDTH="thin"/>
+<arrowlink COLOR="#dae8f8" DESTINATION="ID_1180702009" ENDARROW="Default" ENDINCLINATION="58;0;" ID="Arrow_ID_861716971" STARTARROW="Default" STARTINCLINATION="58;0;"/>
+<icon BUILTIN="wizard"/>
+<icon BUILTIN="idea"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795730937210" ID="ID_1996792549" MODIFIED="1795730974341" TEXT="Provision as universal glue">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <font size="4"><u>Provision as universal glue</u></font>
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Agreed: at design level its role hasn't changed, while as a construction element it has become an erased interface. Its contract, &quot;the arguments match the type implicitly&quot; (via ValBuff&amp;), is the classic shape of type erasure: as with std::function or std::any, the erased layer is safe only when it is reached through typed constructors. The invariant that makes it sound is worth stating: checked at connect, trusted at pull. connect checks TypeID compatibility, and pullAt/joinAt rely on that. So Provision is an internal interface. The outer usage interface (the Parameter shell plus the ParamSource builders) is the actual client contract, and that's why it exists. Anyone calling Provision directly bypasses the check.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+<node BACKGROUND_COLOR="#d0eef6" COLOR="#19387f" CREATED="1795730993137" ID="ID_1180702009" MODIFIED="1795731420657" STYLE="fork" TEXT="Claude stellt wichtige Querverbindung her: Definitions-Scope">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      The <b>scope</b>&#160;the one-way route demands, a Domain Ontology, <i>is the same scope</i>&#160;from which the NodeOpera notes expect processing elements to be put into nodes. So media nodes and parameters would be set up from the same typed scope. That gives item 2 of the agenda (the seam to the node level) a concrete location without deciding it. It also connects the three unknowns: ParamProvider, the Parameter Descriptor and the Domain Ontology. The symbolic side would hand descriptors to the Domain Ontology, which builds Parameters, which ParamProvider then holds.
+    </p>
+  </body>
+</html></richcontent>
+<edge COLOR="#a48c8f" STYLE="sharp_bezier" WIDTH="thin"/>
+<linktarget COLOR="#dae8f8" DESTINATION="ID_1180702009" ENDARROW="Default" ENDINCLINATION="58;0;" ID="Arrow_ID_861716971" SOURCE="ID_1440489307" STARTARROW="Default" STARTINCLINATION="58;0;"/>
+<icon BUILTIN="wizard"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#ead1a9" COLOR="#564481" CREATED="1795732966084" ID="ID_1302336092" MODIFIED="1795871909041" STYLE="fork" TEXT="Claude inferiert selbst&#xe4;ndig die Schnittstelle zu den Render-Nodes">
+<edge COLOR="#a48c8f" STYLE="sharp_bezier" WIDTH="thin"/>
+<icon BUILTIN="idea"/>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795733078092" ID="ID_678836442" MODIFIED="1795733093744" TEXT="What is given">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      What is given. This is the node side as it stands, from param-weaving-pattern.hpp and turnout-system.hpp, built in 2024-25:
+    </p>
+    <p>
+      - It is typed at compile time throughout. The processing functor declares its parameter type (a value or a tuple) in its signature. The port embeds a param-functor TurnoutSystem&amp; &#8594; Param, which normally evaluates the nominal time, and the FeedManifold holds the result in the invocation's stack frame.
+    </p>
+    <p>
+      - The Param Agent covers the case where context and external state have to be combined into a tuple once per render job and consumed further down the tree. The tuple sits in a HeteroData chain block linked into the TurnoutSystem. The accessor functors are pure type markers, with the slot number encoded in the type.
+    </p>
+    <p>
+      - The TurnoutSystem's front block is &lt;Time, ProcessKey&gt;, and ProcessKey is the empty conduit from the NodeOpera notes.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795733119658" ID="ID_1679743802" MODIFIED="1795733154699" TEXT="These are two layers that complement each other">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <i>The reading I'd put to you:</i>&#160;these aren't two competing parameter notions. They are <b>two layers that complement each other</b>. The node side is the typed end the one-way route asks for. The param-functor is built by the node builder, invoked from the Domain Ontology scope (the library adapter), so X is known there. lib/par supplies what that end has lacked: a value whose origin is opaque, from a constant through automation to a chain of contributions. The meeting point is then simply a param-functor that closes over a parameter:
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      [=](TurnoutSystem&amp; ts){ return param.pullAt&lt;X&gt;(ts.getNomTime()); }
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      The Param Agent keeps its role (per-job tuples of context), and lib/par parameters could become the sources of its slots. If that's right, the three-notions finding comes down to two layers plus the 2008 stubs, which can go once the integration exists.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+</node>
+<node CREATED="1795733190342" ID="ID_52271586" MODIFIED="1795733196883" TEXT="Marked Tensions">
+<icon BUILTIN="forward"/>
+<node CREATED="1795733205515" ID="ID_801372959" MODIFIED="1795733229788" TEXT="T6 How the param-functor reaches the parameter">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      T6 How the param-functor reaches the parameter.
+    </p>
+    <p>
+      &#160;&#160;- By reference needs a stable location, which is ParamProvider (T1).
+    </p>
+    <p>
+      &#160;&#160;- By value &#8212; and the shallow copy allows that &#8212; embeds a 32-byte copy in the port at build time. The copy freezes the base value but shares the overlay.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      &#160;&#160;That reproduces the NodeOpera annotation of 08-27 almost exactly: &quot;frozen per build state while the GUI edits on&quot;. It is also T3's &quot;several stages in flight&quot;, with each segment build as one stage. The open question is precisely what is frozen and what is live: base value per build, overlay live? Then a change to the base value would require a rebuild, which contradicts &quot;changes without rebuild&quot; for the hand-moved fader. Or does the base value also live behind the overlay? This decides on the identity question as well.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795733242024" ID="ID_578779446" MODIFIED="1795733288376" TEXT="T7 ProcessKey: remove it, or give it a new meaning?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      T7 ProcessKey: remove it, or give it a new meaning? One candidate meaning is the handle of a parameter context for this job; compare ID_337291090, &quot;2 generic 64-bit parameters + functor + nominal time suffice&quot;. Don't decide; what decides it is the next keystone, what the JobTicket hands down into the invocation
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795733301486" ID="ID_1895749669" MODIFIED="1795733317272" TEXT="T8 The parameter designation">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      T8 The parameter designation: which parameter feeds which node slot. The Builder resolves it, symmetric to the ModelPort selector (design review 8/2026: one family of problem). It is open beyond this effort and listed on the Routing frontier.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795733330968" ID="ID_868178933" MODIFIED="1795733353381" TEXT="The concurrency of pulling during render">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      The concurrency of pulling during render against changes from the GUI belongs to item&#160;4. T6 already shows that it depends on the frozen/live split
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795733369437" ID="ID_919164533" MODIFIED="1795733428280" TEXT="Ways to decide...">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      What would decide these:
+    </p>
+    <p>
+      1. The invocation &#8596; job-planning keystone (T7).
+    </p>
+    <p>
+      2. The first Builder in Slice 3, which produces nodes with param-functors from a Domain Ontology (T6, T8).
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      A small probe, as a ticket candidate and not for this commit. In NodeOpera_test, give one node a param-functor that closes over a par::Parameter with an overlay. It would be the first consumer of lib/par in src/, and it is the cheapest way to give the effort a foothold in actual use, the missing anchor you named.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="wizard"/>
+<node BACKGROUND_COLOR="#d0eef6" COLOR="#19387f" CREATED="1795733441572" ID="ID_218755225" MODIFIED="1795733477022" STYLE="fork" TEXT="Claude schl&#xe4;gt hier eine interessante &#xbb;integration probe&#xab; vor">
+<edge COLOR="#a48c8f" STYLE="sharp_bezier" WIDTH="thin"/>
+<icon BUILTIN="idea"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795871973628" ID="ID_1733076106" MODIFIED="1795905957643" TEXT="Reflexion meinerseits: eine &#xbb;Synthese&#xab; setzt einen Menschen voraus">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Was hier passiert erscheint auf den ersten Blick frappierend; tats&#228;chlich verbindet hier die Knowledge-Technologie zwei verschiedene, zun&#228;chst einzeln extrahierte Narrative entlang einer Koh&#228;renz als Bindeglied. (sogar soweit gehend, da&#223; das Bindeglied explizit als &#955;-Funktion formuliert wird). Die zugrundeliegende Inferenz-Richtung allerdings war <i>von mir selber in Gang gesetzt worden,</i>&#160;durch die (bewu&#223;t gew&#228;hlte) Art mit der ich die Claude-Session aufgebaut habe.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Ich mu&#223; an der Stelle hinzuf&#252;gen: ich selber habe diese Koh&#228;renz auch bereits &#8222;irgendwo im Hinterkopf&#8220; gehabt, und wei&#223; explizit, da&#223; ich beim Design der Parameter diese notwendige Integration mit <font color="#880404">#<b>1385</b>&#160; Concept for Parameter handling in the Render Engine</font>&#160;im Blick hatte. Ich hatte davon aber m.W. <i>nichts direkt reflektiert und in die Mindmap geschrieben</i>&#160;(welche Claude ja auf meine Instruktion hin gelesen hat). Insofern z&#228;hlt das f&#252;r mich als eine bedeutsame <b>Best&#228;tigung des Designs</b>. Und Claude kommt &#252;brigens im Abschlu&#223;-Statement (ohne Hinweis von mir) zur gleichen Formulierung: das validiert das Design dieses Teils von Lumiera
+    </p>
+  </body>
+</html></richcontent>
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1795872940100" ID="ID_1879891156" MODIFIED="1795872957975">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      im <b>praktischen Teil</b>&#160;der Session...
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1795872959297" ID="ID_445398902" MODIFIED="1795872980870" TEXT="wurden 4 von Claude identifizierte Defekte behoben"/>
+<node CREATED="1795872985299" ID="ID_1014135612" MODIFIED="1795873127605" TEXT="wurden ca. 60 Inkonsistenzen in Doxygen und in Test-Assertions (!) rektifiziert">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      All das ist eine erhebliche Hilfe.
+    </p>
+    <ul>
+      <li>
+        Das eine w&#228;ren dann sog. &#187;l&#252;gender Kommentare&#171; (wo im Kommentar X steht, aber der Code dann sp&#228;ter noch <i>etwas umgebaut</i>&#160;wurde).
+      </li>
+      <li>
+        Und das andere sind &#187;latente Defekte&#171;, weil z.B. die Assertion in einem Test auf einem anderen Objekt l&#228;uft, das per copy-n-paste beim Schreiben des Codes verschleppt wurde (&#252;brigens, KT macht solche Fehler auch, und zwar nicht grade selten)
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#e5d6ab" CREATED="1795873139683" FOLDED="true" ID="ID_566310659" MODIFIED="1796003818522">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      Au&#223;erdem habe ich im Dialog mit Claude <b>die Dokumentation erg&#228;nzt</b>
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="forward"/>
+<node CREATED="1795873205461" ID="ID_328279129" MODIFIED="1795873221234" TEXT="ich habe eine Struktur der Darstellung im TiddlyWiki skizzirt"/>
+<node CREATED="1795873222520" ID="ID_774322422" MODIFIED="1795873242719" TEXT="...und dies dann in &quot;@Claude&quot; Instruktionen direkt dort markiert"/>
+<node CREATED="1795873247274" ID="ID_1469028527" MODIFIED="1795873271115" TEXT="des Weiteren habe ich Synthese-Fragen gestellt und Claude formulieren lassen"/>
+<node CREATED="1795873271911" ID="ID_1947277700" MODIFIED="1795873297632">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      und dann auf der Basis ein neues Design_Dokument &quot;design/model/<b>Automation</b>&quot; beauftragt
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795873299369" ID="ID_556140432" MODIFIED="1795873345737" TEXT="au&#xdf;erdem: Erg&#xe4;nzungen an bestenenden zentralen Dokumenten diskutiert und ausgef&#xfc;hrt."/>
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1795873355620" ID="ID_115919611" MODIFIED="1795989361529" TEXT="Claude hat einen Vorschlag f&#xfc;r Nachfolge-Tickets entwickelt">
+<arrowlink COLOR="#459ee2" DESTINATION="ID_1688151666" ENDARROW="Default" ENDINCLINATION="-1179;-1006;" ID="Arrow_ID_1452290480" STARTARROW="None" STARTINCLINATION="-142;7;"/>
+<icon BUILTIN="wizard"/>
+<node CREATED="1795873374650" ID="ID_664863215" MODIFIED="1795873384980" TEXT="dieser liegt mit nun als Textdokument (uncommitted) vor"/>
+<node CREATED="1795873386708" ID="ID_1264762888" MODIFIED="1795873428976" TEXT="ich werde ihn durcharbeiten und vmt. 1:1 umsetzen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      einige wenige strukturelle Korrekturen und Feinjustierungen habe ich bereits im Pompt vorgenommen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1795873438262" FOLDED="true" ID="ID_1347570685" MODIFIED="1796003809018" TEXT="Revision meinerseits">
+<font NAME="SansSerif" SIZE="15"/>
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#d2b6a6" COLOR="#990033" CREATED="1795873825670" ID="ID_1629778497" MODIFIED="1795988176756" TEXT="warum? Autorenschaft!">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      hier nochmal mein Verst&#228;ndnis notiert (weil das Thema so neu ist):
+    </p>
+    <ul>
+      <li>
+        die Freien Lizenzen beruhen auf&#160;&#160;Urheberrecht
+      </li>
+      <li>
+        Autorenschaft k&#246;nnen nur Menschen erlangen
+      </li>
+      <li>
+        sie wird konstituiert durch kreative Entscheidungen hinreichender H&#246;he
+      </li>
+    </ul>
+    <p>
+      Da ich weitgehende Entscheidungen bereits im Prompt getroffen habe, gen&#252;gt es hier, die Enden zu &#252;berpr&#252;fen und zusammenzuf&#252;hren. Ich mu&#223; nicht zwanghaft jeden Satz umschreiben, ich mu&#223; nur realisieren (und best&#228;tigen), was jetzt im Text steht.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="help"/>
+</node>
+<node COLOR="#338800" CREATED="1795873488579" ID="ID_57350940" MODIFIED="1795988159159" TEXT="Code">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#338800" CREATED="1795873492087" ID="ID_441379470" MODIFIED="1795988139606" TEXT="die Code-&#xc4;nderungen einzeln durchsehen und in die Stage &#xfc;bernehmen">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1795873514620" ID="ID_1707757094" MODIFIED="1795982396870" TEXT="nochmal die Anordnung des neu erzeugten Codes (v.a. die gaussSum) betrachten">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1795974537211" ID="ID_400340749" MODIFIED="1795974550024" TEXT="es pa&#xdf;t nicht so wirklich in util-quant.hpp"/>
+<node CREATED="1795974550666" ID="ID_1583704799" MODIFIED="1795974601047" TEXT="ist aber der einzige Util-Header, der die numerik-concepts includiert und verwendet"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1795975264380" ID="ID_53570151" MODIFIED="1795975280603" TEXT="also erweitere ich seinen Zweck hiermit auf &#xbb;integer-numerik&#xab;">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1795975167475" ID="ID_147734362" MODIFIED="1795975180128" TEXT="die extrahierte L&#xf6;sung w&#xe4;re falsch f&#xfc;r negative Zahlen">
+<icon BUILTIN="broken-line"/>
+<node CREATED="1795975183285" ID="ID_1336989515" MODIFIED="1795975200048" TEXT="Beschlu&#xdf;: ich kappe auf Null">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#9b9bd7" COLOR="#435e98" CREATED="1795982400211" ID="ID_1448351682" MODIFIED="1795982451379" TEXT="Tests durchsehen: passen die Kommentare? Sind alle TODO-Marker entfernt?">
+<icon BUILTIN="help"/>
+</node>
+<node COLOR="#435e98" CREATED="1795873551078" ID="ID_836670436" MODIFIED="1795988151252" TEXT="nebenbei: auf weitere offene Enden achten!">
+<font ITALIC="true" NAME="SansSerif" SIZE="12"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795873480724" ID="ID_1363185646" MODIFIED="1795988189840" TEXT="Texte">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#338800" CREATED="1795873599621" ID="ID_1895846544" MODIFIED="1795973439513" TEXT="durchgehen und &#xfc;berarbeiten">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#338800" CREATED="1795873611250" ID="ID_1779601365" MODIFIED="1795905902376" TEXT="TiddlyWiki">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#338800" CREATED="1795873616457" ID="ID_617343686" MODIFIED="1795898192294" TEXT="Einstieg: PlaybackVerticalSlice">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1795873634239" ID="ID_1598647426" MODIFIED="1795898193869" TEXT="ParamDesign-Tiddler (neu erstellt)">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#338800" CREATED="1795873646909" ID="ID_1476098189" MODIFIED="1795901278906" TEXT="ParamScale">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1795873649877" ID="ID_756682075" MODIFIED="1795902065458" TEXT="ParamSource">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795873655076" ID="ID_78376479" MODIFIED="1795900579047" TEXT="Parameters (&#xfc;berarbeitet)">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1795873662611" ID="ID_1489145352" MODIFIED="1795902947239" TEXT="ParamProvider (komplett umgebaut)">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1795873677985" ID="ID_515721793" MODIFIED="1795903267209" TEXT="ConManager (Kapitel hinzugef&#xfc;gt)">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1795903486851" ID="ID_1261908378" MODIFIED="1795903497927" TEXT="RenderParamHandling (neuer Abschnitt)">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1795873701553" ID="ID_348841596" MODIFIED="1795903943169" TEXT="Wiring (Kapitel hinzugef&#xfc;gt)">
+<icon BUILTIN="button_ok"/>
+<node BACKGROUND_COLOR="#ead1a9" COLOR="#564481" CREATED="1795903970760" ID="ID_933532144" MODIFIED="1795904427843" STYLE="fork" TEXT="bemerkenswert: das war komplett eine (erw&#xfc;nschte) Halluzination von Claude">
+<edge COLOR="#a48c8f" STYLE="sharp_bezier" WIDTH="thin"/>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1795904014436" ID="ID_375690316" MODIFIED="1795904061576" TEXT="Claude inferiert eine Struktur analog zu den Data-Connections"/>
+<node CREATED="1795904062520" ID="ID_1859905354" MODIFIED="1795904409046" TEXT="aber mit umgekehrter Wirk-Richtung der &quot;control designation&quot;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      hier sucht sich die Quelle ihren Konsumenten, das Ergebnis ist aber eine Control-connection, die in umgekehrter Richtung operiert (der Konsument pullt die Quelle); gegen&#252;ber den Daten-connections ist hier also der Konsument das <i>speziellere</i>&#160;Subjekt und die Quelle liegt im Scope vor (nicht die Senke, wie bei den Datenstr&#246;men)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795904064906" ID="ID_1800032493" MODIFIED="1795904084008" TEXT="daran hatte ich nicht gedacht &#x2014; es ist aber korrekt">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795904572643" ID="ID_1836357207" MODIFIED="1795905906173" TEXT="Claude hat auch BuildRenderNode erg&#xe4;nzt">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795873713719" ID="ID_1936844629" MODIFIED="1795973010048" TEXT="den Design-Text &#xbb;Automation&#xab;">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1795905907945" ID="ID_1748155100" MODIFIED="1795905926773" TEXT="interessant: man sieht wie Claude Pattern von dem Routing-Text abgenommen hat"/>
+<node CREATED="1795910196979" ID="ID_1387135647" MODIFIED="1795912188169" TEXT="der Text repr&#xe4;sentiert vor allem Mapping-Arbeit">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      er tr&#228;gt Bestimmungen und vor allem offene Stellen aus den Detail-Dokumentationen zusammen und &#252;bersetzt sie dann in eine allgemeinere Behandlung auf Design-Niveau
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795953266138" ID="ID_912405958" MODIFIED="1795953318890" TEXT="m&#xf6;glicherweise deshalb wirkt der Text...">
+<node CREATED="1795953321419" ID="ID_194539282" MODIFIED="1795953369075" TEXT="uninsipiriert">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      es fehlt eine tragende Idee &#8212; der Text folgt lediglich einem offenichtlichen Plot
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795953328175" ID="ID_517847550" MODIFIED="1795953394161" TEXT="b&#xfc;rrokratisch">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      er f&#252;hlt sich an, als h&#228;tte da jemand eine Einkaufsliste von Themen abgearbeitet
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795953336092" ID="ID_669021314" MODIFIED="1795953495123" TEXT="redundant">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Direkt daneben steht der Routing-Text, welcher auf einem viel h&#246;heren konzeptionellen und visuellen Niveau operiert. Aktuell greift sich der Auotmation-Text nur das Ende vom Routing-Text und trampelt es breit, und schlie&#223;t dann mit einer Liste von Weiterungen, die allesamt f&#252;r einen intelligenten Leser bereits offensichtlich sind.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node COLOR="#984365" CREATED="1795962761896" ID="ID_560252887" MODIFIED="1795973003860" TEXT="dann mu&#xdf; ich eben &#xfc;ber das Offensichtliche hinausgehen">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795873787565" ID="ID_1158248180" MODIFIED="1795973020333" TEXT="Outer-Space und Inner-Core">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795873758223" ID="ID_394558114" MODIFIED="1795988188065" TEXT="ggfs. noch verlinken und committen (Routing auf doc-Branch)">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1795974272047" ID="ID_73153055" MODIFIED="1795974378737" TEXT="f&#xfc;ge einen gek&#xfc;rzten Stub der Automation-Design-Page hier hinzu">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      nehme bewu&#223;t nur (fast alle) Zeilen heraus, so da&#223; sp&#228;ter beim Zusammenf&#252;hren mit dem Entwicklungs-Branch m&#246;glichst kein Konflikt entsteht
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1795974307074" ID="ID_1138328199" MODIFIED="1795974321820" TEXT="so da&#xdf; der Link funktioniert und der Anspruch bereits markiert ist"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1795917702206" ID="ID_1030460628" MODIFIED="1795982386148" TEXT="Illustration(SVG)">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#338800" CREATED="1795917711388" ID="ID_1736196724" MODIFIED="1795982384667" TEXT="&#xdc;berarbeitung notwendig">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1795917728433" ID="ID_982931003" MODIFIED="1795917731766" TEXT="zu viel Text"/>
+<node CREATED="1795917732517" ID="ID_754665907" MODIFIED="1795917834799" TEXT="die &quot;disclaimer&quot; geh&#xf6;ren da nicht rein">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Es gen&#252;gt, wenn unten auf der Seite festgehalten ist, was derzeit <i>noch nicht bekannt ist</i>&#160;&#8212; aber in einer erl&#228;uternden Illustration verwirrt das nur, da es sich um nichts Grunds&#228;tzliches handelt
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node COLOR="#338800" CREATED="1795917869328" ID="ID_554333493" MODIFIED="1795979672661" TEXT="au&#xdf;erdem: sollte das echte Placement-Icon verwenden">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#435e98" CREATED="1795917846589" ID="ID_611899897" MODIFIED="1795979678071" TEXT="auch nochmal die Formulierung  der KT-Attribution pr&#xfc;fen">
+<icon BUILTIN="yes"/>
+<node CREATED="1795979689988" ID="ID_1239481131" MODIFIED="1795979714616" TEXT="&quot;based on a verbal description of the arrangement&quot;"/>
+<node CREATED="1795979723495" ID="ID_586635878" MODIFIED="1795979736390" TEXT="das k&#xf6;nnte im Zweifelsfall sogar meine Autorenschaft untermauern"/>
+<node CREATED="1795979744909" ID="ID_1241456133" MODIFIED="1795979842783" TEXT="wiewohl das hier nicht notwendig ist">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Denn die Zeichnung taucht auf als Teil eines Commits, an dem ich zweifelsfrei eine Autorenschaft habe
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
+</node>
+<node COLOR="#338800" CREATED="1795979685236" ID="ID_1150580312" MODIFIED="1795979721789" TEXT="ist in Ordnung">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1795917885596" ID="ID_289667040" MODIFIED="1795982376938" TEXT="auf sauberes XML achten">
+<node CREATED="1795917893389" ID="ID_154180414" MODIFIED="1795917929716" TEXT="Claude hat dirrekt SVG generiert"/>
+<node CREATED="1795917901300" ID="ID_1195068057" MODIFIED="1795917919834" TEXT="Inkscape packt da jede Menge zus&#xe4;tzliche Styles rein, die &#xfc;berfl&#xfc;ssig sind"/>
+<node COLOR="#435e98" CREATED="1795982348696" ID="ID_153778620" MODIFIED="1795982374892" TEXT="gar nicht so schlimm: Inkscape &#xe4;ndert nur was angefa&#xdf;t wird, und erh&#xe4;lt alle Kommentare">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#b4c9e0" COLOR="#435e98" CREATED="1795989278065" ID="ID_1688151666" MODIFIED="1796003780021" TEXT="Tickets erg&#xe4;nzen gem&#xe4;&#xdf; Plan von Claude">
+<linktarget COLOR="#459ee2" DESTINATION="ID_1688151666" ENDARROW="Default" ENDINCLINATION="-1179;-1006;" ID="Arrow_ID_1452290480" SOURCE="ID_115919611" STARTARROW="None" STARTINCLINATION="-142;7;"/>
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1795992015678" ID="ID_1632314929" LINK="https://issues.lumiera.org/ticket/1443" MODIFIED="1795992032324" TEXT="#1443 Integration probe: bind generic parameter into render node invocation">
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796003583410" ID="ID_1209297741" LINK="https://issues.lumiera.org/ticket/1445" MODIFIED="1796003600252" TEXT="#1445 ConManager draft">
+<icon BUILTIN="hourglass"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796003616107" ID="ID_1320296975" LINK="https://issues.lumiera.org/ticket/1446" MODIFIED="1796003629364" TEXT="#1446 build a parameter network accompanying the render nodes">
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796003642353" ID="ID_1563039663" LINK="https://issues.lumiera.org/ticket/1447" MODIFIED="1796003654193" TEXT="#1447 Replace the ProcessKey by a parameter map">
+<icon BUILTIN="flag-pink"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796003671545" ID="ID_752944079" LINK="https://issues.lumiera.org/ticket/1448" MODIFIED="1796003689804" TEXT="#1448 evaluation context for interpolation and access to the time grid">
+<icon BUILTIN="hourglass"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796003708121" ID="ID_270125057" LINK="https://issues.lumiera.org/ticket/1449" MODIFIED="1796003721456" TEXT="#1449 alternative parameter implementation">
+<icon BUILTIN="hourglass"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796003734116" ID="ID_1411373968" LINK="https://issues.lumiera.org/ticket/1450" MODIFIED="1796003749104" TEXT="#1450 Live-feed parameter source with easing interpolation">
+<icon BUILTIN="hourglass"/>
+</node>
+</node>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1783093092796" ID="ID_1726265613" MODIFIED="1783093108821" TEXT="intendierte Verwendung">
@@ -96510,8 +97508,8 @@ Prop.1: dist%3       1  2  0  1  2  0
     </p>
   </body>
 </html></richcontent>
-<linktarget COLOR="#fe512a" DESTINATION="ID_1312679640" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_123366811" SOURCE="ID_1904692934" STARTARROW="None" STARTINCLINATION="-930;54;"/>
 <linktarget COLOR="#fe512a" DESTINATION="ID_1312679640" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1753219421" SOURCE="ID_515022151" STARTARROW="None" STARTINCLINATION="-930;54;"/>
+<linktarget COLOR="#fe512a" DESTINATION="ID_1312679640" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_123366811" SOURCE="ID_1904692934" STARTARROW="None" STARTINCLINATION="-930;54;"/>
 <icon BUILTIN="bell"/>
 </node>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_930608832" MODIFIED="1795385176157" TEXT="Aufgabe: Scale als Koordinaten-System spezifizieren">
@@ -132822,7 +133820,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1782604914398" ID="ID_495984163" MODIFIED="1782657131634" TEXT="Aufgaben der RenderInvocation">
 <node CREATED="1782657134864" ID="ID_1057197444" MODIFIED="1782657176012" TEXT="diese Parameter zug&#xe4;nglich zu machen">
 <node CREATED="1782657253833" ID="ID_953196517" MODIFIED="1782657282268" TEXT="Konsequenz &#x27f9; ist an den RenderCtx gebunden"/>
-<node CREATED="1782657337381" ID="ID_772100379" MODIFIED="1782664979996" TEXT="mu&#xdf; nun Entscheidungen treffen bez&#xfc;glich der Parameter">
+<node CREATED="1782657337381" ID="ID_772100379" MODIFIED="1795865125464" TEXT="mu&#xdf; nun Entscheidungen treffen bez&#xfc;glich der Invocation-Parameter">
 <arrowlink COLOR="#26287f" DESTINATION="ID_1463748456" ENDARROW="Default" ENDINCLINATION="-3121;296;" ID="Arrow_ID_1100789233" STARTARROW="None" STARTINCLINATION="-6355;313;"/>
 <node CREATED="1782661205684" ID="ID_1635327116" MODIFIED="1782662061230" TEXT="widerstrebt mir &#x2014; f&#xfc;hle mich noch nicht reif">
 <richcontent TYPE="NOTE"><html>
@@ -133225,8 +134223,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1782750562197" ID="ID_873040349" MODIFIED="1782750586341" TEXT="enth&#xe4;lt die Spielart des ModelPort als freier Parameter"/>
 <node CREATED="1782750588371" ID="ID_1804668463" MODIFIED="1782750614762" TEXT="kann eine Map mit weiteren Parametern enthalten">
-<node CREATED="1787782793830" ID="ID_805920893" MODIFIED="1787782835264" TEXT="diese werden via Turnout-System gebunden">
-<arrowlink COLOR="#cee4fd" DESTINATION="ID_570229743" ENDARROW="Default" ENDINCLINATION="254;-18;" ID="Arrow_ID_871042637" STARTARROW="None" STARTINCLINATION="370;24;"/>
+<node CREATED="1787782793830" ID="ID_805920893" MODIFIED="1795865199743" TEXT="diese werden via Turnout-System gebunden">
+<arrowlink COLOR="#cee4fd" DESTINATION="ID_570229743" ENDARROW="Default" ENDINCLINATION="-51;-220;" ID="Arrow_ID_871042637" STARTARROW="None" STARTINCLINATION="339;21;"/>
 </node>
 <node CREATED="1787782849269" ID="ID_1682058036" MODIFIED="1787783147385" TEXT="Parameter sind Funktoren (Pull-Prinzip)">
 <richcontent TYPE="NOTE"><html>
@@ -133306,7 +134304,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </html></richcontent>
 <icon BUILTIN="idea"/>
 </node>
-<node CREATED="1782829905581" ID="ID_570229743" MODIFIED="1782836394077" TEXT="die Control-Parameter bereits jetzt anlegen">
+<node CREATED="1782829905581" ID="ID_570229743" MODIFIED="1795865199743" TEXT="eine L&#xf6;sung f&#xfc;r die Control-Parameter bereits jetzt anlegen">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -133316,7 +134314,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 <arrowlink COLOR="#0d72c9" DESTINATION="ID_14036913" ENDARROW="Default" ENDINCLINATION="-305;1295;" ID="Arrow_ID_1179454576" STARTARROW="None" STARTINCLINATION="-2295;138;"/>
-<linktarget COLOR="#cee4fd" DESTINATION="ID_570229743" ENDARROW="Default" ENDINCLINATION="254;-18;" ID="Arrow_ID_871042637" SOURCE="ID_805920893" STARTARROW="None" STARTINCLINATION="370;24;"/>
+<linktarget COLOR="#cee4fd" DESTINATION="ID_570229743" ENDARROW="Default" ENDINCLINATION="-51;-220;" ID="Arrow_ID_871042637" SOURCE="ID_805920893" STARTARROW="None" STARTINCLINATION="339;21;"/>
 <node COLOR="#31677c" CREATED="1787784066855" HGAP="36" ID="ID_384932628" LINK="#ID_1779718376" MODIFIED="1787784131254" TEXT="Design-Skizze" VSHIFT="8">
 <font NAME="SansSerif" SIZE="11"/>
 </node>

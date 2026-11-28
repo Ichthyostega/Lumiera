@@ -3,4 +3,6 @@ Design Documents: Model
 
  * two models: high-level and low-level
  * RfC: link:{rfc}/ProcHighLevelModel.html[high-level model basics]
+ * link:Automation.html[Automation] -- how settings vary in the course of time,
+   and how automation is attached to the material
 

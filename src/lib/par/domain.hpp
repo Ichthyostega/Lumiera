@@ -13,8 +13,12 @@
 
 
 /** @file domain.hpp
- ** Specification of a base type and a value domain for parameters.
- ** A Domain descriptor implicitly also encodes the concrete value type
+ ** Interface for value conversions between the supported parameter base types.
+ ** The value type of a parameter is opaque, yet any parameter can be read and set using
+ ** any of the supported base types. This deliberately keeps the door open for processing
+ ** code that works with uniform types -- the approach taken by many media applications,
+ ** where "everything is just a float" -- without forcing this simplification onto the
+ ** representation of parameters. A Domain implicitly encodes the concrete value type
  ** and exposes a set of virtual functions to handle all supported value conversions.
  ** Implementing this interface creates a conversion matrix and allows to implement
  ** generic conversions by double-dispatch. Since virtual interfaces must be complete
@@ -24,12 +28,16 @@
  ** must be primitive base types that can be created and destroyed
  ** without side effect.
  ** 
- ** Relying on the further features of the parameter type system, compound types
- ** (vectors, colours, masks) and limited sub-scales can be defined.
- ** @todo 10/2026 the latter is a plan; only a first draft is implemented now,
- **       which supports simple "number like" parameter elements.
+ ** @note in the design, the _domain_ of a parameter denotes the kind of value; the admissible
+ **       range and the meaning of values is defined by the \ref Scale. As an interface, Domain
+ **       is thus reduced to the conversion service, and is otherwise almost void of meaning.
+ ** @todo 11/2026 compound values (vectors, colours, masks) and nominal scales were excluded
+ **       from the prototype; these may change the roles of Domain and Scale again. A possible
+ **       future change would be to move the double dispatch out of the common VTable and
+ **       into the Parameter front-end, where the requested type is known at compile time.
+ **       However, doing so would rule out opaque assignments to another given Parameter.    /////////////////TICKET #1449
  ** 
- ** @todo WIP 11/2026 initial draft without much actual usage yet.
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 

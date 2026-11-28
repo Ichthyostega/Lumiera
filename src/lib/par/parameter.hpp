@@ -13,13 +13,38 @@
 
 
 /** @file parameter.hpp
- ** A generic typed value that can be discovered and automated.
- ** The actual data type of the parameter is an opaque implementation detail,
- ** yet value ranges and conversions are handled automatically. It is thus
- ** both a descriptor and an opaque container. Parameter elements can be copied,
- ** yet the presence of some specific parameter at a given point in the model
- ** constitutes an identity -- and the parameter descriptor can be tagged
- ** with that identity.
+ ** A generic typed value to control processing, which can be adjusted and automated.
+ ** Parameters are the variable settings that govern the processing of media. Taken
+ ** together, they form a _secondary network_ beside the flow of media data, which marks
+ ** out what can change _without rebuilding_ the render network. Within this scheme,
+ ** automation is not a mechanism of its own: a parameter retrieves its value from a
+ ** _provision,_ which may be a fixed setting, a function of time, or a combination
+ ** of several contributions -- and the consumer of the value cannot tell which.
+ ** 
+ ** # Design considerations
+ ** 
+ ** - a Parameter is a small value object of fixed size (at most four slots), which can be
+ **   copied shallowly. Thus the same parameter can be passed from the session model down
+ **   to the render nodes, and several stages of the same parameter can be in flight.
+ **   Whether the presence of a parameter at some point in the model constitutes an
+ **   _identity,_ and how such an identity is represented, is an open question.
+ ** - the actual data type of the parameter is an opaque implementation detail; the parameter
+ **   is thus both a descriptor and an opaque container. It can be accessed using any of the
+ **   supported base types, which keeps the door open for processing code to work with uniform
+ **   types (as in many media applications, where "everything is just a float"), without
+ **   forcing this simplification onto the representation.
+ ** - the meaning of the value is part of the type: the \ref Scale defines whether a value is
+ **   a plain number, a factor or given in decibels, which values are admissible, and how
+ **   several contributions can be combined.
+ ** - the standard access path must involve only a minimal, bounded number of indirections,
+ **   without allocation or locking. This is not premature optimisation: an indirection built
+ **   into the _contract_ of such a fundamental facility can not be removed locally later on,
+ **   and its cost multiplies with every node and every frame. This requirement shaped many
+ **   decisions in the implementation (see \ref disposition.hpp).
+ ** - parameters and sources must be created from a scope that knows the concrete value types --
+ **   typically the adaptor plug-in of a media processing library (which constitues a _domain ontology).
+ **   The parameter is typed when defined and when consumed, while remaining opaque in transit.
+ **   (see \ref provision.hpp)
  ** 
  ** A parameter holds a _numeric value_ (or `bool`). This value can be set and retrieved
  ** by passing any number from a [small collection](\ref lib::par::BaseTypes) of numeric
@@ -34,12 +59,43 @@
  ** that can then be [connected](\ref Parameter::connect) to the parameter as an _overlay_.
  ** When the parameter is [pulled](\ref Parameter::pullAt) with a specific _nominal time_,
  ** the function will be evaluated at this time point, and the result is [joined](\ref
- ** Scale::join] with the basic value stored in the parameter
+ ** Scale::join) with the basic value stored in the parameter.
  ** @see ParamSource_test
  ** 
- ** @todo WIP as of 11/2026, the framework for parameters and automation
- **       has been drafted, without validation by actual usage; it should be
- **       considered a prototypical feature placeholder.
+ ** # Usage
+ ** \code
+ ** Parameter gain = Parameter::forType<double>()   // define a new parameter
+ **                            .useDecibelMetric()
+ **                            .minVal(-60)
+ **                            .build();
+ ** gain.setVal (-3);                              // adjust the base value (any base type)
+ ** float g = gain.getVal<float>();                // retrieve the base value
+ ** 
+ ** auto curve = wrapSource (fun)                  // automation: a function of time...
+ **                .forType<double> (gain);        // ...adapted to the type and scale of `gain`
+ ** gain.connect (curve);                          // attach as overlay (curve must stay in place)
+ ** double v = gain.pullAt<double> (time);         // effective value: base value joined with curve(time)
+ ** \endcode
+ ** 
+ ** # Structure
+ ** The implementation is built as a single stack of layers, packaged into an opaque container:
+ ** - provision.hpp : the fundamental interface, »a parameter in a nutshell«; internal glue
+ ** - spec.hpp : the fixed selection of base types and the ID-Record encoding the run-time type
+ ** - domain.hpp, type-handler.hpp : conversions between all base types by double dispatch
+ ** - param-type.hpp : the typed layers of the stack, and the registration of Scales
+ ** - disposition.hpp : the complete implementation service held within a Parameter
+ ** - scale.hpp, scale-conv.hpp : meaning, admissible range and composition law of values
+ ** - type-registry.hpp : generic registration table backing the Scale-IDs
+ ** - param-source.hpp : free-standing data sources to be connected as overlay (automation)
+ ** - nom-set.hpp : placeholder for nominal scales (postponed)
+ ** 
+ ** @see the [design study][ParamDesign] in the TiddlyWiki
+ ** @see the design page about [Automation][Automation]
+ ** 
+ ** [ParamDesign]: https://lumiera.org/wiki/renderengine.html#ParamDesign "Lumiera TiddlyWiki: parameter design"
+ ** [Automation]: https://lumiera.org/documentation/design/model/Automation.html
+ ** 
+ ** @todo design draft as of 11/2026; requires validation through actual use.
  */
 
 
@@ -320,9 +376,10 @@ namespace par {
   inline void
   Parameter::setVal (VAL&& changedVal)
   {
-    static_assert (isBaseType<VAL>, "only preconfigured parameter BaseTypes are supported");
+    using Val = std::decay_t<VAL>;  // VAL deduced as reference when passing an LValue
+    static_assert (isBaseType<Val>, "only preconfigured parameter BaseTypes are supported");
     
-    getPayload().setVal (changedVal);
+    getPayload().setVal<Val> (changedVal);
   }
   
   
@@ -357,7 +414,7 @@ namespace par {
   }
   
   /** transfer value with type conversion between two opaque parameters.
-   * @remark this requires a double dispatch, defected back from the target
+   * @remark this requires a double dispatch, deflected back from the target
    */
   inline Parameter&
   Parameter::assignValueFrom (Parameter const& srcParam)

@@ -22,6 +22,7 @@
 #include "test/test-helper.hpp"
 #include "lib/iter-explorer.hpp"
 #include "lib/format-util.hpp"
+#include "lib/util-quant.hpp"
 #include "lib/util.hpp"
 
 #include <vector>
@@ -107,7 +108,7 @@ namespace test{
           
           auto sum = explore(Iter{numz}).resultSum();
           uint n = numz.size() - 1;
-          CHECK (sum == n*(n+1)/2);
+          CHECK (sum == util::gaussSum(n));
           
           for (auto & i : Iter{numz})
             ++i; // note: manipulate the contents...

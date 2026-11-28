@@ -126,14 +126,14 @@ Medium Level Abstraction and Project Specific Conventions
 The building blocks behind Lumiera combine to create a moderate level of abstraction; a
 user may use the GUI to manipulate several elements directly -- not only the
 clips and effects, but also individual effect parameter automation, masks, layering,
-and even placements xref:placement[<-] used to stitch objects together,
+and even placements used to stitch objects together,
 which is comparatively low-level. Such moderate abstraction encourages the user to
 understand the inner workings, while shielding the user from technical
 details such as header format conversion or access to individual channels.
 
 To complement this approach, Lumiera does _not_ rely on hard-wired, global
 conventions -- rather we allow the building up of project specific conventions and
-rules xref:rules[<-] to fit a given requirement and preferred working style.
+rules to fit a given requirement and preferred working style.
 However, in its default configuration, Lumiera will be supplied with a conventional
 UI template and key bindings to ease the learning curve for new users.
 
@@ -156,26 +156,24 @@ to the next along the nodes of the graph.
 
 image:{imgd}/lumiera_big_graph.png[Example for a graph]
 
-When we look at this model we discover that we only need to build
-xref:builder[<-] such graphs, the nodes themselves can be seen as black boxes
-and will be implemented by plugins xref:plugins[<-]. Moreover one can
-pre-configure subgraphs and handle them as a single entity xref:pluginstack[<-].
+When we look at this model we discover that we only need to build such graphs,
+the nodes themselves can be seen as black boxes and will be implemented by plugins.
+Moreover one can pre-configure subgraphs and handle them as a single entity.
 
-In Lumiera everything will be translated into such a graph. Footage will
-be demultiplexed xref:demultiplexer[<-] at the first node, thereafter passed
-to the actual processing nodes for calculating effects, masks and layering,
-and finally be forwarded to the encoding stage xref:encoder[<-] and on to
-the multiplexer xref:multiplexer[<-] which assembles the final video.
+In Lumiera everything will be translated into such a graph. Footage will be
+demultiplexed at the first node, thereafter passed to the actual processing nodes
+for calculating effects, masks and layering, and finally be forwarded to the
+encoding stage and on to the multiplexer which assembles the final video.
 
 
 Pulling not Pushing
 ~~~~~~~~~~~~~~~~~~~
 
-At a first glance, it looks fairly natural to set up the graphs xref:graphs[<-]
-as described above.  Data can then be pushed into the system through the input
-nodes and the final result can be seen at the output node. Several multimedia
-frameworks use this approach. However this scheme exhibits a number of
-shortcomings which make it inappropriate for non-linear video editing.
+At a first glance, it looks fairly natural to set up the graphs as described above.
+Data can then be pushed into the system through the input nodes and the final result
+can be seen at the output node. Several multimedia frameworks use this approach.
+However this scheme exhibits a number of shortcomings which make it inappropriate
+for non-linear video editing.
 
 Lumiera takes a different approach.  Data is pulled through a pipe: any rendering
 request starts at the output node and makes its way back up through the graph to
@@ -187,9 +185,8 @@ Don't waste work
 ~~~~~~~~~~~~~~~~
 
 Rendering A/V data can be computationally intensive.  To avoid duplicated or wasted work and
-ensure it is possible to render on time,
-Lumiera employs a sophisticated means of using
-cache xref:caching[<-] and profiling xref:profiling[<-].
+ensure it is possible to render on time, Lumiera employs a sophisticated means of using
+caching and profiling.
 
 
 
@@ -201,11 +198,12 @@ cache xref:caching[<-] and profiling xref:profiling[<-].
 // ################################################
 
 ''''''''
-....
+{nbsp}
 ​
+{nbsp}
 ​
-​
-....
+​{nbsp}
+
 
 
 The visible Universe
@@ -224,11 +222,9 @@ Although Lumiera ships with a conventional desktop UI by default, we do not pres
 that this GUI will be suitable for all uses. We expect there to be several specialised
 UIs eventually, designed to handle very specific kinds of tasks.
 
-Indeed, Lumiera can even work
-satisfactorily without a GUI, for example, for special purposes
-(e.g. as headless render-node xref:rendernode[<-] or frameserver
-xref:frameserver[<-]).  A script interface will be added at some
-point to facilitate automated processing.
+Indeed, the goal is that Lumiera can even work satisfactorily without a GUI, for example,
+for special purposes (e.g. as headless render-node or frameserver.  A script interface
+will be added at some point to facilitate automated processing.
 
 
 Now it is time to take a look at the preliminary Lumiera GUI:
@@ -351,11 +347,11 @@ purposes, and the contents of a clip bin can be played like a storyboard.
 // ################################################
 
 ''''''''
-....
+{nbsp}
 ​
+{nbsp}
 ​
-​
-....
+​{nbsp}
 
 
 Dark Matter
@@ -375,21 +371,22 @@ Session Storage
 
 The current representation of a project resident in memory is internally known
 as a session, whereas from a GUI user perspective, this is known as a project.
-In this section, we will use the term ``session'' as we are discussing the internals
-of Lumiera here.
+Everything is stored in the session.  There should be no tangible difference
+to the user, whether they carry on working now or start over afresh
+and load the session that has just been saved.
 
-Everything is stored in a session.  If a user saves a session, then there should
-be no difference to the user whether they continue working or throw all their
-work away and load the session that has just been saved. In other words
-``everything is stored in a session!''
-
-This ambitious goal has a number of advantages.  If all steps are to be stored,
-then all steps must be available as an object to be stored. We can perform
-operations on these objects.  For example, unlimited ability to undo previous
-steps, selective undo of previous steps or the possibility of merging various
-steps might even be a possibility.  On a practical note, work on a project at
-the office and work on the same project at home can be merged each morning and
-evening.
+This is an ambitious goal, since it covers also aspects of the _presentation state,_
+and it requires a precise and comprehensive accounting of all causes and effects.
+This kind of discipline is what allows a long running project to be confident
+that later work can always build upon earlier achievements. Possible avenues of
+editing can be explored and undone at any later time as desired, and issues of
+version compatibility can be contained. Another related aspect is adapting to
+a ever changing work environment: When editing on a laptop, not all plug-ins and
+possibly even not all media footage is availabele, and the setup of sound and
+image output might be limited. It is critical to avoid locking-in properties
+that have been implicitly derived from the current context -- the behaviour
+should adhere strictly to what was originally defined, even if this cannot
+yet be fully implemented.
 
 Session storage is envisaged to operate similar to a database or journalling
 file system. Any operation will be logged prior to execution. This protects
@@ -424,6 +421,35 @@ is _inherited_ from parent placements in the session tree. This causes a lot
 of relational and locational properties to be inherited from more global
 settings, unless defined locally at a given object: time reference point,
 output destination, layering, fade control, audio pan,...
+
+
+[[automation]]
+Automation
+~~~~~~~~~~
+
+Every processing step can be controlled by _parameters_ -- the gain of a sound,
+the opacity of an overlay, the settings of a colour correction. Automation means
+to vary such a parameter in the course of time. This concept is present in every
+serious media application, but can sometimes be problematic, as it tends, as work
+proceeds, to create a cocooon that makes creative fluidity hard, if not impossible.
+In practice, this forces the editor to postpone the fine-tuning of automation until
+the very end, when the edit is ``baked'' -- and prevents going back and forth
+between narration work and refining.
+
+In Lumiera, automation data is attached by placement, like any other element of the
+session: it belongs to the clip, the effect, a track or a group, and follows along when
+these are moved or rearranged. Any parameter can draw its value from various sources --
+a fixed setting, a curve over time, a control operated by hand -- and the processing
+step to use that value can not tell which one produced it. Several sources in turn may
+contribute to one parameter: a value adjusted by hand on top of a running automation
+curve, or a correction for a whole group combined with a local fade. Each parameter
+has a _scale_, which defines how such contributions combine; adding a few decibels
+is multiplying by a factor.
+
+Taken together, the parameters form a second network, spanning the processing beyond
+the flow of media data. This marks out what can change _without rebuilding_ anything:
+the structure of the processing network is fixed when it is built, while the values
+flowing through the parameter network may vary at will.
 
 
 Rendering Engine
@@ -476,14 +502,10 @@ processing at any one time. These jobs are queued for processing and the order
 in which this is performed is managed by the _scheduler_.
 This is all done in the vault layer.
 
-Apart from memory, the vault will be responsible for accessing and saving
+Apart from memory, the vault will be responsible for accessing data from
 files. It is essential to do this efficiently. This will be carried out
 in the vault layer using low-level mechanisms.
 
-// file handling
-//  vault, work, cache
-//  repositories
-// explain details later
 
 
 Configuration
@@ -491,7 +513,7 @@ Configuration
 [red]#to be written#
 
 // configuration system
-// serves defaults, actual data are stored in the session
+// serves defaults, actual configuration rules are stored in the session
 
 
 Plugins/Interfaces
@@ -552,11 +574,11 @@ Integration with external libraries, frameworks and applications
 [red]#to be written#
 
 ''''''''
-....
+{nbsp}
 ​
+{nbsp}
 ​
-​
-....
+​{nbsp}
 
 
 Further reading
@@ -573,7 +595,7 @@ Tutorials and User Manual
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 For most users, the next step would be to skim through the user manual and to
 install the application. But we are not this far yet, unfortunately. As of
-1/2013, Lumiera isn't usable in any way. Later, when we approach the alpha and
+2026, Lumiera isn't usable in any way. Later, when we approach the alpha and
 beta development phase, we'll devote some attention to a user manual and provide
 a sections on tutorials.
 

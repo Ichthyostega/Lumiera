@@ -744,8 +744,8 @@ namespace engine {
    *   which can then be used by all nodes within a complete subtree of the node-graph.
    * - such a setup is not necessary for simple parameters based on nominal timeline time.
    * - the purpose is either to avoid redundancy or to draw from additional contextual
-   *   parameter sources (which must be accessible with the help of the processKey or
-   *   some global service or plug-in)
+   *   parameter sources (which must be accessible via `RenderOutputCtx` and the `ParamMap`,
+   *   or some other suitable global service)                                                 ///////////////TICKET #1447
    * - another special scenario could be to synthesise further data based on the consolidated
    *   set of current automation values, possibly together with contextual data; basically
    *   some kind of _parameter fusion_ that can not reasonably be pre-defined in the

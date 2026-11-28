@@ -24,6 +24,7 @@
 #include "lib/allocation-cluster.hpp"
 #include "lib/linked-elements.hpp"
 #include "lib/iter-source.hpp"
+#include "lib/util-quant.hpp"
 #include "lib/util.hpp"
 
 #include <memory>
@@ -31,6 +32,7 @@
 
 using test::Dummy;
 using util::isnil;
+using util::gaussSum;
 using util::isSameObject;
 using LERR_(ITER_EXHAUST);
 
@@ -138,15 +140,6 @@ namespace test{
           { }
       };
     
-    
-    
-    
-    inline uint
-    sum (uint n)
-    {
-      return n*(n+1) / 2;
-    }
-      
   }//(End) test data and helpers
   
   
@@ -424,7 +417,7 @@ namespace test{
             
             CHECK (!isnil (elements));
             CHECK (NUM_ELEMENTS == elements.size());
-            CHECK (sum(NUM_ELEMENTS) == Dummy::checksum());
+            CHECK (gaussSum(NUM_ELEMENTS) == Dummy::checksum());
             
             int check=NUM_ELEMENTS;
             List::iterator ii = elements.begin();
@@ -510,7 +503,7 @@ namespace test{
             const size_t EXPECT = sizeof(Num<1>) + sizeof(Num<3>) + sizeof(Num<6>)
                                 + 3*2*sizeof(void*);  // ◁┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄overhead for storing 3 dtor-invokers
             CHECK (EXPECT == cluster.numBytes());
-            CHECK (sum(9) == Dummy::checksum());
+            CHECK (gaussSum(9) == Dummy::checksum());
             
             CHECK (3 == elements.size());
             CHECK (1+2 == elements[2].getID());
@@ -519,7 +512,7 @@ namespace test{
             
             elements.clear();
             CHECK (EXPECT == cluster.numBytes());
-            CHECK (sum(9) == Dummy::checksum());
+            CHECK (gaussSum(9) == Dummy::checksum());
             // note: elements won't be discarded unless
             //       the AllocationCluster goes out of scope
           }
@@ -537,7 +530,7 @@ namespace test{
             
             const size_t EXPECT = sizeof(Num<1>) + sizeof(Num<3>);
             CHECK (EXPECT == cluster.numBytes());
-            CHECK (sum(5) == Dummy::checksum());
+            CHECK (gaussSum(5) == Dummy::checksum());
             
             CHECK (2 == elements.size());
             CHECK (1+2 == elements[1].getID());

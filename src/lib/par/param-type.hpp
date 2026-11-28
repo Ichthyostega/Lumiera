@@ -13,26 +13,26 @@
 
 
 /** @file param-type.hpp
- ** Specification of the value domain and scale of a parameter.
+ ** Typed layers of the parameter implementation stack, and the registration of Scales.
  ** The implementation of parameters is built up in layers, starting from the generic
- ** interfaces \ref Provision, which describes the fundamental capabilities of a
+ ** interfaces \ref Provision (which describes the fundamental capabilities of a
  ** parameter as conceptualised here) and \ref Domain to support type conversions.
  ** Layered on top is the interface \ref Disposition that represents the complete
  ** _implementation service_ of the internal machinery packaged as \ref Parameter.
  ** This includes storage to capture type properties and allow for an ID registration.
  ** In addition, the concrete value type is tagged, marking the allowed value range,
- ** clipping behaviour and specifics of the scale (discrete, stepping, continuous, logarithmic...).
+ ** clipping behaviour and specifics of the scale (limits, cyclic wrap, linear or logarithmic metric).
  ** 
  ** All extensions beyond this point can be considered implementation-level services.
- ** The BaseDomain layer — defined in this header — provides the actual type conversion services,
+ ** The TypeConverter layer — defined in this header — provides the actual type conversion services,
  ** based on internal knowledge of the concrete data type handled by this parameter. Indeed, starting
- ** at this layer, the parameter implementation stack is generic, templated to the base type used
- ** to represent the _parameter value_.
+ ** at the TypedEntity layer, the parameter implementation stack is generic, templated to the base type
+ ** used to represent the _parameter value_.
  ** 
  ** A \ref TypedEntity descriptor adds management of the _parameter type_ as a whole, including
  ** the above mentioned \ref Scale — which is _interned_ into a static registry, keyed per base type
  ** and an internal (dynamically allocated) `ScaleID`. Each instance of the `TypedEntity<VAL,IFA>`
- ** thus serves as anchor scope for registration of Scales (TODO and also for parameter-IDs??)
+ ** thus serves as anchor scope for registration of Scales.
  ** @see Scale
  ** @see Scale_test
  ** 
@@ -40,7 +40,7 @@
  **       an additional template parameter \a IFA had to be introduced, to allow injection of the
  **       _CopySupport_ API for Polymorphic value. This adds significant complexity /////////////////////////TICKET #1197 : resolve limitations of PolymorphicValue and get rid of that complexity
  ** 
- ** @todo WIP 11/2026 initial draft without much actual usage yet.
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 
@@ -110,7 +110,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   /**
    * @internal static registry for parameter scales, separated by value type.
    * @warning the handling and registration of par::Scale is considered an
-   *   internal detail of \ref TypedEntiry; notably the allocation of scale-IDs
+   *   internal detail of \ref TypedEntity; notably the allocation of scale-IDs
    *   is demand driven and thus generally not reproducible -- any scale-ID is
    *   only valid when used for one specific parameter value-type \a VAL.
    *   Even while the ScaleRegistry is globally visible, the scales and
@@ -159,18 +159,25 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
         };
       
       
+      /** store a copy of the given Scale definition into the registry.
+       * @return opaque ID to designate this scale for the given base type
+       * @throw  error::State when exceeding the ID space available in the IDRecord
+       */
       template<par_basetype VAL>
       static ID<VAL>
       registerScale (Scale<VAL> scale)
         {
           auto& table{TypedReg<VAL>::regTable_};
           
+          bool emptyScale = scale.empty();  // (note: moved away below)
           ID<VAL> scaleID{table.makeSlot (std::move (scale))};
-          if (not scaleID and not scale.empty())
+          if (not scaleID and not emptyScale)
             { // the first slot must mark an empty scale
               scaleID = table.makeSlot (std::move (table[0]));
               table[0] = Scale<VAL>{};
             }
+          if (scaleID > MAX_SCALES)
+            throw err::State{"Registration space for parameter scales is exhausted"};
           return scaleID;
         }
       
@@ -194,10 +201,11 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
   
   /**
    * Service-Interface: represent a specific configuration of parameter value type,
-   * range and scale. Every ParamType descriptor is also a _prototype_ and has
-   * an unique identity, ensured by registration, so that it acts as a type identifier.
-   * @todo RLY? registration??
-   * Furthermore, the interface exposes allowed conversion and conforming operations.
+   * range and scale. The type is designated by an opaque \ref Provision::TypeID,
+   * comprised of the base type and the Scale-ID retrieved by registration of the
+   * Scale, so that any parameter can serve as _prototype_ for further parameters.
+   * Furthermore, the interface exposes the conforming operation as defined by the Scale.
+   * @todo 11/2026 unclear if parameter-IDs shall also be registered here...
    */
   template<par_basetype VAL, class IFA>
   class TypedEntity
@@ -376,7 +384,7 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
       
       /** dispatch a generic functor on the `Scale<VAL> const&`,
        *  as implied by the scaleID associated with this TypeID.
-       * @tparam FUN a default-constructble functor with a templated
+       * @tparam FUN a default-constructible functor with a templated
        *         function-call operator that accepts `Scale<VAL> const&`
        * @return whatever the function invocation returns, but reconciled
        *         into a common return type for VAL ∈ par_basetype.

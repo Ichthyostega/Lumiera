@@ -13,15 +13,15 @@
 
 
 /** @file turnout-system.hpp
- ** A actual state of a rendering evaluation parametrised for a single job.
+ ** The actual state of a rendering evaluation parametrised for a single job.
  ** The rendering of frames is triggered from a render job, and recursively retrieves data
  ** from predecessor Render Nodes, prepared, configured and interconnected by the Builder.
- ** Some statefull aspects can be involved into this recursive evaluation, beyond the data
+ ** Some stateful aspects can be involved into this recursive evaluation, beyond the data
  ** passed directly through the recursive calls and interconnected data buffers. Notably,
  ** some operations need direct call parameters, e.g. the frame number to retrieve or
  ** the actual parametrisation of an effect, which draws from _parameter automation._
  ** Moreover, when rendering interactively, parts of the render pipeline may be
- ** changed dynamically by mute toggles or selecting an output in the viever's
+ ** changed dynamically by mute toggles or selecting an output in the viewer's
  ** _Switch Board._
  ** 
  ** The TurnoutSystem is related to the actual invocation and is created dynamically,
@@ -48,7 +48,7 @@ namespace steam  {
 namespace engine {
   
   using lib::time::Time;
-  using ProcessKey = uint64_t;
+  using ProcessKey = uint64_t;  /////////////////////////////////////////////////////////////////////////////TICKET #1447
   
 
   /**
@@ -70,7 +70,7 @@ namespace engine {
       FrontBlock invoParam_;
       
     public:
-      TurnoutSystem (Time absoluteNominalTime, ProcessKey procKey =0)
+      TurnoutSystem (Time absoluteNominalTime, ProcessKey procKey =0)    ////////////////////////////////////TICKET #1447 : replace ProcessKey by a ParamMap
         : invoParam_{FrontBlock::build (absoluteNominalTime,procKey)}
         { }
       

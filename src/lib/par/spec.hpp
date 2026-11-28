@@ -13,16 +13,18 @@
 
 
 /** @file spec.hpp
- ** Common definition and specification record for parameters.
- ** While most functionality of parameters is indirected in some way, allowing
- ** for future extension, some basic traits are marked as flag, so that frequently
- ** used code-paths might take a shortcut. Notably the disposition interface, which
- ** describes the full implementation service of a parameter container, explicitly
- ** reserves one «slot» of storage for flags, type markers and an ID record.
+ ** Common definitions and specification record for parameters.
+ ** Defines the fixed selection of \ref BaseTypes usable as parameter values, and the
+ ** \ref IDRecord, which encodes the run-time type of a parameter within a compact bit field:
+ ** - the base type of the value (4 bits)
+ ** - the ID of a registered \ref Scale (10 bits, allocated per base type)
+ ** - a parameter-ID (18 bits), reserved for an identity of parameters -- not used yet,
+ **   since what constitutes the identity of a parameter is still an open question.
+ ** While most functionality of parameters is dispatched virtually, allowing for future
+ ** extension, this ID record is held directly within the implementation service
+ ** (\ref Disposition), so that frequently used code paths can take a shortcut.
  ** 
- ** @todo WIP as of 11/2026, the framework for parameters and automation
- **       has been drafted, without validation by actual usage; it should be
- **       considered a prototypical feature placeholder.
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 

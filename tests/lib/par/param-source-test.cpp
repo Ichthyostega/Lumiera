@@ -123,7 +123,6 @@ namespace test{
        *      - chain-builder to attach to a secondary ParamSource
        *      - chain-builder to embed a secondary evaluation side-chain
        *      - chain-builder to add a (configurable) baseValue
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Builder()
@@ -200,7 +199,7 @@ namespace test{
           CHECK (6 == srcP.pullAt<uint>(time(1)));       // 5 + 1
           CHECK (9 == srcP.pullAt<uint>(time(5)));       // 5 + 5 clamped to maxVal 9
           
-          VERIFY_FAIL ("value-type TY given at compile-time does not match the run-time type-ID stored in the actual Parameter"
+          VERIFY_FAIL ("value-type VAL given at compile-time does not match the run-time type-ID stored in the actual Parameter"
                       , wrapSource<float>(srcP) );
           
           auto sc62 = wrapSource<uint>(srcP);
@@ -255,7 +254,6 @@ namespace test{
        *      - such chained sources can also be reconnected and rewired dynamically
        *      - a parameter source can be outfitted with an additional baseValue,
        *        which allows to tweak the base calibration of an automation source.
-       * @todo WIP 10/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Connection()
@@ -462,7 +460,6 @@ namespace test{
        *      - only sources with matching value type (and Scale) can be connected
        *      - the usual conversion machinery also works for the joined function results
        *      - several type conversions can be chained and will be processed in order of definition
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_TypeHandling()
@@ -513,7 +510,6 @@ namespace test{
        *      - adapt a source to mark it as _number factor_
        *      - mark a source as logarithmic and then chain with a further
        *        conversion to transform into an exponential factor.
-       * @todo WIP 10/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_ScaleConversion()
@@ -586,8 +582,8 @@ namespace test{
                         .forScale(linFak);            // performs an actual conversion BIN -> LIN (and double -> uint)
           CHECK (type(s5) == "uint"_expect );
           CHECK (   1 == pullAt (s5, time(0)));       // time(0) ≡ 0   -> 2^0 ≡ 1
-          CHECK (   5 == pullAt (s5, time(1)));       // time(0) ≡ 2.5 -> 2^2.5 ≡ 5.656854 truncated to uint
-          CHECK (  32 == pullAt (s5, time(2)));       // time(0) ≡ 5   -> 2^5   ≡ 32
+          CHECK (   5 == pullAt (s5, time(1)));       // time(1) ≡ 2.5 -> 2^2.5 ≡ 5.656854 truncated to uint
+          CHECK (  32 == pullAt (s5, time(2)));       // time(2) ≡ 5   -> 2^5   ≡ 32
           CHECK ( 181 == pullAt (s5, time(3)));
           CHECK (1024 == pullAt (s5, time(4)));
         }
@@ -602,7 +598,7 @@ namespace test{
        *        + perform the join() operation with several time values
        *        + use the getter functionality
        *        + check if the value can be changed
-       *        + possibly change connection to a overlay Provision
+       *        + possibly change connection to an overlay Provision
        *      - the cases are selected such as to cover all relevant
        *        top-level Layers of the ParamSource Layer stack:
        *        + build a source to wrap a simple function
@@ -615,7 +611,6 @@ namespace test{
        *        + use a value with conversion layers
        *        + copy and embed settings from a parameter
        *        + proxy to another source
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Provision_interface()
@@ -650,7 +645,7 @@ namespace test{
                             using Res = SRC::Yield;
                             Res val(change);
                             Res res{};
-                            src.setValFrom (asValBuff(val));  // ◁─────────────────────────────────┨ invoke the setter operation Provision::setvalFrom()
+                            src.setValFrom (asValBuff(val));  // ◁─────────────────────────────────┨ invoke the setter operation Provision::setValFrom()
                             src.extractInto (asValBuff(res));//  ◁─────────────────────────────────┨ then read back the "value" via the getter operation
                             return res;
                           };
@@ -724,7 +719,7 @@ namespace test{
                                      .minVal(3)
                                      .build();
           CHECK (3.0 == p_dec_min.getVal<int>());
-          p_int_cyc.setVal(-5);
+          p_dec_min.setVal(-5);
           CHECK (3.0 == p_dec_min.getVal<int>());
           CHECK (DEC == static_cast<Provision&>(p_dec_min).getType().getScale<double>().metric);
           
@@ -901,8 +896,8 @@ namespace test{
           auto parD = Parameter::forType<double>().build();
           auto src8 = wrapSource<double> (parD);
           
-          CHECK (type(src5) == "double"_expect);
-          CHECK (scale(src5) == "Scale<double>{LIN| ∅ }"_expect);
+          CHECK (type(src8) == "double"_expect);
+          CHECK (scale(src8) == "Scale<double>{LIN| ∅ }"_expect);
           
           CHECK (2.3 == join(src8, time1, 2.3));
           CHECK (0.0 == get (src8));
@@ -917,7 +912,7 @@ namespace test{
           CHECK (2.3 + 3.2 + 1.5*0 == join (src8, time0, 2.3));
           CHECK (2.3 + 3.2 + 1.5*1 == join (src8, time1, 2.3));
           CHECK (2.3 + 3.2 + 1.5*2 == join (src8, time2, 2.3));
-          // ...while the original p8 is not connected to anything
+          // ...while the original parD is not connected to anything
           CHECK (not parD.getSource());
           src8.disconnect();
           CHECK (2.3 + 3.2         == join (src8, time1, 2.3));

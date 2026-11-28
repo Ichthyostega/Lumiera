@@ -56,6 +56,7 @@
 #include "lib/format-cout.hpp"
 #include "lib/format-util.hpp"
 #include "lib/itertools.hpp"
+#include "lib/util-quant.hpp"
 #include "lib/util.hpp"
 
 #include "lib/iter-explorer.hpp"
@@ -1321,8 +1322,7 @@ namespace test{
           using Res = decltype(accumulated);
           CHECK (showType<Res>()  == "int"_expect);
           
-          auto expectedSum = [](auto N){ return N*(N+1) / 2; };
-          CHECK (accumulated == expectedSum(29));
+          CHECK (accumulated == util::gaussSum(29));
           
           // In the general case an accessor and a junctor can be given...
           CHECK (explore(CountDown{10})
@@ -1345,7 +1345,7 @@ namespace test{
           
           // a predefined IDENTITY accessor takes values from the pipeline as-is
           CHECK (explore(CountDown{9})
-                   .reduce(iter_explorer::IDENTITY, std::minus<int>(), expectedSum(9))
+                   .reduce(iter_explorer::IDENTITY, std::minus<int>(), util::gaussSum(9))
                  == 0);
         }
       

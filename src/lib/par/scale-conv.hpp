@@ -23,7 +23,7 @@
  ** Provision::TypeID, where the run-time type and scale information is encapsulated.
  ** @see Provision::TypeID::dispatchScale()
  ** 
- ** @todo WIP-WIP as of 11/2026: prototyping of parameters.
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 

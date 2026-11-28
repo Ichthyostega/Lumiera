@@ -21,6 +21,7 @@
 #include "test/microbenchmark.hpp"
 #include "lib/iter-explorer.hpp"
 #include "lib/format-cout.hpp"
+#include "lib/util-quant.hpp"
 #include "lib/thread.hpp"
 
 #include "lib/local-slice.hpp"
@@ -112,8 +113,8 @@ namespace test {
       void
       simpleUsage ()
         {
-          // Σi ≡ N/2·(N+1)
-          auto expectSum = [](uint n){ return n/2 * (n+1); };
+          // Σi ≡ N·(N+1)/2
+          auto expectSum = [](uint n){ return util::gaussSum(n); };
           
           // the front-end invokes the back-end four times in row...
           uint i1 = expectSum(4);

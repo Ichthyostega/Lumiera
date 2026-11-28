@@ -47,7 +47,6 @@ namespace test{
   
   
   
-  
   /**************************************************************************//**
    * @test demonstrate features and verify behaviour of value Scale definitions.
    *     - a par::Scale is a descriptor record with some feature configuration settings
@@ -133,7 +132,6 @@ namespace test{
       /** @test accommodate values to comply with the scale
        *      - optionally a maximum and minimum can be enforced
        *      - optionally the value can be cyclically wrapped
-       * @todo WIP 9/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Conforming()
@@ -167,7 +165,6 @@ namespace test{
       /** @test Scales can be configured to wrap cyclically, e.g. for angles.
        *      - demonstrate an unsigned angle scale with short precision
        *      - demonstrate a high-resolution scale symmetric to zero
-       * @todo WIP 9/26 ✔define ⟶ ✔ implement
        */
       void
       verify_cyclicScale()
@@ -208,6 +205,7 @@ namespace test{
        }
       
       
+      
       /** @test Base value and data feeds from differing Scales can be joined together
        *      - when the target scale defines limits (or is cyclic),
        *        this conforming is applied after all conversions
@@ -225,7 +223,6 @@ namespace test{
        *      - adding a linear offset to a logarithmic scale is rejected
        *      - extended precision scales handled using `lflp` (≙`long double`)
        *      - this allows to retain full precision of 64bit integrals
-       * @todo WIP 9/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_valueJoining()
@@ -294,7 +291,7 @@ namespace test{
           fscale.metric = NAT;
           CHECK (roughEQ (fscale.join (1, int64_t(8),  lscale),   1 + logf(8)));      // feed factor 8  ⟼  now applied to a natural log scale (and added to one, in float)
           fscale.metric = DEC;
-          CHECK (roughEQ (fscale.join (1, int64_t(100),lscale),   1 + 20));           // feed factor 8  ⟼  now applied as offset in decibels
+          CHECK (roughEQ (fscale.join (1, int64_t(100),lscale),   1 + 20));           // feed factor 100 ⟼  now applied as offset in decibels
           
           lscale.neutral = 0;
           CHECK (not lscale.isFactor());
@@ -347,7 +344,9 @@ namespace test{
       
       
       /** @test 
-       * @todo WIP 9/26 🔁 define ⟶ implement
+       * @todo as of 11/2026 support for nominal/ordinal scales was postponed
+       *       until actual usage becomes sufficiently clear
+       * @todo WIP X/YY 🔁 define ⟶ implement
        */
       void
       verify_NominalScale()

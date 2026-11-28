@@ -442,7 +442,7 @@ link:{ldoc}/design/architecture/Subsystems.html#_lifecycle[documentation]
 
 Advice framework
 ~~~~~~~~~~~~~~~~
-This is a ``whiteboard'' system, allowing implementation-level services to _publish_
+This is a ``blackboard'' system, allowing implementation-level services to _publish_
 some piece of information as _advice_, while other parts of the system may pick up
 this advice just by a name token, without requiring a direct knowledge of the
 original _advisor._ The _Advice System_ is a singleton service that maintains
@@ -486,6 +486,8 @@ basic frameworks, that are used pervasively throughout the code base.
  - the link:DiffFramework.html[»Diff framework«]
  - property trees for link:{ldoc}/design/architecture/ETD.html[»External Tree Description«]
    (-> xref:_external_tree_description[below])
+ - generic parameters with value scales and automation sources
+   (-> xref:_parameters[below])
  - the link:iterator.html[iterator pipeline builders]
    (-> xref:_iterators[below])
  - various metaprogramming helpers (function signatures and generic sequences)
@@ -618,6 +620,29 @@ and display within the GUI
 
 As a corollary, as any rendering is based on frame numbers, it requires an
 output connection or something similar to establish a frame grid.
+
+
+Parameters
+~~~~~~~~~~
+A parameter is a small value object of fixed size, holding a numeric value
+together with an opaque description of its type. This type comprises a base
+value type, drawn from a fixed selection of numeric types, and a _scale_, which
+defines the meaning of the value (linear, factor, logarithmic, decibel), the
+admissible range and the way contributions are combined. Any parameter can be
+read and set using any of the base types, with conversions and range limits
+handled automatically. Beyond its _base value_, a parameter can be _pulled_ for
+a given nominal time: any source connected to the parameter as an _overlay_ is then
+evaluated and its contribution joined with the base value -- which is how automation
+is implemented. Parameters and automation sources share the same interface and can thus
+be connected into chains, allowing to _layer_ several sources of control. Parameters
+are designed to be copied cheaply, so that the same parameter can be passed from the
+high-level model down to the render nodes, and the standard access path involves only
+a minimal number of indirections.
+
+[,yellow]#Prototype# as of 2026 -- this library component (`lib::par`) was built as
+a link:/wiki/renderengine.html#ParamDesign[design study] and is _not yet used_ by
+the wider application; the integration into the model and the render engine
+remains still to be worked out.
 
 
 Errors
@@ -1087,7 +1112,6 @@ Data can be used subsequently with array-style subscript access and is
 finally discarded as a whole, possibly even without invoking any destructor.
 
 //Undocumented
-//symbol.hpp
 //cmdline.cpp
 //cmdline.hpp
 //del-stash.hpp
@@ -1095,21 +1119,13 @@ finally discarded as a whole, possibly even without invoking any destructor.
 //element-tracker.hpp
 //functor-util.hpp
 //hash-indexed.hpp
-//iter-adapter-stl.hpp
-//iter-adapter.hpp
-//iter-source.hpp
-//itertools.hpp
 //lifecycle.cpp
 //lifecycleregistry.hpp
-//lumitime-fmt.hpp
-//lumitime.cpp
 //null-value.hpp
 //observable-list.hpp
-//opaque-holder.hpp
 //query.cpp
 //query.hpp
 //result.hpp
-//scoped-holder.hpp
 //streamtype.cpp
 //typed-counter.hpp
 //variant.hpp

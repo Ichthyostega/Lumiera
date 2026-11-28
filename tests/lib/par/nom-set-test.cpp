@@ -21,13 +21,9 @@
 #include "lib/par/nom-set.hpp"
 #include "test/diagnostic-output.hpp"/////////////TODO
 
-//#include <utility>
 //#include <string>
-//#include <vector>
 
 //using std::string;
-//using std::vector;
-//using std::swap;
 
 
 namespace lib {
@@ -45,11 +41,12 @@ namespace test{
   
   
   
-  
-  
-  
   /********************************************************************************//**
    * @test document the definition of domain enumerations for nominal / ordinal scales.
+   * @todo 11/2026 only the foundations of Parameters and ParamSource was developed;
+   *       support for nominal and ordinal scales was deliberately left out, since
+   *       it would require further dedicated APIs that can not be defined sensibly
+   *       without additional knowledge regarding actual use.
    */
   class NomSet_test : public Test
     {

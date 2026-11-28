@@ -14,15 +14,19 @@
 
 /** @file scale.hpp
  ** Specification of the allowed value scale of a parameter, including range and metric.
- ** The scale descriptor is used as delegate from the ParamType descriptor and maintained
- ** within a global registry for sake of deduplication. It is expected that a lot of parameters
- ** will share some common scales, like e.g. percentage values or decibels. The setup of a scale
- ** may limit the value range, provide hints for the UI representation -- yet may possibly also
- ** encompass nominal scales that comprise a selection of ID values.
+ ** Together with the base value type, the Scale constitutes the _type_ of a parameter
+ ** (\ref Provision::TypeID); it defines the meaning of a value, the admissible range and
+ ** thereby also the _composition law_ applied when joining contributions (\ref Scale::join).
+ ** Scale descriptors are maintained within a global registry, keyed per base type. It is
+ ** expected that a lot of parameters will share some common scales, like e.g. percentage
+ ** values or decibels; such sharing is achieved by deriving parameters from a _prototype_,
+ ** which passes-on the registered Scale-ID. Notably there is _no deduplication by value_
+ ** (deliberately, as of 11/2026). The setup of a scale may limit the value range, provide
+ ** hints for the UI representation -- yet may possibly also encompass nominal scales
+ ** that comprise a selection of ID values (\ref NomSet, postponed).
+ ** @see Scale::join() for the rules how contributions are combined
  ** 
- ** @todo WIP as of 11/2026, the framework for parameters and automation
- **       has been drafted, without validation by actual usage; it should be
- **       considered a prototypical feature placeholder.
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 
@@ -35,7 +39,6 @@
 #include "lib/par/type-handler.hpp"
 #include "lib/util-quant.hpp"
 #include "lib/format-string.hpp"
-//#include "lib/util.hpp"
 
 #include <optional>
 #include <string>
@@ -285,7 +288,7 @@ namespace par {
   }
   /** Retrieve the _neutral value_ for this scale.
    * @note this value is never _conformed_;
-   *       rather it is the real scale-netural */
+   *       rather it is the real scale-neutral */
   template<typename VAL>
   inline VAL
   Scale<VAL>::getNeutral()  const

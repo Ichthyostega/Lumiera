@@ -21,6 +21,7 @@
 #include "test/test-helper.hpp"
 #include "lib/format-util.hpp"
 #include "lib/iter-cursor.hpp"
+#include "lib/util-quant.hpp"
 #include "lib/util.hpp"
 
 #include <vector>
@@ -104,7 +105,7 @@ namespace test{
           while (++i2)
             sum += *i2;
           uint n = numz.size() - 1;
-          CHECK (sum == n*(n+1) / 2);
+          CHECK (sum == util::gaussSum(n));
           
           Iter i3{numz};
           for (auto & i : i3)

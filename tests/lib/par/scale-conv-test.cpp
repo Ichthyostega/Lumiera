@@ -20,7 +20,6 @@
 #include "test/test-helper.hpp"
 #include "lib/par/param-type.hpp"
 #include "lib/par/scale-conv.hpp"
-#include "test/diagnostic-output.hpp"//////////TODO
 
 
 namespace lib {
@@ -61,9 +60,7 @@ namespace test{
         }
       
       
-      /** @test invoke scale conversion from a registered scale-ID
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
-       */
+      /** @test invoke scale conversion from a registered scale-ID */
       void
       verify_Dispatch()
         {
@@ -82,9 +79,7 @@ namespace test{
         }
       
       
-      /** @test convert scale definition to another base-type
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
-       */
+      /** @test convert scale definition to another base-type */
       void
       verify_TypeConv()
         {
@@ -111,9 +106,7 @@ namespace test{
         }
       
       
-      /** @test mapping of scale definitions to another kind of metric
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
-       */
+      /** @test mapping of scale definitions to another kind of metric */
       void
       verify_MetricConv()
         {

@@ -47,7 +47,7 @@ namespace test{
   
   /********************************************************//**
    * @test cover properties of generic parameter containers.
-   *     - the builder notation do define parameters
+   *     - the builder notation to define parameters
    *     - the (opaque) type and type conversions
    *     - how parameter automation is integrated
    */
@@ -79,11 +79,15 @@ namespace test{
           CHECK (12u == par.getVal<uint64_t>());
           CHECK (12.0 == par.getVal<double>());
           CHECK (true == par.getVal<bool>());
+
+          // set from a variable (lvalue)
+          const double dVal{-55.5};
+          par.setVal (dVal);
+          CHECK (-55 == par.getVal<int>());
         }
       
       
       /** @test explore ways to define a parameter...
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Builder()
@@ -165,7 +169,7 @@ namespace test{
           CHECK (roughEQ (0.5f, p7.getVal<float>()));    // note: the maxVal ≡ √2 was transformed to log2
           
           // Metric is relevant for automation
-          auto fixedValSource = wrapValue(0.5)           // build a ParamSource that yields a fixed value 2
+          auto fixedValSource = wrapValue(0.5)           // build a ParamSource that yields a fixed value 0.5
                                    .markAsFactor()       // mark it as numeric factor (so that it combines with logarithms)
                                    .forType<float>(p7);  // add a type converter to the type/scale of Parameter p7
 
@@ -180,7 +184,6 @@ namespace test{
        *      - demonstrate copy and assignment
        *      - validate that copies have independent state
        * @todo planned as of 10/26 : can attach an ID and metadata
-       * @todo WIP 10/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_Identity()
@@ -212,7 +215,6 @@ namespace test{
        *        automatically, both on setting and getting values
        *      - based on the embedded type information, it is possible
        *        to transfer the value to a differently typed parameter.
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_ParamType()
@@ -269,7 +271,7 @@ namespace test{
                       , p1 = p2 );
           
           // However — based on the type and scale information,
-          // a value can be transfered between opaque parameters
+          // a value can be transferred between opaque parameters
           // (yet this might adapt or truncate the value)
           p2.setVal(15.5);
           p1.assignValueFrom(p2);
@@ -297,7 +299,6 @@ namespace test{
        *      - each Parameter in the chain adds its own value
        *      - can disconnect and rewire dynamically
        *      - can only connect to a compatible source
-       * @todo WIP 11/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_Automation()

@@ -25,7 +25,7 @@
  ** - entries are never discarded, and thus an atomic lock suffices _for read access_
  ** @remark while this scheme is defined in a generic way, it aims at one specific
  **   usage pattern and should not be stretched beyond that: it is *essential* that
- **   only IDs are accessed that where retrieved from somewhere beforehand.
+ **   only IDs are accessed that were retrieved from somewhere beforehand.
  ** @see TypeRegistry_test
  */
 

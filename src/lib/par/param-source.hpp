@@ -46,18 +46,27 @@
  ** of efficiency, the evaluation of automation has been limited to automation data
  ** sources that _match the internal type_ of the Parameter. When a source needs to
  ** be connected to a parameter with a different value type or scale (linear, log,
- ** decibels, nominal), a type conversion adaptor must be built directly into the
+ ** decibels), a type conversion adaptor must be built directly into the
  ** data source, so that it can be invoked without indirection. Such a setup can
  ** be accomplished by first building a _simple parameter source_ and then,
  ** immediately invoking a _chain-builder function_ on that source, to
  ** generate a suitably adapted source. Invoking these chain-builders
  ** is destructive, it moves the functor into the resulting target.
  ** 
- ** @see ParamSource_test
+ ** # Limitations
+ ** Sources are linked by plain reference; their lifecycle is managed by the client, and
+ ** cyclic connections are not detected. Connecting and disconnecting is not protected against
+ ** concurrent evaluation, since changing the connections is considered a structural change,
+ ** to be performed while building, not during rendering. There is only one mode of combination
+ ** (joining according to the Scale); replacing a contribution, or combining before / after
+ ** the local contribution, is not yet supported.
  ** 
- ** @todo WIP as of 11/2026, the framework for parameters and automation
- **       has been drafted, without validation by actual usage; it should be
- **       considered a prototypical feature placeholder.
+ ** @see ParamSource_test
+ ** @see [ParamSource] in the TiddlyWiki
+ ** 
+ ** [ParamSource]: https://lumiera.org/wiki/renderengine.html#ParamSource "Lumiera TiddlyWiki: parameter sources"
+ ** 
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 
@@ -109,10 +118,8 @@ namespace par {
   
   /**
    * A free-standing adaptor to connect to a data/automation source for Parameters.
-   * @todo WIP 10/2026 need to...
-   *     - figure out what implementing the Provision interface entails
-   *     - find a way to describe the embedding of the source
-   *     - turn this into an implementation template with suitable template parameters
+   * @remark always used as the top of a compile-time assembly of adaptor layers,
+   *         which ultimately inherit from par::Provision
    */
   template<par_src CONF>
   class ParamSource
@@ -208,7 +215,7 @@ namespace par {
     
     /**
      * This Layer provides the core functionality of a ParamSource in the simplest form:
-     * Evaluate a data feed functor at the given time and joint the result with a baseVal
+     * Evaluate a data feed functor at the given time and join the result with a baseVal
      */
     template<invocable<Time> ADA>
     class Functor
@@ -240,7 +247,7 @@ namespace par {
         
         /** foundation for implementing the ["getter"](\ref Provision::extractInto):
          *  a simple ParamSource does not have an adjustable _base value_,
-         *  and thus the getter just yields the Scale's neutral value */
+         *  and thus the getter just yields the Scale's default value */
         Feed
         getValue()  const
           {
@@ -262,7 +269,7 @@ namespace par {
     /**
      * Optional Layer : Scale conversion.
      * Expose the full complexity of type and scale conversion, as available
-     * through \ref par::Scale::join(Time,ValBuff const&, VallBuff&)
+     * through \ref par::Scale::join(Time, ValBuff const&, VallBuff&)
      * @note the target Scale for the conversion is given through the
      *       TypeID passed to the ctor, and must match the \a JOIN type.
      *       The Scale thus must have been configured and registered
@@ -486,7 +493,7 @@ namespace par {
           , chain_{move(chainStack)}
           {
             ENSURE (joinType.matches (BAS::joinScale_)
-                   ,"ParamSourceDelegate: configured result-scale does not match source layer's result-scale");
+                   ,"ParamSourceEmbedded: configured result-scale does not match source layer's result-scale");
           }
         
         
@@ -582,7 +589,7 @@ namespace par {
     /**
      * Alternative Base Layer: embed a Parameter implementation as source.
      * Similar to \ref Functor, this Layer provides the core functionality of a ParamSource:
-     * Evaluate a data feed at the given time and joint the result with a baseVal.
+     * Evaluate a data feed at the given time and join the result with a baseVal.
      * @note the data of the Parameter is embedded directly and only the basic
      *       functionality of a parameter is retained, notably its par::Scale.
      */
@@ -799,7 +806,7 @@ namespace par {
     
     Provision::TypeID paramType = static_cast<Provision const&>(param).getType();
     if (not paramType.matches<VAL>())
-      throw err::Logic{"wrapSource(Parameter) : the nominal value-type TY "
+      throw err::Logic{"wrapSource(Parameter) : the nominal value-type VAL "
                        "given at compile-time does not match the run-time type-ID "
                        "stored in the actual Parameter used for initialisation."};
     
@@ -822,7 +829,7 @@ namespace par {
     using NewSource = ParamSource<FeedCore>;
     
     if (not delegateSrc.getType().matches<VAL>())
-      throw err::Logic{"wrapSource(Provision) : the nominal value-type TY "
+      throw err::Logic{"wrapSource(Provision) : the nominal value-type VAL "
                        "given at compile-time does not match the run-time type-ID "
                        "stored in the actual delegate source."};
     

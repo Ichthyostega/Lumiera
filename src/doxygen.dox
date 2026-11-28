@@ -122,6 +122,11 @@ implementation namespaces within \c lumiera::
 Implementation namespace for support and library code.
 */
 
+/** @namespace lib::par
+Generic parameters with value scales and automation sources.
+Prototype as of 2026, see \ref parameter.hpp and \ref param-source.hpp
+*/
+
 
 
 /* ==== Test Namespaces ==== */
@@ -141,6 +146,7 @@ Unit tests for the Lumiera support library.
 /** @namespace lib::idi::test  */
 /** @namespace lib::iter::test */
 /** @namespace lib::meta::test */
+/** @namespace lib::par::test */
 
 /** @namespace util::test */
 

@@ -22,10 +22,12 @@
 #include "test/tracking-dummy.hpp"
 
 #include "lib/scoped-collection.hpp"
+#include "lib/util-quant.hpp"
 #include "lib/util.hpp"
 
 
 using test::Dummy;
+using util::gaussSum;
 
 namespace lib {
 namespace test{
@@ -68,11 +70,6 @@ namespace test{
       };
     
     
-    inline uint
-    sum (uint n)
-    {
-      return n*(n+1) / 2;
-    }
       
   }//(End) subversive test data
   
@@ -451,7 +448,7 @@ namespace test{
       verify_embeddedCollection()
         {
           ManagerDemo object_with_embedded_Collection(50);
-          CHECK (sum(50) == object_with_embedded_Collection.useMyNumbers());
+          CHECK (gaussSum(50) == object_with_embedded_Collection.useMyNumbers());
         }
       
       class ManagerDemo

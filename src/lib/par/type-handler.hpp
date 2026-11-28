@@ -20,8 +20,13 @@
  ** on the actual types involved. Simple value-like parameters are based on a fixed
  ** collection of number types, both integral and floating-point. Thus the actual
  ** conversion is handled by the promotion- and coercion rules of C++ in most cases.
+ ** Some intricacies however need to be handled explicitly: comparisons and clamping
+ ** between signed and unsigned types, and between integral and floating-point types
+ ** (e.g. `float(INT_MAX)` rounds out of the `int` domain); moreover, the type used to
+ ** compute the joining of contributions is chosen to retain precision for all combinations
+ ** of base types, falling back to `long double` (alias `lflp`) where necessary.
  ** 
- ** @todo WIP 11/2026 initial draft without much actual usage yet.
+ ** @todo design draft as of 11/2026, requires validation through actual use.
  */
 
 

@@ -18,6 +18,7 @@
  ** @todo as of 2016, we still need to work out our parameter/automation concept.
  ** @deprecated 2026 the basic idea is valid — yet the final design will certainly be different;
  **       the only usage of this code is Fixture::getAutomation() ⟼ `Auto<double>*`
+ ** @todo 11/2026 a new parameter concept has been developed that supersedes this class
  */
 
 
@@ -37,6 +38,7 @@ namespace mobject {
    * Descriptor and access object for a plugin parameter.
    * Parameters may be provided with values from the session,
    * and this values may be automated.
+   * @deprecated obsolete and superseded by lib::par::Parameter
    */
   template<class VAL>
   class Parameter

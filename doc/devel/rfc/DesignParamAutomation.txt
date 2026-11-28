@@ -1,6 +1,10 @@
+Design Param Automation
+=======================
+
+// please don't remove the //word: comments
 [options="autowidth"]
 |====================================
-|*State*       | _Idea_
+|*State*       | _Draft_
 |*Date*        | _2008-03-06_
 |*Proposed by* | Ichthyostega
 |====================================
@@ -16,6 +20,7 @@ to coding.
 
 Description
 ~~~~~~~~~~~
+//description: add a detailed description:
 Regarding components directly participating in the render (which might be
 implemented by plugins), we distinguish between *configuration* (static) and
 *parameters* (dynamic). The point of reference for this distinction is the
@@ -30,7 +35,7 @@ have at least one such _parameter_ -- namely a bypass switch.
 
 Tasks
 ^^^^^
-
+// List what needs to be done to implement this Proposal:
  * we need to work out an introspection mechanism for parameters
    - asses what different types of parameters we need
    - find out how much structured parameters will be (do simple values suffice?)
@@ -64,6 +69,7 @@ stateless; this creates some tricky situations.
 
 Alternatives
 ^^^^^^^^^^^^
+//alternatives: explain alternatives and tell why they are not viable:
 ?? (any ideas?)
 
 One alternative would be _not to recognise_ that this is a problematic requirement,
@@ -83,21 +89,88 @@ Ichthyostega:: '2025-09-10'
 
 Rationale
 ~~~~~~~~~
+//rationale: Give a concise summary why it should be done *this* way:
 The rationale of this RfC is to conduct some requirement analysis before the
 point where the aforementioned features will actually be required to continue
 with the coding work. In an ideal world, such analysis would be carried out
 in parallel by someone knowledgeable enough to recognise the difficulties.
 
+//Conclusion
+//----------
+//conclusion: When approved (this proposal becomes a Final)
+//            write some conclusions about its process:
+
+{nbsp}
 
 
 Comments
 --------
-
+//comments: append below
 This seems to be one of those nasty features which do not garner any engagement
 nor spur any creativity. At some point you'll just happen to need it, and then,
 I'm afraid the analysis and planning work will incur significant delay...
 
 Ichthyostega:: '2025-09-10'
+
+{nbsp}
+
+.State -> Draft
+The analysis called for in this RfC has meanwhile been carried out -- in the form
+of a _design prototype_
+(tickets https://issues.lumiera.org/ticket/1431[#1431]
+and https://issues.lumiera.org/ticket/1431[#1439],
+June to November 2026). The result
+is a library component `lib::par` with unit tests, which is not yet used by the
+application; the design and its open ends are
+link:/wiki/renderengine.html#ParamDesign%20Parameter%20ParamScale%20ParamSource[documented in the Dev-Wiki].
+
+Achievements regarding the tasks listed above:
+
+types of parameters:: a parameter is a small, copyable value object holding a
+  numeric value of a type that belongs to a fixed set of basic types; the concrete
+  type is opaque, and any parameter can be accessed with any of the base types.
+  Structured parameters (vectors, colours, masks) and enumerations were deliberately
+  excluded from the prototype; they will require an extended interface.
+value range and scale:: the _scale_ is part of the parameter's type -- it defines
+  the meaning of a value (linear, factor, logarithmic, decibel), the admissible range,
+  and the law how several contributions are combined. Thus it is not a matter of
+  presentation solely; yet it also governs sensible stepping in the GUI.
+ParamProvider and Automation:: the intention of the draft was confirmed -- the
+  consumer pulls a value for a given nominal time, without knowing if this value is
+  a constant, an automation curve or a combination of several contributions.
+  Automation is thus not a separate mechanism, but one _provision_ among several;
+  parameters and automation sources share the same interface and can be connected
+  into chains. Interpolation does not concern the consumer; it will be implemented
+  as a further source. Render nodes remain stateless.
+
+--
+*Still open*:
+
+- discovery and enumeration of parameters
+- the naming scheme to address them (a _parameter designation_, to be resolved by
+  the Builder similar to output designations);
+- where parameters are attached and managed (the role formerly called `ParamProvider`);
+- selecting the right widget in the GUI;
+- and how sources combine beyond simple joining.
+--
+
+The distinction made in the description from 2008 between configuration and parameters
+is retained and was even sharpened: configuration is tied to the rules system and may
+influence _which connections_ are made, but never the values of parameter settings,
+because otherwise the consistency of Event Sourcing would be in jeopardy.
+
+Regarding the _alternative_ to treat parameters as a _different medium_: the prototype
+suggests a third answer. Parameters are indeed subject to the pull principle and form
+a network of their own -- a _secondary network_ beside the flow of media data -- yet
+they are not processed like a medium: there are no buffers to allocate and no stream
+types to resolve. Rather, this network marks out what can change _without rebuilding_
+the render network. Consequently, the core render engine is not freed from parameters;
+instead, the render nodes retrieve parameter values through _parameter functors_ for
+the nominal time of the invocation.
+
+Ichthyostega:: '2026-11-28'
+
+//endof_comments:
 
 ''''
 Back to link:/x/DesignProcess.html[Lumiera Design Process overview]
