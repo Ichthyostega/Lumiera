@@ -14,8 +14,11 @@
 /** @file render-invocation.hpp
  ** Initiate a single calculation unit within the renderengine.
  ** Usually, this will cause the rendering of a single frame or sub-frame.
+ ** The RenderInvocation is a JobFunctor implementation specialised to engaging
+ ** the »Render Node Network«. As such this functor is universal, but will be
+ ** instantiated for each segment of the low-level-Model.
  ** 
- ** @todo WIP-WIP-WIP 2024-12 finally about to connect the unfinished draft from 2009
+ ** @todo WIP-WIP-WIP 2026-12 finally about to connect the unfinished draft from 2009
  **       with the engine structures built bottom-up meanwhile    ///////////////////////////////////////////TICKET #905 : Work out what parameters are required to invoke the real code available now....
  ** 
  ** @see engine::ProcNode
@@ -41,6 +44,11 @@ namespace engine {
   
   /**
    * A concrete JobFunctor with the ability to activate the »Render Node Network«.
+   * Engages the operations encoded in the Node Network, when outfitted with...
+   * - an ExitNode in the _source parameter_
+   * - a RenderOutputCtx in the _target parameter_
+   * Here, the latter embeds an active DataSink, selectors for _model port_ and _flavour_
+   * of the render, while the ParamMap determines further dynamic control and automation settings.
    * @todo write type comment
    * @warning WIP-WIP 2024-12 rework render node invocation for »Playback Vertical Slice«
    */

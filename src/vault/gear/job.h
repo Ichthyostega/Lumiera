@@ -141,8 +141,8 @@ struct lumiera_jobParameter_struct
     InvocationInstanceID invoKey;
                          //////////////////////////////////////////////////////////////TODO: place an additional parameter value here, or make the instanceID globally unique?
                          ////////////////////////////////////////////////////////////////////////////////////TICKET #1293 job invocation identity (possibly not needed anymore, can be derived from the data...)
-    size_t srcParam;
-    size_t sinkParam;
+    size_t sourceParam;
+    size_t targetParam;
   };
 typedef struct lumiera_jobParameter_struct lumiera_jobParameter;
 typedef lumiera_jobParameter* LumieraJobParameter;
@@ -300,8 +300,8 @@ namespace gear {
           this->jobClosure = &specificJobDefinition;
           this->parameter.nominalTime = _raw(nominalFrameTime);
           this->parameter.invoKey = invoKey;
-          this->parameter.srcParam = 0;
-          this->parameter.sinkParam = 0;
+          this->parameter.sourceParam = 0;
+          this->parameter.targetParam = 0;
         }
       
       // using standard copy operations

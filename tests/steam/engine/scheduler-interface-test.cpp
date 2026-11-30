@@ -16,6 +16,10 @@
  ** 
  ** @deprecated 6/2023 the Scheduler interface is about to be defined anew,
  **             and will likely be totally different than envisioned here...
+ ** @todo 11/2026 the Scheduler is tested and ready for use, as is the
+ **             Render Node network. Now I am entertaining the idea
+ **             to leave this test in place and rework it into
+ **             a design study how to access the Scheduler.
  */
 
 
@@ -65,7 +69,7 @@ namespace test {
   /***********************************************************************//**
    * @test verify and demonstrate the organisation of the high-level interface
    *       for defining jobs to be invoked by the scheduler.
-   *       
+   * @todo 11/2026 WIP-WIP-WIP might become indeed a Scheduler usage demo.
    * @see SchedulerFrongend
    * @see DispatcherInterface_test
    */

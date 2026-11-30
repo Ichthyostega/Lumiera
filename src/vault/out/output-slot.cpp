@@ -60,8 +60,8 @@ namespace out   {
    * embedded into render job definitions, so that the render invocation can use the sink handle
    * to get a buffer for each frame.
    * @return an iterator that produces DataSink objects; these are ref-counting handles
-   *         and also functor objects with the signature `BuffHandle(FrameID)`, where the
-   *         FrameID is defined in relation to the _frame grid_ defined by the Timings.
+   *         and also expose a single function `lockFrame(FrameID) -> BuffHandle`, where
+   *         the FrameID is defined in relation to the _frame grid_ defined by the Timings.
    */
   OutputSlot::OpenedSinks
   OutputSlot::getOpenedSinks()

@@ -101,6 +101,10 @@ return: 0
 END
 
 
+PLANNED "Render Node network activation" RenderInterface_test <<END
+END
+
+
 PLANNED "scheduler interface" SchedulerInterface_test <<END
 END
 

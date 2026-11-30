@@ -81645,7 +81645,9 @@
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1782843117967" ID="ID_94587283" MODIFIED="1782843122127" TEXT="Parameter">
+<node COLOR="#192057" CREATED="1782843117967" FOLDED="true" ID="ID_94587283" MODIFIED="1796059296797" TEXT="Parameter">
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="forward"/>
 <node CREATED="1782843127457" ID="ID_868934457" MODIFIED="1788649365183" TEXT="lege ich erst mal als Platzhalter an">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -83534,7 +83536,7 @@
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1783101484020" ID="ID_1158137372" MODIFIED="1795473252927" TEXT="entwicklen per par::Domain_test">
+<node COLOR="#338800" CREATED="1783101484020" FOLDED="true" ID="ID_1158137372" MODIFIED="1795473252927" TEXT="entwicklen per par::Domain_test">
 <linktarget COLOR="#08d109" DESTINATION="ID_1158137372" ENDARROW="Default" ENDINCLINATION="-291;23;" ID="Arrow_ID_1045740694" SOURCE="ID_1680765228" STARTARROW="None" STARTINCLINATION="-570;36;"/>
 <icon BUILTIN="button_ok"/>
 <node COLOR="#984388" CREATED="1784502242602" ID="ID_635909141" MODIFIED="1784502276027" TEXT="okok .... das artet in Arbeit aus ....">
@@ -84358,7 +84360,7 @@
   </body>
 </html></richcontent>
 </node>
-<node COLOR="#338800" CREATED="1787759996035" FOLDED="true" ID="ID_1779718376" LINK="#ID_1804668463" MODIFIED="1792359638897">
+<node COLOR="#338800" CREATED="1787759996035" ID="ID_1779718376" LINK="#ID_1804668463" MODIFIED="1792359638897">
 <richcontent TYPE="NODE"><html>
   <head/>
   <body>
@@ -84367,7 +84369,8 @@
     </p>
   </body>
 </html></richcontent>
-<node CREATED="1787784298904" ID="ID_616332093" MODIFIED="1787784308711" TEXT="was derzeit bereits feststeht...">
+<node COLOR="#435e98" CREATED="1787784298904" FOLDED="true" ID="ID_616332093" MODIFIED="1796059017801" TEXT="was derzeit bereits feststeht...">
+<icon BUILTIN="yes"/>
 <node CREATED="1787784319071" ID="ID_121649298" MODIFIED="1787784439020" TEXT="Parameter sind generische kopierbare Deskriptoren"/>
 <node CREATED="1787784482815" ID="ID_1229358137" MODIFIED="1788013904753" TEXT="die Semantik ist &#xbb;symbollisch-attributiv&#xab;">
 <arrowlink COLOR="#3367d0" DESTINATION="ID_529127857" ENDARROW="Default" ENDINCLINATION="-692;29;" ID="Arrow_ID_1675730537" STARTARROW="None" STARTINCLINATION="-183;13;"/>
@@ -84698,7 +84701,7 @@
 </node>
 <node COLOR="#338800" CREATED="1788122609755" ID="ID_1685273750" MODIFIED="1795288524804" TEXT="Aufbau">
 <icon BUILTIN="button_ok"/>
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1788122630198" ID="ID_1427651051" MODIFIED="1795288724018" TEXT="Ausgangspunkt: ein Parameter-Typ">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1788122630198" FOLDED="true" ID="ID_1427651051" MODIFIED="1795288724018" TEXT="Ausgangspunkt: ein Parameter-Typ">
 <icon BUILTIN="idea"/>
 <node CREATED="1795288739930" ID="ID_222958266" MODIFIED="1795288752822" TEXT="dieser ist angelegt als ein Typ-Konverter mit double-Dispatch"/>
 <node CREATED="1795288755017" ID="ID_798522476" MODIFIED="1795288783320" TEXT="in der weiteren Ausarbeitung haben sich daraus mehrere Interface-Levels entwickelt"/>
@@ -96325,6 +96328,7 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 </node>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1795866470336" FOLDED="true" ID="ID_1533054031" MODIFIED="1796003849026" TEXT="Projekt und Abschlu&#xdf; (Jun-Nov.2026)">
+<linktarget COLOR="#4857a1" DESTINATION="ID_1533054031" ENDARROW="Default" ENDINCLINATION="-3;707;" ID="Arrow_ID_570429301" SOURCE="ID_1896668444" STARTARROW="None" STARTINCLINATION="-109;-1271;"/>
 <icon BUILTIN="list"/>
 <node CREATED="1795866758146" ID="ID_663802494" MODIFIED="1795868540491">
 <richcontent TYPE="NODE"><html>
@@ -97434,7 +97438,7 @@ Prop.1: dist%3       1  2  0  1  2  0
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1784672899810" ID="ID_116986809" MODIFIED="1784673414049" TEXT="wie steht&apos;s mit der Animation von &#xbb;shape Keys&#xab; und Masken?">
+<node CREATED="1784672899810" ID="ID_116986809" MODIFIED="1784672899810" TEXT="wie steht&apos;s mit der Animation von &#xbb;shape Keys&#xab; und Masken?">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -106269,7 +106273,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 <node CREATED="1782658995342" ID="ID_1463748456" MODIFIED="1782664979996" TEXT="Repr&#xe4;sentation dieser Daten">
-<linktarget COLOR="#26287f" DESTINATION="ID_1463748456" ENDARROW="Default" ENDINCLINATION="-3121;296;" ID="Arrow_ID_1100789233" SOURCE="ID_772100379" STARTARROW="None" STARTINCLINATION="-6355;313;"/>
+<linktarget COLOR="#26287f" DESTINATION="ID_1463748456" ENDARROW="Default" ENDINCLINATION="-3121;296;" ID="Arrow_ID_1100789233" SOURCE="ID_772100379" STARTARROW="None" STARTINCLINATION="-6383;272;"/>
 <node CREATED="1782659453595" ID="ID_1082543645" MODIFIED="1782659457662" TEXT="M&#xf6;glichkeiten">
 <node CREATED="1782659458945" ID="ID_405448176" MODIFIED="1782659464350" TEXT="komplett explizit">
 <node CREATED="1782659506868" ID="ID_339352741" MODIFIED="1782659513719" TEXT="man definiert einfach eine Struct"/>
@@ -108825,7 +108829,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1719266991538" ID="ID_8146946" MODIFIED="1719609933713" TEXT="f&#xfc;r DataSinks wird ein pseudo-BufferProvider dazwischengeschaltet">
 <icon BUILTIN="yes"/>
 <node CREATED="1719267208862" ID="ID_1133348458" MODIFIED="1719269150001" TEXT="OutputSlot / DataSink geh&#xf6;rt auf eine h&#xf6;here Abstraktionsebene">
-<arrowlink COLOR="#5e0222" DESTINATION="ID_1793577189" ENDARROW="Default" ENDINCLINATION="1178;-54;" ID="Arrow_ID_329940341" STARTARROW="None" STARTINCLINATION="-75;593;"/>
+<arrowlink COLOR="#5e0222" DESTINATION="ID_1793577189" ENDARROW="Default" ENDINCLINATION="1194;-54;" ID="Arrow_ID_329940341" STARTARROW="None" STARTINCLINATION="-75;593;"/>
 <linktarget COLOR="#533f4c" DESTINATION="ID_1133348458" ENDARROW="Default" ENDINCLINATION="107;-878;" ID="Arrow_ID_208652263" SOURCE="ID_1877886821" STARTARROW="None" STARTINCLINATION="1479;81;"/>
 </node>
 <node CREATED="1719269177611" ID="ID_761451539" MODIFIED="1719269196253" TEXT="das Output-Slot-Protokoll operiert auf der Ebene des Frame-Job"/>
@@ -127877,6 +127881,10 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1772400835618" ID="ID_157657667" MODIFIED="1780346990740" TEXT="2026: Buffer-Provider &#xfc;berarbeitet und production-grade Implementierung angelegt">
 <arrowlink COLOR="#2f50ca" DESTINATION="ID_1729025521" ENDARROW="Default" ENDINCLINATION="-706;-85;" ID="Arrow_ID_292687156" STARTARROW="None" STARTINCLINATION="-3494;121;"/>
 </node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#782e06" CREATED="1796074645773" ID="ID_809365373" MODIFIED="1796074914598" TEXT="(wird aber wohl noch ausreifen m&#xfc;ssen...)">
+<arrowlink COLOR="#fee390" DESTINATION="ID_46618209" ENDARROW="Default" ENDINCLINATION="-1567;-1317;" ID="Arrow_ID_240669859" STARTARROW="None" STARTINCLINATION="-493;34;"/>
+<font ITALIC="true" NAME="SansSerif" SIZE="11"/>
+</node>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1734893714728" ID="ID_1390040531" MODIFIED="1735016474202" TEXT="Invocation auf Node-Level">
@@ -128953,7 +128961,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node COLOR="#338800" CREATED="1728786158476" ID="ID_287270915" MODIFIED="1736113137474" TEXT="Parameter definieren">
 <icon BUILTIN="button_ok"/>
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#0f694f" CREATED="1733082536485" ID="ID_14036913" MODIFIED="1782836394077" TEXT="Tja.... wir m&#xfc;ssen &#xfc;ber Parameter reden">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#0f694f" CREATED="1733082536485" ID="ID_14036913" MODIFIED="1796058931602" TEXT="Tja.... wir m&#xfc;ssen &#xfc;ber Parameter reden">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -128963,7 +128971,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 <linktarget COLOR="#2229dd" DESTINATION="ID_14036913" ENDARROW="Default" ENDINCLINATION="270;-959;" ID="Arrow_ID_294414347" SOURCE="ID_145148184" STARTARROW="None" STARTINCLINATION="-735;32;"/>
-<linktarget COLOR="#0d72c9" DESTINATION="ID_14036913" ENDARROW="Default" ENDINCLINATION="-305;1295;" ID="Arrow_ID_1179454576" SOURCE="ID_570229743" STARTARROW="None" STARTINCLINATION="-2295;138;"/>
+<linktarget COLOR="#0d72c9" DESTINATION="ID_14036913" ENDARROW="Default" ENDINCLINATION="-305;1295;" ID="Arrow_ID_1179454576" SOURCE="ID_570229743" STARTARROW="None" STARTINCLINATION="-2340;108;"/>
 <icon BUILTIN="smily_bad"/>
 <node COLOR="#338800" CREATED="1733082597960" FOLDED="true" ID="ID_51687123" MODIFIED="1736113113105" TEXT="Skizze ins Unreine">
 <linktarget COLOR="#e3fdb6" DESTINATION="ID_51687123" ENDARROW="Default" ENDINCLINATION="906;-2726;" ID="Arrow_ID_919544052" SOURCE="ID_354667146" STARTARROW="None" STARTINCLINATION="1653;85;"/>
@@ -133739,6 +133747,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
     </p>
   </body>
 </html></richcontent>
+<linktarget COLOR="#494676" DESTINATION="ID_645713077" ENDARROW="Default" ENDINCLINATION="-436;47;" ID="Arrow_ID_370576995" SOURCE="ID_1733131478" STARTARROW="None" STARTINCLINATION="252;12;"/>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1782772829381" ID="ID_342661161" MODIFIED="1782772852327" TEXT="Frage: wie optional kann der sein?">
 <font NAME="SansSerif" SIZE="12"/>
@@ -133821,7 +133830,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1782657134864" ID="ID_1057197444" MODIFIED="1782657176012" TEXT="diese Parameter zug&#xe4;nglich zu machen">
 <node CREATED="1782657253833" ID="ID_953196517" MODIFIED="1782657282268" TEXT="Konsequenz &#x27f9; ist an den RenderCtx gebunden"/>
 <node CREATED="1782657337381" ID="ID_772100379" MODIFIED="1795865125464" TEXT="mu&#xdf; nun Entscheidungen treffen bez&#xfc;glich der Invocation-Parameter">
-<arrowlink COLOR="#26287f" DESTINATION="ID_1463748456" ENDARROW="Default" ENDINCLINATION="-3121;296;" ID="Arrow_ID_1100789233" STARTARROW="None" STARTINCLINATION="-6355;313;"/>
+<arrowlink COLOR="#26287f" DESTINATION="ID_1463748456" ENDARROW="Default" ENDINCLINATION="-3121;296;" ID="Arrow_ID_1100789233" STARTARROW="None" STARTINCLINATION="-6383;272;"/>
 <node CREATED="1782661205684" ID="ID_1635327116" MODIFIED="1782662061230" TEXT="widerstrebt mir &#x2014; f&#xfc;hle mich noch nicht reif">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -134313,10 +134322,14 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
     </p>
   </body>
 </html></richcontent>
-<arrowlink COLOR="#0d72c9" DESTINATION="ID_14036913" ENDARROW="Default" ENDINCLINATION="-305;1295;" ID="Arrow_ID_1179454576" STARTARROW="None" STARTINCLINATION="-2295;138;"/>
+<arrowlink COLOR="#0d72c9" DESTINATION="ID_14036913" ENDARROW="Default" ENDINCLINATION="-305;1295;" ID="Arrow_ID_1179454576" STARTARROW="None" STARTINCLINATION="-2340;108;"/>
 <linktarget COLOR="#cee4fd" DESTINATION="ID_570229743" ENDARROW="Default" ENDINCLINATION="-51;-220;" ID="Arrow_ID_871042637" SOURCE="ID_805920893" STARTARROW="None" STARTINCLINATION="339;21;"/>
 <node COLOR="#31677c" CREATED="1787784066855" HGAP="36" ID="ID_384932628" LINK="#ID_1779718376" MODIFIED="1787784131254" TEXT="Design-Skizze" VSHIFT="8">
 <font NAME="SansSerif" SIZE="11"/>
+</node>
+<node BACKGROUND_COLOR="#a5cbb7" COLOR="#0f4c5f" CREATED="1787784131254" ID="ID_1896668444" MODIFIED="1796059362687" TEXT="Projekt: Design-Entwurf f&#xfc;r Parameter und Automation">
+<arrowlink COLOR="#4857a1" DESTINATION="ID_1533054031" ENDARROW="Default" ENDINCLINATION="-3;707;" ID="Arrow_ID_570429301" STARTARROW="None" STARTINCLINATION="-109;-1271;"/>
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 </node>
@@ -134341,7 +134354,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1782264256180" ID="ID_901821600" MODIFIED="1782264427850" TEXT="daraus dann die Bestandteile der NodeInvocation extrahieren">
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1782264256180" ID="ID_901821600" MODIFIED="1796084263286" TEXT="daraus dann die Bestandteile der RenderInvocation extrahieren">
 <arrowlink COLOR="#535988" DESTINATION="ID_462733128" ENDARROW="Default" ENDINCLINATION="-21;-42;" ID="Arrow_ID_161274584" STARTARROW="None" STARTINCLINATION="-46;2;"/>
 <icon BUILTIN="hourglass"/>
 </node>
@@ -134604,6 +134617,21 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1782598568344" ID="ID_1335551307" MODIFIED="1782598931855" TEXT="Bezug zwischen Render-Proze&#xdf; und Job-Invocation">
 <linktarget COLOR="#6d1735" DESTINATION="ID_1335551307" ENDARROW="Default" ENDINCLINATION="1033;-76;" ID="Arrow_ID_689843460" SOURCE="ID_1200572345" STARTARROW="None" STARTINCLINATION="-50;419;"/>
 <icon BUILTIN="info"/>
+<node CREATED="1796071391354" ID="ID_1733131478" MODIFIED="1796084113492" TEXT="Abgrenzung: ist kein Engine-Ctx / RenderEnvironment">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das RenderEnvironment w&#252;rde ja &#252;ber dem ganzen Play-Proze&#223; &#187;schweben&#171; &#8212; aber auch den Zugang zum Scheduling erm&#246;glichen; damit w&#252;rden zyklische Abh&#228;ngigkeiten und Proze&#223;e <i>denkbar.</i>&#160;Aber ich will so etwas explizit <i>nicht zulassen,</i>&#160;weil diese Art Strukturen schnell bodenlos werden. Im Grunde geht es nur um Kontextuelle Parameter zur Job-Invocation, weil im Besonderen der Output tats&#228;chlich an den Play-Proze&#223; gebunden ist. Daher unterscheide ich zwischen einem Output-Context, und dem Invocation-Record (wobei letzterer eigentlich nur die Parameter konkretisiert und explizit macht, und dazu den Output-Context ben&#246;tigt). Ich nenne ihn aber dann doch &#187;Context&#171;, weil er ein <i>conduit</i>&#160;darstellt, das Job-Planung und -Ausf&#252;hrung zusammenklammert. Nach aktuellem Verst&#228;ndnis (11/2026) k&#246;nnte das <i>eine Einbahnstra&#223;e sein, </i>und daher als Parameter durch die Jobs durchgereicht werden. Ich bleibe aber doch bei der Form als Context, da zum einen in einem Performance-kritischen Bereich nicht beliebig und sinnlos Daten-Kopien gemacht werden sollten f&#252;r Informationen, die gar nicht beweglich sind, und, zum anderen, ich mit die T&#252;r nicht ganz zumachen m&#246;chte f&#252;r zuk&#252;nftige Erweiterungen, welche dann doch struktur-&#252;bergreifend gewisse Informationen durchreichen m&#246;chten
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#494676" DESTINATION="ID_645713077" ENDARROW="Default" ENDINCLINATION="-436;47;" ID="Arrow_ID_370576995" STARTARROW="None" STARTINCLINATION="252;12;"/>
+<icon BUILTIN="stop-sign"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796087635683" ID="ID_87428315" LINK="https://issues.lumiera.org/ticket/1451" MODIFIED="1796087649962" TEXT="#1451 render-output-context">
+<icon BUILTIN="flag-yellow"/>
 </node>
 <node CREATED="1782598950362" ID="ID_712583910" MODIFIED="1782598962213" TEXT="Lebenszyklus / Zugriff / Sichtbarkeit">
 <node CREATED="1782598963532" ID="ID_584479542" MODIFIED="1782599266889" TEXT="Key ist eine Proze&#xdf;-ID">
@@ -135646,6 +135674,21 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1769304308686" ID="ID_220755582" MODIFIED="1780345422548" TEXT="diese mu&#xdf; aber zukunftsf&#xe4;hig sein!">
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#f0df93" COLOR="#990000" CREATED="1796074016801" ID="ID_1803764637" MODIFIED="1796074587738" TEXT="auf dieser Basis m&#xfc;ssen Erfahrungen gesammelt werden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Zun&#228;chst hatte ich vor, mit einem primitiven Allokator zu starten; diese Stufe habe ich allerdings dann sofort &#252;bersprungen, weil ich die Knoten auf konzeptioneller Ebene nicht l&#246;sen konnte. Damit hat sich die Situation insofern ge&#228;ndert, da&#223; wir nun bereits eine <i>production-grade Implementierung</i>&#160;haben, diese aber auf dem Reifegrad eines Prototypen steht. Insofern kann ich das Thema <i>nicht wirklich &#187;abhaken&#171;</i>&#160; &#8212; mu&#223; es aber erst mal als &#187;behandelt&#171; betrachten, denn was anderes als lokale Memory-Pools wird mir schwerlich einfallen.
+    </p>
+    <p>
+      &#10233; Sinnvollerweise stellt ich diesen Zwischenstand auch als Ticket explizit dar!
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#f4e266" DESTINATION="ID_46618209" ENDARROW="Default" ENDINCLINATION="-697;-25;" ID="Arrow_ID_877005663" STARTARROW="None" STARTINCLINATION="-596;27;"/>
+<icon BUILTIN="pencil"/>
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1769304337817" ID="ID_355803017" MODIFIED="1780345422548" TEXT="&#x27f9; erst daraus ergeben sich notwendige Justierungen der Protokolle">
 <icon BUILTIN="hourglass"/>
@@ -142904,7 +142947,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1715623458395" ID="ID_1779704166" MODIFIED="1733425159453" TEXT="Turnout-System nutzen">
 <arrowlink COLOR="#970836" DESTINATION="ID_1687015571" ENDARROW="Default" ENDINCLINATION="-844;61;" ID="Arrow_ID_1744365913" STARTARROW="None" STARTINCLINATION="-926;-111;"/>
 <icon BUILTIN="flag-yellow"/>
-<node CREATED="1733587286153" ID="ID_970386501" MODIFIED="1733587343634" TEXT="Parameter werden durchgereicht &#x2014; nicht interpretiert">
+<node CREATED="1733587286153" ID="ID_970386501" MODIFIED="1733587286153" TEXT="Parameter werden durchgereicht &#x2014; nicht interpretiert">
 <arrowlink COLOR="#385061" DESTINATION="ID_523248183" ENDARROW="Default" ENDINCLINATION="87;339;" ID="Arrow_ID_901283158" STARTARROW="None" STARTINCLINATION="473;26;"/>
 </node>
 <node CREATED="1733587393119" ID="ID_678012145" MODIFIED="1733587560817">
@@ -162205,7 +162248,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1773686351857" ID="ID_867612305" MODIFIED="1773686475190" TEXT="Performance und Zusammenspiel mit dem Betriebszustand?">
 <linktarget COLOR="#794397" DESTINATION="ID_867612305" ENDARROW="Default" ENDINCLINATION="-1231;58;" ID="Arrow_ID_535246973" SOURCE="ID_339106431" STARTARROW="None" STARTINCLINATION="-148;960;"/>
 <icon BUILTIN="help"/>
-<node CREATED="1780156822353" ID="ID_1092563753" MODIFIED="1780157027405" TEXT="wir sammeln &#xbb;einmal&#xab;-Metadaten beim Output">
+<node CREATED="1780156822353" ID="ID_1092563753" MODIFIED="1796072835359" TEXT="wir sammeln &#xbb;einmal&#xab;-Metadaten beim Output">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -162216,11 +162259,13 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
       
     </p>
     <p>
-      Aber nachdem diese Connection geschlossen wird, liegen diese N typen weiterhin in den verteilten BufferMetadata-Instanzen herum
+      Aber nachdem diese Connection geschlossen wird, liegen diese N Typen weiterhin in den verteilten BufferMetadata-Instanzen herum. Die Tragweite ist schwer einsch&#228;tzbar; hier w&#228;chst tats&#228;chlich etwas an, aber jeweils ein Satz Metadaten f&#252;r jeden Play-Proze&#223; mit Output (hab ich das korrekt verstanden?) &#8212; solange wir nur auf diesem Level bleiben, w&#228;re das <i>ned schee, </i>aber vermutlich kaum feststellbar im Verh&#228;ltnis zu den Gigabyte, die mutma&#223;lich sich im Cache tummeln....
     </p>
   </body>
 </html></richcontent>
 <arrowlink COLOR="#cf0429" DESTINATION="ID_816514752" ENDARROW="Default" ENDINCLINATION="45;-685;" ID="Arrow_ID_1101777071" STARTARROW="None" STARTINCLINATION="533;32;"/>
+<icon BUILTIN="messagebox_warning"/>
+<icon BUILTIN="help"/>
 <node CREATED="1780157041668" ID="ID_923089948" MODIFIED="1780159745457" TEXT="das mit dem Sammeln gilt auch f&#xfc;r alle Buffer-Typen allgemein">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -167913,6 +167958,11 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1702414560197" ID="ID_1321884127" MODIFIED="1702414571124" TEXT="Verhalten unter echter Last beobachten">
 <icon BUILTIN="hourglass"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796074510452" ID="ID_46618209" LINK="https://issues.lumiera.org/ticket/1452" MODIFIED="1796089996719" TEXT="#1452 bring memory management up to production grades">
+<linktarget COLOR="#f4e266" DESTINATION="ID_46618209" ENDARROW="Default" ENDINCLINATION="-697;-25;" ID="Arrow_ID_877005663" SOURCE="ID_1803764637" STARTARROW="None" STARTINCLINATION="-596;27;"/>
+<linktarget COLOR="#fee390" DESTINATION="ID_46618209" ENDARROW="Default" ENDINCLINATION="-1567;-1317;" ID="Arrow_ID_240669859" SOURCE="ID_809365373" STARTARROW="None" STARTINCLINATION="-493;34;"/>
+<icon BUILTIN="flag-yellow"/>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1778113213950" ID="ID_934176919" MODIFIED="1778113231009" STYLE="fork" TEXT="Thema: File-I/O">
@@ -191355,7 +191405,7 @@ std::cout &lt;&lt; tmpl.render({&quot;what&quot;, &quot;World&quot;}) &lt;&lt; s
 <node CREATED="1719249067047" ID="ID_860520674" MODIFIED="1719249077469" TEXT="OutputManager">
 <node CREATED="1719249078625" ID="ID_1793577189" MODIFIED="1770582360879" TEXT="Definition: ein konkreter Service zur Verwaltung externer Ausgaben">
 <arrowlink COLOR="#890814" DESTINATION="ID_599503027" ENDARROW="Default" ENDINCLINATION="-447;649;" ID="Arrow_ID_1542547570" STARTARROW="None" STARTINCLINATION="-1299;-27;"/>
-<linktarget COLOR="#5e0222" DESTINATION="ID_1793577189" ENDARROW="Default" ENDINCLINATION="1178;-54;" ID="Arrow_ID_329940341" SOURCE="ID_1133348458" STARTARROW="None" STARTINCLINATION="-75;593;"/>
+<linktarget COLOR="#5e0222" DESTINATION="ID_1793577189" ENDARROW="Default" ENDINCLINATION="1194;-54;" ID="Arrow_ID_329940341" SOURCE="ID_1133348458" STARTARROW="None" STARTINCLINATION="-75;593;"/>
 </node>
 <node CREATED="1719249123235" ID="ID_1315654847" MODIFIED="1719249219458" TEXT="stellt nach Mapping / Verhandlung einen OutputSlot bereit">
 <node CREATED="1719249330191" ID="ID_1788980286" MODIFIED="1719249342069" TEXT="zun&#xe4;chst gibt es nur eine symbolische OutputDesignation"/>

@@ -109,6 +109,8 @@ namespace test  {
    *       of render nodes, at the level of an component-integration-test.
    *       It is not clear yet what further operation modes this entails,
    *       beyond (obviously) invoking a render job...       ////////////////////////////////////////////////TICKET #1367 : build a node invocation
+   * @todo 11/2026 this test seems roughly complete already, but could be
+   *       extended to demonstrate integration with the new parameter framework.  ///////////////////////////TICKET #1443 : »integration probe« to bind a dynamic parameter into the node invocation
    * @remark the purpose of this test is to accomplish component integration
    *       regarding relevant usages of the render node network, seen from the
    *       perspective of an (exit) render node that is used / invoked / pulled.

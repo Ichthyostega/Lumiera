@@ -1,6 +1,6 @@
 Towards Integration
 ===================
-:date: Spring 2023
+:date: Autumn 2026
 :author: Ichthyostega
 
 //Menu: label Integration
@@ -9,9 +9,9 @@ The Lumiera project creates innovative software, geared towards professional, hi
 it is characterised by comprehensive flexibility, allowing precise control of a wide range of
 parameters, as well as seamless workflows capable of handling even large and complex projects.
 Building such software involves some degree of exploration and the search for suitable ways to
-reconcile sometimes conflicting goals. There is no ready-made blueprint that simply needs to be
-implemented -- rather, we have to resort to a sequence of integration efforts, to establish the
-core tenets of our envisioned architecture.
+reconcile sometimes conflicting goals. There is no ready-made blueprint that simply needs
+implementing -- rather, we have to resort to a sequence of integration efforts to establish
+the tenets of our architecture as envisioned.
 
 
 Vertical Slices
@@ -44,12 +44,24 @@ over the UI-Bus, causing a visible state change in the _Error Log View_ in the U
 
 Play a clip
 ~~~~~~~~~~~
-🗘  link:https://issues.lumiera.org/ticket/1221[#1221 »PlaybackVerticalSlice«]: +
+🗘 link:https://issues.lumiera.org/ticket/1221[#1221 »PlaybackVerticalSlice«]: +
 This vertical slice drives integration of Playback and Rendering.
 While the actual media content is still mocked and hard wired, we get a simple playback control
 in the GUI connected to some suitable display of video. When activated, an existing _ViewConnection_
 is used to initiate a _Play Process_; the _Fixture_ data structure established between high-level-Model
-(Session) and low-level-Model (Render nodes) will back a _Frame Dispatcher_ to generate _Render Jobs,_
+(Session) and low-level-Model (Render nodes) will support a _Frame Dispatcher_ to generate _Render Jobs,_
 which are then digested and activated by the _Scheduler_ in the Vault-Layer, thereby
-_operating the render nodes_ to generate video data for display.
+_operating the render nodes_ to generate video data for sent into a display pipeline.
 
+
+Load a clip
+~~~~~~~~~~~
+⌛ link:https://issues.lumiera.org/ticket/1331[#1331 »BuilderVerticalSlice«]: +
+This vertical slice drives integration of the Session with the Engine.
+Although the session cannot yet be persisted and no provisions have been made regarding the integration
+of external media handling libraries, a specifically rigged function allows to pick up a media file with
+narrowly defined properties and a Clip representation to be inserted into the Timeline. This will be the
+first _model change_ to be fully implemented, from top to bottom: registering the _change event,_ triggering
+a Builder run to generate a suitable Render Node network, outfitted with a source-reader node and a display
+adaptation step. Taking advantage of the _preceding Vertical Slice,_ this clip can then be _played back_
+and the video display will appear in the UI.

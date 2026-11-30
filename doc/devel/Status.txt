@@ -26,18 +26,22 @@ Our Goal is to integrate an ongoing render process, with a render
 pipeline in the engine and video output in the UI.
 
 - A network of Render Nodes can now be built and invoked [green]#✔#
-- 🗘 The provisional buffer memory manager needs to be improved next,
-  to resolve a mismatch between the _Buffer Protocol_ and the
-  _Output Sink Protocol_, so that the target buffer of an output
-  sink can be used seamlessly within the Render Node network.
-- Another point to be resolved next is to decide upon the design
+- [green]#✔# A production-grade buffer memory manager has been developed,
+  which involved the resolution of a long-standing design mismatch between
+  the _Buffer Protocol_ and the _Output Sink Protocol_; both were rectified
+  and are seamlessly integrated, to that the Render Nodes can access an
+  output buffer seamlessly, without even noticing the difference.
+- [blue]#🗘# The high-level invocation interface of the Render Node network
+  must be finalised, to complete and confirm this crucial integration.
+- ⌛ After that, the integration of _Job Planning_ with the render invocation
+  is on the agenda, together with integrating the _Scheduler_ Interface.
+  Achieving this step will be the [purple]#keystone# of this integration effort.
+- ⌛ Another point to be resolved then is to decide upon the design
   of the _Vierwer Output Connection_, which shall be used as an
   anchor point for the running playback process.
-- Next we need a solution how to integrate some _Video Output_ solution
+- Finally we need a solution how to integrate some _Video Output_ solution
   into the Lumiera UI (-> see the link:/research/videoDisplay/[recent research]),
   so that it can be represented as an _Output{nbsp}Slot_.
-- After that, we could look into the integration of _Job Planning_
-  this _Output Slot_ with the _Scheduler_.
 - Once this has been accomplished, it should be possible to fill in
   the remaining parts into the _Play Process_ implementation.
 - Furthermore we still need some provisional solution how to
