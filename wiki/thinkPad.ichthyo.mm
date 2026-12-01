@@ -105506,7 +105506,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
     </p>
   </body>
 </html></richcontent>
-<linktarget COLOR="#3e6184" DESTINATION="ID_1951219397" ENDARROW="Default" ENDINCLINATION="-729;116;" ID="Arrow_ID_1252149896" SOURCE="ID_1316148159" STARTARROW="None" STARTINCLINATION="427;24;"/>
+<linktarget COLOR="#3e6184" DESTINATION="ID_1951219397" ENDARROW="Default" ENDINCLINATION="-769;118;" ID="Arrow_ID_1252149896" SOURCE="ID_1316148159" STARTARROW="None" STARTINCLINATION="-118;-8;"/>
 <linktarget COLOR="#4151b6" DESTINATION="ID_1951219397" ENDARROW="Default" ENDINCLINATION="-227;410;" ID="Arrow_ID_1424052882" SOURCE="ID_426502930" STARTARROW="None" STARTINCLINATION="530;22;"/>
 <linktarget COLOR="#492eba" DESTINATION="ID_1951219397" ENDARROW="Default" ENDINCLINATION="-559;554;" ID="Arrow_ID_1049525279" SOURCE="ID_1615870321" STARTARROW="None" STARTINCLINATION="-2223;-117;"/>
 <icon BUILTIN="yes"/>
@@ -106216,7 +106216,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="yes"/>
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1685802605380" ID="ID_1316148159" MODIFIED="1714778588891" TEXT="aber schon mal die ben&#xf6;tigten Daten analysieren">
-<arrowlink COLOR="#3e6184" DESTINATION="ID_1951219397" ENDARROW="Default" ENDINCLINATION="-729;116;" ID="Arrow_ID_1252149896" STARTARROW="None" STARTINCLINATION="427;24;"/>
+<arrowlink COLOR="#3e6184" DESTINATION="ID_1951219397" ENDARROW="Default" ENDINCLINATION="-769;118;" ID="Arrow_ID_1252149896" STARTARROW="None" STARTINCLINATION="-118;-8;"/>
 <icon BUILTIN="flag-yellow"/>
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1685802625130" ID="ID_148642807" MODIFIED="1714778871356" TEXT="Feststellung: Daten f&#xfc;r den Einzelfall">
@@ -106316,7 +106316,13 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1782768279610" ID="ID_28260357" MODIFIED="1782768287115" TEXT="zwei freie Parameter">
 <node CREATED="1782768288378" ID="ID_1256545255" MODIFIED="1782768295157" TEXT="bedeutung obliegt dem Funktor"/>
 <node CREATED="1782768295977" ID="ID_632147877" MODIFIED="1782768303716" TEXT="f&#xfc;r RenderInvocation...">
-<node CREATED="1782768304888" ID="ID_139354961" MODIFIED="1782768310433" TEXT="die Exit-Node"/>
+<node CREATED="1782768304888" ID="ID_139354961" MODIFIED="1782768310433" TEXT="die Exit-Node">
+<node CREATED="1796166077672" ID="ID_1383290774" MODIFIED="1796166109876" TEXT="das ist implizit">
+<icon BUILTIN="idea"/>
+<node CREATED="1796166083391" ID="ID_413184283" MODIFIED="1796166093241" TEXT="der Verweis auf einen bestimmten Model-Port"/>
+<node CREATED="1796166094013" ID="ID_239374023" MODIFIED="1796166106031" TEXT="der Verweis auf ein bestimmtes Seglment"/>
+</node>
+</node>
 <node CREATED="1782768311015" ID="ID_210627672" MODIFIED="1782768498649" TEXT="ein RenderOutputCtx">
 <arrowlink COLOR="#3354b9" DESTINATION="ID_1448024210" ENDARROW="Default" ENDINCLINATION="-1323;0;" ID="Arrow_ID_1623593835" STARTARROW="None" STARTINCLINATION="1213;154;"/>
 </node>
@@ -133348,12 +133354,12 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1733527343357" ID="ID_1948224513" MODIFIED="1733527590656" TEXT="NodeOpera_test">
 <icon BUILTIN="hourglass"/>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1733527358995" ID="ID_1763413562" MODIFIED="1780347303541" TEXT="Integrationstest &#x2014; im Test-Setup">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1733527358995" ID="ID_1763413562" MODIFIED="1796160177210" TEXT="Integrationstest &#x2014; im Test-Setup">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
     <p>
-      Nodes werden hier noch direkt erzeugt und verwenden die automatische Heap-Allokation; denn es geht um die Zusammenarbeit der Funktionalit&#228;t <i>in den Render-Nodes.</i>
+      Nodes werden hier noch direkt erzeugt und verwenden Dummy-Berechnungen; denn es geht um die Zusammenarbeit der Funktionalit&#228;t <i>in den Render-Nodes.</i>&#160;Soweit m&#246;glich werden jedoch bereits die high-level Services als Schnittstelle verwendet, wie z.B. AllocationCluster, NodeBuilder und ein EngineBufferManager &#8212; jedoch lokal, ohne diese als globale Services zu betreiben
     </p>
   </body>
 </html></richcontent>
@@ -134335,6 +134341,43 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796166541233" ID="ID_1294774476" MODIFIED="1796169837228" TEXT="Nun eine definitive Anordnung schaffen">
+<linktarget COLOR="#f43c5e" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" SOURCE="ID_1662791572" STARTARROW="None" STARTINCLINATION="531;-19;"/>
+<icon BUILTIN="pencil"/>
+<node CREATED="1796166555275" ID="ID_721307624" MODIFIED="1796166573442" TEXT="der JobFunktor &#x2259; RenderInvocation">
+<node CREATED="1796166575453" ID="ID_1826665184" MODIFIED="1796166580304" TEXT="ist praktisch statisch"/>
+<node CREATED="1796166581375" ID="ID_1826651954" MODIFIED="1796166593615" TEXT="k&#xf6;nnte ggfs. noch gewisse Parametrisierung tragen"/>
+</node>
+<node CREATED="1796166601937" ID="ID_850982727" MODIFIED="1796166651519" TEXT="als weitere Parameter...">
+<node CREATED="1796166652894" ID="ID_1788625988" MODIFIED="1796166657171" TEXT="die nominalTime"/>
+<node CREATED="1796166657954" ID="ID_1063663593" MODIFIED="1796166686563" TEXT="der sourceParam">
+<node CREATED="1796166694273" ID="ID_1755745877" MODIFIED="1796166704939" TEXT="verweist direkt auf die ExitNode"/>
+<node CREATED="1796166705820" ID="ID_844405772" MODIFIED="1796166717071" TEXT="damit implizit auch auf den ModelPort und das Segment"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796169931120" ID="ID_1668474609" MODIFIED="1796169953519" TEXT="nun festzulegen: Umgang mit der Auspr&#xe4;gung">
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node CREATED="1796166741578" ID="ID_1665713206" MODIFIED="1796166745667" TEXT="der targetParam">
+<node CREATED="1796166747627" ID="ID_381521669" MODIFIED="1796166762245" TEXT="verweist auf den RenderOutputCtx im CalcStream"/>
+<node CREATED="1796166772459" ID="ID_1295448601" MODIFIED="1796166777735" TEXT="dort zug&#xe4;nglich">
+<node CREATED="1796166779666" ID="ID_1409399157" MODIFIED="1796166784174" TEXT="eine DataSink"/>
+<node CREATED="1796166788266" ID="ID_1900473603" MODIFIED="1796166807379" TEXT="eine Auspr&#xe4;gung im ModelPort"/>
+<node CREATED="1796166837476" ID="ID_1868740607" MODIFIED="1796166849542" TEXT="die ParamMap"/>
+</node>
+</node>
+</node>
+<node CREATED="1796166869047" ID="ID_1856866043" MODIFIED="1796166887866" TEXT="Aufruf der Job-Funktion...">
+<node CREATED="1796166930828" ID="ID_750440448" MODIFIED="1796166944530" TEXT="holt sich die Auspr&#xe4;gung aus dem RenderOutputCtx"/>
+<node CREATED="1796166945584" ID="ID_1243971169" MODIFIED="1796166975394" TEXT="holt daf&#xfc;r via ExitNode...">
+<node CREATED="1796166977449" ID="ID_1456317939" MODIFIED="1796167017889" TEXT="die konkrete &#xbb;exit node&#xab; &#x2259; pull-Ausgang im Node-Network"/>
+<node CREATED="1796167023420" ID="ID_1888475670" MODIFIED="1796167035645" TEXT="die Node-port-Nr"/>
+</node>
+<node CREATED="1796167101655" ID="ID_508668289" MODIFIED="1796167139717" TEXT="l&#xf6;st auf nominalTime &#x27fc; output-frame-Nr"/>
+<node CREATED="1796167148716" ID="ID_1370131324" MODIFIED="1796167171741" TEXT="belegt in der DataSink diese frame-Nr &#x27fc; BuffHandle"/>
+<node CREATED="1796167177491" ID="ID_888985533" MODIFIED="1796167222078" TEXT="Node-Pull (port, buffHandle, nomTime, paramMap)"/>
+<node CREATED="1796167272796" ID="ID_156150250" MODIFIED="1796167281854" TEXT="BuffHandle::commit() und release()"/>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1782657184140" ID="ID_1357760054" MODIFIED="1782657200052" TEXT="die eigentliche Invocation auszuf&#xfc;hren">
@@ -134354,25 +134397,46 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1782264256180" ID="ID_901821600" MODIFIED="1796084263286" TEXT="daraus dann die Bestandteile der RenderInvocation extrahieren">
-<arrowlink COLOR="#535988" DESTINATION="ID_462733128" ENDARROW="Default" ENDINCLINATION="-21;-42;" ID="Arrow_ID_161274584" STARTARROW="None" STARTINCLINATION="-46;2;"/>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1782264256180" ID="ID_901821600" MODIFIED="1796163044663" TEXT="daraus dann die Bestandteile der RenderInvocation extrahieren">
+<arrowlink COLOR="#535988" DESTINATION="ID_462733128" ENDARROW="Default" ENDINCLINATION="42;-286;" ID="Arrow_ID_161274584" STARTARROW="None" STARTINCLINATION="-46;2;"/>
 <icon BUILTIN="hourglass"/>
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1780347433017" ID="ID_713293660" MODIFIED="1780347450273" TEXT="Ziel: eine vollst&#xe4;ndige RenderInvocation">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1780347433017" ID="ID_713293660" MODIFIED="1796160368762" TEXT="Ziel: alle Bestandteile einer Render-Invocation">
 <icon BUILTIN="flag-pink"/>
 <node BACKGROUND_COLOR="#e0c4aa" COLOR="#8b0209" CREATED="1782264597999" ID="ID_301452078" LINK="#ID_1963448958" MODIFIED="1782264691468" TEXT="getrieben von #1367 (build node invocation)">
 <icon BUILTIN="info"/>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1782263637408" ID="ID_462733128" MODIFIED="1782264427850" TEXT="Vorrausetzung: RenderInvocation_test">
-<linktarget COLOR="#535988" DESTINATION="ID_462733128" ENDARROW="Default" ENDINCLINATION="-21;-42;" ID="Arrow_ID_161274584" SOURCE="ID_901821600" STARTARROW="None" STARTINCLINATION="-46;2;"/>
-<icon BUILTIN="flag-yellow"/>
-<node CREATED="1782263732675" ID="ID_1294901812" MODIFIED="1782263746452" TEXT="dieser Unit-Test soll nur die formalen Bestandteile abstecken"/>
-<node CREATED="1782263747385" ID="ID_1293910333" MODIFIED="1782263766815" TEXT="was ben&#xf6;tigt man, um eine RenderInvocation auf dem Stack zu bauen"/>
+<node COLOR="#5b280f" CREATED="1782263747385" ID="ID_1293910333" MODIFIED="1796163012014" TEXT="was ben&#xf6;tigt man, um eine RenderInvocation auf dem Stack zu bauen">
+<icon BUILTIN="button_cancel"/>
+<node CREATED="1796162036980" ID="ID_206584663" MODIFIED="1796162061761" TEXT="sie wird nicht auf dem Stack gebaut"/>
+<node CREATED="1796162062697" ID="ID_1623910505" MODIFIED="1796162390268" TEXT="sondern ist ein JobFunktor">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Und zwar wird es diesen einmal pro Segment geben
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796162289291" ID="ID_649211930" MODIFIED="1796162373026" TEXT="kein Zwischenschritt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...ich dachte, dieser Zwischenschritt wird wohl komplex, und deshalb w&#228;re ein Invoker sinnvoll. Nun zeichnet sich aber ab, da&#223; hier lauter in-sich integrierte Komponenten zusammenarbeiten, so da&#223; der eigentliche Aufruf auf hoher Abstraktionsebene erfolgt, und klar lesbar ist
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
 <node CREATED="1782263769889" ID="ID_649997065" MODIFIED="1782263794239" TEXT="Gru&#xdf; von Henne an Ei">
 <icon BUILTIN="messagebox_warning"/>
-<node CREATED="1782263808024" ID="ID_95101090" MODIFIED="1782263817235" TEXT="wahrscheinlich wird das ein Dokumentations-Test"/>
+<node CREATED="1782263808024" ID="ID_95101090" MODIFIED="1796163234341" TEXT="l&#xe4;uft auf einen nachtr&#xe4;glichen Dokumentations-Test hinaus">
+<arrowlink COLOR="#587dc6" DESTINATION="ID_462733128" ENDARROW="Default" ENDINCLINATION="101;-209;" ID="Arrow_ID_989780498" STARTARROW="None" STARTINCLINATION="-316;15;"/>
+</node>
 <node CREATED="1782263818159" ID="ID_1396217866" MODIFIED="1782263832209" TEXT="m&#xf6;glich erst wenn ich die Integration aufbauen kann"/>
 <node CREATED="1782263867425" ID="ID_1228529734" MODIFIED="1782263909011" TEXT="also &#xbb;brutestrap&#xab;">
 <richcontent TYPE="NOTE"><html>
@@ -134383,7 +134447,6 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
     </p>
   </body>
 </html></richcontent>
-</node>
 </node>
 </node>
 </node>
@@ -134420,6 +134483,83 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="button_ok"/>
 <node COLOR="#438c98" CREATED="1776096543510" ID="ID_1238379579" LINK="#ID_1168667446" MODIFIED="1776096676503" TEXT="identifiziert..."/>
 <node COLOR="#438c98" CREATED="1776096551965" ID="ID_1894237089" LINK="#ID_779094274" MODIFIED="1776096676503" TEXT="als Test nachgebaut"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1782263637408" ID="ID_462733128" MODIFIED="1796169746522" TEXT="RenderInterface_test">
+<linktarget COLOR="#535988" DESTINATION="ID_462733128" ENDARROW="Default" ENDINCLINATION="42;-286;" ID="Arrow_ID_161274584" SOURCE="ID_901821600" STARTARROW="None" STARTINCLINATION="-46;2;"/>
+<linktarget COLOR="#587dc6" DESTINATION="ID_462733128" ENDARROW="Default" ENDINCLINATION="101;-209;" ID="Arrow_ID_989780498" SOURCE="ID_95101090" STARTARROW="None" STARTINCLINATION="-316;15;"/>
+<icon BUILTIN="pencil"/>
+<node CREATED="1796163268243" ID="ID_1189177492" MODIFIED="1796163270609" TEXT="Zweck">
+<node CREATED="1782263732675" ID="ID_1294901812" MODIFIED="1782263746452" TEXT="dieser Unit-Test soll nur die formalen Bestandteile abstecken"/>
+<node CREATED="1796162247358" ID="ID_1228624308" MODIFIED="1796162278034" TEXT="somit eine RenderInvocation verdrahten und ausf&#xfc;hren"/>
+<node CREATED="1796163356824" ID="ID_1171351826" MODIFIED="1796163365826" TEXT="legt damit die Einbettung in die Fixture fest"/>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169733773" ID="ID_629455023" MODIFIED="1796169750066" TEXT="Szenarien aufbauen">
+<icon BUILTIN="pencil"/>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169751531" ID="ID_1230968900" MODIFIED="1796169766817" TEXT="einfachst m&#xf6;gliche Node">
+<icon BUILTIN="pencil"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169770352" ID="ID_1407952588" MODIFIED="1796169794414" TEXT="mu&#xdf; hier Kontext bereitstellen">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796169798953" ID="ID_1662791572" MODIFIED="1796169843364" TEXT="damit Festlegung auf eine definitive Anordnung">
+<arrowlink COLOR="#f43c5e" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" STARTARROW="None" STARTINCLINATION="531;-19;"/>
+<icon BUILTIN="flag-pink"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169967216" HGAP="43" ID="ID_1424776843" MODIFIED="1796169987562" TEXT="auch vorl&#xe4;ufig..." VSHIFT="19">
+<icon BUILTIN="yes"/>
+<node CREATED="1796169989299" ID="ID_1246141907" LINK="#ID_1668474609" MODIFIED="1796170010393" TEXT="Festlegung bzgl. Auspr&#xe4;gungen / Node-Ports"/>
+</node>
+</node>
+<node CREATED="1796169854549" ID="ID_148752337" MODIFIED="1796169859215" TEXT="brauche">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169860396" ID="ID_6954168" MODIFIED="1796170022946" TEXT="eine ExitNode">
+<icon BUILTIN="flag-yellow"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796170026156" TEXT="einen RenderOutputCtx">
+<icon BUILTIN="hourglass"/>
+</node>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796169758266" ID="ID_385508003" MODIFIED="1796169764538" TEXT="Aufruf mit Parametern">
+<icon BUILTIN="hourglass"/>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1796160884382" ID="ID_270925942" MODIFIED="1796160897270" TEXT="Abschlu&#xdf; und Integration">
+<icon BUILTIN="forward"/>
+<node CREATED="1796160978964" ID="ID_1107744582" MODIFIED="1796160984079" TEXT="Zentrale Aufgaben">
+<node CREATED="1796160987856" ID="ID_1382911900" MODIFIED="1796163925972" TEXT="den alten Entwurf verstehen und &#xfc;berwinden">
+<icon BUILTIN="full-0"/>
+</node>
+<node CREATED="1796161401162" ID="ID_1279805952" MODIFIED="1796163929872" TEXT="den Code re-orientieren ohne ihn zu verwerfen">
+<icon BUILTIN="full-1"/>
+</node>
+<node CREATED="1796161426726" ID="ID_149008447" MODIFIED="1796163935446" TEXT="einen operativen Rahmen in der Engine schaffen">
+<icon BUILTIN="full-2"/>
+</node>
+</node>
+<node CREATED="1796161465697" ID="ID_727629190" MODIFIED="1796161475090" TEXT="Arbeitsweise">
+<node CREATED="1796161476280" ID="ID_561280583" MODIFIED="1796163941208" TEXT="Analyse und Konzeption">
+<icon BUILTIN="full-3"/>
+</node>
+<node CREATED="1796161490869" ID="ID_845374053" MODIFIED="1796163945228" TEXT="prototypische Entfaltung">
+<icon BUILTIN="full-4"/>
+</node>
+<node CREATED="1796161504628" ID="ID_451110288" MODIFIED="1796163949036" TEXT="testgetriebene Konstitution">
+<icon BUILTIN="full-5"/>
+</node>
+</node>
+<node CREATED="1796161592439" ID="ID_859077269" MODIFIED="1796161595563" TEXT="Integration">
+<node CREATED="1796161596652" ID="ID_836966691" MODIFIED="1796163953158" TEXT="ein Node-Tree spielt zusammen">
+<icon BUILTIN="full-6"/>
+</node>
+<node CREATED="1796161638697" ID="ID_1513251958" MODIFIED="1796163956941" TEXT="Ausf&#xfc;hrung mit Engine-Services">
+<icon BUILTIN="full-7"/>
+</node>
+<node CREATED="1796161694261" ID="ID_1875722366" MODIFIED="1796163960768" TEXT="Render-Invocation als Job-Funktor">
+<icon BUILTIN="full-8"/>
+</node>
+<node CREATED="1796161723091" ID="ID_1453124201" MODIFIED="1796163965366" TEXT="Aufruf desselben per Scheduler">
+<icon BUILTIN="full-9"/>
 </node>
 </node>
 </node>
@@ -167959,8 +168099,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1702414560197" ID="ID_1321884127" MODIFIED="1702414571124" TEXT="Verhalten unter echter Last beobachten">
 <icon BUILTIN="hourglass"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796074510452" ID="ID_46618209" LINK="https://issues.lumiera.org/ticket/1452" MODIFIED="1796089996719" TEXT="#1452 bring memory management up to production grades">
-<linktarget COLOR="#f4e266" DESTINATION="ID_46618209" ENDARROW="Default" ENDINCLINATION="-697;-25;" ID="Arrow_ID_877005663" SOURCE="ID_1803764637" STARTARROW="None" STARTINCLINATION="-596;27;"/>
 <linktarget COLOR="#fee390" DESTINATION="ID_46618209" ENDARROW="Default" ENDINCLINATION="-1567;-1317;" ID="Arrow_ID_240669859" SOURCE="ID_809365373" STARTARROW="None" STARTINCLINATION="-493;34;"/>
+<linktarget COLOR="#f4e266" DESTINATION="ID_46618209" ENDARROW="Default" ENDINCLINATION="-697;-25;" ID="Arrow_ID_877005663" SOURCE="ID_1803764637" STARTARROW="None" STARTINCLINATION="-596;27;"/>
 <icon BUILTIN="flag-yellow"/>
 </node>
 </node>
@@ -203928,7 +204068,11 @@ unsigned int ThreadIdAsInt = *static_cast&lt;unsigned int*&gt;(static_cast&lt;vo
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1689171357870" ID="ID_427389282" MODIFIED="1689171374221" TEXT="Scheduler ist ein Service">
 <icon BUILTIN="yes"/>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1689171388218" ID="ID_222695872" MODIFIED="1689171407366" TEXT="Extent/Epoc-based memory allocation">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1689171388218" ID="ID_222695872" MODIFIED="1796160601756" TEXT="Extent/Epoch-based memory allocation">
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#fefc4e" COLOR="#351d75" CREATED="1796160634373" ID="ID_1066749462" MODIFIED="1796160663212" TEXT="Engine bietet &#xbb;Vokabular&#xab; f&#xfc;r eine Domain-Ontology">
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
 <icon BUILTIN="yes"/>
 </node>
 </node>

@@ -33,6 +33,7 @@
 
 #include "vault/gear/job.h"
 #include "steam/engine/proc-node.hpp"
+#include "steam/engine/param-map.hpp"
 //#include "steam/engine/buffhandle.hpp"
 
 
@@ -55,7 +56,6 @@ namespace engine {
   class RenderInvocation
     : public vault::gear::JobClosure                         ////////////////////////////////////////////////TICKET #1287 : should inherit from JobFunctor, get rid of the C-isms
     {
-      ProcNode& theNode_;
       
       
       /* === JobFunctor Interface === */
@@ -74,9 +74,8 @@ namespace engine {
       void invokeJobOperation (vault::gear::JobParameter);
       
     public:
-      RenderInvocation (ProcNode& exitNode)
-        : theNode_(exitNode)
-        { }
+      RenderInvocation() = default;
+      // JobFunctor is NonCopyable (needs a stable location)
     };
   
   
