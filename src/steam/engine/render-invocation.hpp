@@ -20,6 +20,12 @@
  ** 
  ** @todo WIP-WIP-WIP 2026-12 finally about to connect the unfinished draft from 2009
  **       with the engine structures built bottom-up meanwhile    ///////////////////////////////////////////TICKET #905 : Work out what parameters are required to invoke the real code available now....
+ ** @todo 2026-12 the structure is sufficiently defined on a conceptual level now
+ **     - the sourceParam from the JobFunctor is just the entry point into the
+ **       Render Node network (and this is what we call "exit node" henceforth)
+ **     - all _moving parts_ are passed into the invocation as parameters
+ **     - the invocation just needs to combine them to set off the actual pull()
+ **     - NodeOpera_test already defines completely what has to happen for the invocation! 
  ** 
  ** @see engine::ProcNode
  ** @see turnout-system.hpp

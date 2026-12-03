@@ -15,6 +15,10 @@
  ** Effective top-level exit point to pull rendered data from the nodes network.
  ** 
  ** @todo 6/2023 WIP-WIP used as placeholder; relation to ProcNode not yet determined           /////////////TICKET #1306
+ ** @todo 12/2026 The relation is now clear: What we need here is a top-level "portal" data structure
+ **             - the individual entries are just ProcNode& ("exit node" becomes an conceptual designation)
+ **             - we need the ability to subscript by a ModelPort-Nr
+ **             - but for each such entry, we need a recursive structure of "Prerequisites"
  ** @see proc-node.hpp
  */
 
@@ -55,6 +59,9 @@ namespace engine {
    * @todo 6/2023 for the »Playback Vertical Slice« we need somehow to represent "the nodes",
    *       while the final solution how to hook up ProcNode and how to represent prerequisites
    *       remains still to be settled. So this is a placeholder to support mock testing for now.
+   * @todo 12/2026 now the structure has been clarified; the task is now to build a access data block
+   *       that holds a number of top-level entries, indexed by ModelPort-No, and for each of those,
+   *       a recursive structure of prerequisites
    * @warning ExitNode should ideally be NonCopyable, since it is referred by the JobTicket
    *          However, we need to clone-and-remould Segments (Split-Splice-Algo), and this implies
    *          that the render nodes can be shared among multiple Segments. If all these assessments

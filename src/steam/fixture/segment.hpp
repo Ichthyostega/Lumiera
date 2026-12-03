@@ -76,6 +76,8 @@ namespace fixture {
       std::deque<ExplicitPlacement> elements;
       // TODO: actually necessary??
       // TODO: ownership??
+      // TODO 2026-12 with current understanding, there seems no room for any processes reaching »upward«
+      //              from the engine into the session model; »explicit placements« belong into the builder! 
       ///////////////////////////////////////////////////////////////////////////////////////////////////////TICKET #725 : placeholder code
     public:
       explicit

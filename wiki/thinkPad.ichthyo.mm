@@ -100129,8 +100129,9 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
   </body>
 </html></richcontent>
 </node>
-<node COLOR="#338800" CREATED="1686697046607" ID="ID_1765761108" MODIFIED="1686697074312" TEXT="die Channel-Tabelle f&#xe4;llt aus logischen Gr&#xfc;nden weg">
+<node COLOR="#338800" CREATED="1686697046607" ID="ID_1765761108" MODIFIED="1796336823010" TEXT="die Channel-Tabelle f&#xe4;llt aus logischen Gr&#xfc;nden weg">
 <arrowlink COLOR="#32bc16" DESTINATION="ID_804638831" ENDARROW="Default" ENDINCLINATION="194;0;" ID="Arrow_ID_1177586994" STARTARROW="None" STARTINCLINATION="13;81;"/>
+<linktarget COLOR="#e8feb5" DESTINATION="ID_1765761108" ENDARROW="Default" ENDINCLINATION="273;13;" ID="Arrow_ID_1321495234" SOURCE="ID_544096960" STARTARROW="None" STARTINCLINATION="960;0;"/>
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
@@ -106236,6 +106237,10 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1685802741818" ID="ID_87044302" MODIFIED="1782600490236" TEXT="DataSink(Handle)">
 <linktarget COLOR="#4b3ea5" DESTINATION="ID_87044302" ENDARROW="Default" ENDINCLINATION="1839;-50;" ID="Arrow_ID_594271482" SOURCE="ID_953619048" STARTARROW="None" STARTINCLINATION="669;36;"/>
 <icon BUILTIN="flag-yellow"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796330449021" ID="ID_1552100266" MODIFIED="1796330518940" TEXT="tats&#xe4;chlich sind hier noch mehr Kontext-Infos notwendig">
+<linktarget COLOR="#e82143" DESTINATION="ID_1552100266" ENDARROW="Default" ENDINCLINATION="356;0;" ID="Arrow_ID_123633104" SOURCE="ID_1410480519" STARTARROW="None" STARTINCLINATION="270;11;"/>
+<icon BUILTIN="messagebox_warning"/>
+</node>
 <node CREATED="1782600386128" ID="ID_43350143" MODIFIED="1782600510006" TEXT="m&#xf6;glich: Pointer auf einen RenderCtx">
 <arrowlink COLOR="#454784" DESTINATION="ID_998290585" ENDARROW="Default" ENDINCLINATION="960;0;" ID="Arrow_ID_1166250847" STARTARROW="None" STARTINCLINATION="1286;94;"/>
 <icon BUILTIN="idea"/>
@@ -106650,7 +106655,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1683836197004" ID="ID_885444410" MODIFIED="1684870427760" TEXT="getPrerequisites">
 <linktarget COLOR="#eb64a1" DESTINATION="ID_885444410" ENDARROW="Default" ENDINCLINATION="213;-1966;" ID="Arrow_ID_1011579074" SOURCE="ID_993440863" STARTARROW="None" STARTINCLINATION="-384;23;"/>
 <icon BUILTIN="pencil"/>
-<node COLOR="#338800" CREATED="1684870442737" ID="ID_728138659" MODIFIED="1684870510425" TEXT="implementiert durch Transformation interner Datenstrukturen">
+<node COLOR="#338800" CREATED="1684870442737" ID="ID_728138659" MODIFIED="1796337131648" TEXT="implementiert durch Transformation interner Datenstrukturen">
 <arrowlink COLOR="#92f974" DESTINATION="ID_599701197" ENDARROW="Default" ENDINCLINATION="-476;357;" ID="Arrow_ID_766289667" STARTARROW="None" STARTINCLINATION="391;17;"/>
 <icon BUILTIN="button_ok"/>
 </node>
@@ -106677,7 +106682,54 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 </node>
-<node CREATED="1681167579899" ID="ID_428564529" MODIFIED="1681167585941" TEXT="createJobFor(FrameCoord)"/>
+<node CREATED="1681167579899" ID="ID_428564529" MODIFIED="1681167585941" TEXT="createJobFor(FrameCoord)">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796329105433" ID="ID_165362873" MODIFIED="1796331613858" TEXT="Integration/VerticalSlice &#x27f9; eine weitere Verkn&#xfc;pfung notwendig">
+<linktarget COLOR="#d30a2a" DESTINATION="ID_165362873" ENDARROW="Default" ENDINCLINATION="-1264;54;" ID="Arrow_ID_214654235" SOURCE="ID_1418144805" STARTARROW="None" STARTINCLINATION="-1232;75;"/>
+<icon BUILTIN="bell"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796329937451" ID="ID_142085953" MODIFIED="1796329966560" TEXT="in den Job mu&#xdf; auch die Exit-Node eingehen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das ist easy, die Info ist im JobTicket da
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796329967988" ID="ID_206698513" MODIFIED="1796330015844" TEXT="Aber: wir brauchen auch den Output-Kontext">
+<icon BUILTIN="messagebox_warning"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796330017777" ID="ID_306374232" MODIFIED="1796330024232" TEXT="Architektur-Mismatch?">
+<icon BUILTIN="help"/>
+<node CREATED="1796331853020" ID="ID_798623750" MODIFIED="1796331962626" TEXT="zun&#xe4;chst f&#xe4;llt eine Asymetrie auf">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...das JobTicket ist bereits ziemlich konkret und Implementierungs-nah, insofern die Node-Struktur direkt reflektiert wird &#8212; aber die andere Seite, der Output-Context ist auf der Ebene komplett unverkn&#252;pft
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796331872073" ID="ID_1901002295" MODIFIED="1796332004380" TEXT="die Pipeline ist aber in Layern aufgebaut">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...was darauf hindeuten w&#252;rde, da&#223; hier bereits auf Architektur-Ebene eine Faktorisierung sich abzeichnet (die ich blo&#223; noch gar nicht so recht verstanden habe)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1796330059947" ID="ID_390065431" MODIFIED="1796330070667" TEXT="das w&#xe4;re ein rein &#xbb;durchlaufender&#xab; Posten..."/>
+<node CREATED="1796330071817" ID="ID_1410480519" MODIFIED="1796330518940" TEXT="man k&#xf6;nnte ihn ggfs. in einem weiteren Schritt im Job anreichern?">
+<arrowlink COLOR="#b65c7e" DESTINATION="ID_234544119" ENDARROW="Default" ENDINCLINATION="497;0;" ID="Arrow_ID_1734012629" STARTARROW="None" STARTINCLINATION="626;28;"/>
+<arrowlink COLOR="#e82143" DESTINATION="ID_1552100266" ENDARROW="Default" ENDINCLINATION="356;0;" ID="Arrow_ID_123633104" STARTARROW="None" STARTINCLINATION="270;11;"/>
+</node>
+</node>
+</node>
+</node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1681861351924" ID="ID_446140172" MODIFIED="1719150971770" TEXT="Builder-Mechanismus bereitstellen">
 <icon BUILTIN="bell"/>
 </node>
@@ -106708,7 +106760,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <arrowlink COLOR="#7b88b2" DESTINATION="ID_1533405151" ENDARROW="Default" ENDINCLINATION="-1179;197;" ID="Arrow_ID_1853160081" STARTARROW="None" STARTINCLINATION="445;-24;"/>
 <icon BUILTIN="flag-yellow"/>
 </node>
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1682890675172" ID="ID_1935070165" MODIFIED="1682890762548" TEXT="nicht klar ob das Output-Protokoll einfach &quot;leer&quot; laufen kann">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1682890675172" ID="ID_1935070165" MODIFIED="1682890675172" TEXT="nicht klar ob das Output-Protokoll einfach &quot;leer&quot; laufen kann">
 <icon BUILTIN="bell"/>
 </node>
 </node>
@@ -106756,7 +106808,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1683765427639" ID="ID_394509672" MODIFIED="1683765784137" TEXT="diese Entscheidung ist eine Konsequenz des Builder-Ansatzes">
+<node CREATED="1683765427639" ID="ID_394509672" MODIFIED="1683765427639" TEXT="diese Entscheidung ist eine Konsequenz des Builder-Ansatzes">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -106788,9 +106840,10 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
 </node>
-<node COLOR="#435e98" CREATED="1685984945792" ID="ID_1941085260" MODIFIED="1685985107798" TEXT="die Aufteilung nach ModelPort mu&#xdf; oberhalb der JobTickets erfolgen">
+<node COLOR="#435e98" CREATED="1685984945792" ID="ID_1941085260" MODIFIED="1796336815571" TEXT="die Aufteilung nach ModelPort mu&#xdf; oberhalb der JobTickets erfolgen">
 <arrowlink COLOR="#1d4574" DESTINATION="ID_377967489" ENDARROW="Default" ENDINCLINATION="-5;-27;" ID="Arrow_ID_265259078" STARTARROW="None" STARTINCLINATION="44;34;"/>
 <linktarget COLOR="#274b82" DESTINATION="ID_1941085260" ENDARROW="Default" ENDINCLINATION="43;-1;" ID="Arrow_ID_1201489072" SOURCE="ID_1013067366" STARTARROW="None" STARTINCLINATION="-109;7;"/>
+<linktarget COLOR="#d1ffec" DESTINATION="ID_1941085260" ENDARROW="Default" ENDINCLINATION="926;0;" ID="Arrow_ID_434064632" SOURCE="ID_544096960" STARTARROW="None" STARTINCLINATION="502;0;"/>
 <icon BUILTIN="forward"/>
 </node>
 </node>
@@ -107243,7 +107296,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </html></richcontent>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1681742004652" ID="ID_806189817" MODIFIED="1782667279992" TEXT="Addressierung ModelPort / ExitNode">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1681742004652" ID="ID_806189817" MODIFIED="1796213737299" TEXT="Addressierung ModelPort / ExitNode">
 <linktarget COLOR="#333faf" DESTINATION="ID_806189817" ENDARROW="Default" ENDINCLINATION="47;2853;" ID="Arrow_ID_944096972" SOURCE="ID_1254295843" STARTARROW="None" STARTINCLINATION="-803;27;"/>
 <icon BUILTIN="flag-yellow"/>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1681742024628" ID="ID_1133872595" MODIFIED="1683765880297" TEXT="bis auf welchen Level wird differenziert?">
@@ -107253,7 +107306,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <linktarget COLOR="#6290c0" DESTINATION="ID_377967489" ENDARROW="Default" ENDINCLINATION="1458;-612;" ID="Arrow_ID_1683217879" SOURCE="ID_545092486" STARTARROW="None" STARTINCLINATION="36;5;"/>
 <linktarget COLOR="#1d4574" DESTINATION="ID_377967489" ENDARROW="Default" ENDINCLINATION="-5;-27;" ID="Arrow_ID_265259078" SOURCE="ID_1941085260" STARTARROW="None" STARTINCLINATION="44;34;"/>
 <icon BUILTIN="yes"/>
-<node CREATED="1685985128633" ID="ID_1088306991" MODIFIED="1685985343741" TEXT="Knackpunkt sind die Prerequisites">
+<node CREATED="1685985128633" ID="ID_1088306991" MODIFIED="1796336358224" TEXT="Knackpunkt sind die Prerequisites">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -107262,6 +107315,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
     </p>
   </body>
 </html></richcontent>
+<linktarget COLOR="#892121" DESTINATION="ID_1088306991" ENDARROW="Default" ENDINCLINATION="359;0;" ID="Arrow_ID_1741965298" SOURCE="ID_67031478" STARTARROW="None" STARTINCLINATION="-794;46;"/>
 <icon BUILTIN="info"/>
 </node>
 <node CREATED="1685986378709" ID="ID_758202290" MODIFIED="1685986501318" TEXT="weiteres Argument: Storage">
@@ -107639,8 +107693,22 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </html></richcontent>
 </node>
 </node>
-<node CREATED="1787782196830" ID="ID_1882254369" MODIFIED="1787782680346" TEXT="Stand 2026: Konvergenz auf Model-3">
+<node CREATED="1796336208742" ID="ID_67031478" MODIFIED="1796336358224" TEXT="gegen L&#xf6;sung-4 sprechen strukturelle Gr&#xfc;nde">
+<arrowlink COLOR="#892121" DESTINATION="ID_1088306991" ENDARROW="Default" ENDINCLINATION="359;0;" ID="Arrow_ID_1741965298" STARTARROW="None" STARTINCLINATION="-794;46;"/>
+<icon BUILTIN="closed"/>
+<node CREATED="1796336375101" ID="ID_433451534" MODIFIED="1796338458929" TEXT="die M&#xf6;glichkeit von Prerequisite-Tickets erzwingt eine Ordnung">
+<arrowlink COLOR="#ff6435" DESTINATION="ID_673399061" ENDARROW="Default" ENDINCLINATION="227;-8;" ID="Arrow_ID_12433394" STARTARROW="None" STARTINCLINATION="-472;0;"/>
+<linktarget COLOR="#fd8c12" DESTINATION="ID_433451534" ENDARROW="Default" ENDINCLINATION="-3773;182;" ID="Arrow_ID_399150549" SOURCE="ID_86609098" STARTARROW="None" STARTINCLINATION="601;30;"/>
+</node>
+<node CREATED="1796336396093" ID="ID_506913444" MODIFIED="1796336424252" TEXT="ModelPort &#x27f6; JobTicket &#x27f6; Prerequisite &#x27f6; ExitNode"/>
+<node CREATED="1796336440583" ID="ID_544096960" MODIFIED="1796336823010" TEXT="deshalb hatte ich schon 2023 die Struktur im JobTicket bereinigt">
+<arrowlink COLOR="#e8feb5" DESTINATION="ID_1765761108" ENDARROW="Default" ENDINCLINATION="273;13;" ID="Arrow_ID_1321495234" STARTARROW="None" STARTINCLINATION="960;0;"/>
+<arrowlink COLOR="#d1ffec" DESTINATION="ID_1941085260" ENDARROW="Default" ENDINCLINATION="926;0;" ID="Arrow_ID_434064632" STARTARROW="None" STARTINCLINATION="502;0;"/>
+</node>
+</node>
+<node CREATED="1787782196830" ID="ID_1882254369" MODIFIED="1796333859566" TEXT="Stand 2026: Konvergenz auf Model-3">
 <arrowlink COLOR="#263ebf" DESTINATION="ID_783680177" ENDARROW="Default" ENDINCLINATION="-298;-1485;" ID="Arrow_ID_924644255" STARTARROW="None" STARTINCLINATION="-1971;151;"/>
+<arrowlink COLOR="#884236" DESTINATION="ID_1165277251" ENDARROW="Default" ENDINCLINATION="-25;-63;" ID="Arrow_ID_1657123303" STARTARROW="Default" STARTINCLINATION="17;31;"/>
 <node CREATED="1787782211788" ID="ID_1456395675" MODIFIED="1787782238986" TEXT="es werden aber die gut treffenden Aspekte aus allen Modellen zusammengenommen"/>
 <node CREATED="1787782247191" ID="ID_566078078" MODIFIED="1787782275324" TEXT="die Differenzierung von OutputDesignation &#x27fc; ModelPort passiert bereits im Build-Vorgang"/>
 <node CREATED="1787782283346" ID="ID_1613206497" MODIFIED="1787782312902" TEXT="es gibt nur die aktuell tats&#xe4;chlich spielbaren ModelPorts (die aber differenziert sind)"/>
@@ -107654,12 +107722,46 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <linktarget COLOR="#77274c" DESTINATION="ID_821758494" ENDARROW="Default" ENDINCLINATION="-254;66;" ID="Arrow_ID_474260214" SOURCE="ID_811413379" STARTARROW="None" STARTINCLINATION="811;-49;"/>
 <linktarget COLOR="#462f81" DESTINATION="ID_821758494" ENDARROW="Default" ENDINCLINATION="-497;447;" ID="Arrow_ID_1332141638" SOURCE="ID_426502930" STARTARROW="None" STARTINCLINATION="827;34;"/>
 <linktarget COLOR="#6c5499" DESTINATION="ID_821758494" ENDARROW="Default" ENDINCLINATION="-305;510;" ID="Arrow_ID_1100764489" SOURCE="ID_290743732" STARTARROW="None" STARTINCLINATION="891;35;"/>
+<node CREATED="1796319269058" ID="ID_1165277251" MODIFIED="1796333859566" TEXT="Konvergenz der Modellierung (hat sich herausgebildet)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Diese Konvergenz hat sich <i>von selbst und organisch ergeben:</i>&#160; Nachdem...
+    </p>
+    <ul>
+      <li>
+        die grunds&#228;tzlichen M&#246;glichkeiten theoretisch aufgef&#228;chert waren
+      </li>
+      <li>
+        gleichzeitig ein parktischer Prototyp zur Job-Planung schrittweise komplettiert worden war
+      </li>
+      <li>
+        die re-Orientierung des Render-Node-Codes die Rolle der &#187;Auspr&#228;gung&#171; gekl&#228;rt hat
+      </li>
+    </ul>
+    <p>
+      ...hat sich &#8212; im Verlauf eines Jahres &#8212; im Hintergrund das Bild gefestigt und &#187;gelegt&#171;
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#884236" DESTINATION="ID_1165277251" ENDARROW="Default" ENDINCLINATION="-25;-63;" ID="Arrow_ID_1657123303" SOURCE="ID_1882254369" STARTARROW="Default" STARTINCLINATION="17;31;"/>
+<linktarget COLOR="#fdf2ca" DESTINATION="ID_1165277251" ENDARROW="Default" ENDINCLINATION="-1620;79;" ID="Arrow_ID_1691308709" SOURCE="ID_1694515592" STARTARROW="None" STARTINCLINATION="139;-877;"/>
+<node CREATED="1796319489387" ID="ID_1588175103" MODIFIED="1796319500863" TEXT="es schneiden sich hier...">
+<node CREATED="1796319502050" ID="ID_659704935" MODIFIED="1796319508507" TEXT="das Segment (Zeitachse)"/>
+<node CREATED="1796319509761" ID="ID_686900471" MODIFIED="1796319526917" TEXT="der Model-Port (Medienwahl)"/>
+<node CREATED="1796319528071" ID="ID_1193528179" MODIFIED="1796319551919" TEXT="Play-Kontext mit Auspr&#xe4;gung und Parametern"/>
+</node>
+<node CREATED="1796319559651" ID="ID_737377622" MODIFIED="1796319577916" TEXT="die weitergehende Strukturiertheit verbleibt im high-Level-Model"/>
+<node CREATED="1796319578768" ID="ID_1459899187" MODIFIED="1796319602706" TEXT="der Builder reduziert jeweils auf die konkreten Darstellungs- und Ausgabem&#xf6;glichkeiten"/>
+</node>
 <node CREATED="1718840201860" ID="ID_589597825" MODIFIED="1718840211116" TEXT="die ExitNode bekommt eine neue Rolle"/>
-<node CREATED="1718840212128" ID="ID_815017645" MODIFIED="1718840220877" TEXT="...n&#xe4;mlich genau dieses Mapping zu leisten">
+<node CREATED="1718840212128" ID="ID_815017645" MODIFIED="1796319839036" TEXT="...n&#xe4;mlich genau dieses Mapping zu leisten">
+<linktarget COLOR="#5192df" DESTINATION="ID_815017645" ENDARROW="Default" ENDINCLINATION="-177;312;" ID="Arrow_ID_1565001424" SOURCE="ID_1731416355" STARTARROW="None" STARTINCLINATION="707;48;"/>
 <node CREATED="1718840222671" ID="ID_965571589" MODIFIED="1718840253430" TEXT="high-Level ggfs strukturierte Model-Ports"/>
 <node CREATED="1718840235653" ID="ID_1193824692" MODIFIED="1718840248359" TEXT="einfache Liste direkt renderbare Model-Ports"/>
 </node>
-<node CREATED="1718840493478" ID="ID_1818629071" MODIFIED="1718840531013" TEXT="RenderDrive &#x27fc; ExitNode &#x27fc; konkreter ModelPort">
+<node CREATED="1718840493478" ID="ID_1818629071" MODIFIED="1796334124635" TEXT="RenderDrive &#x27fc; ExitNode &#x27fc; konkreter Node-Port">
 <node CREATED="1718840533377" ID="ID_384875437" MODIFIED="1718840544276" TEXT="aus dem RenderDrive kommt eine Selector-ID"/>
 <node CREATED="1718840546287" ID="ID_1115734390" MODIFIED="1718840557120" TEXT="die ExitNode kann diese interpretieren"/>
 <node CREATED="1718841574472" ID="ID_272649775" MODIFIED="1782689478492" TEXT="und findet so zur richtigen top-Level-Node + Node-Port"/>
@@ -107721,7 +107823,16 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node COLOR="#5b280f" CREATED="1714325475892" ID="ID_724282020" MODIFIED="1714780435908" TEXT="Exit-Node korrespondiert zu genau einem Model-Port">
 <icon BUILTIN="button_cancel"/>
 </node>
-<node CREATED="1714269498746" ID="ID_647052989" MODIFIED="1714780457449" TEXT="Exit-Node bietet f&#xfc;r jeden ModelPort die notwndigen Zug&#xe4;nge"/>
+<node COLOR="#5b280f" CREATED="1714269498746" ID="ID_647052989" MODIFIED="1796337225742" TEXT="Exit-Node bietet f&#xfc;r jeden ModelPort die notwndigen Zug&#xe4;nge">
+<icon BUILTIN="button_cancel"/>
+</node>
+<node CREATED="1796337227059" ID="ID_806617664" MODIFIED="1796337241571" TEXT="2026-12 : auch das nicht...!">
+<node CREATED="1796337243747" ID="ID_905526754" MODIFIED="1796337264141" TEXT="vielmehr gibt es unterhalb des Model-Port noch eine &#xbb;Auspr&#xe4;gung&#xab;"/>
+<node CREATED="1796337265161" ID="ID_1457640069" MODIFIED="1796337283282" TEXT="und dar&#xfc;berhinaus (andere Hinsicht) hat ein JobTicket auch noch &#xbb;Prerequisites&#xab;"/>
+<node CREATED="1796337287422" ID="ID_673399061" MODIFIED="1796338242893" TEXT="deshalb braucht es eine mehrstufige Aufl&#xf6;sung bis man Zugang zum Node-Model hat">
+<linktarget COLOR="#ff6435" DESTINATION="ID_673399061" ENDARROW="Default" ENDINCLINATION="227;-8;" ID="Arrow_ID_12433394" SOURCE="ID_433451534" STARTARROW="None" STARTINCLINATION="-472;0;"/>
+</node>
+</node>
 <node CREATED="1714269532645" HGAP="44" ID="ID_1528088168" MODIFIED="1714780473463" TEXT="ein solcher Zugang bindet eine top-Level-Node an" VSHIFT="-19">
 <node CREATED="1714780484649" ID="ID_873502486" MODIFIED="1714780491876" TEXT="dies ist aber eine ganz normale ProcNode"/>
 <node CREATED="1714780492416" ID="ID_278692277" MODIFIED="1714780516377" TEXT="der Builder sorgt daf&#xfc;r, da&#xdf; deren Output zur DataSink des ModelPort / Feed pa&#xdf;t"/>
@@ -107936,7 +108047,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node BACKGROUND_COLOR="#f6fed9" COLOR="#ff0000" CREATED="1687302599709" ID="ID_1237500630" MODIFIED="1770829535655" TEXT="Render-Node-Invocation">
 <linktarget COLOR="#f6e1c2" DESTINATION="ID_1237500630" ENDARROW="Default" ENDINCLINATION="-1229;132;" ID="Arrow_ID_902076576" SOURCE="ID_542866774" STARTARROW="None" STARTINCLINATION="-2008;299;"/>
 <icon BUILTIN="pencil"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1687302631000" ID="ID_229742286" MODIFIED="1687302644211" TEXT="erster Enwurf von 2010">
+<node BACKGROUND_COLOR="#e1c5ca" COLOR="#990000" CREATED="1687302631000" ID="ID_229742286" MODIFIED="1796210894975" TEXT="erster Enwurf von 2010">
 <icon BUILTIN="info"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1713657957591" ID="ID_1023195884" MODIFIED="1713658011836" TEXT="#1363 reassess render node draft code">
 <linktarget COLOR="#fde0ca" DESTINATION="ID_1023195884" ENDARROW="Default" ENDINCLINATION="-1678;88;" ID="Arrow_ID_1892586048" SOURCE="ID_360606045" STARTARROW="None" STARTINCLINATION="-1536;97;"/>
@@ -108245,8 +108356,9 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </html></richcontent>
 <icon BUILTIN="smiley-oh"/>
 </node>
-<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1713744037866" ID="ID_863347622" MODIFIED="1713744085721" TEXT="ich sollte das Thema komplett neu aufrollen &#x2014; ausgehend vom &#xbb;turnout system&#xab;">
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1713744037866" ID="ID_863347622" MODIFIED="1713744037866" TEXT="ich sollte das Thema komplett neu aufrollen &#x2014; ausgehend vom &#xbb;turnout system&#xab;">
 <linktarget COLOR="#483e74" DESTINATION="ID_863347622" ENDARROW="Default" ENDINCLINATION="456;0;" ID="Arrow_ID_1595016691" SOURCE="ID_201859142" STARTARROW="None" STARTINCLINATION="426;67;"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_863347622" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_804312437" SOURCE="ID_1382911900" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
 </node>
@@ -108508,7 +108620,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="full-3"/>
 </node>
 </node>
-<node CREATED="1713823582760" ID="ID_857212769" MODIFIED="1713823865318" TEXT="Kl&#xe4;rung: einfach &#x27f6; komplex">
+<node CREATED="1713823582760" ID="ID_857212769" MODIFIED="1796213586175" TEXT="Kl&#xe4;rung: einfach &#x27f6; komplex">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_857212769" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_613682426" SOURCE="ID_561280583" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="yes"/>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1713823596151" ID="ID_252499492" MODIFIED="1720997896629" TEXT="Node-Grundstruktur">
 <icon BUILTIN="pencil"/>
@@ -108645,7 +108758,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1715037805125" ID="ID_1432652709" MODIFIED="1715037824459" TEXT="grunds&#xe4;tzlich: Konstrkution &#x2259; Verdrahtung">
 <icon BUILTIN="idea"/>
 </node>
-<node CREATED="1715037845910" ID="ID_1617576533" MODIFIED="1715037937135" TEXT="WiringSituation &#x27f6; WiringFactory &#x27fc; Connectivity &#x27f9; ProcNode als Fa&#xe7;ade">
+<node CREATED="1715037845910" ID="ID_1617576533" MODIFIED="1715037845910" TEXT="WiringSituation &#x27f6; WiringFactory &#x27fc; Connectivity &#x27f9; ProcNode als Fa&#xe7;ade">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1617576533" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_287184170" SOURCE="ID_561280583" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="info"/>
 <node CREATED="1715039318386" ID="ID_930788559" MODIFIED="1715039341769" TEXT="Doku lesen: RfC DesignRenderNodesInterface">
 <icon BUILTIN="info"/>
@@ -109033,6 +109147,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 <node BACKGROUND_COLOR="#f0e3c5" COLOR="#990000" CREATED="1719970252027" ID="ID_1241897346" MODIFIED="1720997987064" TEXT="Builder-Schema">
 <linktarget COLOR="#b82d72" DESTINATION="ID_1241897346" ENDARROW="Default" ENDINCLINATION="-200;386;" ID="Arrow_ID_1194515432" SOURCE="ID_912277542" STARTARROW="None" STARTINCLINATION="-600;-89;"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1241897346" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1192032058" SOURCE="ID_561280583" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="pencil"/>
 <node CREATED="1719971327507" ID="ID_1941686244" MODIFIED="1720050731701" TEXT="Level-2">
 <node CREATED="1719970302300" ID="ID_87633601" MODIFIED="1719970332019" TEXT="Prinzip: 1:1 als Default + explizite Abweichung">
@@ -109881,7 +109996,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
 <node CREATED="1720053176857" ID="ID_239650652" MODIFIED="1720053226806" TEXT="gewi&#xdf; wird es weitere Callbacks geben, die bereits auf einem h&#xf6;heren Level aktiviert werden"/>
-<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1720053264453" ID="ID_1065771845" MODIFIED="1720053969635" TEXT="damit wurde das Grundmuster der Domain-Ontology-Integration festgestellt">
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1720053264453" ID="ID_1065771845" MODIFIED="1796319638168" TEXT="damit wurde das Grundmuster der Domain-Ontology-Integration festgestellt">
 <arrowlink COLOR="#5f2a35" DESTINATION="ID_154423823" ENDARROW="Default" ENDINCLINATION="1034;37;" ID="Arrow_ID_140292863" STARTARROW="None" STARTINCLINATION="-1126;43;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
@@ -110067,6 +110182,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 <node CREATED="1715472577657" ID="ID_302214544" MODIFIED="1721059070643" TEXT="Conststituents">
+<linktarget COLOR="#31226e" DESTINATION="ID_302214544" ENDARROW="Default" ENDINCLINATION="-2;57;" ID="Arrow_ID_1947493530" SOURCE="ID_899523613" STARTARROW="Default" STARTINCLINATION="15;-104;"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_302214544" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_83997405" SOURCE="ID_561280583" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <linktarget COLOR="#213c5d" DESTINATION="ID_302214544" ENDARROW="Default" ENDINCLINATION="-1401;249;" ID="Arrow_ID_1826313960" SOURCE="ID_1408055854" STARTARROW="None" STARTINCLINATION="-2189;-101;"/>
 <node CREATED="1715522273278" ID="ID_1913846736" MODIFIED="1715522278674" TEXT="Connectivity">
 <node CREATED="1715522355278" ID="ID_643217286" MODIFIED="1715522359472" TEXT="rein statisch"/>
@@ -110105,9 +110222,13 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1721057759756" ID="ID_478735553" MODIFIED="1721057778279" TEXT="bietet eine Service-Palette"/>
 <node CREATED="1721057778908" ID="ID_227275519" MODIFIED="1721057787928" TEXT="zentral: die BufferProvider"/>
 </node>
-<node CREATED="1715525109342" ID="ID_1198302937" MODIFIED="1715525114482" TEXT="FeedManifold">
+<node CREATED="1715525109342" ID="ID_1198302937" MODIFIED="1796214020066" TEXT="FeedManifold">
+<arrowlink COLOR="#5555ba" DESTINATION="ID_282329743" ENDARROW="Default" ENDINCLINATION="-669;-41;" ID="Arrow_ID_1027860060" STARTARROW="None" STARTINCLINATION="-1545;303;"/>
 <node CREATED="1715525115406" ID="ID_1864118924" MODIFIED="1715525120160" TEXT="transient pro Aufruf"/>
 <node CREATED="1715525121189" ID="ID_1124710161" MODIFIED="1715525144454" TEXT="verweist auf alle Eingabe + Ausgabe-Buffer"/>
+<node CREATED="1796214641393" ID="ID_707226285" MODIFIED="1796214787554" TEXT="bietet typisierte Storage f&#xfc;r Buffer und Parameter">
+<arrowlink COLOR="#4d5d68" DESTINATION="ID_1347066000" ENDARROW="Default" ENDINCLINATION="-180;-1188;" ID="Arrow_ID_888473958" STARTARROW="None" STARTINCLINATION="2445;137;"/>
+</node>
 </node>
 <node CREATED="1715526110409" ID="ID_1292489945" MODIFIED="1715526113549" TEXT="Allocator">
 <node CREATED="1715526220166" ID="ID_533981284" MODIFIED="1715526235924" TEXT="Zugang via Turnout &#x27f6; TurnoutSystem"/>
@@ -113644,7 +113765,9 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1713823635758" ID="ID_899523613" MODIFIED="1713823821818" TEXT="Gundelemente des Aufrufs">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1713823635758" ID="ID_899523613" MODIFIED="1796213701716" TEXT="Gundelemente des Aufrufs">
+<arrowlink COLOR="#31226e" DESTINATION="ID_302214544" ENDARROW="Default" ENDINCLINATION="-2;57;" ID="Arrow_ID_1947493530" STARTARROW="Default" STARTINCLINATION="15;-104;"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_899523613" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_927836478" SOURCE="ID_561280583" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="flag-yellow"/>
 <node CREATED="1715524107426" ID="ID_1048111807" MODIFIED="1715524113447" TEXT="Job">
 <node CREATED="1715524116854" ID="ID_701533734" MODIFIED="1715524124821" TEXT="Aufruf / Funktor"/>
@@ -113663,7 +113786,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1715524597543" ID="ID_186808652" MODIFIED="1733426801990" TEXT="enth&#xe4;lt vorkonfigurierte konkrete Aufrufstruktur"/>
 <node CREATED="1715524571366" ID="ID_305059985" MODIFIED="1715524585330" TEXT="bildet den Rahmen f&#xfc;r die Invocation"/>
 </node>
-<node CREATED="1715524648987" ID="ID_1049448500" MODIFIED="1715524653531" TEXT="TurnoutSystem">
+<node CREATED="1715524648987" ID="ID_1049448500" MODIFIED="1715524648987" TEXT="TurnoutSystem">
+<arrowlink COLOR="#552444" DESTINATION="ID_1687015571" ENDARROW="Default" ENDINCLINATION="25;-155;" ID="Arrow_ID_415146215" STARTARROW="Default" STARTINCLINATION="-7;183;"/>
 <node CREATED="1715524655061" ID="ID_598019967" MODIFIED="1715524664389" TEXT="die Gesamtheit aller Turnouts"/>
 <node CREATED="1715524716035" ID="ID_310789149" MODIFIED="1733427107118" TEXT="wird konkret vom Job aktiviert"/>
 <node CREATED="1715524564307" ID="ID_1928346681" MODIFIED="1715524570346" TEXT="wird transient auf dem Stack erzeugt"/>
@@ -113672,6 +113796,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1713823642113" ID="ID_1687015571" MODIFIED="1733425159453" TEXT="TurnoutSystem als Zentral-Element">
+<linktarget COLOR="#552444" DESTINATION="ID_1687015571" ENDARROW="Default" ENDINCLINATION="25;-155;" ID="Arrow_ID_415146215" SOURCE="ID_1049448500" STARTARROW="Default" STARTINCLINATION="-7;183;"/>
 <linktarget COLOR="#970836" DESTINATION="ID_1687015571" ENDARROW="Default" ENDINCLINATION="-844;61;" ID="Arrow_ID_1744365913" SOURCE="ID_1779704166" STARTARROW="None" STARTINCLINATION="-926;-111;"/>
 <icon BUILTIN="flag-yellow"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1714997707508" ID="ID_665814613" MODIFIED="1714997710914" TEXT="Analyse">
@@ -116101,6 +116226,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1733525831136" ID="ID_1553180375" MODIFIED="1735016487972" TEXT="NodeBuilder_test">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1553180375" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1204859386" SOURCE="ID_451110288" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="pencil"/>
 <node CREATED="1733525872194" ID="ID_1854723929" MODIFIED="1734881716076" TEXT="Erzeugen einzelner Nodes durch den Node-Builder">
 <icon BUILTIN="info"/>
@@ -116379,7 +116505,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <linktarget COLOR="#fdd3b6" DESTINATION="ID_1102491970" ENDARROW="Default" ENDINCLINATION="-366;-51;" ID="Arrow_ID_1227159439" SOURCE="ID_943908122" STARTARROW="None" STARTINCLINATION="30;255;"/>
 <linktarget COLOR="#78606d" DESTINATION="ID_1102491970" ENDARROW="Default" ENDINCLINATION="-1276;-2250;" ID="Arrow_ID_187211972" SOURCE="ID_1428576691" STARTARROW="None" STARTINCLINATION="-962;146;"/>
 <icon BUILTIN="button_ok"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#61226b" CREATED="1733532301363" ID="ID_902320359" MODIFIED="1733532511373" STYLE="bubble" TEXT="&#xbb;Centrepiece&#xab;">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#61226b" CREATED="1733532301363" ID="ID_902320359" MODIFIED="1796215356074" STYLE="bubble" TEXT="&#xbb;Centrepiece&#xab;">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -116388,7 +116514,20 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
     </p>
   </body>
 </html></richcontent>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_902320359" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_306808400" SOURCE="ID_451110288" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <font BOLD="true" NAME="SansSerif" SIZE="14"/>
+<node BACKGROUND_COLOR="#a7ccde" COLOR="#435e98" CREATED="1796215367436" ID="ID_541774007" MODIFIED="1796215766670" TEXT="aufbauen">
+<arrowlink COLOR="#618ce3" DESTINATION="ID_1552638838" ENDARROW="Default" ENDINCLINATION="-485;-60;" ID="Arrow_ID_1173534122" STARTARROW="None" STARTINCLINATION="1076;275;"/>
+<font NAME="SansSerif" SIZE="10"/>
+</node>
+<node BACKGROUND_COLOR="#a7ccde" COLOR="#435e98" CREATED="1796215425251" ID="ID_684293633" MODIFIED="1796215754037" TEXT="verbinden">
+<arrowlink COLOR="#618ce3" DESTINATION="ID_710807643" ENDARROW="Default" ENDINCLINATION="-485;-60;" ID="Arrow_ID_1226062242" STARTARROW="None" STARTINCLINATION="1076;275;"/>
+<font NAME="SansSerif" SIZE="10"/>
+</node>
+<node BACKGROUND_COLOR="#a7ccde" COLOR="#435e98" CREATED="1796215429052" ID="ID_1752802403" MODIFIED="1796215788682" TEXT="aktivieren">
+<arrowlink COLOR="#618ce3" DESTINATION="ID_27361429" ENDARROW="Default" ENDINCLINATION="-485;-60;" ID="Arrow_ID_1940585481" STARTARROW="None" STARTINCLINATION="1076;275;"/>
+<font NAME="SansSerif" SIZE="10"/>
+</node>
 </node>
 <node COLOR="#338800" CREATED="1713823379083" ID="ID_673154392" LINK="#ID_888185703" MODIFIED="1740002384856" TEXT="die drei Stufen der Verschaltung">
 <linktarget COLOR="#01c3fe" DESTINATION="ID_673154392" ENDARROW="Default" ENDINCLINATION="3;-16;" ID="Arrow_ID_894402730" SOURCE="ID_1747091374" STARTARROW="None" STARTINCLINATION="-472;32;"/>
@@ -116407,6 +116546,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="smily_bad"/>
 </node>
 <node COLOR="#435e98" CREATED="1718927843580" ID="ID_1971619594" MODIFIED="1740002348442" TEXT="ich mu&#xdf; wohl die Invocation-Sequenz nochmal durchdenken">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1971619594" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1036307960" SOURCE="ID_1279805952" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="yes"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1718932766972" ID="ID_616923504" MODIFIED="1718933366650" TEXT="mount">
 <icon BUILTIN="full-1"/>
@@ -117337,6 +117477,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <linktarget COLOR="#3d57e5" DESTINATION="ID_8397683" ENDARROW="Default" ENDINCLINATION="-362;29;" ID="Arrow_ID_543535373" SOURCE="ID_1619627824" STARTARROW="None" STARTINCLINATION="258;19;"/>
 <icon BUILTIN="help"/>
 <node COLOR="#435e98" CREATED="1719790298955" HGAP="27" ID="ID_282329743" MODIFIED="1738781799585" TEXT="liefert die Spec f&#xfc;r das Anlegen der FeedManifold" VSHIFT="17">
+<linktarget COLOR="#5555ba" DESTINATION="ID_282329743" ENDARROW="Default" ENDINCLINATION="-669;-41;" ID="Arrow_ID_1027860060" SOURCE="ID_1198302937" STARTARROW="None" STARTINCLINATION="-1545;303;"/>
 <icon BUILTIN="info"/>
 <node CREATED="1719790552496" ID="ID_1623752112" MODIFIED="1719790672544" TEXT="Anzahl Ein / Aus">
 <node CREATED="1719794473589" ID="ID_982062748" MODIFIED="1719794774066" TEXT="im allgemeinen notwendige Information">
@@ -117737,6 +117878,9 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1719878835450" ID="ID_1266834138" MODIFIED="1719881785643" TEXT="offene Fragen schwer kl&#xe4;rbar ohne bereits bestehende Implementierung">
 <arrowlink COLOR="#fe894f" DESTINATION="ID_1955952978" ENDARROW="Default" ENDINCLINATION="488;466;" ID="Arrow_ID_1321734318" STARTARROW="Default" STARTINCLINATION="376;-16;"/>
 <icon BUILTIN="messagebox_warning"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f68" CREATED="1796214209531" HGAP="25" ID="ID_76213593" MODIFIED="1796214232831" TEXT="(diese wurde dann 2025 gebaut)" VSHIFT="11">
+<font NAME="SansSerif" SIZE="11"/>
+</node>
 </node>
 </node>
 <node CREATED="1719878950402" ID="ID_1676724806" MODIFIED="1719878959134" TEXT="statische/strukturelle Vorbereitung">
@@ -117784,7 +117928,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="yes"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1719880958283" ID="ID_642858705" MODIFIED="1719880983595" TEXT="mir ist noch weitgehend nebul&#xf6;s worauf sich diese Spec abst&#xfc;tzen wird">
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1719880958283" ID="ID_642858705" MODIFIED="1796214183825" TEXT="mir ist noch weitgehend nebul&#xf6;s worauf sich diese Spec abst&#xfc;tzen wird">
 <icon BUILTIN="hourglass"/>
 <node CREATED="1719882011360" ID="ID_1956877154" MODIFIED="1719882030105" TEXT="hier geht vermutlich so etwas wie ein &#xbb;Render-Path&#xab; mit ein"/>
 <node CREATED="1719882031901" ID="ID_598271944" MODIFIED="1719882082444">
@@ -117831,9 +117975,10 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="yes"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1719883006771" ID="ID_162502109" MODIFIED="1719883136999" TEXT="zus&#xe4;tzlich vermutlich ein Anteil, der zum &#xbb;WeavingPattern&#xab; geh&#xf6;rt">
-<icon BUILTIN="flag-yellow"/>
-<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1719883032024" ID="ID_1237638319" MODIFIED="1719883045862" TEXT="ggfs wird dadurch das Thema Output-Select erschlagen">
+<node BACKGROUND_COLOR="#ddc0af" COLOR="#990033" CREATED="1719883006771" ID="ID_162502109" MODIFIED="1796214365649" TEXT="zus&#xe4;tzlich vermutlich ein Anteil, der zum &#xbb;WeavingPattern&#xab; geh&#xf6;rt">
+<arrowlink COLOR="#810f3c" DESTINATION="ID_1041217509" ENDARROW="Default" ENDINCLINATION="-453;0;" ID="Arrow_ID_1409146253" STARTARROW="None" STARTINCLINATION="342;-14;"/>
+<icon BUILTIN="help"/>
+<node COLOR="#520099" CREATED="1719883032024" ID="ID_1237638319" MODIFIED="1796214128452" TEXT="ggfs wird dadurch das Thema Output-Select erschlagen">
 <icon BUILTIN="help"/>
 <node CREATED="1719964264459" ID="ID_1987324712" MODIFIED="1719964267642" TEXT="so ist es"/>
 <node CREATED="1719964268008" ID="ID_1769761109" MODIFIED="1719964298202" TEXT="und zwar bereits im Invocation-Adapter">
@@ -117851,7 +117996,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="forward"/>
 <node CREATED="1719969263136" ID="ID_143809989" MODIFIED="1719969292895" TEXT="holt sich von den richtigen Eingangs-&#xbb;Slots&#xab; die Buffer-Pointer"/>
 <node CREATED="1719969310177" ID="ID_907288028" MODIFIED="1719969326587" TEXT="holt sich von den richtigen Ausgangs-&#xbb;Slots&#xab; die Buffer-Pointer"/>
-<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1719969439048" ID="ID_1041217509" MODIFIED="1719969634502" TEXT="Achtung: diese Info ist implizit und wird i.e.R nicht weiter materialisiert">
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1719969439048" ID="ID_1041217509" MODIFIED="1719969439048" TEXT="Achtung: diese Info ist implizit und wird i.e.R nicht weiter materialisiert">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -117860,6 +118005,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
     </p>
   </body>
 </html></richcontent>
+<linktarget COLOR="#810f3c" DESTINATION="ID_1041217509" ENDARROW="Default" ENDINCLINATION="-453;0;" ID="Arrow_ID_1409146253" SOURCE="ID_162502109" STARTARROW="None" STARTINCLINATION="342;-14;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
 </node>
@@ -117871,9 +118017,9 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1719967744028" ID="ID_1119707110" MODIFIED="1719968382986" TEXT="Berechnungs-Strategie ist ein weiterer Freiheitsgard">
+<node BACKGROUND_COLOR="#eed7af" COLOR="#990000" CREATED="1719967744028" ID="ID_1119707110" MODIFIED="1796214155985" TEXT="Berechnungs-Strategie ist ein weiterer Freiheitsgard">
 <linktarget COLOR="#961457" DESTINATION="ID_1119707110" ENDARROW="Default" ENDINCLINATION="989;-28;" ID="Arrow_ID_1007029324" SOURCE="ID_339209474" STARTARROW="None" STARTINCLINATION="894;52;"/>
-<icon BUILTIN="flag-yellow"/>
+<icon BUILTIN="bell"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1719967803009" ID="ID_1698494454" MODIFIED="1719968250669" TEXT="&#x27f9; die Reihenfolge der Lead-Pulls mu&#xdf; vom Builder w&#xe4;hlbar sein">
 <linktarget COLOR="#5e5e77" DESTINATION="ID_1698494454" ENDARROW="Default" ENDINCLINATION="-306;13;" ID="Arrow_ID_151141126" SOURCE="ID_172436088" STARTARROW="None" STARTINCLINATION="610;45;"/>
 <icon BUILTIN="yes"/>
@@ -117894,8 +118040,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1719883146876" ID="ID_1419351822" MODIFIED="1719883161609" TEXT="Typ/Art des Invocation-Adapters vorkonfiguireren">
-<icon BUILTIN="flag-yellow"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1719883146876" ID="ID_1419351822" MODIFIED="1796214093507" TEXT="Typ/Art des Invocation-Adapters vorkonfiguireren">
+<icon BUILTIN="yes"/>
 </node>
 </node>
 <node CREATED="1719880741433" ID="ID_576795752" MODIFIED="1719880852711" TEXT="schwer einsch&#xe4;tzbare Performance-Relevanz">
@@ -117963,10 +118109,11 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="idea"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1719964416438" HGAP="61" ID="ID_495934512" MODIFIED="1719967866179" TEXT="hier komme ich ohne Prototyping nicht weiter" VSHIFT="39">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1719964416438" HGAP="61" ID="ID_495934512" MODIFIED="1796214855315" TEXT="hier komme ich ohne Prototyping nicht weiter" VSHIFT="39">
 <arrowlink COLOR="#5e2f3f" DESTINATION="ID_1199569608" ENDARROW="Default" ENDINCLINATION="-1226;-72;" ID="Arrow_ID_1409703862" STARTARROW="None" STARTINCLINATION="-302;19;"/>
 <linktarget COLOR="#8e213e" DESTINATION="ID_495934512" ENDARROW="Default" ENDINCLINATION="548;-1633;" ID="Arrow_ID_1445467180" SOURCE="ID_797574499" STARTARROW="None" STARTINCLINATION="1411;76;"/>
 <linktarget COLOR="#ff6936" DESTINATION="ID_495934512" ENDARROW="Default" ENDINCLINATION="-884;1900;" ID="Arrow_ID_1128127655" SOURCE="ID_860129802" STARTARROW="None" STARTINCLINATION="709;49;"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_495934512" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_637555319" SOURCE="ID_845374053" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="yes"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1728497991103" ID="ID_1877481634" MODIFIED="1739225176178" TEXT="Top-down Bottom-up">
 <icon BUILTIN="yes"/>
@@ -118464,8 +118611,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1720546461284" ID="ID_704402784" MODIFIED="1720567304893" TEXT="Skizze ins Unreine : eine Invocation">
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1720546461284" ID="ID_704402784" MODIFIED="1796214398516" TEXT="Skizze ins Unreine : eine Invocation">
+<icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#ddd4af" COLOR="#61382a" CREATED="1728498487559" ID="ID_1936996983" MODIFIED="1739225147208" TEXT="Einsicht: das mu&#xdf; ein bottom-up-Prototyping sein....">
 <icon BUILTIN="idea"/>
 </node>
@@ -118996,6 +119143,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1734060125195" ID="ID_1347066000" MODIFIED="1736050519694" TEXT="Entwurf um Storage + Funktor f&#xfc;r Parameter erg&#xe4;nzen">
+<linktarget COLOR="#4d5d68" DESTINATION="ID_1347066000" ENDARROW="Default" ENDINCLINATION="-180;-1188;" ID="Arrow_ID_888473958" SOURCE="ID_707226285" STARTARROW="None" STARTINCLINATION="2445;137;"/>
 <linktarget COLOR="#216db0" DESTINATION="ID_1347066000" ENDARROW="Default" ENDINCLINATION="-925;49;" ID="Arrow_ID_1367798112" SOURCE="ID_1795912761" STARTARROW="None" STARTINCLINATION="532;31;"/>
 <icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1734060219654" ID="ID_64712491" MODIFIED="1734060380089" TEXT="Konzeption der Nutz-Muster">
@@ -120492,7 +120640,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
   </body>
 </html></richcontent>
 </node>
-<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1734744072910" ID="ID_1939738477" MODIFIED="1734744776833" TEXT="Einzel-Konfiguration">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1734744072910" ID="ID_1939738477" MODIFIED="1734744072910" TEXT="Einzel-Konfiguration">
 <arrowlink COLOR="#924ccf" DESTINATION="ID_800449027" ENDARROW="Default" ENDINCLINATION="-824;-50;" ID="Arrow_ID_1221055966" STARTARROW="None" STARTINCLINATION="31;237;"/>
 <node CREATED="1734744081845" ID="ID_370055573" MODIFIED="1734744085072" TEXT="Cache"/>
 <node CREATED="1734744086332" ID="ID_1957562277" MODIFIED="1734744092621" TEXT="Konstruktor-Funktionen"/>
@@ -121929,6 +122077,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721000066150" ID="ID_1111138525" MODIFIED="1739065017313" TEXT="auch dieses per Prototyping ausarbeiten">
 <linktarget COLOR="#b90172" DESTINATION="ID_1111138525" ENDARROW="Default" ENDINCLINATION="2;-47;" ID="Arrow_ID_248579830" SOURCE="ID_1888404885" STARTARROW="None" STARTINCLINATION="-4;46;"/>
 <linktarget COLOR="#ff6936" DESTINATION="ID_1111138525" ENDARROW="Default" ENDINCLINATION="-884;1900;" ID="Arrow_ID_456241753" SOURCE="ID_1138984645" STARTARROW="None" STARTINCLINATION="692;47;"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1111138525" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1922703712" SOURCE="ID_845374053" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1721001272080" ID="ID_1644136965" MODIFIED="1721001278238" TEXT="mu&#xdf; irgendwie N festlegen"/>
 <node CREATED="1721001278759" ID="ID_1598574377" MODIFIED="1721001291674" TEXT="weitere Schwierigkeit: die FUN initialisieren"/>
@@ -123550,7 +123699,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1734743613671" ID="ID_1767689265" MODIFIED="1734743682641" TEXT="sollte zu Beginn gleich eingef&#xfc;llt werden">
 <icon BUILTIN="yes"/>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1734743627506" ID="ID_800449027" MODIFIED="1734744776833" TEXT="kann dann explizit &#xfc;berschrieben werden">
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1734743627506" ID="ID_800449027" MODIFIED="1734743627506" TEXT="kann dann explizit &#xfc;berschrieben werden">
 <linktarget COLOR="#924ccf" DESTINATION="ID_800449027" ENDARROW="Default" ENDINCLINATION="-824;-50;" ID="Arrow_ID_1221055966" SOURCE="ID_1939738477" STARTARROW="None" STARTINCLINATION="31;237;"/>
 <icon BUILTIN="idea"/>
 <node CREATED="1734743638683" ID="ID_1515860365" MODIFIED="1734743787868" TEXT="es sind Buffer-Builder-Functions">
@@ -130634,8 +130783,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1739997895173" ID="ID_1896868224" MODIFIED="1739997911554" TEXT="&#x27f9; es kann keine nicht-freigegebenen Buffer geben"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1739995679361" ID="ID_666676565" MODIFIED="1739995690692" STYLE="bubble" TEXT="komplexer Integrationstest l&#xe4;uft!!">
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1739995679361" ID="ID_666676565" MODIFIED="1796215982931" STYLE="bubble" TEXT="komplexer Integrationstest l&#xe4;uft!!">
 <edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_666676565" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_948393275" SOURCE="ID_836966691" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <font NAME="SansSerif" SIZE="17"/>
 <node COLOR="#338800" CREATED="1739998196190" ID="ID_381449954" MODIFIED="1739998304050" STYLE="fork" TEXT="Zahl der belegten Buffer ist korrekt">
 <richcontent TYPE="NOTE"><html>
@@ -132627,6 +132777,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1719181051848" ID="ID_1552638838" MODIFIED="1736199371358" TEXT="Ziel f&#xfc;r diesen Testfall">
+<linktarget COLOR="#618ce3" DESTINATION="ID_1552638838" ENDARROW="Default" ENDINCLINATION="-485;-60;" ID="Arrow_ID_1173534122" SOURCE="ID_541774007" STARTARROW="None" STARTINCLINATION="1076;275;"/>
 <icon BUILTIN="yes"/>
 <node COLOR="#338800" CREATED="1719181203922" ID="ID_1630163115" MODIFIED="1736199359289" TEXT="Nodes bauen">
 <icon BUILTIN="button_ok"/>
@@ -132652,6 +132803,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1718843534139" ID="ID_1144935511" MODIFIED="1739116652516" TEXT="Nodes verschalten">
 <icon BUILTIN="full-2"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1719181051848" ID="ID_710807643" MODIFIED="1739055018017" TEXT="Ziel f&#xfc;r diesen Testfall">
+<linktarget COLOR="#618ce3" DESTINATION="ID_710807643" ENDARROW="Default" ENDINCLINATION="-485;-60;" ID="Arrow_ID_1226062242" SOURCE="ID_684293633" STARTARROW="None" STARTINCLINATION="1076;275;"/>
 <icon BUILTIN="yes"/>
 <node COLOR="#338800" CREATED="1719181203922" ID="ID_714901077" MODIFIED="1739055346407" TEXT="Nodes bauen">
 <linktarget COLOR="#6c93a5" DESTINATION="ID_714901077" ENDARROW="Default" ENDINCLINATION="-233;459;" ID="Arrow_ID_1485759596" SOURCE="ID_18210204" STARTARROW="None" STARTINCLINATION="-46;-750;"/>
@@ -133028,6 +133180,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1718843561830" ID="ID_1092570310" MODIFIED="1740002681959" TEXT="Invocations ausl&#xf6;sen">
 <icon BUILTIN="full-3"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1719181051848" ID="ID_27361429" MODIFIED="1740002672614" TEXT="Ziel f&#xfc;r diesen Testfall">
+<linktarget COLOR="#618ce3" DESTINATION="ID_27361429" ENDARROW="Default" ENDINCLINATION="-485;-60;" ID="Arrow_ID_1940585481" SOURCE="ID_1752802403" STARTARROW="None" STARTINCLINATION="1076;275;"/>
 <icon BUILTIN="yes"/>
 <node COLOR="#338800" CREATED="1719181203922" ID="ID_18210204" MODIFIED="1740002647178" TEXT="wieder einen gleichartigen Node-Graphen bauen">
 <arrowlink COLOR="#6c93a5" DESTINATION="ID_714901077" ENDARROW="Default" ENDINCLINATION="-233;459;" ID="Arrow_ID_1485759596" STARTARROW="None" STARTINCLINATION="-46;-750;"/>
@@ -133235,70 +133388,6 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <arrowlink COLOR="#fd374b" DESTINATION="ID_1302229619" ENDARROW="Default" ENDINCLINATION="-1530;-92;" ID="Arrow_ID_1216327685" STARTARROW="None" STARTINCLINATION="-1173;55;"/>
 <linktarget COLOR="#fe512a" DESTINATION="ID_611835362" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1590540822" SOURCE="ID_166765181" STARTARROW="None" STARTINCLINATION="-1013;69;"/>
 <icon BUILTIN="bell"/>
-</node>
-</node>
-<node BACKGROUND_COLOR="#c8b6c1" CREATED="1729963571896" HGAP="-82" ID="ID_780325179" MODIFIED="1729963839764" TEXT="Schablone" VSHIFT="23">
-<edge COLOR="#be05a9"/>
-<font NAME="SansSerif" SIZE="16"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_1563895531" MODIFIED="1729963546551" TEXT="Tendenz ...">
-<linktarget COLOR="#fe512a" DESTINATION="ID_1563895531" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1523955541" SOURCE="ID_741249232" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="bell"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="148" ID="ID_741249232" MODIFIED="1729963369189" STYLE="bubble" TEXT="problematische Tendenz" VSHIFT="44">
-<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
-<arrowlink COLOR="#fe512a" DESTINATION="ID_1563895531" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1523955541" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="bell"/>
-<node CREATED="1721239003353" ID="ID_1687982920" MODIFIED="1729963556297" STYLE="fork" TEXT="WOOT?">
-<font NAME="SansSerif" SIZE="8"/>
-</node>
-</node>
-</node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_641889549" MODIFIED="1729963670838" TEXT="Schwierigkeit: ...">
-<linktarget COLOR="#fe512a" DESTINATION="ID_641889549" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1362949466" SOURCE="ID_1084633758" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="bell"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="148" ID="ID_1084633758" MODIFIED="1729963679713" STYLE="bubble" TEXT="Schwierigkeit" VSHIFT="44">
-<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
-<arrowlink COLOR="#fe512a" DESTINATION="ID_641889549" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1362949466" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="bell"/>
-<node CREATED="1721239003353" ID="ID_1742705296" MODIFIED="1729963556297" STYLE="fork" TEXT="WOOT?">
-<font NAME="SansSerif" SIZE="8"/>
-</node>
-</node>
-</node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_969867347" MODIFIED="1729963695238" TEXT="Problem: ...">
-<linktarget COLOR="#fe512a" DESTINATION="ID_969867347" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1030801487" SOURCE="ID_213325758" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="bell"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="148" ID="ID_213325758" MODIFIED="1729963698803" STYLE="bubble" TEXT="Problem" VSHIFT="44">
-<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
-<arrowlink COLOR="#fe512a" DESTINATION="ID_969867347" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_1030801487" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="bell"/>
-<node CREATED="1721239003353" ID="ID_304128616" MODIFIED="1729963556297" STYLE="fork" TEXT="WOOT?">
-<font NAME="SansSerif" SIZE="8"/>
-</node>
-</node>
-</node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_1572764375" MODIFIED="1729963738837" TEXT="Aufgabe: ...">
-<linktarget COLOR="#fe512a" DESTINATION="ID_1572764375" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_303568561" SOURCE="ID_1462269178" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="bell"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="148" ID="ID_1462269178" MODIFIED="1729963744197" STYLE="bubble" TEXT="ungel&#xf6;st" VSHIFT="44">
-<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
-<arrowlink COLOR="#fe512a" DESTINATION="ID_1572764375" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_303568561" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="bell"/>
-<node CREATED="1721239003353" ID="ID_1047524319" MODIFIED="1729963556297" STYLE="fork" TEXT="WOOT?">
-<font NAME="SansSerif" SIZE="8"/>
-</node>
-</node>
-</node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238814245" ID="ID_1292367906" MODIFIED="1729963820126" TEXT="&lt;Feststellung&gt;">
-<linktarget COLOR="#fe512a" DESTINATION="ID_1292367906" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_121330660" SOURCE="ID_718014903" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="idea"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1721238837562" HGAP="148" ID="ID_718014903" MODIFIED="1729963820131" STYLE="bubble" TEXT="Einsicht" VSHIFT="44">
-<edge COLOR="#ff5d00" STYLE="sharp_linear"/>
-<arrowlink COLOR="#fe512a" DESTINATION="ID_1292367906" ENDARROW="Default" ENDINCLINATION="1101;-48;" ID="Arrow_ID_121330660" STARTARROW="None" STARTINCLINATION="-799;81;"/>
-<icon BUILTIN="idea"/>
-<node CREATED="1721239003353" ID="ID_1629116336" MODIFIED="1729963556297" STYLE="fork" TEXT="WOOT?">
-<font NAME="SansSerif" SIZE="8"/>
-</node>
-</node>
 </node>
 </node>
 </node>
@@ -133640,7 +133729,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1782263948069" ID="ID_1944543405" MODIFIED="1782264541446" TEXT="Methode: &#xbb;Prototyp-Integration&#xab;">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1782263948069" ID="ID_1944543405" MODIFIED="1796218480482" TEXT="Methode: &#xbb;Prototyp-Integration&#xab;">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1944543405" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1469250821" SOURCE="ID_451110288" STARTARROW="None" STARTINCLINATION="-692;-34;"/>
 <icon BUILTIN="yes"/>
 <node COLOR="#338800" CREATED="1782263969797" ID="ID_1061860304" MODIFIED="1782263998735" TEXT="Prototyping des Node-Pull (&#xd83e;&#xdc32; NodeLink_test)">
 <icon BUILTIN="button_ok"/>
@@ -133918,7 +134008,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1782666840735" ID="ID_1254295843" MODIFIED="1782667279992" TEXT="es gibt umfangreiche Analysen zum Thema &#xbb;Addressierung ModelPort / Kanal / Strom&#xab;">
+<node CREATED="1782666840735" ID="ID_1254295843" MODIFIED="1796213737299" TEXT="es gibt umfangreiche Analysen zum Thema &#xbb;Addressierung ModelPort / Kanal / Strom&#xab;">
 <arrowlink COLOR="#333faf" DESTINATION="ID_806189817" ENDARROW="Default" ENDINCLINATION="47;2853;" ID="Arrow_ID_944096972" STARTARROW="None" STARTINCLINATION="-803;27;"/>
 <node CREATED="1782666927715" ID="ID_851669134" LINK="#ID_821758494" MODIFIED="1782667231421" TEXT="...und das Fazit war...">
 <richcontent TYPE="NOTE"><html>
@@ -134341,7 +134431,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796166541233" ID="ID_1294774476" MODIFIED="1796169837228" TEXT="Nun eine definitive Anordnung schaffen">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796166541233" HGAP="56" ID="ID_1294774476" MODIFIED="1796330672320" TEXT="Nun eine definitive Anordnung schaffen">
 <linktarget COLOR="#f43c5e" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" SOURCE="ID_1662791572" STARTARROW="None" STARTINCLINATION="531;-19;"/>
 <icon BUILTIN="pencil"/>
 <node CREATED="1796166555275" ID="ID_721307624" MODIFIED="1796166573442" TEXT="der JobFunktor &#x2259; RenderInvocation">
@@ -134355,6 +134445,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796166705820" ID="ID_844405772" MODIFIED="1796166717071" TEXT="damit implizit auch auf den ModelPort und das Segment"/>
 <node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796169931120" ID="ID_1668474609" MODIFIED="1796169953519" TEXT="nun festzulegen: Umgang mit der Auspr&#xe4;gung">
 <icon BUILTIN="yes"/>
+<node CREATED="1796319870756" ID="ID_738735836" MODIFIED="1796319881661" TEXT="ist aus dem Kontext aber bereits klar...."/>
+<node CREATED="1796319882632" ID="ID_1008409875" MODIFIED="1796319897090" TEXT="es handelt sich um einen jeweils vergebenen dicht liegenden Index"/>
+<node CREATED="1796319898358" ID="ID_1890850161" MODIFIED="1796319926030" TEXT="auf Ebene der Fixture ist keine symbolische Markierung mehr notwendig"/>
 </node>
 </node>
 <node CREATED="1796166741578" ID="ID_1665713206" MODIFIED="1796166745667" TEXT="der targetParam">
@@ -134378,6 +134471,51 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796167272796" ID="ID_156150250" MODIFIED="1796167281854" TEXT="BuffHandle::commit() und release()"/>
 </node>
 </node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796328544342" ID="ID_1418144805" MODIFIED="1796332682523" TEXT="das hat Konsequenzen f&#xfc;r das Job-planning">
+<arrowlink COLOR="#d30a2a" DESTINATION="ID_165362873" ENDARROW="Default" ENDINCLINATION="-1264;54;" ID="Arrow_ID_214654235" STARTARROW="None" STARTINCLINATION="-1232;75;"/>
+<arrowlink COLOR="#d01a68" DESTINATION="ID_1937487667" ENDARROW="Default" ENDINCLINATION="-688;-1382;" ID="Arrow_ID_246338216" STARTARROW="None" STARTINCLINATION="480;1805;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1796330681776" ID="ID_1505214587" MODIFIED="1796330696322" TEXT="das war bisher in einem Mock-Framework entwickelt worden"/>
+<node CREATED="1796330698601" ID="ID_1371254694" MODIFIED="1796330726795" TEXT="und hat deshalb nur die direkt offenbaren logischen Verkn&#xfc;pfungen realisiert"/>
+<node CREATED="1796330731882" ID="ID_1315216386" MODIFIED="1796330751898">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      nun m&#252;ssen <b>alle</b>&#160;relevanten Parameter in den Job kommen
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1796330754777" ID="ID_1243059039" MODIFIED="1796330769136" TEXT="die ExitNode w&#xe4;re im JobTicket bereits verkn&#xfc;pft"/>
+<node CREATED="1796330806664" ID="ID_1298460001" MODIFIED="1796330849606" TEXT="aber der targetParam (RenderOutputCtx) &#xbb;sperrt sich&#xab; in diesem Entwurf">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      er hat eigentlich keinerlei Zusammenhang mit dem JobTicket
+    </p>
+  </body>
+</html></richcontent>
+<node COLOR="#435e98" CREATED="1796331534798" HGAP="30" ID="ID_763064743" LINK="#ID_1410480519" MODIFIED="1796331597791" TEXT="ist aber vielleicht gar nicht so schlimm" VSHIFT="2">
+<font NAME="SansSerif" SIZE="11"/>
+<icon BUILTIN="idea"/>
+</node>
+</node>
+<node CREATED="1796330862264" ID="ID_994794051" MODIFIED="1796330886982" TEXT="ist diese Struktur bereit ausgewogen? &#x2014; wozu braucht&apos;s das JobTicket?">
+<node CREATED="1796331630697" ID="ID_34227104" MODIFIED="1796331644931" TEXT="da ist eine sinnvolle Asymetrie involviert"/>
+<node CREATED="1796331645963" ID="ID_1269911894" MODIFIED="1796331843215" TEXT="das JobTicket erm&#xf6;glicht vor allem die &#xbb;Prerequisites&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ein Job kann im Allgemeinen einen ganzen Baum an Voraussetzungen haben &#8212; und diese eregeben sich aus einer generischen Abh&#228;ngigkeits-Struktur; bei der konkreten Job-Erzeugung mu&#223; jeweils ein Graph zusammegeh&#246;riger konkreter Jobs f&#252;r die gleichen Koordinaten erzeugt werden... (g&#228;be es diese Komplikation nicht, dann k&#246;nnte man wohl direkt von einer Port-Nr auf eine Exit-Node verkn&#252;pfen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1782657184140" ID="ID_1357760054" MODIFIED="1782657200052" TEXT="die eigentliche Invocation auszuf&#xfc;hren">
@@ -134394,6 +134532,27 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node COLOR="#338800" CREATED="1782605084898" ID="ID_174759021" MODIFIED="1782656757726" TEXT="dessen Zugriff after-the-fact verwenden">
 <icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796216095165" HGAP="-38" ID="ID_1770846637" MODIFIED="1796218451534" STYLE="bubble" TEXT="Erfolg: kompletter Node-Tree in produktiv-Setup mit Pr&#xfc;fsumme" VSHIFT="23">
+<edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1770846637" ENDARROW="Default" ENDINCLINATION="-207;6;" ID="Arrow_ID_44376856" SOURCE="ID_1513251958" STARTARROW="None" STARTINCLINATION="-1341;-91;"/>
+<font NAME="SansSerif" SIZE="17"/>
+<node COLOR="#077279" CREATED="1796216159613" ID="ID_1558518875" MODIFIED="1796216240258" STYLE="fork" TEXT="verwendet bereits den Allocation-Cluster">
+<edge STYLE="sharp_linear" WIDTH="2"/>
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+<node COLOR="#077279" CREATED="1796216251760" ID="ID_1494703952" MODIFIED="1796216289989" STYLE="fork" TEXT="l&#xe4;uft in einem separaten Thread">
+<edge COLOR="#61fe5b" STYLE="sharp_linear" WIDTH="2"/>
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+<node COLOR="#077279" CREATED="1796216260672" ID="ID_1172339347" MODIFIED="1796216312493" STYLE="fork" TEXT="holt sich nach Bedarf Buffer aus lokalem Pool">
+<edge COLOR="#61fe5b" STYLE="sharp_linear" WIDTH="2"/>
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+<node COLOR="#077279" CREATED="1796216269844" ID="ID_1353873246" MODIFIED="1796216289991" STYLE="fork" TEXT="zentraler Buffer-manager am Ende sauber">
+<edge COLOR="#61fe5b" STYLE="sharp_linear" WIDTH="2"/>
+<font NAME="SansSerif" SIZE="11"/>
 </node>
 </node>
 </node>
@@ -134500,12 +134659,17 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="pencil"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169770352" ID="ID_1407952588" MODIFIED="1796169794414" TEXT="mu&#xdf; hier Kontext bereitstellen">
 <icon BUILTIN="yes"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796169798953" ID="ID_1662791572" MODIFIED="1796169843364" TEXT="damit Festlegung auf eine definitive Anordnung">
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796169798953" ID="ID_1662791572" MODIFIED="1796334195105" TEXT="damit Festlegung auf eine definitive Anordnung">
 <arrowlink COLOR="#f43c5e" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" STARTARROW="None" STARTINCLINATION="531;-19;"/>
+<linktarget COLOR="#781e4b" DESTINATION="ID_1662791572" ENDARROW="Default" ENDINCLINATION="-794;42;" ID="Arrow_ID_187348411" SOURCE="ID_1050512321" STARTARROW="None" STARTINCLINATION="648;0;"/>
 <icon BUILTIN="flag-pink"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169967216" HGAP="43" ID="ID_1424776843" MODIFIED="1796169987562" TEXT="auch vorl&#xe4;ufig..." VSHIFT="19">
 <icon BUILTIN="yes"/>
 <node CREATED="1796169989299" ID="ID_1246141907" LINK="#ID_1668474609" MODIFIED="1796170010393" TEXT="Festlegung bzgl. Auspr&#xe4;gungen / Node-Ports"/>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796332022989" ID="ID_1742920541" MODIFIED="1796332132189" TEXT="kann schon mal bottom-up vom Aufruf ausgehen...">
+<icon BUILTIN="pencil"/>
+</node>
+<node CREATED="1796332035971" ID="ID_1418209801" LINK="#ID_306374232" MODIFIED="1796332087413" TEXT="auf der Ebene der JobTickets zeichnet sich bereits eine Kl&#xe4;rung ab"/>
 </node>
 </node>
 <node CREATED="1796169854549" ID="ID_148752337" MODIFIED="1796169859215" TEXT="brauche">
@@ -134527,39 +134691,102 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796160884382" ID="ID_270925942" MODIFIED="1796160897270" TEXT="Abschlu&#xdf; und Integration">
 <icon BUILTIN="forward"/>
 <node CREATED="1796160978964" ID="ID_1107744582" MODIFIED="1796160984079" TEXT="Zentrale Aufgaben">
-<node CREATED="1796160987856" ID="ID_1382911900" MODIFIED="1796163925972" TEXT="den alten Entwurf verstehen und &#xfc;berwinden">
+<node BACKGROUND_COLOR="#bdb7d6" COLOR="#0f065a" CREATED="1796160987856" ID="ID_1382911900" MODIFIED="1796211277247" TEXT="den alten Entwurf verstehen und &#xfc;berwinden">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_863347622" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_804312437" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-0"/>
 </node>
-<node CREATED="1796161401162" ID="ID_1279805952" MODIFIED="1796163929872" TEXT="den Code re-orientieren ohne ihn zu verwerfen">
+<node BACKGROUND_COLOR="#bdb7d6" COLOR="#0f065a" CREATED="1796161401162" ID="ID_1279805952" MODIFIED="1796212873668" TEXT="den Code re-orientieren ohne ihn zu verwerfen">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1971619594" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1036307960" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-1"/>
 </node>
-<node CREATED="1796161426726" ID="ID_149008447" MODIFIED="1796163935446" TEXT="einen operativen Rahmen in der Engine schaffen">
+<node BACKGROUND_COLOR="#bdb7d6" COLOR="#0f065a" CREATED="1796161426726" ID="ID_149008447" MODIFIED="1796213290696" TEXT="einen operativen Rahmen in der Engine schaffen">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1005260492" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1527001645" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_773105612" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_759590049" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-2"/>
 </node>
 </node>
 <node CREATED="1796161465697" ID="ID_727629190" MODIFIED="1796161475090" TEXT="Arbeitsweise">
-<node CREATED="1796161476280" ID="ID_561280583" MODIFIED="1796163941208" TEXT="Analyse und Konzeption">
+<node BACKGROUND_COLOR="#bdb7d6" COLOR="#0f065a" CREATED="1796161476280" ID="ID_561280583" MODIFIED="1796213677212" TEXT="Analyse und Konzeption">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1617576533" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_287184170" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1241897346" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1192032058" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_857212769" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_613682426" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_899523613" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_927836478" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_302214544" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_83997405" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-3"/>
 </node>
-<node CREATED="1796161490869" ID="ID_845374053" MODIFIED="1796163945228" TEXT="prototypische Entfaltung">
+<node BACKGROUND_COLOR="#bdb7d6" COLOR="#0f065a" CREATED="1796161490869" ID="ID_845374053" MODIFIED="1796215356074" TEXT="prototypische Entfaltung">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_495934512" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_637555319" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1111138525" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1922703712" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-4"/>
 </node>
-<node CREATED="1796161504628" ID="ID_451110288" MODIFIED="1796163949036" TEXT="testgetriebene Konstitution">
+<node BACKGROUND_COLOR="#bdb7d6" COLOR="#0f065a" CREATED="1796161504628" ID="ID_451110288" MODIFIED="1796218480482" TEXT="testgetriebene Konstitution">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_902320359" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_306808400" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1944543405" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1469250821" STARTARROW="None" STARTINCLINATION="-692;-34;"/>
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1553180375" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1204859386" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-5"/>
 </node>
 </node>
 <node CREATED="1796161592439" ID="ID_859077269" MODIFIED="1796161595563" TEXT="Integration">
-<node CREATED="1796161596652" ID="ID_836966691" MODIFIED="1796163953158" TEXT="ein Node-Tree spielt zusammen">
+<node BACKGROUND_COLOR="#bdb7d6" COLOR="#0f065a" CREATED="1796161596652" ID="ID_836966691" MODIFIED="1796215982931" TEXT="ein Node-Tree spielt zusammen">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_666676565" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_948393275" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-6"/>
 </node>
-<node CREATED="1796161638697" ID="ID_1513251958" MODIFIED="1796163956941" TEXT="Ausf&#xfc;hrung mit Engine-Services">
+<node BACKGROUND_COLOR="#bdb7d6" COLOR="#0f065a" CREATED="1796161638697" ID="ID_1513251958" MODIFIED="1796218451534" TEXT="Ausf&#xfc;hrung mit Engine-Services">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1770846637" ENDARROW="Default" ENDINCLINATION="-207;6;" ID="Arrow_ID_44376856" STARTARROW="None" STARTINCLINATION="-1341;-91;"/>
 <icon BUILTIN="full-7"/>
 </node>
-<node CREATED="1796161694261" ID="ID_1875722366" MODIFIED="1796163960768" TEXT="Render-Invocation als Job-Funktor">
+<node BACKGROUND_COLOR="#ebdfc9" COLOR="#0f065a" CREATED="1796161694261" ID="ID_1875722366" MODIFIED="1796211263042" TEXT="Render-Invocation als Job-Funktor">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1875722367" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_44376855" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-8"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796212265606" ID="ID_1875722367" MODIFIED="1796218384436" TEXT="TODO">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1875722367" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_44376855" SOURCE="ID_1875722366" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<icon BUILTIN="bell"/>
 </node>
-<node CREATED="1796161723091" ID="ID_1453124201" MODIFIED="1796163965366" TEXT="Aufruf desselben per Scheduler">
+</node>
+<node BACKGROUND_COLOR="#ebdfc9" COLOR="#0f065a" CREATED="1796161723091" ID="ID_1453124201" MODIFIED="1796211263042" TEXT="Aufruf desselben per Scheduler">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1875722368" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_44376854" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="full-9"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796212265606" ID="ID_1875722368" MODIFIED="1796218384432" TEXT="TODO">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1875722368" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_44376854" SOURCE="ID_1453124201" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<icon BUILTIN="bell"/>
+</node>
+</node>
+</node>
+<node CREATED="1796211323728" ID="ID_946057557" MODIFIED="1796211327088" TEXT="Reflexion">
+<node CREATED="1796211394618" ID="ID_473465269" MODIFIED="1796211397994" TEXT="2023">
+<node CREATED="1796211410096" ID="ID_1594233514" MODIFIED="1796211475988" TEXT="die Arbeit beginnt unter der Pr&#xe4;misse, vorwiegend halbfertigen Code &#xbb;aufzusammeln&#xab;"/>
+<node CREATED="1796211488634" ID="ID_1223364828" MODIFIED="1796211542907" TEXT="ein Monaden-basierter Ansatz zum Job-Planning war vor Jahren schon als &#xbb;Sackgasse&#xab; erkannt"/>
+<node CREATED="1796211683051" ID="ID_555980060" MODIFIED="1796211729921" TEXT="eine &#xbb;eigentlich fertige&#xab; Render-Invocation war seit Beginn mit massiven Zweifeln behaftet"/>
+<node CREATED="1796211749953" ID="ID_903180697" MODIFIED="1796211802245">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      das &#187;Vertical Slice&#171; galt als Methode <i>zu sehen was standh&#228;lt</i>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1796211822323" ID="ID_1019157197" MODIFIED="1796211827835" TEXT="2024/25">
+<node CREATED="1796211829115" ID="ID_575928202" MODIFIED="1796211847444" TEXT="nicht viel Reflexion &#x2014; sondern Weitermachen-jetzt-erst-recht"/>
+<node CREATED="1796211863916" ID="ID_1032616214" MODIFIED="1796212021340" TEXT="mehrere monatelange Unterbrechungen durch &#xbb;andere Themen&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Ein Todesfall in der Familie mit Wohnunsaufl&#246;sung und Nachla&#223;verwaltung; die intensivierte Vortrags-T&#228;tigkeit mit Recherche zu Themen die f&#252;r das Projekt von Belang sind, aber auch die Aufr&#228;um-Arbeiten, Upgrade auf C++23, Dokumentation und Website
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796212028764" ID="ID_61507308" MODIFIED="1796212072851" TEXT="Scheduler: Neubau-Projekt entwickelte sich schnell zu etwas sehr Speziellem"/>
+<node CREATED="1796212081094" ID="ID_853944090" MODIFIED="1796212120704" TEXT="Invocation: der entscheidende Durchbruch &#x2014; Reorientierung der gesamten Architektur"/>
+</node>
+<node CREATED="1796212262355" ID="ID_431561919" MODIFIED="1796212265606" TEXT="2026">
+<node CREATED="1796212276348" ID="ID_1099009766" MODIFIED="1796212297038" TEXT="mein Eindruck: ich habe gro&#xdf;e Aufgaben bew&#xe4;ltigt"/>
+<node CREATED="1796212301682" ID="ID_102719870" MODIFIED="1796212325685" TEXT="was vor mir liegt verweist bereits sehr stark in das dritte &#xbb;Vertical Slice&#xab;"/>
+<node CREATED="1796212384586" ID="ID_1490923740" MODIFIED="1796212402014" TEXT="im Hinblick darauf erscheinen viele der Rest-Arbeiten als &#xbb;nachrangig&#xab;"/>
 </node>
 </node>
 </node>
@@ -134865,7 +135092,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1687218467222" ID="ID_234544119" MODIFIED="1687218482227" TEXT="und &quot;sendTo(sink)&quot; ist halt einfach zu sch&#xf6;n">
+<node CREATED="1687218467222" ID="ID_234544119" MODIFIED="1796330479033" TEXT="und &quot;sendTo(sink)&quot; ist halt einfach zu sch&#xf6;n">
+<linktarget COLOR="#b65c7e" DESTINATION="ID_234544119" ENDARROW="Default" ENDINCLINATION="497;0;" ID="Arrow_ID_1734012629" SOURCE="ID_1410480519" STARTARROW="None" STARTINCLINATION="626;28;"/>
 <icon BUILTIN="ksmiletris"/>
 </node>
 </node>
@@ -135720,7 +135948,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#185454" COLOR="#dbf99e" CREATED="1765477795772" ID="ID_1729025521" MODIFIED="1780346985869" STYLE="fork" TEXT="L&#xf6;sungsweg finden">
+<node BACKGROUND_COLOR="#185454" COLOR="#dbf99e" CREATED="1765477795772" ID="ID_1729025521" MODIFIED="1780346985869" TEXT="L&#xf6;sungsweg finden">
 <linktarget COLOR="#2f8cca" DESTINATION="ID_1729025521" ENDARROW="Default" ENDINCLINATION="-706;-85;" ID="Arrow_ID_1547676782" SOURCE="ID_531178706" STARTARROW="None" STARTINCLINATION="-3208;129;"/>
 <linktarget COLOR="#2f50ca" DESTINATION="ID_1729025521" ENDARROW="Default" ENDINCLINATION="-706;-85;" ID="Arrow_ID_292687156" SOURCE="ID_157657667" STARTARROW="None" STARTINCLINATION="-3494;121;"/>
 <icon BUILTIN="button_ok"/>
@@ -135753,7 +135981,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </html></richcontent>
 <font NAME="SansSerif" SIZE="10"/>
 </node>
-<node COLOR="#6b2f01" CREATED="1765478021706" ID="ID_1240862138" MODIFIED="1765478261778" STYLE="fork">
+<node COLOR="#6b2f01" CREATED="1765478021706" ID="ID_1240862138" MODIFIED="1765478261778">
 <richcontent TYPE="NODE"><html>
   <head/>
   <body>
@@ -135843,6 +136071,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="button_ok"/>
 </node>
 <node COLOR="#435e98" CREATED="1769310540214" ID="ID_1005260492" MODIFIED="1780346016008" TEXT="Allokations-Schema">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1005260492" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_1527001645" SOURCE="ID_149008447" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1769310548133" ID="ID_98767082" MODIFIED="1780345513848" TEXT="Ansatzpunkt: Requirements">
 <linktarget COLOR="#350fae" DESTINATION="ID_98767082" ENDARROW="Default" ENDINCLINATION="-502;-43;" ID="Arrow_ID_747040279" SOURCE="ID_588438295" STARTARROW="None" STARTINCLINATION="-367;74;"/>
 <font NAME="SansSerif" SIZE="12"/>
@@ -136232,7 +136461,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
 </node>
-<node COLOR="#950422" CREATED="1770580709981" ID="ID_983235803" MODIFIED="1770580771238" STYLE="fork" TEXT="...hoffe da&#xdf; dadurch das Entwirren der restlichen Struktur einfacher wird...">
+<node COLOR="#950422" CREATED="1770580709981" ID="ID_983235803" MODIFIED="1770580771238" TEXT="...hoffe da&#xdf; dadurch das Entwirren der restlichen Struktur einfacher wird...">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="8"/>
 </node>
@@ -136625,7 +136854,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <arrowlink COLOR="#005bb9" DESTINATION="ID_242088122" ENDARROW="Default" ENDINCLINATION="929;17;" ID="Arrow_ID_1904693647" STARTARROW="Default" STARTINCLINATION="-1427;92;"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1770670620982" ID="ID_1374029931" MODIFIED="1770670637618" TEXT="bisheriges &#xbb;meta&#xab; wird zu BufferStage"/>
-<node CREATED="1770670643410" ID="ID_1778176571" MODIFIED="1770670684703" STYLE="fork" TEXT="bisheriges protected-Interface &#x27f6; als BufferStore herausziehen">
+<node CREATED="1770670643410" ID="ID_1778176571" MODIFIED="1770670684703" TEXT="bisheriges protected-Interface &#x27f6; als BufferStore herausziehen">
 <font NAME="SansSerif" SIZE="12"/>
 <node COLOR="#435e98" CREATED="1770769772202" ID="ID_528640678" MODIFIED="1770939122777" TEXT="hier gibt es ein Problem: BufferProvider::buildHandle">
 <icon BUILTIN="messagebox_warning"/>
@@ -136843,7 +137072,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="button_ok"/>
 <node COLOR="#435e98" CREATED="1770835660209" ID="ID_1699942357" MODIFIED="1771458709905" TEXT="BufferProviderProtocol_test">
 <icon BUILTIN="broken-line"/>
-<node BACKGROUND_COLOR="#b2d69e" COLOR="#338800" CREATED="1771458733605" ID="ID_71350796" LINK="#ID_779094274" MODIFIED="1771458859741" STYLE="fork" TEXT="nun richtig sch&#xf6;ne Verifikation einer komplexen Berechung">
+<node BACKGROUND_COLOR="#b2d69e" COLOR="#338800" CREATED="1771458733605" ID="ID_71350796" LINK="#ID_779094274" MODIFIED="1771458859741" TEXT="nun richtig sch&#xf6;ne Verifikation einer komplexen Berechung">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="11"/>
 <icon BUILTIN="ksmiletris"/>
@@ -137098,7 +137327,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="stop-sign"/>
 </node>
 <node CREATED="1771360487997" ID="ID_1884248019" MODIFIED="1771360491577" TEXT="Namens-Suche">
-<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1771360492740" ID="ID_1633010475" MODIFIED="1771360519425" STYLE="fork" TEXT="ChatGPT gefragt">
+<node BACKGROUND_COLOR="#accdc3" COLOR="#3f4015" CREATED="1771360492740" ID="ID_1633010475" MODIFIED="1771360519425" TEXT="ChatGPT gefragt">
 <edge COLOR="#808080" STYLE="bezier" WIDTH="thin"/>
 <icon BUILTIN="wizard"/>
 <node CREATED="1771360526775" ID="ID_628448850" MODIFIED="1771360531180" TEXT="diagnosticDevice"/>
@@ -143024,6 +143253,18 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
+<node CREATED="1796318967097" ID="ID_1027826171" MODIFIED="1796319722587" TEXT="JobFunktor / RenderInvocation festlegen">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#fefc4e" COLOR="#351d75" CREATED="1796319000750" ID="ID_1694515592" MODIFIED="1796319819935" TEXT="eine Struktur hat sich schrittweise herausgebildet">
+<arrowlink COLOR="#fdf2ca" DESTINATION="ID_1165277251" ENDARROW="Default" ENDINCLINATION="-1620;79;" ID="Arrow_ID_1691308709" STARTARROW="None" STARTINCLINATION="139;-877;"/>
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1796319016307" ID="ID_1050512321" MODIFIED="1796334195105" TEXT="per RenderInterface_test nun definitiv machen">
+<arrowlink COLOR="#781e4b" DESTINATION="ID_1662791572" ENDARROW="Default" ENDINCLINATION="-794;42;" ID="Arrow_ID_187348411" STARTARROW="None" STARTINCLINATION="648;0;"/>
+<icon BUILTIN="yes"/>
+</node>
+</node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1716848462075" ID="ID_1540153344" MODIFIED="1716848472810" TEXT="Node-Factory initial zum Laufen bekommen">
 <icon BUILTIN="flag-yellow"/>
 <node COLOR="#338800" CREATED="1742249796685" ID="ID_1549825769" LINK="#ID_1022413835" MODIFIED="1742249866196" TEXT="inzwischen geschafft: l&#xe4;uft...">
@@ -143045,8 +143286,104 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796332327156" ID="ID_212586018" MODIFIED="1796332344654" TEXT="Konzeption und Architektur">
+<icon BUILTIN="forward"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796332349945" ID="ID_1937487667" MODIFIED="1796332682523" TEXT="durch die Arbeit am &#xbb;Playback Vertical Slice&#xab; haben sich Gewichte verschoben">
+<linktarget COLOR="#d01a68" DESTINATION="ID_1937487667" ENDARROW="Default" ENDINCLINATION="-688;-1382;" ID="Arrow_ID_246338216" SOURCE="ID_1418144805" STARTARROW="None" STARTINCLINATION="480;1805;"/>
+<icon BUILTIN="flag-pink"/>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796332384164" ID="ID_608668598" MODIFIED="1796332414597" TEXT="als Konsequenz k&#xf6;nnte man Namen &#xe4;ndern und festlegen">
+<icon BUILTIN="hourglass"/>
+<node CREATED="1796332417936" ID="ID_1739506353" MODIFIED="1796332431521" TEXT="ExitNode &#x27fc; NodePort">
+<node CREATED="1796332463386" ID="ID_995638936" MODIFIED="1796332578721" TEXT="&#xbb;exit node&#xab; w&#xfc;rde damit wieder zu einer Zweckbestimmung (ohne Modellierung)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das hei&#223;t, das w&#252;rde dann ein informeller Begriff, der sich nicht mehr direkt in Typen und im Modell niederschl&#228;gt, sondern den Gebrauch bezeichnet: es w&#228;re der jeweilige Zugang zum NodeMesh (ehemals ProcNode)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1796332442773" ID="ID_754251347" MODIFIED="1796332452996" TEXT="ProcNode &#x27fc; NodeMesh"/>
+<node CREATED="1796332433542" ID="ID_43128602" MODIFIED="1796332441746" TEXT="RenderInvocation &#x27fc; NodeInvocation"/>
+</node>
+</node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1711549426546" ID="ID_1360717404" MODIFIED="1711549444466" TEXT="ExitNode ausformulieren">
 <icon BUILTIN="flag-yellow"/>
+<node CREATED="1796319749722" ID="ID_1731416355" MODIFIED="1796319839036" TEXT="Rolle als Bindeglied hat sich 2026 gekl&#xe4;rt">
+<arrowlink COLOR="#5192df" DESTINATION="ID_815017645" ENDARROW="Default" ENDINCLINATION="-177;312;" ID="Arrow_ID_1565001424" STARTARROW="None" STARTINCLINATION="707;48;"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796334257675" ID="ID_305194293" MODIFIED="1796334286283" TEXT="nun ist aber noch eine Frage offen: wie viele ExitNodes gibt es?">
+<icon BUILTIN="help"/>
+<node CREATED="1796334317131" ID="ID_52896261" MODIFIED="1796334331036" TEXT="es k&#xf6;nnte nur eine einzige pro Segment sein">
+<node CREATED="1796334338959" ID="ID_1775265854" MODIFIED="1796334352878" TEXT="diese w&#xfc;rde dann alle weiteren Attachments aufl&#xf6;sen"/>
+<node CREATED="1796334465756" ID="ID_1577280826" MODIFIED="1796334488365" TEXT="damit m&#xfc;&#xdf;te es dann aber mindestens drei Koordinaten-Komponenten geben">
+<node CREATED="1796334489979" ID="ID_276490239" MODIFIED="1796338588511" TEXT="den ModelPort">
+<icon BUILTIN="full-1"/>
+</node>
+<node CREATED="1796334497633" ID="ID_862817966" MODIFIED="1796338592414" TEXT="die Prerequisites">
+<icon BUILTIN="full-2"/>
+</node>
+<node CREATED="1796334523372" ID="ID_863059015" MODIFIED="1796338596044" TEXT="Render-Auspr&#xe4;gung">
+<icon BUILTIN="full-3"/>
+</node>
+</node>
+<node CREATED="1796338323763" ID="ID_86609098" MODIFIED="1796338673239" TEXT="das steht aber im Widerspruch zur Struktur der JobTickets">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      die JobTickets h&#228;ngen logisch zwischen ModelPort und Prerequisites; nur f&#252;r eine einfache Pipeline gibt es eine direkte Zuordnung ModelPort &#10236; ExitNode
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#fd8c12" DESTINATION="ID_433451534" ENDARROW="Default" ENDINCLINATION="-3773;182;" ID="Arrow_ID_399150549" STARTARROW="None" STARTINCLINATION="601;30;"/>
+</node>
+</node>
+<node CREATED="1796338762931" ID="ID_1626644541" MODIFIED="1796338781165" TEXT="damit f&#xe4;llt aber die Entit&#xe4;t &quot;Exit-Node&quot; praktisch in sich zusammen">
+<node CREATED="1796338800949" ID="ID_1497737009" MODIFIED="1796338815480" TEXT="es gibt dann gar keine &#xdc;bersetzungsarbeit mehr zu leisten"/>
+<node CREATED="1796338816579" ID="ID_1257137398" MODIFIED="1796338856706" TEXT="insofern die &#xbb;Auspr&#xe4;gung&#xab; vom Builder belegt wird &#x2014; und dem Node-Port entspricht"/>
+<node CREATED="1796338915588" ID="ID_1267225831" MODIFIED="1796338944615" TEXT="&#x27f9; demnach m&#xfc;&#xdf;ten die Konzepte / Rollen / Namen neu geordnet werden">
+<icon BUILTIN="yes"/>
+<node CREATED="1796339016961" ID="ID_1747271525" MODIFIED="1796339047001" TEXT="was ich bisher &quot;ExitNode&quot; genannt habe &#x27fc; ist ein Zugang zum NodeMesh"/>
+<node CREATED="1796339102142" ID="ID_1164666868" MODIFIED="1796339124711" TEXT="einen solchen gibt es sicher einmal f&#xfc;r jeden ModelPort und damit f&#xfc;r jedes JobTicket"/>
+<node CREATED="1796339254794" ID="ID_1684122631" MODIFIED="1796339285510" TEXT="bleibt die Frage: wo und in welcher Struktur werden die &#xbb;Prerequisites&#xab; abgelegt?">
+<node CREATED="1796340003882" ID="ID_669340279" MODIFIED="1796340017128" TEXT="im bisherigen Entwurf: ExitNode::getPrerequisites()">
+<node CREATED="1796340216825" ID="ID_344738880" MODIFIED="1796340232259" TEXT="dort habe ich aber auch ein NodeGraphAttachment (als Platzhlater gekennzeichnet)"/>
+<node CREATED="1796340343252" ID="ID_108431842" MODIFIED="1796340354323" TEXT="die &quot;ExitNode&quot; landet selber im JobTicket"/>
+<node CREATED="1796340355284" ID="ID_937687392" MODIFIED="1796340394870" TEXT="aber wird auch nach ihren &quot;Prerequisites&quot; befragt &#x27f9; weitere JobTickets"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796340442179" ID="ID_1706848814" MODIFIED="1796340466920" TEXT="die &quot;ExitNode&quot; selber ist noch unvollst&#xe4;ndig formuliert">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node COLOR="#5b280f" CREATED="1796340468103" ID="ID_940774136" MODIFIED="1796340505436" TEXT="nirgends gibt es einen tats&#xe4;chlichen Verweis auf eine Render Node">
+<icon BUILTIN="stop-sign"/>
+</node>
+<node CREATED="1796340506970" ID="ID_859613471" MODIFIED="1796340527315" TEXT="aus dem einfachen Grunde: damals konnte ich noch keine ProcNode bauen"/>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796340549084" ID="ID_47885460" MODIFIED="1796340569788" TEXT="Konsequenz: den Knoten ausgehend von der Render-Node aufl&#xf6;sen">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796341551089" ID="ID_1699419296" MODIFIED="1796341572182" TEXT="das Problem hat sich nun in eine Datenstruktur-Aufgabe verwandelt">
+<icon BUILTIN="idea"/>
+<node CREATED="1796341574392" ID="ID_584918771" MODIFIED="1796341584122" TEXT="gesucht ist ein Layout..."/>
+<node CREATED="1796341597664" ID="ID_1399983187" MODIFIED="1796341604924" TEXT="das per AllocationCluster erstellt wird"/>
+<node CREATED="1796341584979" ID="ID_1951454207" MODIFIED="1796341595764" TEXT="das man in das Segment packen kann">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796341695083" ID="ID_777942077" MODIFIED="1796341724262" TEXT="Komplikation: Segmente werden per SplitSplice verfeinert">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
+<node CREATED="1796341608303" ID="ID_653788575" MODIFIED="1796341635804" TEXT="das per ModelPord indizierbar ist"/>
+<node CREATED="1796341639580" ID="ID_137184343" MODIFIED="1796341667795" TEXT="das aber f&#xfc;r jeden Eintrag eine rekursive Prerequisites-Struktur bereitstellt"/>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796341750068" ID="ID_711474378" MODIFIED="1796341774718" TEXT="gebraucht wird dann auch ein Daten-Definitions-Mechanismus (Builder)">
+<icon BUILTIN="flag-yellow"/>
+</node>
+</node>
+</node>
+</node>
+</node>
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1680564304940" ID="ID_1193884706" MODIFIED="1742171470865" TEXT="JobTicket &#x27f7; Invocation">
 <linktarget COLOR="#f6e1c2" DESTINATION="ID_1193884706" ENDARROW="Default" ENDINCLINATION="-1219;87;" ID="Arrow_ID_1874016721" SOURCE="ID_1473941777" STARTARROW="None" STARTINCLINATION="-2320;315;"/>
@@ -143304,6 +143641,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </html></richcontent>
 <icon BUILTIN="forward"/>
 <node CREATED="1714780344248" ID="ID_1458999093" LINK="#ID_13794811" MODIFIED="1714780397961" TEXT="Refactoring: ExitNode wird zum Zugangs-Deskriptor f&#xfc;r ein Segment"/>
+<node CREATED="1796336888401" ID="ID_47644181" LINK="#ID_1088306991" MODIFIED="1796337025500" TEXT="allerdings mu&#xdf; es mehrere eigenst&#xe4;ndige &#xbb;ExitNodes&#xab; geben (wegen den Prerequisites)"/>
 </node>
 </node>
 </node>
@@ -162570,7 +162908,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#e0e0aa" COLOR="#232066" CREATED="1776195345475" FOLDED="true" ID="ID_773105612" MODIFIED="1780260324757" TEXT="schrittweise eine tragf&#xe4;hige Code-Struktur aufbauen...">
+<node BACKGROUND_COLOR="#e0e0aa" COLOR="#232066" CREATED="1776195345475" FOLDED="true" ID="ID_773105612" MODIFIED="1796213290696" TEXT="schrittweise eine tragf&#xe4;hige Code-Struktur aufbauen...">
+<linktarget COLOR="#e1ddff" DESTINATION="ID_773105612" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_759590049" SOURCE="ID_149008447" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
 <icon BUILTIN="yes"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1776195352772" ID="ID_865032756" MODIFIED="1776195928687">

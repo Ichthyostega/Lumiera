@@ -56,6 +56,11 @@ namespace fixture {
    *          However -- it is not clear yet in which way to address/designate the actual node
    *          that shall be pulled from a given render job; there might be some mapping based
    *          on a _feed ID_ (or a process-ID).
+   * @todo WIP-WIP-WIP 12/2026 and now it became clear that we need a *data-definition mechanism*
+   *                 - the ExitNode will become some kind of "portal" block to access the Render Nodes
+   *                 - the individual entry, that was called "exit node" is in fact just a ProcNode&
+   *                 - but we need the ability to define a recursive tree of *Prerequisites*
+   *                 - and we need an API to define and build such a data structure, backed by AllocationCluster
    */
   class NodeGraphAttachment
     {

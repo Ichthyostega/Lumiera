@@ -21,6 +21,7 @@
 
 #include "steam/engine/turnout-system.hpp"
 #include "steam/engine/render-invocation.hpp"
+#include "steam/engine/render-output-ctx.hpp"
 
 
 using vault::gear::JobParameter;
@@ -66,10 +67,26 @@ namespace engine {
   void
   RenderInvocation::invokeJobOperation (JobParameter invoParam)
   {                                                          ////////////////////////////////////////////////TICKET #905 : yess.... finally DO IT
+    REQUIRE (invoParam.sourceParam);
+    REQUIRE (invoParam.targetParam);
+    ProcNode const& exitNode = * reinterpret_cast<ProcNode const*> (invoParam.sourceParam);
+    RenderOutputCtx const& outputCtx = * reinterpret_cast<RenderOutputCtx const*> (invoParam.targetParam);
     UNIMPLEMENTED ("how to »doIt«");
     
 #if false /////////////////////////////////////////////////////////////////////////////////////////////////////////////UNIMPLEMENTED :: TICKET #1367 : Rebuild the Node Invocation
-    return theNode_->pull(invocationState, channel);
+    
+    // the follwing is from NodeOpera_test, and defines completely what needs to happen here...
+    
+    Time nomTime{rani(60'000),0};  // drive test with a random »nominal Time« <60s with ms granularity
+    ProcessKey key{0};
+    uint port{0};
+    
+    BuffHandle buff = sink0.lockFrame (OUTPUT_FRAME);   // claim output buffer
+    CHECK (not buff.accessAs<TestFrame>().isValid());   // underlying buffer is zero initialised, thus no valid TestFrame yet
+    
+    // Trigger Node invocation...
+    buff = pipeline.exitNode.pull (port, buff, nomTime, key);
+    buff.release();
 #endif    /////////////////////////////////////////////////////////////////////////////////////////////////////////////UNIMPLEMENTED :: TICKET #1367 : Rebuild the Node Invocation
   }
   
