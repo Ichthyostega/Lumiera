@@ -143389,6 +143389,19 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796421528253" ID="ID_458429886" MODIFIED="1796421534851" TEXT="front-End-Handle"/>
 <node CREATED="1796421535812" ID="ID_523565691" MODIFIED="1796421547180" TEXT="Zugriff auf den abgelegten Parameter"/>
 </node>
+<node CREATED="1796431001466" ID="ID_1924419266" MODIFIED="1796431005706" TEXT="verify_storageAccess">
+<node CREATED="1796431007006" ID="ID_905295228" MODIFIED="1796431018864" TEXT="im Grunde nix Neues..."/>
+<node CREATED="1796431019781" ID="ID_1244835630" MODIFIED="1796431032939" TEXT="zeige explizit alle Implikationen">
+<node CREATED="1796431042001" ID="ID_711644962" MODIFIED="1796431049476" TEXT="es wird eine Kopie gespeichert"/>
+<node CREATED="1796431050384" ID="ID_1368272029" MODIFIED="1796431059978" TEXT="verschiedene Eintr&#xe4;ge sind verschiedene Objekte"/>
+<node CREATED="1796431060999" ID="ID_553128978" MODIFIED="1796431076448" TEXT="man darf einen bestehenden Eintrag nicht &#xfc;berschreiben"/>
+<node CREATED="1796431077544" ID="ID_614385777" MODIFIED="1796431095819" TEXT="auch ein const-Store erlaubt vollen Zugriff auf die Eintr&#xe4;ge"/>
+<node CREATED="1796431096792" ID="ID_1291008561" MODIFIED="1796431105824" TEXT="front-End-Handles k&#xf6;nnen dupliziert werden"/>
+<node CREATED="1796431106872" ID="ID_1680991334" MODIFIED="1796431114846" TEXT="...verweisen aber alle auf den gleichen Store"/>
+<node CREATED="1796431115839" ID="ID_1135182767" MODIFIED="1796431123602" TEXT="und dieser kann auch sp&#xe4;ter noch erweitert werden"/>
+<node CREATED="1796431124742" ID="ID_972033926" MODIFIED="1796431146531" TEXT="im Store liegen &quot;Parameter&quot; &#x2014; d.h. beliebige Payload-Typen"/>
+</node>
+</node>
 </node>
 </node>
 </node>

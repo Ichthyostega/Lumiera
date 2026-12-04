@@ -24,6 +24,7 @@
 //#include <string>
 
 using util::isnil;
+using util::isSameObject;
 //using std::string;
 //using lib::time::Time;
 //using lib::time::FSecs;
@@ -72,11 +73,54 @@ namespace test{
       
       
       /** @test map-style storage of parameters and access handle.
-       * @todo WIP 12/26 🔁 define ⟶ implement
+       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_storageAccess()
         {
+          ParamStore store;
+          ParMap parMap{store};
+          
+          // the store maintains and owns a new object
+          auto p1 = Parameter::forValue(23).build();
+          store.emplace ("p2", Parameter(p1));
+          
+          auto& p2 = store.get ("p2");
+          CHECK (not isSameObject (p1, p2));
+          p2.setVal(55);
+          CHECK (55 == p2.getVal<int>());
+          CHECK (55 == parMap["p2"].getVal<int>());
+          CHECK (23 == p1.getVal<int>());
+          
+          // an existing key can not be overwritten
+          VERIFY_FAIL ("key \"p2\" already in use"
+                      , store.emplace ("p2", Parameter::forValue(7).build()));
+          CHECK (55 == parMap["p2"].getVal<int>());
+          
+          // only existing keys can be accessed
+          VERIFY_FAIL ("unknown entry \"oOo\""
+                      , store.get ("oOo"));
+          VERIFY_FAIL ("unknown entry \"uUu\""
+                      , parMap["uUu"]);
+          
+          // even a const store exposes its entries as mutable
+          ParamStore const& cstore{store};
+          cstore.get("p2").setVal(5.5);
+          CHECK ( 5 == p2.getVal<int>());
+          CHECK ( 5 == parMap["p2"].getVal<int>());
+          
+          // access-handles can be shallow-copied
+          ParMap pm2{parMap};
+          CHECK ( 5 == pm2["p2"].getVal<int>());
+          
+          // Further content can be added to a store....
+          store.emplace ("p3", Parameter::from<double>(p2).maxVal(9).build());
+          
+          // ...and is visible through all access handles
+          CHECK (5.0 == pm2["p3"].getVal<double>());
+          pm2["p3"].setVal(555);
+          CHECK (9.0 == parMap["p3"].getVal<double>());   // was truncated to the maxVal
+          CHECK (5   == parMap["p2"].getVal<double>());   // while the "p2" entry is not affected
         }
       
       
