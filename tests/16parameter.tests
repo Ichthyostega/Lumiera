@@ -42,6 +42,11 @@ return: 0
 END
 
 
+PLANNED "Parameter store and access" ParamStore_test << END
+return: 0
+END
+
+
 PLANNED "Parameter Automation" Automation_test << END
 return: 0
 END

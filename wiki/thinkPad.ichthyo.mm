@@ -106723,7 +106723,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 <node CREATED="1796330059947" ID="ID_390065431" MODIFIED="1796330070667" TEXT="das w&#xe4;re ein rein &#xbb;durchlaufender&#xab; Posten..."/>
-<node CREATED="1796330071817" ID="ID_1410480519" MODIFIED="1796330518940" TEXT="man k&#xf6;nnte ihn ggfs. in einem weiteren Schritt im Job anreichern?">
+<node CREATED="1796330071817" ID="ID_1410480519" MODIFIED="1796414013234" TEXT="man k&#xf6;nnte ihn ggfs. in einem weiteren Schritt im Job anreichern?">
 <arrowlink COLOR="#b65c7e" DESTINATION="ID_234544119" ENDARROW="Default" ENDINCLINATION="497;0;" ID="Arrow_ID_1734012629" STARTARROW="None" STARTINCLINATION="626;28;"/>
 <arrowlink COLOR="#e82143" DESTINATION="ID_1552100266" ENDARROW="Default" ENDINCLINATION="356;0;" ID="Arrow_ID_123633104" STARTARROW="None" STARTINCLINATION="270;11;"/>
 </node>
@@ -134700,13 +134700,17 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796395316942" ID="ID_1159687834" MODIFIED="1796395344341" TEXT="verwendet den default-Engine-Ctx &#x27f5; NaiveBufferSetup"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796395606651" TEXT="einen RenderOutputCtx">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796414041458" TEXT="einen RenderOutputCtx">
 <arrowlink COLOR="#fd5369" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" STARTARROW="None" STARTINCLINATION="-823;87;"/>
 <icon BUILTIN="pencil"/>
 <node CREATED="1796395625690" ID="ID_566281180" MODIFIED="1796395632406" TEXT="daf&#xfc;r eine DataSink"/>
 <node CREATED="1796395633954" ID="ID_64922823" MODIFIED="1796395665651" TEXT="Handles f&#xfc;r bis zu 5 Kan&#xe4;le bekommt man per Default vom DiagnosticOutputSlot">
 <icon BUILTIN="idea"/>
 </node>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796413867834" ID="ID_899475928" MODIFIED="1796414199931" TEXT="mu&#xdf; daf&#xfc;r auch die Parameter-Storage-bedenken">
+<arrowlink COLOR="#bf3029" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-348;-402;" ID="Arrow_ID_344434071" STARTARROW="None" STARTINCLINATION="-1236;69;"/>
+<icon BUILTIN="flag-yellow"/>
 </node>
 </node>
 </node>
@@ -135181,7 +135185,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="flag-yellow"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395489230" ID="ID_748464003" MODIFIED="1796395606651" TEXT="testgetrieben aufbauen (RenderOutputCtx_test)">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395489230" ID="ID_748464003" MODIFIED="1796414041458" TEXT="testgetrieben aufbauen (RenderOutputCtx_test)">
 <linktarget COLOR="#fd5369" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" SOURCE="ID_647232893" STARTARROW="None" STARTINCLINATION="-823;87;"/>
 <icon BUILTIN="pencil"/>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395574282" ID="ID_1566361470" MODIFIED="1796395592593" TEXT="buildOutputCtx() &#x27f6; was wird minimal gebraucht?">
@@ -143318,6 +143322,71 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <linktarget COLOR="#f20033" DESTINATION="ID_1142487945" ENDARROW="Default" ENDINCLINATION="243;-7;" ID="Arrow_ID_1622467293" SOURCE="ID_53988543" STARTARROW="None" STARTINCLINATION="153;154;"/>
 <linktarget COLOR="#fe4663" DESTINATION="ID_1142487945" ENDARROW="Default" ENDINCLINATION="-609;26;" ID="Arrow_ID_1973425820" SOURCE="ID_333614315" STARTARROW="None" STARTINCLINATION="174;8;"/>
 <icon BUILTIN="help"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796413913838" ID="ID_762293720" MODIFIED="1796414199931" TEXT="Skizze f&#xfc;r Parameter-Storage und Zugriff">
+<linktarget COLOR="#bf3029" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-348;-402;" ID="Arrow_ID_344434071" SOURCE="ID_899475928" STARTARROW="None" STARTINCLINATION="-1236;69;"/>
+<icon BUILTIN="pencil"/>
+<node CREATED="1796414216076" ID="ID_1088985541" MODIFIED="1796414245848" TEXT="Vorgriff auf den Nutzen">
+<node CREATED="1796414247902" ID="ID_1365373864" MODIFIED="1796414266366" TEXT="so ein Parameter-Store soll &#xbb;irgendwo&#xab; stehen k&#xf6;nnen"/>
+<node CREATED="1796414282634" ID="ID_542770002" MODIFIED="1796414301270" TEXT="er soll aber auch direkt in einen AllocationCluster integrierbar sein"/>
+<node CREATED="1796414319082" ID="ID_1549842557" MODIFIED="1796414330800" TEXT="typischerweise erwarte ich so einen Store in jedem Segment"/>
+<node CREATED="1796414411574" ID="ID_1789495343" MODIFIED="1796414453162" TEXT="m&#xf6;glicherweise gibt es aber auch einen weiteren Store im Play-Process"/>
+</node>
+<node CREATED="1796414462302" ID="ID_1074180189" MODIFIED="1796414579527" TEXT="Herangehensweise: &#xbb;ohne viel Aufhebens&#xab;">
+<node CREATED="1796414582871" ID="ID_101003796" MODIFIED="1796414591381" TEXT="ich wei&#xdf; jetzt eh nicht was gebraucht wird"/>
+<node CREATED="1796414592553" ID="ID_965838253" MODIFIED="1796414603096" TEXT="also wird das Ding hier mitwachsen m&#xfc;ssen"/>
+<node CREATED="1796414604199" ID="ID_634753893" MODIFIED="1796414609650" TEXT="und irgendwann dann neu gebaut"/>
+</node>
+<node CREATED="1796414643011" ID="ID_854236418" MODIFIED="1796414647364" TEXT="Anforderungen">
+<node CREATED="1796414648758" ID="ID_678931314" MODIFIED="1796414697189" TEXT="front-End-Handle mit Map-Zugriff"/>
+<node CREATED="1796414699021" ID="ID_1921068148" MODIFIED="1796414711877" TEXT="Kann Parameter per Key hinterlegen"/>
+<node CREATED="1796414790132" ID="ID_1076637444" MODIFIED="1796414861775" TEXT="kenn beliebige weitere Objekte (Param-Sources) dazupacken"/>
+<node CREATED="1796414877487" ID="ID_1559583747" MODIFIED="1796414899588" TEXT="Objekte werden gemeinsam gemanaged und verworfen"/>
+<node CREATED="1796414912247" ID="ID_927445713" MODIFIED="1796414967506" TEXT="man kann ein weiteres Delegate dahinter koppeln (catch-all)"/>
+</node>
+<node CREATED="1796414988520" ID="ID_79865887" MODIFIED="1796414997354" TEXT="testgetriebene Entwicklung">
+<node CREATED="1796414999846" ID="ID_1746418448" MODIFIED="1796415060580" TEXT="erst mal als Library-Komponente">
+<node CREATED="1796423979334" ID="ID_615384804" MODIFIED="1796423983533" TEXT="Interface">
+<node CREATED="1796423985981" ID="ID_1542158050" MODIFIED="1796423996275" TEXT="so schmal wie m&#xf6;glich">
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1796423997925" ID="ID_1538199495" MODIFIED="1796424008021" TEXT="nur emplace, keine Updates"/>
+<node CREATED="1796424008897" ID="ID_1744222558" MODIFIED="1796424029866" TEXT="Zugriff ist const &#x27f6; aber exponiert Parameter non-Const"/>
+</node>
+<node CREATED="1796423312535" ID="ID_389312038" MODIFIED="1796423326823" TEXT="Keys: als std::string_view">
+<node CREATED="1796423328485" ID="ID_319801779" MODIFIED="1796423356107" TEXT="das erscheint als die optimal offene und performante L&#xf6;sung"/>
+<node CREATED="1796423357255" ID="ID_405487090" MODIFIED="1796423463004" TEXT="demgegen&#xfc;ber w&#xe4;re lib::Literal eine (gef&#xe4;hrliche) Liability">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      der User m&#252;&#223;te f&#252;r stabile Keys sorgen &#8212; und das ohne ersichtlichen Mehrwehrt (abgesehen von der M&#246;glichkeit, mal eine Hashtable zu verwenden &#8212; die ich aber aufgrund der Komplikationen durch AllocationCluster erst mal vertage)
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+<node CREATED="1796423465705" ID="ID_494818610" MODIFIED="1796423468889" TEXT="Storage">
+<node CREATED="1796423470229" ID="ID_1763403789" MODIFIED="1796423483293" TEXT="eine std::Map&lt;string, Parameter&gt;">
+<node CREATED="1796423494021" ID="ID_317295008" MODIFIED="1796423504232" TEXT="Begr&#xfc;ndung: AllocationCluster als Back-End"/>
+<node CREATED="1796423512667" ID="ID_1134066104" MODIFIED="1796423537552" TEXT="die Bindings in den Render-Nodes greifen sich ohnehin die direkte Referenz"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796415120585" ID="ID_872103443" MODIFIED="1796415128208" TEXT="Allocation-Cluster einbinden">
+<icon BUILTIN="flag-yellow"/>
+</node>
+</node>
+<node CREATED="1796415072759" ID="ID_431775611" MODIFIED="1796415454507" TEXT="ParamStore_test">
+<node CREATED="1796415135842" ID="ID_1373127176" MODIFIED="1796415144682" TEXT="simpleUsage">
+<node CREATED="1796421401670" ID="ID_146010394" MODIFIED="1796421409719" TEXT="emplace() eines neuen Parameters"/>
+<node CREATED="1796421528253" ID="ID_458429886" MODIFIED="1796421534851" TEXT="front-End-Handle"/>
+<node CREATED="1796421535812" ID="ID_523565691" MODIFIED="1796421547180" TEXT="Zugriff auf den abgelegten Parameter"/>
+</node>
 </node>
 </node>
 </node>
