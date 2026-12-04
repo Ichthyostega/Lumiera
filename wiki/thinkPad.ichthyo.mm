@@ -134652,6 +134652,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1782263732675" ID="ID_1294901812" MODIFIED="1782263746452" TEXT="dieser Unit-Test soll nur die formalen Bestandteile abstecken"/>
 <node CREATED="1796162247358" ID="ID_1228624308" MODIFIED="1796162278034" TEXT="somit eine RenderInvocation verdrahten und ausf&#xfc;hren"/>
 <node CREATED="1796163356824" ID="ID_1171351826" MODIFIED="1796163365826" TEXT="legt damit die Einbettung in die Fixture fest"/>
+<node CREATED="1796392892881" ID="ID_1674567933" MODIFIED="1796392903130" TEXT="es geht nicht um Engine-Integration">
+<icon BUILTIN="yes"/>
+</node>
 </node>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169733773" ID="ID_629455023" MODIFIED="1796169750066" TEXT="Szenarien aufbauen">
 <icon BUILTIN="pencil"/>
@@ -134672,12 +134675,38 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796332035971" ID="ID_1418209801" LINK="#ID_306374232" MODIFIED="1796332087413" TEXT="auf der Ebene der JobTickets zeichnet sich bereits eine Kl&#xe4;rung ab"/>
 </node>
 </node>
-<node CREATED="1796169854549" ID="ID_148752337" MODIFIED="1796169859215" TEXT="brauche">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169854549" ID="ID_148752337" MODIFIED="1796395616627" TEXT="brauche">
+<icon BUILTIN="yes"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169860396" ID="ID_6954168" MODIFIED="1796170022946" TEXT="eine ExitNode">
 <icon BUILTIN="flag-yellow"/>
+<node CREATED="1796395355674" ID="ID_1936284189" MODIFIED="1796395462271" TEXT="die Analyse ergab: &quot;exit-node&quot; &#x2259; eine direkte Referenz in das Node-mesh">
+<arrowlink COLOR="#e1fea4" DESTINATION="ID_1747271525" ENDARROW="Default" ENDINCLINATION="352;-15;" ID="Arrow_ID_1434884904" STARTARROW="None" STARTINCLINATION="811;32;"/>
 </node>
-<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796170026156" TEXT="einen RenderOutputCtx">
-<icon BUILTIN="hourglass"/>
+<node CREATED="1796395166772" ID="ID_1968288628" MODIFIED="1796395268843" TEXT="verwende einfachst m&#xf6;gliche producer-Funktion">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      wie&#160;im NodeOpera_test::<font color="#632d2d" face="DejaVu Sans Mono"><b>invokeSimpleNode</b></font>&#160;&#10229; gibt eine vorher festgelegte Zufallszahl aus
+    </p>
+    <p>
+      
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796395288584" ID="ID_1187421151" MODIFIED="1796395313178" TEXT="baue Nodes mit Default-Konfiuration">
+<node CREATED="1796395314229" ID="ID_1582245901" MODIFIED="1796395315809" TEXT="Heap-Alloc, kein Allocation-Cluster"/>
+<node CREATED="1796395316942" ID="ID_1159687834" MODIFIED="1796395344341" TEXT="verwendet den default-Engine-Ctx &#x27f5; NaiveBufferSetup"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796395606651" TEXT="einen RenderOutputCtx">
+<arrowlink COLOR="#fd5369" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" STARTARROW="None" STARTINCLINATION="-823;87;"/>
+<icon BUILTIN="pencil"/>
+<node CREATED="1796395625690" ID="ID_566281180" MODIFIED="1796395632406" TEXT="daf&#xfc;r eine DataSink"/>
+<node CREATED="1796395633954" ID="ID_64922823" MODIFIED="1796395665651" TEXT="Handles f&#xfc;r bis zu 5 Kan&#xe4;le bekommt man per Default vom DiagnosticOutputSlot">
+<icon BUILTIN="idea"/>
+</node>
 </node>
 </node>
 </node>
@@ -135150,6 +135179,13 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1782768599417" ID="ID_586390251" MODIFIED="1782768812809" TEXT="6/2026 : DataSink lebt im RenderOutputCtx &#x27f5; Zugriffs-Funktion claimBuffer(nominal-time)">
 <arrowlink COLOR="#565c67" DESTINATION="ID_998089844" ENDARROW="Default" ENDINCLINATION="-826;45;" ID="Arrow_ID_696250842" STARTARROW="None" STARTINCLINATION="1232;40;"/>
 <icon BUILTIN="flag-yellow"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395489230" ID="ID_748464003" MODIFIED="1796395606651" TEXT="testgetrieben aufbauen (RenderOutputCtx_test)">
+<linktarget COLOR="#fd5369" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" SOURCE="ID_647232893" STARTARROW="None" STARTINCLINATION="-823;87;"/>
+<icon BUILTIN="pencil"/>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395574282" ID="ID_1566361470" MODIFIED="1796395592593" TEXT="buildOutputCtx() &#x27f6; was wird minimal gebraucht?">
+<icon BUILTIN="pencil"/>
 </node>
 </node>
 </node>
@@ -143295,7 +143331,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796332384164" ID="ID_608668598" MODIFIED="1796332414597" TEXT="als Konsequenz k&#xf6;nnte man Namen &#xe4;ndern und festlegen">
 <icon BUILTIN="hourglass"/>
 <node CREATED="1796332417936" ID="ID_1739506353" MODIFIED="1796332431521" TEXT="ExitNode &#x27fc; NodePort">
-<node CREATED="1796332463386" ID="ID_995638936" MODIFIED="1796332578721" TEXT="&#xbb;exit node&#xab; w&#xfc;rde damit wieder zu einer Zweckbestimmung (ohne Modellierung)">
+<node CREATED="1796332463386" ID="ID_995638936" MODIFIED="1796395432972" TEXT="&#xbb;exit node&#xab; w&#xfc;rde damit wieder zu einer Zweckbestimmung (ohne Modellierung)">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -143347,7 +143383,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796338816579" ID="ID_1257137398" MODIFIED="1796338856706" TEXT="insofern die &#xbb;Auspr&#xe4;gung&#xab; vom Builder belegt wird &#x2014; und dem Node-Port entspricht"/>
 <node CREATED="1796338915588" ID="ID_1267225831" MODIFIED="1796338944615" TEXT="&#x27f9; demnach m&#xfc;&#xdf;ten die Konzepte / Rollen / Namen neu geordnet werden">
 <icon BUILTIN="yes"/>
-<node CREATED="1796339016961" ID="ID_1747271525" MODIFIED="1796339047001" TEXT="was ich bisher &quot;ExitNode&quot; genannt habe &#x27fc; ist ein Zugang zum NodeMesh"/>
+<node CREATED="1796339016961" ID="ID_1747271525" MODIFIED="1796395453184" TEXT="was ich bisher &quot;ExitNode&quot; genannt habe &#x27fc; ist ein Zugang zum NodeMesh">
+<linktarget COLOR="#e1fea4" DESTINATION="ID_1747271525" ENDARROW="Default" ENDINCLINATION="352;-15;" ID="Arrow_ID_1434884904" SOURCE="ID_1936284189" STARTARROW="None" STARTINCLINATION="811;32;"/>
+</node>
 <node CREATED="1796339102142" ID="ID_1164666868" MODIFIED="1796339124711" TEXT="einen solchen gibt es sicher einmal f&#xfc;r jeden ModelPort und damit f&#xfc;r jedes JobTicket"/>
 <node CREATED="1796339254794" ID="ID_1684122631" MODIFIED="1796339285510" TEXT="bleibt die Frage: wo und in welcher Struktur werden die &#xbb;Prerequisites&#xab; abgelegt?">
 <node CREATED="1796340003882" ID="ID_669340279" MODIFIED="1796340017128" TEXT="im bisherigen Entwurf: ExitNode::getPrerequisites()">

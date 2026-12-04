@@ -35,12 +35,15 @@
 #include "lib/time/timevalue.hpp"
 #include "lib/nocopy.hpp"
 
+#include <utility>
+
 
 namespace steam {
 namespace engine{
   
   using lib::time::Time;
   using vault::mem::BuffHandle;
+  using std::move;  ////////////////////TODO RLY?
   
   
   
@@ -54,6 +57,10 @@ namespace engine{
       Output sink_;
       
     public:
+      RenderOutputCtx (Output sink)
+        : sink_{move(sink)}
+        { }
+        
       BuffHandle getOutputBuffer (Time absoluteNominalTime);
     };
   

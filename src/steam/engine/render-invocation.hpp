@@ -40,6 +40,7 @@
 #include "vault/gear/job.h"
 #include "steam/engine/proc-node.hpp"
 #include "steam/engine/param-map.hpp"
+#include "steam/engine/render-output-ctx.hpp"
 //#include "steam/engine/buffhandle.hpp"
 
 
@@ -64,7 +65,7 @@ namespace engine {
     {
       
       
-      /* === JobFunctor Interface === */
+    public: /* === JobFunctor Interface === */
       
       JobKind
       getJobKind()  const override

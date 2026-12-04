@@ -23,7 +23,10 @@
 #include "vault/gear/job.h"
 #include "vault/real-clock.hpp"
 #include "lib/time/timevalue.hpp"
+#include "steam/engine/node-builder.hpp"
 #include "steam/engine/render-invocation.hpp"
+#include "vault/out/diagnostic-output-slot.hpp"
+#include "vault/mem/naive-buffer-setup.hpp"
 //#include "steam/engine/mock-dispatcher.hpp"
 
 
@@ -72,18 +75,44 @@ namespace test  {
       run (Arg)
         {
           seedRand();
+          
+          invoke_simpleNode();
+          invoke_withParameters();
         }
       
       
+      /** @test demonstrate all ingredients for a render invocation:
+       *      - use a simple setup with test services and heap allocation
+       *      - use just a generator function that outputs a (known) random number
+       */
       void
       invoke_simpleNode()
         {
+          int randNum{rani()};
+          auto fun = [&](int* buff){ *buff = randNum; };
+          
+          
+          ProcNode exitNode{prepareNode("Test")
+                              .preparePort()
+                                .invoke("fun()", fun)
+                                .completePort()
+                              .build()};
+          
+          vault::out::DiagnosticOutputSlot oSlot;
+          auto sink0 = * oSlot.getOpenedSinks();
+          
+          RenderOutputCtx outputCtx{sink0};
+          
           RenderInvocation invoker;
           
           lumiera_jobParameter param;
           param.nominalTime = _raw(Time{FSecs(5)});
+          param.sourceParam = reinterpret_cast<size_t> (&exitNode);
+          param.targetParam = reinterpret_cast<size_t> (&outputCtx);
           
-          UNIMPLEMENTED ("the simplest possible node invocation");
+          invoker.invokeJobOperation (param);
+          
+          UNIMPLEMENTED ("verify the simplest possible node invocation");
         }
       
       
