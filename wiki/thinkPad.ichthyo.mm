@@ -143353,7 +143353,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="yes"/>
 </node>
 <node CREATED="1796423997925" ID="ID_1538199495" MODIFIED="1796424008021" TEXT="nur emplace, keine Updates"/>
-<node CREATED="1796424008897" ID="ID_1744222558" MODIFIED="1796424029866" TEXT="Zugriff ist const &#x27f6; aber exponiert Parameter non-Const"/>
+<node COLOR="#338800" CREATED="1796424008897" ID="ID_1744222558" MODIFIED="1796428747236" TEXT="Zugriff ist const &#x27f6; aber exponiert Parameter non-Const">
+<icon BUILTIN="button_ok"/>
+</node>
 </node>
 <node CREATED="1796423312535" ID="ID_389312038" MODIFIED="1796423326823" TEXT="Keys: als std::string_view">
 <node CREATED="1796423328485" ID="ID_319801779" MODIFIED="1796423356107" TEXT="das erscheint als die optimal offene und performante L&#xf6;sung"/>
@@ -143367,12 +143369,12 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
       der User m&#252;&#223;te f&#252;r stabile Keys sorgen &#8212; und das ohne ersichtlichen Mehrwehrt (abgesehen von der M&#246;glichkeit, mal eine Hashtable zu verwenden &#8212; die ich aber aufgrund der Komplikationen durch AllocationCluster erst mal vertage)
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 <node CREATED="1796423465705" ID="ID_494818610" MODIFIED="1796423468889" TEXT="Storage">
-<node CREATED="1796423470229" ID="ID_1763403789" MODIFIED="1796423483293" TEXT="eine std::Map&lt;string, Parameter&gt;">
+<node COLOR="#338800" CREATED="1796423470229" ID="ID_1763403789" MODIFIED="1796428740082" TEXT="eine std::Map&lt;string, Parameter&gt;">
+<icon BUILTIN="button_ok"/>
 <node CREATED="1796423494021" ID="ID_317295008" MODIFIED="1796423504232" TEXT="Begr&#xfc;ndung: AllocationCluster als Back-End"/>
 <node CREATED="1796423512667" ID="ID_1134066104" MODIFIED="1796423537552" TEXT="die Bindings in den Render-Nodes greifen sich ohnehin die direkte Referenz"/>
 </node>

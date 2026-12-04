@@ -54,7 +54,7 @@ namespace test{
       
       
       /** @test demonstrate usage of a parameter storage block
-       * @todo WIP 12/26 🔁 define ⟶ implement
+       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
        */
       void
       simpleUsage()

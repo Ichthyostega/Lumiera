@@ -27,6 +27,7 @@
 #include "lib/error.hpp"
 #include "lib/par/parameter.hpp"
 //#include "lib/meta/variadic-helper.hpp"
+#include "lib/format-string.hpp"
 #include "lib/nocopy.hpp"
 //#include "lib/util.hpp"
 
@@ -39,34 +40,57 @@ namespace par {
   namespace err = lumiera::error;
   
 //  using std::string;
+  using util::_Fmt;
+  using util::unConst;
+  using std::move;
   using StrView = std::string_view;
   
   
   /**
    * A container to manage a set of Parameters.
+   * @note const-ness relates to the set of entries, yet even a
+   *       const ParamStore exposes the managed Parameters as mutable.
    */
   class ParamStore
     : util::NonCopyable
     {
+      using ParamMap = std::map<std::string, Parameter>;
+      
+      ParamMap paramMap_;
+      
     public:
       ParamStore() = default;
       
       bool
       empty()  const
         {
-          UNIMPLEMENTED ("map access");
+          return paramMap_.empty();
+        }
+      
+      bool
+      contains (StrView key)  const
+        {
+          return util::contains (paramMap_, std::string(key));
         }
       
       Parameter&
       get (StrView key)  const
         {
-          UNIMPLEMENTED ("map access");
+          auto it = paramMap_.find (std::string(key));
+          if (it == paramMap_.end())
+            throw err::Invalid{_Fmt{"unknown entry \"%s\" requested."} % key};
+          else
+            return unConst (it->second);
         }
       
       Parameter&
       emplace (StrView key, Parameter&& newParam)
         {
-          UNIMPLEMENTED ("map access");
+          auto [it,isNew] = paramMap_.try_emplace (std::string(key), move(newParam));
+          if (not isNew)
+            throw err::Logic{_Fmt{"emplace rejected: key \"%s\" already in use."} % key};
+          else
+            return it->second;
         }
     };
   
