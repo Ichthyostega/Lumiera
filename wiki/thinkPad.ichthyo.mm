@@ -74314,9 +74314,10 @@
 <icon BUILTIN="messagebox_warning"/>
 </node>
 </node>
-<node CREATED="1716728664652" ID="ID_1644685634" MODIFIED="1777328614629" TEXT="Strukturen">
+<node CREATED="1716728664652" ID="ID_1644685634" MODIFIED="1796506569793" TEXT="Strukturen">
 <linktarget COLOR="#5c6c7a" DESTINATION="ID_1644685634" ENDARROW="Default" ENDINCLINATION="-892;2424;" ID="Arrow_ID_284707831" SOURCE="ID_622928577" STARTARROW="None" STARTINCLINATION="-1922;116;"/>
 <linktarget COLOR="#345274" DESTINATION="ID_1644685634" ENDARROW="Default" ENDINCLINATION="-529;1146;" ID="Arrow_ID_491300253" SOURCE="ID_1944871660" STARTARROW="None" STARTINCLINATION="-2513;119;"/>
+<linktarget COLOR="#57529e" DESTINATION="ID_1644685634" ENDARROW="Default" ENDINCLINATION="-355;1264;" ID="Arrow_ID_420138304" SOURCE="ID_1406625317" STARTARROW="None" STARTINCLINATION="2048;93;"/>
 <node CREATED="1716728667779" ID="ID_467995115" MODIFIED="1716728670092" TEXT="Namen">
 <node CREATED="1716728670955" ID="ID_1816165091" MODIFIED="1716728689109">
 <richcontent TYPE="NODE"><html>
@@ -74448,6 +74449,37 @@
 <linktarget COLOR="#5954b6" DESTINATION="ID_320473769" ENDARROW="Default" ENDINCLINATION="-929;56;" ID="Arrow_ID_593145833" SOURCE="ID_1712895163" STARTARROW="None" STARTINCLINATION="-1213;-50;"/>
 <linktarget COLOR="#5954b6" DESTINATION="ID_320473769" ENDARROW="Default" ENDINCLINATION="-1037;63;" ID="Arrow_ID_34332665" SOURCE="ID_725756209" STARTARROW="None" STARTINCLINATION="-1213;-50;"/>
 <icon BUILTIN="flag-yellow"/>
+<node BACKGROUND_COLOR="#efd298" COLOR="#690f14" CREATED="1796505426181" HGAP="5" ID="ID_1577558789" MODIFIED="1796506119445" VSHIFT="-6">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      <b><u>Konzeptionelle Einordnung</u></b>: es gibt std::allocator und es gibt lib::allo::StdFactory
+    </p>
+  </body>
+</html></richcontent>
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <u>Einsch&#228;tzung</u>: hier sind &#252;ber die Jahre zwei konkurrierende Systematiken entstanden, die sich nicht akkommodieren, aber nicht vereinbaren lassen. Die L&#246;sung in der STDLIB ist bew&#228;hrt und praktisch (moderner Stand: immer die allocation-Traits verwenden, aber stets nur den Basis-Allocator selber schreiben). Aber gem&#228;&#223; modernem Architektur-Verst&#228;ndnis ist dieses Standard-Framework <i>zu eng geschnitten f&#252;r Applikationen mit echtem Bedarf f&#252;r Custom-Allocation.</i>&#160;Deshalb ist es weiterhin sinnvoll (Stand 2023/2026) unser eigenes Concept-Schema weiterzuentwickeln. Denn wir brauchen definitiv das ganze Spektrum an Custom-Allocation. Damit ergeben sich Regel &#187;zur Koexistenz&#171;...
+    </p>
+    <ul>
+      <li>
+        eigene Datenstrukturen sollten sich stets auf unser Allocator / Factory-Konzept abst&#252;tzen. Wir bieten dann lib::allo::StdFactory als Adaptor auf jeden beliebigen STL-Allocator
+      </li>
+      <li>
+        umgekehrt bieten unsere wichtigsten Custom-Allocatoren (vor allem: AllocationCluster) selber einen STL-kompatiblen Allocator-Adaptor.
+      </li>
+      <li>
+        es ist <b>essentiell</b>&#160;die beiden Ebenen der <i>Allocation </i>und des <i>Objekt-Managements</i>&#160;stets klar auseinanderzuhalten; oft mu&#223; ein custom-Memory-Magagement-Setup beide Funktionalit&#228;ten bieten, um die Performance auszusch&#246;pfen. AllocationCluster ist so ein Besipiel (er managed auch die Objekte, und f&#252;hrt aber die Desktruktoren erst zuletzt aus, mit der konfigurierbaren Option, sie zu &#252;berspringen &#8212; aber er bietet auch eine Schnittstelle, nur seine reine Allokations-Funktionalit&#228;t zu verwenden, und hat per Konstruktion keine de-Allokation)
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#fee0b1" DESTINATION="ID_1577558789" ENDARROW="Default" ENDINCLINATION="-1581;52;" ID="Arrow_ID_1471606460" SOURCE="ID_1799441450" STARTARROW="None" STARTINCLINATION="1156;49;"/>
+<icon BUILTIN="forward"/>
+</node>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1686696687820" ID="ID_576907632" MODIFIED="1686696698610" TEXT="Entwurf: AllocatorHandle">
 <icon BUILTIN="pencil"/>
 <node CREATED="1686696703507" ID="ID_1801575044" MODIFIED="1686696716990" TEXT="entspricht dem API-Schema/Konzept"/>
@@ -74522,6 +74554,7 @@
 <icon BUILTIN="pencil"/>
 <node COLOR="#338800" CREATED="1716683783293" ID="ID_910814489" MODIFIED="1716828248548" TEXT="Standard-Allocator in LinkedElements integrieren">
 <linktarget COLOR="#517f9a" DESTINATION="ID_910814489" ENDARROW="Default" ENDINCLINATION="167;-10;" ID="Arrow_ID_96021000" SOURCE="ID_48162464" STARTARROW="None" STARTINCLINATION="168;8;"/>
+<linktarget COLOR="#5a6f88" DESTINATION="ID_910814489" ENDARROW="Default" ENDINCLINATION="2;59;" ID="Arrow_ID_1704540125" SOURCE="ID_1302347549" STARTARROW="None" STARTINCLINATION="1;-70;"/>
 <icon BUILTIN="button_ok"/>
 <node COLOR="#338800" CREATED="1716743917838" ID="ID_1038539692" MODIFIED="1716743966300" TEXT="Entwurf: StdFactory (Adapter)">
 <icon BUILTIN="button_ok"/>
@@ -74566,6 +74599,17 @@
 <node CREATED="1716822440964" ID="ID_214165023" MODIFIED="1716822473804" TEXT="StdFactory auf EBO umgestellt &#x27f9; funktioniert mit std::allocator"/>
 </node>
 <node CREATED="1716822489293" ID="ID_181197177" MODIFIED="1716822501360" TEXT="die spezielle Policy f&#xfc;r AllocationCluster wird damit hinf&#xe4;llig"/>
+<node BACKGROUND_COLOR="#d9ce97" COLOR="#435e98" CREATED="1796506358159" ID="ID_1412871675" MODIFIED="1796506493311" TEXT="beachte: das ist ein Adaptor: &#xbb;Factory&#xab; &#x27f6; STD-Allocator">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      d.h. man kann dieses Template &#252;bereall dort einsetzen, wo (gem&#228;&#223; unserer Systematik) eine <i>Factory</i>&#160;erwartet wird; die Factory/Management-Funktionalit&#228;t wird dabei mithilfe der std::allocator_traits bereitgestellt (und das ist der heutzutage emfpohlene Ansatz)
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="idea"/>
+</node>
 </node>
 <node COLOR="#338800" CREATED="1716683843917" ID="ID_157117808" MODIFIED="1716828259250" TEXT="Standard-Allocator f&#xfc;r AllocationCluster bereitstellen">
 <linktarget COLOR="#404f66" DESTINATION="ID_157117808" ENDARROW="Default" ENDINCLINATION="1249;67;" ID="Arrow_ID_572544135" SOURCE="ID_1456163487" STARTARROW="None" STARTINCLINATION="131;-1027;"/>
@@ -74585,6 +74629,14 @@
 <node COLOR="#338800" CREATED="1718552590368" ID="ID_559291391" MODIFIED="1718552609397" TEXT="erzeugt und verpackt in korrekt parametrisierten unique_ptr">
 <icon BUILTIN="button_ok"/>
 </node>
+</node>
+</node>
+<node CREATED="1796504040006" ID="ID_1453870096" MODIFIED="1796504044962" TEXT="Erfahrungen sammeln....">
+<node CREATED="1796504046166" ID="ID_1302347549" MODIFIED="1796504072720" TEXT="eingebunden in LinkedElements">
+<arrowlink COLOR="#5a6f88" DESTINATION="ID_910814489" ENDARROW="Default" ENDINCLINATION="2;59;" ID="Arrow_ID_1704540125" STARTARROW="None" STARTINCLINATION="1;-70;"/>
+</node>
+<node CREATED="1796504197090" ID="ID_453113632" MODIFIED="1796506706038" TEXT="als Erweiterungspunkt in lib::par::ParameterStorage">
+<arrowlink COLOR="#295a7b" DESTINATION="ID_1874901560" ENDARROW="Default" ENDINCLINATION="2003;0;" ID="Arrow_ID_1932314565" STARTARROW="None" STARTINCLINATION="1402;79;"/>
 </node>
 </node>
 </node>
@@ -111640,7 +111692,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <font NAME="SansSerif" SIZE="10"/>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1717976409462" FOLDED="true" ID="ID_1970199405" MODIFIED="1718073105957" TEXT="Darstellung Delter-Trampolin">
+<node COLOR="#338800" CREATED="1717976409462" FOLDED="true" ID="ID_1970199405" MODIFIED="1718073105957" TEXT="Darstellung Deleter-Trampolin">
 <icon BUILTIN="button_ok"/>
 <node CREATED="1717976432490" ID="ID_1286685499" MODIFIED="1717976455971" TEXT="ein reiner Funktions-Pointer kann keine Instanzen darstellen"/>
 <node COLOR="#5b280f" CREATED="1717976482929" ID="ID_185745331" MODIFIED="1717976489323" TEXT="L&#xf6;sung (elaboriert)">
@@ -134515,6 +134567,96 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796492480980" ID="ID_498313663" MODIFIED="1796492641899" TEXT="das ungel&#xf6;ste Architektur-Problem: wohin geh&#xf6;ren die Parameter?">
+<linktarget COLOR="#f7244f" DESTINATION="ID_498313663" ENDARROW="Default" ENDINCLINATION="-648;28;" ID="Arrow_ID_1680466080" SOURCE="ID_361407509" STARTARROW="None" STARTINCLINATION="172;-105;"/>
+<icon BUILTIN="flag-yellow"/>
+<node COLOR="#8d024e" CREATED="1796492646829" ID="ID_15436206" MODIFIED="1796492673071" TEXT="hatte gehofft, das auf &#xbb;sp&#xe4;ter&#xab; wegschieben zu k&#xf6;nnen...">
+<icon BUILTIN="smily_bad"/>
+</node>
+<node CREATED="1796492693880" ID="ID_1781990140" MODIFIED="1796492704956" TEXT="Analyse (aktueller Stand)...">
+<node CREATED="1796492713668" ID="ID_1751427057" MODIFIED="1796492721039" TEXT="erkenne zwei Kategorien">
+<node CREATED="1796492740039" ID="ID_1353369232" MODIFIED="1796492748584" TEXT="&#xbb;Automations-artige&#xab; Parameter">
+<node CREATED="1796492753980" ID="ID_1755934982" MODIFIED="1796492772315" TEXT="diese sind &#x201e;irgendwie durch die Session vordefiniert&#x201c;"/>
+<node CREATED="1796493569466" ID="ID_93564148" MODIFIED="1796493623863" TEXT="und werden vom Builder pro Segment vorbereitet und verdrahtet"/>
+<node CREATED="1796493868858" ID="ID_1563571719" MODIFIED="1796493893003" TEXT="bedeutet &#x27f9; die Node(s) wissen bereits darum und erwarten sie"/>
+</node>
+<node CREATED="1796493933581" ID="ID_1111221745" MODIFIED="1796493950228">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      es <i>k&#246;nnte</i>&#160;aber noch &#187;generische&#171; Parameter geben...
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1796493952607" ID="ID_546475709" MODIFIED="1796493984905" TEXT="zun&#xe4;chst einmal: ich sehe keinen Grund weshalb ich diese ausschlie&#xdf;en k&#xf6;nnte">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node CREATED="1796493991826" ID="ID_165945201" MODIFIED="1796494007698" TEXT="sie sind aber schwer greifbar, &#xbb;alles was sonst noch sein k&#xf6;nnte&#xab;"/>
+<node COLOR="#661002" CREATED="1796495606201" ID="ID_644810369" MODIFIED="1796495634073" TEXT="?? kann da &#xfc;berhaupt etwas sein wovon der Builder &#xbb;nichts wei&#xdf;&#xab; ??"/>
+</node>
+</node>
+<node CREATED="1796495303299" ID="ID_909086397" MODIFIED="1796495336461" TEXT="ein Schritt zur&#xfc;ck: woraus besteht &#xbb;die Node&#xab;?">
+<node CREATED="1796495345221" ID="ID_1401515503" MODIFIED="1796495361439" TEXT="einmal die Lead-Connectivity"/>
+<node CREATED="1796495362389" ID="ID_1911211621" MODIFIED="1796495368495" TEXT="und dann der FeedPrototype">
+<node CREATED="1796495397182" ID="ID_1244281772" MODIFIED="1796495414288" TEXT="hier steckt ein Prototype des processing-Functors"/>
+<node CREATED="1796495415380" ID="ID_1669099901" MODIFIED="1796495439204" TEXT="sowie optional ein Parameter-Funktor (aufgerufen auf dem TurnoutSystem&amp;)"/>
+</node>
+<node CREATED="1796495457022" ID="ID_80484574" MODIFIED="1796498373376" TEXT="das ist alles (funktional) &#x2014; keine weitere Datenstruktur">
+<linktarget COLOR="#5759e1" DESTINATION="ID_80484574" ENDARROW="Default" ENDINCLINATION="-1091;54;" ID="Arrow_ID_229633144" SOURCE="ID_798653499" STARTARROW="None" STARTINCLINATION="732;52;"/>
+<icon BUILTIN="idea"/>
+</node>
+</node>
+<node CREATED="1796495663575" ID="ID_1036480225" MODIFIED="1796495675850" TEXT="auf welchem Wege k&#xf6;nnen Parameter eingespeist werden?">
+<node CREATED="1796495681462" ID="ID_23836406" MODIFIED="1796495689190" TEXT="es gibt nur zwei Wege">
+<node CREATED="1796495690248" ID="ID_1273106692" MODIFIED="1796495704801" TEXT="eingebettet (Closure) in den Parameter-Funktor">
+<node CREATED="1796496509765" ID="ID_1331596467" MODIFIED="1796496649729" TEXT="der Node-Builder unterst&#xfc;tzt das direkt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      <font color="#632d2d" face="DejaVu Sans Mono"><b>PortBuilder::attachAutomation</b></font><font color="#3a1f18" face="DejaVu Sans Mono">&#160;</font><font color="#11123a" face="DejaVu Sans Mono">(</font><font color="#a34649" face="DejaVu Sans Mono"><b><u>AUTO</u></b></font><font color="#65533c" face="DejaVu Sans Mono">&amp;&amp;</font><font color="#3a1f18" face="DejaVu Sans Mono">&#160;aFun</font><font color="#11123a" face="DejaVu Sans Mono">)</font>
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796496526814" ID="ID_718784244" MODIFIED="1796496577381" TEXT="im Konstruktions-Kontext m&#xfc;&#xdf;te der Automations-parameter bereits vorher angelegt werden"/>
+</node>
+<node CREATED="1796495711924" ID="ID_1905570569" MODIFIED="1796495829168" TEXT="zug&#xe4;nglich per nameID via TurnoutSystem">
+<node CREATED="1796496678115" ID="ID_1096418031" MODIFIED="1796496692550" TEXT="machen m&#xfc;&#xdf;te das dann entweder ebenfalls der Parameter-Funktor"/>
+<node CREATED="1796496693522" ID="ID_1315935853" MODIFIED="1796496710593" TEXT="oder man verdrahtet einen &#xbb;Getter&#xab; auf eine ParamAgent-Node"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796496792887" ID="ID_83859965" MODIFIED="1796496872340" TEXT="damit zeichnet sich eine &#xbb;Ordnung der Verh&#xe4;ltnisse&#xab; ab">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1796496823616" ID="ID_1803823546" MODIFIED="1796496846199" TEXT="alle &#xbb;Automations-artigen&#xab; Parameter sollten direkt im Parameter-Funktor verdrahtet sein"/>
+<node CREATED="1796496850201" ID="ID_318585151" MODIFIED="1796496869198" TEXT="alle &#xfc;bergreifenden / dynamischen / globalen Parameter kommen via Turnout-System"/>
+</node>
+</node>
+</node>
+<node CREATED="1796498159149" ID="ID_996299313" MODIFIED="1796498174608" TEXT="damit gibt es (vorl&#xe4;ufige) Schlu&#xdf;folgerungen">
+<node CREATED="1796498185611" ID="ID_913961193" MODIFIED="1796498205497" TEXT="was &#xfc;ber das TurnoutSystem kommt ist nicht Segement-gebunden"/>
+<node CREATED="1796498233357" ID="ID_428070385" MODIFIED="1796498255427" TEXT="ein kaskadierender Fallback-Mechanismus ist nicht notwendig"/>
+<node CREATED="1796498376802" ID="ID_1918067764" MODIFIED="1796498385812" TEXT="das Thema &#xbb;Allokator&#xab; ist schwer greifbar">
+<node CREATED="1796498420516" ID="ID_1993492217" MODIFIED="1796498442234">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      aber: es ist vorerst mal <b>nicht</b>&#160;ein AllocationCluster
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796498877391" ID="ID_845481825" MODIFIED="1796499694240" TEXT="im Bereich &#xbb;Player&#xab; sind Heap-Allokationen gut genug">
+<arrowlink COLOR="#503d5c" DESTINATION="ID_316670617" ENDARROW="Default" ENDINCLINATION="1086;-66;" ID="Arrow_ID_1354104771" STARTARROW="None" STARTINCLINATION="-71;734;"/>
+<node CREATED="1796498987073" ID="ID_1677395097" MODIFIED="1796499016350" TEXT="hier m&#xfc;&#xdf;te schon sehr viel passieren da&#xdf; das nicht mehr gilt"/>
+<node CREATED="1796499017521" ID="ID_1175443908" MODIFIED="1796499034183" TEXT="insofern w&#xe4;re das ein klassischer &#xbb;premature optimisation&#xab;-Fall"/>
+</node>
+</node>
+</node>
+</node>
 </node>
 </node>
 </node>
@@ -143361,9 +143503,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796423328485" ID="ID_319801779" MODIFIED="1796423356107" TEXT="das erscheint als die optimal offene und performante L&#xf6;sung"/>
 <node CREATED="1796423357255" ID="ID_405487090" MODIFIED="1796423463004" TEXT="demgegen&#xfc;ber w&#xe4;re lib::Literal eine (gef&#xe4;hrliche) Liability">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       der User m&#252;&#223;te f&#252;r stabile Keys sorgen &#8212; und das ohne ersichtlichen Mehrwehrt (abgesehen von der M&#246;glichkeit, mal eine Hashtable zu verwenden &#8212; die ich aber aufgrund der Komplikationen durch AllocationCluster erst mal vertage)
@@ -143379,8 +143519,135 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796423512667" ID="ID_1134066104" MODIFIED="1796423537552" TEXT="die Bindings in den Render-Nodes greifen sich ohnehin die direkte Referenz"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796415120585" ID="ID_872103443" MODIFIED="1796415128208" TEXT="Allocation-Cluster einbinden">
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#5b280f" CREATED="1796415120585" ID="ID_872103443" MODIFIED="1796502472208" TEXT="Allocation-Cluster einbinden">
+<icon BUILTIN="button_cancel"/>
+<node BACKGROUND_COLOR="#ebc7b6" COLOR="#a50125" CREATED="1796432098618" ID="ID_907333012" MODIFIED="1796500340422" TEXT="mu&#xdf; hier einen Template-Parameter einf&#xfc;hren">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1796432122361" ID="ID_1601199427" MODIFIED="1796432144681" TEXT="Grund: STL-Container m&#xfc;ssen ihren Allocator-Typ kennen"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796432205721" ID="ID_1134729981" MODIFIED="1796500353584" TEXT="wirklich? gibt es da keinen Ausweg?">
+<icon BUILTIN="help"/>
+<node CREATED="1796500357554" ID="ID_986825224" MODIFIED="1796500722177" TEXT="Antwort: nein (und das Thema hatte ich schon mehfrach)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Stichwort: &quot;monostate&quot;
+    </p>
+    <ul>
+      <li>
+        wenn ein STL-Container was anderes als den Heap-Aollokator verwendet, dann ist das ein anderer, inkompatibler Typ; das geht noch weiter, es gibt so einige Fallen bez&#252;glich Container-Move/Swap, und &#187;&#196;quivalenz&#171; von Allokatoren (d.h. kann ein Allokator de-allozieren, was ein anderer alloziert hat?)
+      </li>
+      <li>
+        in den allermeisten F&#228;llen wird angenommen, da&#223; ein Allocator tats&#228;chlich <i>ein Monostate</i>&#160;ist. Und nur unter dieser Voraussetzung <i>gen&#252;gt ein reiner Typ-Parameter</i>.
+      </li>
+      <li>
+        in den sonstigen F&#228;llen mu&#223; man jeweils den Allocator in den Konstruktor verdrahten. Hierzu wird <i>praktisch immer implizit angenommen,</i>&#160;da&#223; der &#187;Allocator&#171; lediglich ein &#187;markierter Pointer&#171; ist, d.h. trivial kopierbar und destruierbar
+      </li>
+      <li>
+        es hat sich das Muster bew&#228;hrt, den Allocator selber als Mix-in zu definieren (dann greift f&#252;r Monostates die Empty-Base-Optimisation)
+      </li>
+      <li>
+        ebenso hat sich das &quot;std::string&quot;-Schema bew&#228;rt: es gibt einen Typedef f&#252;r den h&#228;ufigsten, trivialen Fall
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<icon BUILTIN="info"/>
+</node>
+<node CREATED="1796432227337" ID="ID_1031909784" MODIFIED="1796491581182" TEXT="das macht ein einfaches Access-Front-End schwierig"/>
+<node CREATED="1796432250255" ID="ID_1647764606" MODIFIED="1796491605828" TEXT="der dependent-Type zieht sich dann durch"/>
+<node CREATED="1796492235956" ID="ID_576311601" MODIFIED="1796492263572" TEXT="bleibt nur jeweils eine Typedef aufgreifen"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796492268152" ID="ID_493239401" MODIFIED="1796492419816" TEXT="Gegenfrage: ist das wirklich relevant?">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Im Moment besteht mein Schmerz vor allem darin, da&#223; mein <i>sch&#246;ner einfacher Testfall seinen Sinn verliert:</i>&#160;Wenn immer ein AllocationCluster notwendig ist, dann hei&#223;t das, da&#223; auch das Interface f&#252;r die Render-Invocation bereits &#187;irgendwie an der Infrastruktur&#171; h&#228;ngt.
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1796492419805" ID="ID_394061680" MODIFIED="1796492433413" TEXT="ich m&#xf6;chte Infrastruktur als Konfiguration, nicht als Typ"/>
+<node CREATED="1796492434898" ID="ID_922665195" MODIFIED="1796492452452" TEXT="im Fall der Nodes geht das ja auf"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#a3030c" CREATED="1796492453655" ID="ID_361407509" MODIFIED="1796492641899" TEXT="moment mal ... die Parameter geh&#xf6;ren doch zu den Nodes??">
+<arrowlink COLOR="#f7244f" DESTINATION="ID_498313663" ENDARROW="Default" ENDINCLINATION="-648;28;" ID="Arrow_ID_1680466080" STARTARROW="None" STARTINCLINATION="172;-105;"/>
+<icon BUILTIN="broken-line"/>
+<node COLOR="#435e98" CREATED="1796499702449" ID="ID_889703616" MODIFIED="1796500226676" TEXT="genauere Analyse separiert das in zwei Komplexe auseinander">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Mehr noch: in Zusammenschau mit dem bereits gebauten Code der FeedManifold ergibt sich eine nat&#252;rliche <i>Ordnung der Verh&#228;ltnisse:</i>
+    </p>
+    <ul>
+      <li>
+        alle &#187;Automations-artigen&#171; Parameter geh&#246;ren in der Tat direkt zu den Nodes &#10230; sie k&#246;nnen (und sollten) jedoch <b>direkt im Parameter-Funktor intern</b>&#160;verdrahtet werden, den sie sind bereits zum Zeitpunkt der Node-Konstruktion festgelegt (man kann das so einrichten), und werden dann per direkter Referenz durchgereicht und f&#252;r jede Invocation lediglich mit der nominalTime aufgerufen, die an der Stelle aus dem TurnoutSystem zug&#228;nglichist
+      </li>
+      <li>
+        alle <i>sonstigen Parameter</i>&#160;&#8212; was auch immer das sein soll &#8212; werden als global und &#187;offen&#171; klassifiziert, und k&#246;nnen mithin &#252;ber den Play-Proze&#223; gebunden werden.
+      </li>
+    </ul>
+    <p>
+      Insofern dieses Entwicklungs-Thema hier betroffen ist, f&#228;llt damit die Notwendigkeit einer Anbindung an den Allocation-Cluster weg
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#7993c9" DESTINATION="ID_1512136418" ENDARROW="Default" ENDINCLINATION="473;29;" ID="Arrow_ID_1891090371" STARTARROW="None" STARTINCLINATION="43;68;"/>
+<font NAME="SansSerif" SIZE="11"/>
+<icon BUILTIN="info"/>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node CREATED="1796499605566" ID="ID_316670617" MODIFIED="1796499694240" TEXT="Thema gekl&#xe4;rt: Allocation-Cluster ist nicht(mehr) relevant...">
+<linktarget COLOR="#503d5c" DESTINATION="ID_316670617" ENDARROW="Default" ENDINCLINATION="1086;-66;" ID="Arrow_ID_1354104771" SOURCE="ID_845481825" STARTARROW="None" STARTINCLINATION="-71;734;"/>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796500159956" ID="ID_1743693247" MODIFIED="1796502530837" TEXT="sollte daher lediglich generell einen Custom-Allocator vorsehen">
+<arrowlink COLOR="#772b40" DESTINATION="ID_222039591" ENDARROW="Default" ENDINCLINATION="18;-59;" ID="Arrow_ID_660852442" STARTARROW="None" STARTINCLINATION="-89;4;"/>
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1796500194044" ID="ID_1512136418" MODIFIED="1796500218226" TEXT="das ist dann mehr eine offene T&#xfc;r f&#xfc;r sp&#xe4;ter">
+<linktarget COLOR="#7993c9" DESTINATION="ID_1512136418" ENDARROW="Default" ENDINCLINATION="473;29;" ID="Arrow_ID_1891090371" SOURCE="ID_889703616" STARTARROW="None" STARTINCLINATION="43;68;"/>
+</node>
+<node CREATED="1796500237511" ID="ID_1531040057" MODIFIED="1796500256347" TEXT="direkte Konsequenz: der Typ-Parameter mu&#xdf; da sein"/>
+<node CREATED="1796500258119" ID="ID_1494783586" MODIFIED="1796500302848" TEXT="man k&#xf6;nnte das &quot;std::string&quot;-Muster verwenden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      also eine Typedef mit einem auf Heap-alloc gefixten Allocator-Parameter
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796502473791" ID="ID_222039591" MODIFIED="1796502530837" TEXT="Setup f&#xfc;r Custom-Allocator">
+<linktarget COLOR="#772b40" DESTINATION="ID_222039591" ENDARROW="Default" ENDINCLINATION="18;-59;" ID="Arrow_ID_660852442" SOURCE="ID_1743693247" STARTARROW="None" STARTINCLINATION="-89;4;"/>
+<icon BUILTIN="pencil"/>
+<node CREATED="1796502540254" ID="ID_44078656" MODIFIED="1796502550937" TEXT="brauche deshalb ein anderes Namens-Schema">
+<node CREATED="1796502554578" ID="ID_162451559" MODIFIED="1796502576907" TEXT="einfach den Namen &#xbb;aufblasen&#xab;">
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1796502578426" ID="ID_1994493705" MODIFIED="1796502589824" TEXT="ParameterStorage&lt;ALO&gt;"/>
+<node CREATED="1796502591344" ID="ID_440233411" MODIFIED="1796502599773" TEXT="und die ParMap wird innere Klasse"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796503868390" ID="ID_1993460303" MODIFIED="1796503896145" TEXT="dann die Frage: wie bindet man sinnvollerweise einen &#xbb;custom Allocator&#xab; ein?">
+<icon BUILTIN="help"/>
+<node CREATED="1796503897602" ID="ID_1406625317" MODIFIED="1796506569792" TEXT="mir schwebt da seit einiger Zeit ein System von Concepts vor....">
+<arrowlink COLOR="#57529e" DESTINATION="ID_1644685634" ENDARROW="Default" ENDINCLINATION="-355;1264;" ID="Arrow_ID_420138304" STARTARROW="None" STARTINCLINATION="2048;93;"/>
+</node>
+<node CREATED="1796506587585" ID="ID_1654125805" MODIFIED="1796506660524" TEXT="demnach sollte ich hier hybrid vorgehen">
+<node CREATED="1796506662251" ID="ID_1247453056" MODIFIED="1796506686052" TEXT="f&#xfc;r den STL-Container den Allocator"/>
+<node CREATED="1796506687432" ID="ID_1127720088" MODIFIED="1796506700358" TEXT="aber f&#xfc;r Param-Sources die Factory"/>
+</node>
+<node CREATED="1796506730824" ID="ID_166143984" MODIFIED="1796506760151" TEXT="Konsequenz: Management liegt beim Param-Store selber">
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1796504105734" ID="ID_1874901560" MODIFIED="1796506706039" TEXT="versuche auch hier die Einbindung per &#xbb;Factory-Concept&#xab; &#x27f7; lib::allo::StdFactory">
+<linktarget COLOR="#295a7b" DESTINATION="ID_1874901560" ENDARROW="Default" ENDINCLINATION="2003;0;" ID="Arrow_ID_1932314565" SOURCE="ID_453113632" STARTARROW="None" STARTINCLINATION="1402;79;"/>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1796415072759" ID="ID_431775611" MODIFIED="1796415454507" TEXT="ParamStore_test">
@@ -143806,7 +144073,27 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1735414704349" ID="ID_1339796525" MODIFIED="1735414716797" TEXT="implementieren die Ports in ProcNode"/>
 <node CREATED="1735414728754" ID="ID_1598517685" MODIFIED="1735414759465" TEXT="f&#xfc;hren zur Invocation einen 5-Schritt-Zyklus aus"/>
 <node CREATED="1735414761840" ID="ID_1439330183" MODIFIED="1735414767449" TEXT="konkret..">
-<node CREATED="1735414768529" ID="ID_1316770724" MODIFIED="1735414773728" TEXT="MediaWeavingPattern"/>
+<node CREATED="1735414768529" ID="ID_1316770724" MODIFIED="1735414773728" TEXT="MediaWeavingPattern">
+<node CREATED="1796496030450" ID="ID_1762969888" MODIFIED="1796496036597" TEXT="bettet einen FeedPrototype ein">
+<node CREATED="1796496037961" ID="ID_1617946924" MODIFIED="1796496053067" TEXT="dieser h&#xe4;lt einen Prototype des Processing-Funktors"/>
+<node CREATED="1796496054053" ID="ID_362394065" MODIFIED="1796496061098" TEXT="sowie optional einen Parameter-Funktor">
+<node CREATED="1796496066781" ID="ID_633619244" MODIFIED="1796496075151" TEXT="dieser wird aufgerufen mit TurnoutSystem&amp;"/>
+<node CREATED="1796496076491" ID="ID_687762151" MODIFIED="1796496090869" TEXT="kann sowohl direkt Parameter/Automation einbetten/linken"/>
+<node CREATED="1796496091634" ID="ID_22841504" MODIFIED="1796496103908" TEXT="alsauch per Accessor in das TurnoutSystem zugreifen"/>
+</node>
+</node>
+<node CREATED="1796496017110" ID="ID_798653499" MODIFIED="1796498373376" TEXT="letztlich eine funktionale Datenstruktur">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das war der entscheidende Durchbruch &#8212; denn so ist die Render-Engine losgel&#246;st von jedweder Art von &#187;Deskriptor&#171;-Datenstruktur, und entgeht der Gefahr einer universellen Processing-Taxonomie. Beide Funktoren (processing und parameter) sind <i>als Datentyp gegeben</i>, was bedeutet, da&#223; der Builder seinerseits in ein Adapter-Plugin delegieren mu&#223;, das diesen konkreten Datentyp festlegt, und direkt auf das Node-Builder-API einspielt. Die konkreten Funktor-Datentypen sind <i>gel&#246;scht (Type-Erasure)</i>&#160;&#8212; das ist m&#246;glich durch die Kombination von lib::Several und dem einen virtuellen Call pro rekursiver Node-Invocation
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#5759e1" DESTINATION="ID_80484574" ENDARROW="Default" ENDINCLINATION="-1091;54;" ID="Arrow_ID_229633144" STARTARROW="None" STARTINCLINATION="732;52;"/>
+</node>
+</node>
 <node CREATED="1735414774740" ID="ID_965566430" MODIFIED="1735414781119" TEXT="ParamWeavingPattern"/>
 </node>
 </node>
@@ -143960,6 +144247,30 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
+</node>
+<node CREATED="1796505407607" ID="ID_1623406033" MODIFIED="1796505417026" TEXT="Einbindung in Allokator-Schema">
+<node CREATED="1796505962728" ID="ID_1799441450" MODIFIED="1796506147788" TEXT="zur Einordnung: es gibt hier zwei konkurrierende Schemata">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...unser eigenes Concept-Schema, und die STL
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#fee0b1" DESTINATION="ID_1577558789" ENDARROW="Default" ENDINCLINATION="-1581;52;" ID="Arrow_ID_1471606460" STARTARROW="None" STARTINCLINATION="1156;49;"/>
+</node>
+<node CREATED="1796506154916" ID="ID_158110124" MODIFIED="1796506188286">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      AllocationCluster::Allocator&lt;TY&gt; &#10229; STL-kompatibler <b>Allocator</b>-Adaptor
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796506198085" ID="ID_1890629936" MODIFIED="1796506213828" TEXT="wenn man den verwendet &#x27f9; &#xbb;jemand anders&#xab; managed die Objekte"/>
 </node>
 </node>
 <node CREATED="1720313463006" ID="ID_174350782" MODIFIED="1720313473601" TEXT="Speicher f&#xfc;r den Build-Vorgang">
@@ -199284,7 +199595,7 @@ std::cout &lt;&lt; tmpl.render({&quot;what&quot;, &quot;World&quot;}) &lt;&lt; s
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1718577446747" ID="ID_535885464" LINK="https://www.foonathan.net/2015/10/allocatorawarecontainer-propagation-pitfalls/" MODIFIED="1718577841515" TEXT="ZWINGEND Klarstellung f&#xfc;r copy-/move-Assiggn und Swap notwendig">
+<node CREATED="1718577446747" ID="ID_535885464" LINK="https://www.foonathan.net/2015/10/allocatorawarecontainer-propagation-pitfalls/" MODIFIED="1718577446747" TEXT="ZWINGEND Klarstellung f&#xfc;r copy-/move-Assign und Swap notwendig">
 <linktarget COLOR="#e30965" DESTINATION="ID_535885464" ENDARROW="Default" ENDINCLINATION="-234;307;" ID="Arrow_ID_551077019" SOURCE="ID_179982765" STARTARROW="None" STARTINCLINATION="-389;62;"/>
 <icon BUILTIN="messagebox_warning"/>
 <node CREATED="1718577514217" ID="ID_1741966052" MODIFIED="1718577524340" TEXT="default ist leider, die Allokatoren nicht mitzubewegen"/>

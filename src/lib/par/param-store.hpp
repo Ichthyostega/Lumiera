@@ -27,12 +27,14 @@
 #include "lib/error.hpp"
 #include "lib/par/parameter.hpp"
 //#include "lib/meta/variadic-helper.hpp"
+#include "lib/allocator-handle.hpp"
 #include "lib/format-string.hpp"
 #include "lib/nocopy.hpp"
 //#include "lib/util.hpp"
 
 #include <string_view>
 #include <utility>
+#include <memory>
 #include <map>
 
 namespace lib {
@@ -51,15 +53,24 @@ namespace par {
    * @note const-ness relates to the set of entries, yet even a
    *       const ParamStore exposes the managed Parameters as mutable.
    */
-  class ParamStore
-    : util::NonCopyable
+  template<template<typename> class ALO>
+  class ParameterStorage
+    : private allo::StdFactory<ALO<std::byte>>
+    , util::NonCopyable
     {
-      using ParamMap = std::map<std::string, Parameter>;
+      // Setup for a Map backed by a custom allocator...
+      using AssocPair  = std::pair<const std::string, Parameter>;
+      using Comparator = std::less<std::string>;
+      using AssocAlloc = ALO<AssocPair>;
       
-      ParamMap paramMap_;
+      using NamedParameters = std::map<std::string, Parameter, Comparator, AssocAlloc>;
+      
+      NamedParameters paramMap_;
       
     public:
-      ParamStore() = default;
+      class ParMap;
+      
+      ParameterStorage() = default;
       
       bool
       empty()  const
@@ -98,13 +109,14 @@ namespace par {
   /**
    * Accessor handle linked to a ParamStore.
    */
-  class ParMap
+  template<template<typename> class ALO>
+  class ParameterStorage<ALO>::ParMap
     : util::NonAssign
     {
-      ParamStore const& store_;
+      ParameterStorage const& store_;
       
     public:
-      ParMap (ParamStore const& store)
+      ParMap (ParameterStorage const& store)
         : store_{store}
         { }
       // standard copy but no assignment
@@ -121,6 +133,11 @@ namespace par {
           return store_.get (key);
         }
     };
+  
+  
+  /** shorthand type name for common use case */
+  using ParamStore = ParameterStorage<std::allocator>;
+  using ParMap = ParamStore::ParMap;
   
   
 }} // namespace lib::par

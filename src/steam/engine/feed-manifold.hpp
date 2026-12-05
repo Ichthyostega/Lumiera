@@ -417,6 +417,14 @@ namespace engine {
    * This setup is intended for use by a »weaving pattern« within the invocation of a processing node
    * for the purpose of media processing or data calculation.
    * 
+   * # Setup
+   * For each invocation, a new FeedManifold instance is created on the stack. This is controlled
+   * by FeedPrototype::buildFeed(TurnoutSystem&) — the FeedPrototype is embedded into the node
+   * structures (the weaving pattern) and thus acts as a _blueprint;_ notably this setup determines
+   * if a _parameter functor_ has been configured and is thus invoked at that point, with the
+   * TurnoutSystem as argument. For a simple node however, just a clone of the _processing-function_
+   * is dropped into the FeedManifold, together with the required input/output buffer pointers.
+   * 
    * # Interface exposed to down-stream code
    * Data fields are typed to suit the given functor \a FUN, and are present only when needed
    * - `param` holds a parameter value or tuple of values, as passed to the constructor

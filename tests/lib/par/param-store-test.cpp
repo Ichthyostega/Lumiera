@@ -19,6 +19,7 @@
 #include "test/run.hpp"
 #include "test/test-helper.hpp"
 #include "lib/par/param-store.hpp"
+#include "lib/allocation-cluster.hpp"
 #include "lib/util.hpp"
 
 //#include <string>
@@ -130,6 +131,13 @@ namespace test{
       void
       verify_customAllocation()
         {
+          AllocationCluster alloClu;
+          
+          using AlloParamStore = ParameterStorage<AllocationCluster::Allocator>;
+          using ParMap = AlloParamStore::ParMap;
+          
+          CHECK (clu.numExtents() == 0);
+
           UNIMPLEMENTED ("use AllocationCluster");
         }
     };
