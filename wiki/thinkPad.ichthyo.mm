@@ -143703,6 +143703,109 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
+<node CREATED="1796521095264" ID="ID_1443437208" MODIFIED="1796521108933" TEXT="Verwalten zus&#xe4;tzlicher Param-Sources">
+<node CREATED="1796521110389" ID="ID_1171800568" MODIFIED="1796521129093" TEXT="eigentlich: ankoppeln beliebiger Objekt-Instanzen"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796521130399" ID="ID_1630489524" MODIFIED="1796521145079" TEXT="Problem: wie speichern wir die Deleter?">
+<icon BUILTIN="help"/>
+<node COLOR="#5b280f" CREATED="1796521146757" ID="ID_565871421" MODIFIED="1796521155258" TEXT="DelStash nutzen">
+<icon BUILTIN="button_cancel"/>
+<node CREATED="1796521156664" ID="ID_1968473046" MODIFIED="1796521160770" TEXT="geht nicht ohne Weiteres"/>
+<node CREATED="1796521161912" ID="ID_1425690541" MODIFIED="1796521168706" TEXT="der verwendet einen std::vector"/>
+<node CREATED="1796521201913" ID="ID_1712294492" MODIFIED="1796521212876" TEXT="ist noch nicht auf einen custom-Allocator vorbereietet"/>
+<node CREATED="1796521170189" ID="ID_1992540475" MODIFIED="1796521200537" TEXT="das &#xbb;bei&#xdf;t sich&#xab; mit AllocationCluster"/>
+</node>
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796521214655" ID="ID_1410325819" MODIFIED="1796522999679" TEXT="dann halt direkt etwas mit Linked-Elements zusammenbauen">
+<icon BUILTIN="pencil"/>
+<node CREATED="1796521228627" ID="ID_44496868" MODIFIED="1796521240872" TEXT="am Vorbild von DelStash orientieren"/>
+<node CREATED="1796521241892" ID="ID_1780271184" MODIFIED="1796521255582" TEXT="geht auch nicht: brauche Back-Link auf den Allocator"/>
+<node COLOR="#5b280f" CREATED="1796521256522" ID="ID_327147686" MODIFIED="1796521636602" TEXT="damit funktioniert der Trick mit einem Funktions-Pointer als Deleter nicht mehr">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das geht nur solange, wie diese deleter-Funktion selber stateless ist. Wenn wir aber einen Backpointer auf den Allocator brauchen, dann mu&#223; der irgendwo gespeichert werden
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="stop-sign"/>
+</node>
+<node CREATED="1796521642211" ID="ID_872972493" MODIFIED="1796521666194" TEXT="doch &#x2014; &#x2014; das geht schon &#x27f6; braucht der Killer halt noch ein Argument"/>
+<node COLOR="#338800" CREATED="1796521673122" ID="ID_1927084440" MODIFIED="1796522920210" TEXT="erst mal vorl&#xe4;ufig zusammenbauen">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1796521717680" ID="ID_1653251105" MODIFIED="1796521833471" TEXT="Adapter und Verdrahtung in eine nested-Killer-Klasse packen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <ul>
+      <li>
+        Die hat auch den intrusiven next-Pointer
+      </li>
+      <li>
+        und initialisiert einen Function-Pointer von einem Lambda ... und zwar aus einem Typisierten Konstruktor
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796521736994" ID="ID_231347046" MODIFIED="1796521785733" TEXT="im Destruktor: &#xfc;ber die Linked-Elements iterieren">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      pa&#223;t hervorragend: die drehen die Reihenfolge um (da neue Elemente prepended werden)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796522913590" HGAP="27" ID="ID_856213953" MODIFIED="1796522985571" STYLE="bubble" TEXT="Test tuuut" VSHIFT="9">
+<edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
+<arrowlink COLOR="#e3fea9" DESTINATION="ID_387970687" ENDARROW="Default" ENDINCLINATION="412;32;" ID="Arrow_ID_1866706667" STARTARROW="None" STARTINCLINATION="-707;20;"/>
+<font NAME="SansSerif" SIZE="17"/>
+</node>
+</node>
+<node CREATED="1796521681677" ID="ID_1628871546" MODIFIED="1796521685717" TEXT="dann rund machen">
+<node CREATED="1796521687063" ID="ID_1759198317" MODIFIED="1796521696268" TEXT="Destruktor failsafe"/>
+<node CREATED="1796522282759" ID="ID_1922358441" MODIFIED="1796522366698" TEXT="auch an Alloc-Failure f&#xfc;r den Deleter denken">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      es k&#246;nnte passieren, da&#223; man zwar das Objekt erzeugt bekommt, dann aber keine Allokation mehr f&#252;r den Deleter
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796521697120" ID="ID_491454289" MODIFIED="1796521707548" TEXT="Custom-Allocator f&#xfc;r Linked-Elements mitbenutzen"/>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796522079903" ID="ID_1143149553" MODIFIED="1796522092943" TEXT="k&#xf6;nne man DelStash nach diesem Muster umschreiben?">
+<icon BUILTIN="help"/>
+<node CREATED="1796522094379" ID="ID_1248196478" MODIFIED="1796522117545">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      es <i>ist</i>&#160;effektiv genau die gleiche Funktionalit&#228;t
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796522119125" ID="ID_1564930349" MODIFIED="1796522279446" TEXT="aber: vector-Storage liegt kompakt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das <i>k&#246;nnte</i>&#160;sich auf die Performance auswirken...
+    </p>
+    <p>
+      Wenn wir das einfach durch LinkedElements + einen custom-Allocator ersetzen, dann liegen die Eintr&#228;ge wie sie grad kommen, aber wohl nicht mehr kompakt. Daf&#252;r allerdings f&#228;llt das Umkopieren beim Wachsen des Vektors weg. Ansonsten sollte sich der Unterschied nur im Destruktor-Aufruf bemerkbar machen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+</node>
+</node>
+</node>
 </node>
 <node CREATED="1796415072759" ID="ID_431775611" MODIFIED="1796415454507" TEXT="ParamStore_test">
 <node CREATED="1796415135842" ID="ID_1373127176" MODIFIED="1796415144682" TEXT="simpleUsage">
@@ -143722,6 +143825,24 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796431115839" ID="ID_1135182767" MODIFIED="1796431123602" TEXT="und dieser kann auch sp&#xe4;ter noch erweitert werden"/>
 <node CREATED="1796431124742" ID="ID_972033926" MODIFIED="1796431146531" TEXT="im Store liegen &quot;Parameter&quot; &#x2014; d.h. beliebige Payload-Typen"/>
 </node>
+</node>
+<node CREATED="1796522788760" ID="ID_1385345027" MODIFIED="1796522790876" TEXT="verify_attachedObjects">
+<node COLOR="#338800" CREATED="1796522792781" ID="ID_387970687" MODIFIED="1796522937128" TEXT="hier kann ich wirklich was testen!">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...hier kann ich echt zeigen, da&#223; der Mechanismus wasserdicht funktioniert und keinen Speicher verliert
+    </p>
+    <p>
+      ...anders als bei den &#252;brigen Testf&#228;llen, die alle nur &#187;halbscharig&#171; sind: ich kann zwar zeigen, da&#223; ich Parameter hab, die ich manipulieren kann, aber nicht, da&#223; sie vom ParamStore gemanaged werden.
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#e3fea9" DESTINATION="ID_387970687" ENDARROW="Default" ENDINCLINATION="412;32;" ID="Arrow_ID_1866706667" SOURCE="ID_856213953" STARTARROW="None" STARTINCLINATION="-707;20;"/>
+<icon BUILTIN="ksmiletris"/>
+</node>
+<node CREATED="1796522803603" ID="ID_1181664833" MODIFIED="1796522810167" TEXT="n&#xe4;mlich mit Tracking-Dummies"/>
 </node>
 <node CREATED="1796513640571" ID="ID_1870945715" MODIFIED="1796513643010" TEXT="verify_customAllocation">
 <node CREATED="1796513644279" ID="ID_683430082" MODIFIED="1796513656174" TEXT="verwende hier &#xbb;zum Beispiel&#xab; einen AllocationCluster"/>

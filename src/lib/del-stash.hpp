@@ -57,7 +57,7 @@ namespace lib {
     : util::NonCopyable
     {
       
-      typedef void KillFun(void*);
+      using KillFun = void(void*);
       
       /**
        * @internal entry to store target pointer
@@ -81,7 +81,7 @@ namespace lib {
             {
               if (target_)
                 killIt_(target_);
-              target_ = NULL; // remember kill
+              target_ = nullptr; // remember kill
             }
           
           bool operator== (const void* target)  const { return target_ == target; }
@@ -95,7 +95,7 @@ namespace lib {
         };
       
       
-      typedef std::vector<Killer> Killers;
+      using Killers = std::vector<Killer>;
       
       Killers killers_;
       
@@ -138,7 +138,7 @@ namespace lib {
       manage (TY* obj)//,  __disable_if_voidPtr<TY> =0)
         {
           if (!obj) return;
-          REQUIRE (!isRegistered (obj));
+          REQUIRE (not isRegistered (obj));
           killers_.push_back (Killer (how_to_kill<TY>, obj));
         }
       
@@ -146,7 +146,7 @@ namespace lib {
       void
       manage (TY& obj)//,  __disable_if_voidPtr<TY> =0)
         {
-          REQUIRE (!isRegistered (&obj));
+          REQUIRE (not isRegistered (&obj));
           killers_.push_back (Killer (how_to_kill<TY>, &obj));
         }
       
@@ -154,7 +154,7 @@ namespace lib {
       manage (void* obj, KillFun* customDeleter)
         {
           if (!obj) return;
-          REQUIRE (!isRegistered (obj));
+          REQUIRE (not isRegistered (obj));
           killers_.push_back (Killer (customDeleter, obj));
         }
       
@@ -215,7 +215,7 @@ namespace lib {
           Killers::iterator pos = findEntry (objAddress);
           if (killers_.end() != pos)
             pos->trigger();
-          ENSURE (!isRegistered (objAddress), "duplicate deleter registration");
+          ENSURE (not isRegistered (objAddress), "duplicate deleter registration");
         }
     };
   

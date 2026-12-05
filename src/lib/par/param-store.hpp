@@ -28,6 +28,7 @@
 #include "lib/par/parameter.hpp"
 //#include "lib/meta/variadic-helper.hpp"
 #include "lib/allocator-handle.hpp"
+#include "lib/linked-elements.hpp"
 #include "lib/format-string.hpp"
 #include "lib/nocopy.hpp"
 //#include "lib/util.hpp"
@@ -60,6 +61,38 @@ namespace par {
     {
       using _Factory = allo::StdFactory<ALO<std::byte>>;
       
+      /** helper to register objects for destruction
+       * @remark used with the intrusive LinkedElements,
+       *         thus the kill-order is reversed  */
+      struct Killer
+        {
+          using KillFun = void(void*, _Factory*);
+          
+          void* target;
+          KillFun* job;
+          Killer* next;
+          
+          template<typename X>
+          Killer (X& victim)
+            : target{&victim}
+            , job{killInstruction<X>()}
+            , next{nullptr}
+            { }
+          
+          template<typename X>
+          KillFun*
+          killInstruction()
+            {
+              return [](void* target, _Factory* fac)
+                      {
+                        REQUIRE (target);
+                        X* victim = static_cast<X*> (target);
+                        fac->template dispose (victim);
+                      };
+            }
+        };
+      using SourceKillers = LinkedElements<Killer>;
+      
       // Setup for a Map backed by a custom allocator...
       using AssocPair  = std::pair<const std::string, Parameter>;
       using Comparator = std::less<std::string>;
@@ -68,6 +101,7 @@ namespace par {
       using NamedParameters = std::map<std::string, Parameter, Comparator, AssocAlloc>;
       
       NamedParameters paramMap_;
+      SourceKillers   deleters_;
       
     public:
       class ParMap;
@@ -79,6 +113,13 @@ namespace par {
         : _Factory{std::forward<ALX> (someBaseAllocator)}
         , paramMap_{_Factory::template adaptAllocator<Parameter>()}
         { }
+      
+     ~ParameterStorage()
+        {
+          for (auto& kill : deleters_)
+            (*kill.job) (kill.target, this);
+        }
+      
       
       bool
       empty()  const
@@ -102,6 +143,11 @@ namespace par {
             return unConst (it->second);
         }
       
+      /**
+       * Attach a new Parameter object, designated by a symbolic ID.
+       * The Parameter is placed into storage obtained by the backing allocator,
+       * resides at a stable memory location and is managed by this container.
+       */
       Parameter&
       emplace (StrView key, Parameter&& newParam)
         {
@@ -110,6 +156,23 @@ namespace par {
             throw err::Logic{_Fmt{"emplace rejected: key \"%s\" already in use."} % key};
           else
             return it->second;
+        }
+      
+      /**
+       * Create and attach an arbitrary object, that will stay alive and
+       * at a stable memory location until this container is destroyed.
+       * @return reference to the emplaced instance
+       * @note be sure to store the return value, since it is the only way
+       *       to reach the new object, which otherwise is not designated
+       *       by any key or index.
+       */
+      template<typename TY, typename...INIT>
+      TY&
+      emplace (INIT&& ...initArgs)
+        {
+          TY& obj = * _Factory::template create<TY> (std::forward<INIT> (initArgs)...);
+          deleters_.emplace (obj);
+          return obj;
         }
     };
   

@@ -18,6 +18,7 @@
 
 #include "test/run.hpp"
 #include "test/test-helper.hpp"
+#include "test/tracking-dummy.hpp"
 #include "lib/par/param-store.hpp"
 #include "lib/allocation-cluster.hpp"
 #include "lib/util.hpp"
@@ -27,7 +28,8 @@
 
 using util::isnil;
 using util::isSameObject;
-//using std::string;
+using std::string;
+using test::Dummy;
 //using lib::time::Time;
 //using lib::time::FSecs;
 
@@ -50,8 +52,11 @@ namespace test{
       virtual void
       run (Arg)
         {
+          seedRand();
+          
           simpleUsage();
           verify_storageAccess();
+          verify_attachedObjects();
           verify_customAllocation();
         }
       
@@ -126,8 +131,33 @@ namespace test{
         }
       
       
+      
+      /** @test arbitrary additional objects can be attached and managed.
+       * @todo WIP 12/26 🔁 define ⟶ 🔁 implement
+       */
+      void
+      verify_attachedObjects()
+        {
+          CHECK (Dummy::checksum() == 0);
+          {
+            ParamStore store;
+            CHECK (Dummy::checksum() == 0);
+            
+            Dummy& dum1 = store.emplace<Dummy>();
+            CHECK (0 < dum1.getID());
+            CHECK (Dummy::checksum() == dum1.getID());
+
+            Dummy& dum2 = store.emplace<Dummy>(2355);
+            CHECK (2355 == dum2.getID());
+            CHECK (Dummy::checksum() == dum1.getID() + dum2.getID());
+          }
+          CHECK (Dummy::checksum() == 0);
+        }
+      
+      
+      
       /** @test rely on the AllocationCluster to back Parameter storage
-       * @todo WIP 12/26 🔁 define ⟶ implement
+       * @todo WIP 12/26 🔁 define ⟶ 🔁 implement
        */
       void
       verify_customAllocation()
@@ -143,16 +173,41 @@ SHOW_EXPR(sizeof(AlloParamStore))
           AlloParamStore& store = clu.create<AlloParamStore> (clu.getAllocator<Parameter>());
 SHOW_EXPR(clu.numExtents())
 SHOW_EXPR(clu.numBytes())
+          size_t alloc = clu.numBytes();
+          CHECK (alloc >= sizeof(AlloParamStore) + 2*sizeof(void*));
+              // additional overhead for the deleter-entry
 
-          store.emplace ("aPar", Parameter::forValue(13).build());
+          store.emplace ("p1", Parameter::forValue(13).build());
 
           ParMap parMap{store};
           CHECK (not isnil (parMap));
-          CHECK (13 == parMap["aPar"].getVal<int>());
+          CHECK (13 == parMap["p1"].getVal<int>());
 SHOW_EXPR(clu.numExtents())
 SHOW_EXPR(clu.numBytes())
 SHOW_EXPR(sizeof(std::string))
 SHOW_EXPR(sizeof(Parameter))
+          size_t addedStorage = clu.numBytes() - alloc;
+          CHECK (addedStorage > sizeof(string) + sizeof(Parameter));
+          alloc = clu.numBytes();
+
+          store.emplace ("p2", Parameter::forValue(44).build());
+SHOW_EXPR(clu.numExtents())
+SHOW_EXPR(clu.numBytes())
+
+          store.emplace ("p3", Parameter::forValue(67).build());
+SHOW_EXPR(clu.numExtents())
+SHOW_EXPR(clu.numBytes())
+          CHECK (clu.numBytes() > alloc);
+          alloc = clu.numBytes();
+
+          CHECK (13 == parMap["p1"].getVal<int>());
+          CHECK (44 == parMap["p2"].getVal<int>());
+          CHECK (67 == parMap["p3"].getVal<int>());
+          
+          store.get("p2").setVal(42);
+          CHECK (42 == parMap["p2"].getVal<int>());
+          
+          CHECK (clu.numBytes() == alloc);
         }
     };
   

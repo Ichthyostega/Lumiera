@@ -114,9 +114,9 @@ namespace test{
           killer.manage<short> (NULL);
           CHECK (0 == killer.size());
           
-          Probe<5> *p =  makeViktim<5>();
-          Probe<7> &r = *makeViktim<7>();
-          void     *v =  makeViktim<9>();
+          Probe<5>* p =  makeViktim<5>();
+          Probe<7>& r = *makeViktim<7>();
+          void    * v =  makeViktim<9>();
           CHECK (0 < checksum);
           
           killer.manage (p);
