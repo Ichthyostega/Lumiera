@@ -58,6 +58,8 @@ namespace par {
     : private allo::StdFactory<ALO<std::byte>>
     , util::NonCopyable
     {
+      using _Factory = allo::StdFactory<ALO<std::byte>>;
+      
       // Setup for a Map backed by a custom allocator...
       using AssocPair  = std::pair<const std::string, Parameter>;
       using Comparator = std::less<std::string>;
@@ -71,6 +73,12 @@ namespace par {
       class ParMap;
       
       ParameterStorage() = default;
+      
+      template<class ALX>
+      ParameterStorage (ALX&& someBaseAllocator)
+        : _Factory{std::forward<ALX> (someBaseAllocator)}
+        , paramMap_{_Factory::template adaptAllocator<Parameter>()}
+        { }
       
       bool
       empty()  const

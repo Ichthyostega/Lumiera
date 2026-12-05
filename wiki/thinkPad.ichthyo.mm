@@ -74315,9 +74315,9 @@
 </node>
 </node>
 <node CREATED="1716728664652" ID="ID_1644685634" MODIFIED="1796506569793" TEXT="Strukturen">
+<linktarget COLOR="#57529e" DESTINATION="ID_1644685634" ENDARROW="Default" ENDINCLINATION="-355;1264;" ID="Arrow_ID_420138304" SOURCE="ID_1406625317" STARTARROW="None" STARTINCLINATION="2048;93;"/>
 <linktarget COLOR="#5c6c7a" DESTINATION="ID_1644685634" ENDARROW="Default" ENDINCLINATION="-892;2424;" ID="Arrow_ID_284707831" SOURCE="ID_622928577" STARTARROW="None" STARTINCLINATION="-1922;116;"/>
 <linktarget COLOR="#345274" DESTINATION="ID_1644685634" ENDARROW="Default" ENDINCLINATION="-529;1146;" ID="Arrow_ID_491300253" SOURCE="ID_1944871660" STARTARROW="None" STARTINCLINATION="-2513;119;"/>
-<linktarget COLOR="#57529e" DESTINATION="ID_1644685634" ENDARROW="Default" ENDINCLINATION="-355;1264;" ID="Arrow_ID_420138304" SOURCE="ID_1406625317" STARTARROW="None" STARTINCLINATION="2048;93;"/>
 <node CREATED="1716728667779" ID="ID_467995115" MODIFIED="1716728670092" TEXT="Namen">
 <node CREATED="1716728670955" ID="ID_1816165091" MODIFIED="1716728689109">
 <richcontent TYPE="NODE"><html>
@@ -143625,8 +143625,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796502473791" ID="ID_222039591" MODIFIED="1796502530837" TEXT="Setup f&#xfc;r Custom-Allocator">
 <linktarget COLOR="#772b40" DESTINATION="ID_222039591" ENDARROW="Default" ENDINCLINATION="18;-59;" ID="Arrow_ID_660852442" SOURCE="ID_1743693247" STARTARROW="None" STARTINCLINATION="-89;4;"/>
 <icon BUILTIN="pencil"/>
-<node CREATED="1796502540254" ID="ID_44078656" MODIFIED="1796502550937" TEXT="brauche deshalb ein anderes Namens-Schema">
-<node CREATED="1796502554578" ID="ID_162451559" MODIFIED="1796502576907" TEXT="einfach den Namen &#xbb;aufblasen&#xab;">
+<node CREATED="1796502540254" ID="ID_44078656" MODIFIED="1796513625373" TEXT="brauche deshalb ein anderes Namens-Schema">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#eee4a6" COLOR="#435e98" CREATED="1796502554578" ID="ID_162451559" MODIFIED="1796513613071" TEXT="einfach den Namen &#xbb;aufblasen&#xab;">
 <icon BUILTIN="idea"/>
 </node>
 <node CREATED="1796502578426" ID="ID_1994493705" MODIFIED="1796502589824" TEXT="ParameterStorage&lt;ALO&gt;"/>
@@ -143648,6 +143649,59 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <linktarget COLOR="#295a7b" DESTINATION="ID_1874901560" ENDARROW="Default" ENDINCLINATION="2003;0;" ID="Arrow_ID_1932314565" SOURCE="ID_453113632" STARTARROW="None" STARTINCLINATION="1402;79;"/>
 </node>
 </node>
+<node CREATED="1796510646582" ID="ID_818164320" MODIFIED="1796510702315" TEXT="dann bleibt hier ein spezieller Twist: adaptieren des Basis-Allocators">
+<node CREATED="1796510703907" ID="ID_1771151076" MODIFIED="1796510720650" TEXT="das liegt daran, da&#xdf; hier zwei verschiedene Verwendungen in eine Klasse gepackt sind">
+<node CREATED="1796510721718" ID="ID_604539167" MODIFIED="1796510725770" TEXT="die Parameter-Map"/>
+<node CREATED="1796510726659" ID="ID_1516591066" MODIFIED="1796510736557" TEXT="ein Storage-Space f&#xfc;r beliebige ParamSources"/>
+</node>
+<node CREATED="1796510741209" ID="ID_1304882182" MODIFIED="1796510767848" TEXT="deshalb brauchen wir sowohl den &#xbb;Allocator&#xab; (f&#xfc;r die Map), alsauch eine &#xbb;Factory&#xab;"/>
+<node CREATED="1796510777069" ID="ID_1530854164" MODIFIED="1796510948209" TEXT="sinnvollerweise ist deshalb der Template-Parameter selber ein Allocator-Template">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      das liegt an der Historie von C++, f&#252;r die zun&#228;chst der Allocator immer typgebunden war &#8212; es hat einige Zeit gedauert, bis sich der Unterschied in Allocator und Manager klar differenziert hatte. Heutzutage hat man normalerweise <i>irgendein</i>&#160;Allocator-Template, und geht davon aus, da&#223; man das beliebig auf andere Typen adaptieren kann (weil es eigentlich nur noch die Allokations-Funktionalit&#228;t leisten soll, welche gar nicht vom Typ abh&#228;ngt). Also ist i.d.R. der Typ-Parameter egal (aber da das Interface mal viel breiter gedacht war, gibt es nat&#252;rlich unz&#228;hlige Verwendugnen, f&#252;r die das nicht gilt)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796510958708" ID="ID_1932779810" MODIFIED="1796510985140" TEXT="ich hatte einen bequemen cross-Konstruktor bereits in der StdFactory implementiert">
+<node CREATED="1796510987344" ID="ID_1260871658" MODIFIED="1796511004362" TEXT="i.d.R. ist das eine reine compile-time-Angelegenheit"/>
+<node CREATED="1796511005230" ID="ID_1204794311" MODIFIED="1796511023104" TEXT="z.B. Allocation-Cluster gibt einfach den &quot;mother&quot;-Pointer durch und gut is"/>
+<node CREATED="1796511030131" ID="ID_82586422" MODIFIED="1796511635565" TEXT="pragmatsich gesehen...">
+<icon BUILTIN="yes"/>
+<node CREATED="1796511637231" ID="ID_586252072" MODIFIED="1796511639055" TEXT="dieser cross-Ctor k&#xf6;nnte public sein"/>
+<node CREATED="1796511640021" ID="ID_1315968184" MODIFIED="1796511705435" TEXT="und die StdFactory k&#xf6;nnte auch einen beliebigen cross-Allocator akzeptieren">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...da man die Dinger ohnehin beliebig ummodeln kann (und sollte das nicht gehen, dann macht man es halt nicht, sondern liefert den richtigen Typ &#252;ber den Standard-Konstruktor)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1796511044736" ID="ID_1835746706" MODIFIED="1796511122116" TEXT="denn dann erschl&#xe4;gt man so eine Situation wie hier praktisch nebenbei">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und ich glaube, diese Situation ist durchaus typisch:
+    </p>
+    <ul>
+      <li>
+        man hat eine Verwendung, die Factory-Funktionalit&#228;t erfordert
+      </li>
+      <li>
+        aber irgendwo gibt es dann auch noch einen STL-Container, der da mit angekoppelt werden soll
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
 </node>
 </node>
 <node CREATED="1796415072759" ID="ID_431775611" MODIFIED="1796415454507" TEXT="ParamStore_test">
@@ -143667,6 +143721,33 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796431106872" ID="ID_1680991334" MODIFIED="1796431114846" TEXT="...verweisen aber alle auf den gleichen Store"/>
 <node CREATED="1796431115839" ID="ID_1135182767" MODIFIED="1796431123602" TEXT="und dieser kann auch sp&#xe4;ter noch erweitert werden"/>
 <node CREATED="1796431124742" ID="ID_972033926" MODIFIED="1796431146531" TEXT="im Store liegen &quot;Parameter&quot; &#x2014; d.h. beliebige Payload-Typen"/>
+</node>
+</node>
+<node CREATED="1796513640571" ID="ID_1870945715" MODIFIED="1796513643010" TEXT="verify_customAllocation">
+<node CREATED="1796513644279" ID="ID_683430082" MODIFIED="1796513656174" TEXT="verwende hier &#xbb;zum Beispiel&#xab; einen AllocationCluster"/>
+<node CREATED="1796514282187" ID="ID_1425292950" MODIFIED="1796514293194" TEXT="Storage-Size nachvollziehen">
+<node CREATED="1796514294282" ID="ID_1280373204" MODIFIED="1796514302545" TEXT="sizeof(ParamStore) = 64"/>
+<node CREATED="1796514303577" ID="ID_857264241" MODIFIED="1796514535204" TEXT="im Cluster kommen +2 Slots dazu f&#xfc;r den Destruktor">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ....ein Slot, weil die Destruktoren eine intrusive linked-List sind, und ein weiterer f&#252;r die VTable des jeweiligen Destruktor-Adaptors. <i>Das ist offensichtlich verschwenderisch</i>&#160;&#8212; und ich erinnere mich, da&#223; mir das klar war, denn ich habe die Registrierung mit Destruktor f&#252;r einen Rand-Fall gehalten, der eigentlich gegen die Intention des AllocationClusters verst&#246;&#223;t.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Wenn ich nun &#252;ber die inzwischen geschaffene funktionale Struktur der FeedManifold nachdenke, kommen mir da so gewisse leise Zweifel ... das ist schon eine schlummernde Quelle f&#252;r Komplexit&#228;ten und Fehler; auch lib::Several ber&#252;hrt ja diese Frage mit den Destruktoren (und auch dort ist sie mehr-oder-weniger vertagt auf sp&#228;ter)
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796514556019" ID="ID_251877665" MODIFIED="1796514573697" TEXT="Dann f&#xfc;ge ich einen Parameter hinzu &#x27f9; +96 Bytes">
+<node CREATED="1796514575378" ID="ID_740056913" MODIFIED="1796514593099" TEXT="Parameter selber hat 4 Slot &#x2259; 32 Bytes"/>
+<node CREATED="1796514593987" ID="ID_1898372661" MODIFIED="1796514601695" TEXT="std::string ebenso"/>
+<node CREATED="1796514602749" ID="ID_19771738" MODIFIED="1796514640850" TEXT="das sind 64, und die weiteren 32 Bytes werden von der Map-Storage verbraten"/>
+</node>
 </node>
 </node>
 </node>

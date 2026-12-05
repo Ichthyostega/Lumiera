@@ -21,6 +21,7 @@
 #include "lib/par/param-store.hpp"
 #include "lib/allocation-cluster.hpp"
 #include "lib/util.hpp"
+#include "test/diagnostic-output.hpp"////////////////TODO
 
 //#include <string>
 
@@ -131,14 +132,27 @@ namespace test{
       void
       verify_customAllocation()
         {
-          AllocationCluster alloClu;
+          AllocationCluster clu;
           
           using AlloParamStore = ParameterStorage<AllocationCluster::Allocator>;
           using ParMap = AlloParamStore::ParMap;
+SHOW_EXPR(sizeof(AlloParamStore))
           
           CHECK (clu.numExtents() == 0);
 
-          UNIMPLEMENTED ("use AllocationCluster");
+          AlloParamStore& store = clu.create<AlloParamStore> (clu.getAllocator<Parameter>());
+SHOW_EXPR(clu.numExtents())
+SHOW_EXPR(clu.numBytes())
+
+          store.emplace ("aPar", Parameter::forValue(13).build());
+
+          ParMap parMap{store};
+          CHECK (not isnil (parMap));
+          CHECK (13 == parMap["aPar"].getVal<int>());
+SHOW_EXPR(clu.numExtents())
+SHOW_EXPR(clu.numBytes())
+SHOW_EXPR(sizeof(std::string))
+SHOW_EXPR(sizeof(Parameter))
         }
     };
   

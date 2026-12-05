@@ -96,11 +96,11 @@ namespace lib {
         
         template<typename X>
         auto
-        adaptAllocator()
+        adaptAllocator(Allo baseAllo)
           {
             using XAllo = AlloT::template rebind_alloc<X>;
             if constexpr (std::is_constructible_v<XAllo, Allo>)
-              return XAllo{baseAllocator()};
+              return XAllo{std::move (baseAllo)};
             else
               return XAllo{};
           }
@@ -144,15 +144,24 @@ namespace lib {
           : Allo{std::move (allo)}
           { }
         
+        /**
+         * Convenience-ctor to adapt just any instance of a compatible base allocator
+         * @warning requires that the base allocator can be remoulded to any other
+         *        nominal type, either by adapting / constructing from the given
+         *        instance, or by just default-constructing a new instance
+         *        of a monostate allocator type.
+         * @tparam XALO any compatible type that can be remoulded into \a ALO
+         */
+        template<class XALO>
+        StdFactory (XALO&& someAllo)
+          : Allo{adaptAllocator<BaseType>(std::forward<XALO> (someAllo))}
+          { }
+        
+        /** equivalence of allocators: can destroy the other's products */
         template<class XALO>
         bool constexpr operator== (StdFactory<XALO> const& o)  const
           {
             return baseAllocator() == o.baseAllocator();
-          }
-        template<class XALO>
-        bool constexpr operator!= (StdFactory<XALO> const& o)  const
-          {
-            return not (*this == o);
           }
         
         
@@ -189,6 +198,14 @@ namespace lib {
                 auto xAllo = adaptAllocator<TY>();
                 destroy<XAlloT> (xAllo, elm);
               }
+          }
+        
+        /** convenience: rebind the underlying STL allocator if possible */
+        template<typename X>
+        auto
+        adaptAllocator()
+          {
+            return adaptAllocator<X> (baseAllocator());
           }
       };
     
