@@ -21,7 +21,9 @@
 #include "test/tracking-dummy.hpp"
 #include "test/tracking-allocator.hpp"
 #include "lib/par/param-store.hpp"
+#include "lib/par/param-source.hpp"
 #include "lib/allocation-cluster.hpp"
+#include "lib/time/timevalue.hpp"
 #include "lib/format-cout.hpp"
 #include "lib/util.hpp"
 #include "test/diagnostic-output.hpp"////////////////TODO
@@ -33,8 +35,8 @@ using util::isSameObject;
 using std::string;
 using test::Dummy;
 using test::TrackingAllocator;
-//using lib::time::Time;
-//using lib::time::FSecs;
+using lib::time::Time;
+using lib::time::FSecs;
 
 
 namespace lib {
@@ -140,7 +142,11 @@ namespace test{
       
       
       /** @test arbitrary additional objects can be attached and managed.
-       * @todo WIP 12/26 🔁 define ⟶ ✔ implement
+       *      - demonstrate attaching and automatic clean-up with a tracking object
+       *      - but also demonstrate the **intended use**: to setup a ParamSource for
+       *        automation and connect it to a parameter, managing all storage automatically.
+       * @see Parameter_test::verify_Automation
+       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_attachedObjects()
@@ -150,13 +156,30 @@ namespace test{
             ParamStore store;
             CHECK (Dummy::checksum() == 0);
             
-            Dummy& dum1 = store.emplace<Dummy>();
+            Dummy& dum1 = store.emplace (Dummy{});
             CHECK (0 < dum1.getID());
             CHECK (Dummy::checksum() == dum1.getID());
 
-            Dummy& dum2 = store.emplace<Dummy>(2355);
+            Dummy& dum2 = store.emplace (Dummy{2355});
             CHECK (2355 == dum2.getID());
             CHECK (Dummy::checksum() == dum1.getID() + dum2.getID());
+            
+            
+            // Note: the intended use is to attach a *parameter source* this way...
+            // The following demonstration uses a fake "automation" function
+            auto fun = [](Time t){ return int(_raw(t) / Time::SCALE); };
+                                       // this is a hack for the test, do not handle Time this way!
+            
+            auto& src = store.emplace (wrapSource(fun));
+            auto& par = store.emplace ("par", Parameter::forValue(21).build());
+            
+            par.connect(src);
+            CHECK (21 == par.getVal<int>());
+            CHECK (21 == par.pullAt<int>(Time{FSecs(0)}));
+            CHECK (22 == par.pullAt<int>(Time{FSecs(1)}));
+            CHECK (23 == store.get("par").pullAt<int>(Time{FSecs(2)}));
+            // as long as the store is alive, all sources stay put at a stable memory location
+           //  once the store is destroyed, all emplaced objects are discarded
           }
           CHECK (Dummy::checksum() == 0);
         }
@@ -167,7 +190,11 @@ namespace test{
        *      - use the test::TrackingAllocator to verify allocations/deallocations
        *      - Case-1 : verify an object-managing helper (similar to lib::DelStash)
        *        that has been extracted from the implementation
-       * @todo WIP 12/26 🔁 define ⟶ ✔ implement
+       *      - Case-2 : configure a ParamStore to use the test::TrackingAllocator
+       *        as custom allocator; emplace a Parameter and a ParamSource,
+       *        demonstrate they can be used and all allocations are
+       *        cleared properly when the ParamStore is destroyed
+       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_customAllocation()
@@ -204,6 +231,26 @@ namespace test{
                     .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(double))
                     .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(char))
                     .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(int)));
+          
+          
+          {// ...now configure a ParamStore with this custom tracking allocator
+            log.event("Case-2: ParamStore");
+            ParameterStorage<::test::TrackAlloc> store;
+            
+            // attach a parameter and a (constant) parameter source
+            store.emplace ("par", Parameter::forValue(21.0).build());
+            store.get("par").connect (store.emplace (wrapValue(2.0)));
+
+            CHECK (21.0 == store.get("par").getVal<double>());
+            CHECK (23.0 == store.get("par").pullAt<double>(Time::ZERO));
+            
+            CHECK (TrackingAllocator::numAlloc() == 2);
+            CHECK (TrackingAllocator::numBytes() >  sizeof(string) + 2*sizeof(Parameter));
+            
+          }// when the store goes out of scope, all allocations unwind cleanly...
+          CHECK (TrackingAllocator::numAlloc() == 0);
+          CHECK (TrackingAllocator::numBytes() == 0);
+          CHECK (TrackingAllocator::checksum() == 0);
           
           cout << "____Tracking-Allo-Log_________\n"
                << util::join(log,"\n")
@@ -270,15 +317,15 @@ namespace test{
               CHECK (clu.numBytes() == alloc);
               
               // attach some arbitrary further objects
-              store.emplace<Dummy>();
-              store.emplace<Dummy>();
-              store.emplace<Dummy>();
+              store.emplace (Dummy{});
+              store.emplace (Dummy{});
+              store.emplace (Dummy{});
               CHECK (0 < Dummy::checksum());
               addedStorage = clu.numBytes() - alloc;
               CHECK (addedStorage == 3*sizeof(Dummy));
               alloc = clu.numBytes();
             }// the ParamStore goes out of scope
-            //  yet the allocations themselves stay put
+            //  yet the allocations themselves stay put (as always with AllocationCluster)
             CHECK (clu.numBytes() == alloc);
             
           }// NOTE: AllocationCluster goes out of scope here and deallocates everything

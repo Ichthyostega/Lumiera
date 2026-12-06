@@ -216,11 +216,12 @@ namespace par {
        *       to reach the new object, which otherwise is not designated
        *       by any key or index.
        */
-      template<typename TY, typename...INIT>
-      TY&
-      emplace (INIT&& ...initArgs)
+      template<typename SRC>
+      auto&
+      emplace (SRC&& toEmbed)
         {
-          return sourceStash_.template emplace<TY> (std::forward<INIT> (initArgs)...);
+          using Element = std::decay_t<SRC>;
+          return sourceStash_.template emplace<Element> (std::move(toEmbed));
         }
     };
   
