@@ -19,8 +19,10 @@
 #include "test/run.hpp"
 #include "test/test-helper.hpp"
 #include "test/tracking-dummy.hpp"
+#include "test/tracking-allocator.hpp"
 #include "lib/par/param-store.hpp"
 #include "lib/allocation-cluster.hpp"
+#include "lib/format-cout.hpp"
 #include "lib/util.hpp"
 #include "test/diagnostic-output.hpp"////////////////TODO
 
@@ -30,6 +32,7 @@ using util::isnil;
 using util::isSameObject;
 using std::string;
 using test::Dummy;
+using test::TrackingAllocator;
 //using lib::time::Time;
 //using lib::time::FSecs;
 
@@ -38,6 +41,9 @@ namespace lib {
 namespace par {
 namespace test{
   
+  namespace {
+    auto const GLOBAL = ::test::GLOBAL;
+  }
   
   
   
@@ -58,6 +64,7 @@ namespace test{
           verify_storageAccess();
           verify_attachedObjects();
           verify_customAllocation();
+          verify_AllocationCluster();
         }
       
       
@@ -133,7 +140,7 @@ namespace test{
       
       
       /** @test arbitrary additional objects can be attached and managed.
-       * @todo WIP 12/26 🔁 define ⟶ 🔁 implement
+       * @todo WIP 12/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_attachedObjects()
@@ -156,58 +163,126 @@ namespace test{
       
       
       
-      /** @test rely on the AllocationCluster to back Parameter storage
-       * @todo WIP 12/26 🔁 define ⟶ 🔁 implement
+      /** @test verify the use of a custom allocation scheme
+       *      - use the test::TrackingAllocator to verify allocations/deallocations
+       *      - Case-1 : verify an object-managing helper (similar to lib::DelStash)
+       *        that has been extracted from the implementation
+       * @todo WIP 12/26 🔁 define ⟶ ✔ implement
        */
       void
       verify_customAllocation()
         {
-          AllocationCluster clu;
+          auto& log = TrackingAllocator::log;
+          log.clear ("verify_customAllocation");
+          CHECK (TrackingAllocator::checksum() == 0, "Testsuite is broken");
+          CHECK (TrackingAllocator::numAlloc() == 0);
+          CHECK (TrackingAllocator::numBytes() == 0);
+          {
+            log.event("Case-1: verify StashManager");
+            StashManager<::test::TrackAlloc> stash;
+            CHECK (TrackingAllocator::numAlloc() == 0);
+            CHECK (TrackingAllocator::numBytes() == 0);
+            
+            int& ii = stash.emplace<int>(-55);
+            char& cc = stash.emplace<char>('*');
+            double& dd = stash.emplace<double>(23.5);
+            CHECK (-55   == ii);
+            CHECK ( 42   == cc);
+            CHECK ( 23.5 == dd);
+            CHECK (TrackingAllocator::numAlloc() == 3);
+            CHECK (TrackingAllocator::numBytes() == sizeof(int)+sizeof(char)+sizeof(double));
+          }
+          CHECK (TrackingAllocator::numAlloc() == 0);
+          CHECK (TrackingAllocator::numBytes() == 0);
+          CHECK (TrackingAllocator::checksum() == 0);
+
+          CHECK (log.verify("EventLogHeader").on("verify_customAllocation")
+                    .beforeEvent("Case-1: verify StashManager")
+                    .beforeCall("allocate").on(GLOBAL).argPos(0, sizeof(int))
+                    .beforeCall("allocate").on(GLOBAL).argPos(0, sizeof(char))
+                    .beforeCall("allocate").on(GLOBAL).argPos(0, sizeof(double))
+                    .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(double))
+                    .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(char))
+                    .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(int)));
           
-          using AlloParamStore = ParameterStorage<AllocationCluster::Allocator>;
-          using ParMap = AlloParamStore::ParMap;
-SHOW_EXPR(sizeof(AlloParamStore))
-          
-          CHECK (clu.numExtents() == 0);
-
-          AlloParamStore& store = clu.create<AlloParamStore> (clu.getAllocator<Parameter>());
-SHOW_EXPR(clu.numExtents())
-SHOW_EXPR(clu.numBytes())
-          size_t alloc = clu.numBytes();
-          CHECK (alloc >= sizeof(AlloParamStore) + 2*sizeof(void*));
-              // additional overhead for the deleter-entry
-
-          store.emplace ("p1", Parameter::forValue(13).build());
-
-          ParMap parMap{store};
-          CHECK (not isnil (parMap));
-          CHECK (13 == parMap["p1"].getVal<int>());
-SHOW_EXPR(clu.numExtents())
-SHOW_EXPR(clu.numBytes())
-SHOW_EXPR(sizeof(std::string))
-SHOW_EXPR(sizeof(Parameter))
-          size_t addedStorage = clu.numBytes() - alloc;
-          CHECK (addedStorage > sizeof(string) + sizeof(Parameter));
-          alloc = clu.numBytes();
-
-          store.emplace ("p2", Parameter::forValue(44).build());
-SHOW_EXPR(clu.numExtents())
-SHOW_EXPR(clu.numBytes())
-
-          store.emplace ("p3", Parameter::forValue(67).build());
-SHOW_EXPR(clu.numExtents())
-SHOW_EXPR(clu.numBytes())
-          CHECK (clu.numBytes() > alloc);
-          alloc = clu.numBytes();
-
-          CHECK (13 == parMap["p1"].getVal<int>());
-          CHECK (44 == parMap["p2"].getVal<int>());
-          CHECK (67 == parMap["p3"].getVal<int>());
-          
-          store.get("p2").setVal(42);
-          CHECK (42 == parMap["p2"].getVal<int>());
-          
-          CHECK (clu.numBytes() == alloc);
+          cout << "____Tracking-Allo-Log_________\n"
+               << util::join(log,"\n")
+               << "\n───╼━━━━━━━━━━━━━━━━━╾────────"<<endl;
+        }
+      
+      
+      
+      /** @test rely on the AllocationCluster to back Parameter storage
+       *      - demonstrate that the AllocationCluster can be used as
+       *        backend to handle all memory allocations
+       *      - place the ParamStore itself into the AllocationCluster
+       *      - add some named parameters and some additional tracker objects
+       *      - show that the tracker objects (and presumably all further
+       *        allocations) when the AllocationCluster winds down
+       * @remark this test can not verify complete memory clean-up,
+       *        which would require to track every allocation.
+       *        This has been shown in other tests however.
+       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
+       */
+      void
+      verify_AllocationCluster()
+        {
+          CHECK (0 == Dummy::checksum());
+          {
+            AllocationCluster clu;
+            
+            using AlloParamStore = ParameterStorage<AllocationCluster::Allocator>;
+            using ParMap = AlloParamStore::ParMap;
+            
+            CHECK (0 == clu.numExtents());
+            size_t alloc = clu.numBytes();
+            CHECK (0 == alloc);
+            
+            {// place the ParamStore itself into the AllocationCluster
+              AlloParamStore& store = clu.create<AlloParamStore> (clu.getAllocator<Parameter>());
+              alloc = clu.numBytes();
+              CHECK (alloc >= sizeof(AlloParamStore) + 2*sizeof(void*));
+                  // additional overhead required for the deleter-entry
+              
+              // emplace a new named Parameter...
+              store.emplace ("p1", Parameter::forValue(13).build());
+              ParMap parMap{store};
+              CHECK (not isnil (parMap));
+              CHECK (13 == parMap["p1"].getVal<int>());
+              
+              // verify additional storage used in the AllocationCluster
+              size_t addedStorage = clu.numBytes() - alloc;
+              CHECK (addedStorage > sizeof(string) + sizeof(Parameter));
+              alloc = clu.numBytes();
+              
+              store.emplace ("p2", Parameter::forValue(44).build());
+              store.emplace ("p3", Parameter::forValue(67).build());
+              CHECK (clu.numBytes() > alloc);
+              alloc = clu.numBytes();
+              
+              CHECK (13 == parMap["p1"].getVal<int>());
+              CHECK (44 == parMap["p2"].getVal<int>());
+              CHECK (67 == parMap["p3"].getVal<int>());
+              
+              store.get("p2").setVal(42);
+              CHECK (42 == parMap["p2"].getVal<int>());
+              // value change does not alter allocations
+              CHECK (clu.numBytes() == alloc);
+              
+              // attach some arbitrary further objects
+              store.emplace<Dummy>();
+              store.emplace<Dummy>();
+              store.emplace<Dummy>();
+              CHECK (0 < Dummy::checksum());
+              addedStorage = clu.numBytes() - alloc;
+              CHECK (addedStorage == 3*sizeof(Dummy));
+              alloc = clu.numBytes();
+            }// the ParamStore goes out of scope
+            //  yet the allocations themselves stay put
+            CHECK (clu.numBytes() == alloc);
+            
+          }// NOTE: AllocationCluster goes out of scope here and deallocates everything
+          CHECK (0 == Dummy::checksum());
         }
     };
   

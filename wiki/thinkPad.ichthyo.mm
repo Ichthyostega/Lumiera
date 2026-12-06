@@ -143757,13 +143757,14 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 </node>
-<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796522913590" HGAP="27" ID="ID_856213953" MODIFIED="1796522985571" STYLE="bubble" TEXT="Test tuuut" VSHIFT="9">
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796522913590" HGAP="27" ID="ID_856213953" MODIFIED="1796558740784" STYLE="bubble" TEXT="Test tuuut" VSHIFT="9">
 <edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
 <arrowlink COLOR="#e3fea9" DESTINATION="ID_387970687" ENDARROW="Default" ENDINCLINATION="412;32;" ID="Arrow_ID_1866706667" STARTARROW="None" STARTINCLINATION="-707;20;"/>
-<font NAME="SansSerif" SIZE="17"/>
+<font NAME="SansSerif" SIZE="11"/>
 </node>
 </node>
-<node CREATED="1796521681677" ID="ID_1628871546" MODIFIED="1796521685717" TEXT="dann rund machen">
+<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796521681677" ID="ID_1628871546" MODIFIED="1796568696246" TEXT="dann rund machen">
+<icon BUILTIN="pencil"/>
 <node CREATED="1796521687063" ID="ID_1759198317" MODIFIED="1796521696268" TEXT="Destruktor failsafe"/>
 <node CREATED="1796522282759" ID="ID_1922358441" MODIFIED="1796522366698" TEXT="auch an Alloc-Failure f&#xfc;r den Deleter denken">
 <richcontent TYPE="NOTE"><html>
@@ -143775,9 +143776,12 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1796521697120" ID="ID_491454289" MODIFIED="1796521707548" TEXT="Custom-Allocator f&#xfc;r Linked-Elements mitbenutzen"/>
-<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796522079903" ID="ID_1143149553" MODIFIED="1796522092943" TEXT="k&#xf6;nne man DelStash nach diesem Muster umschreiben?">
+<node COLOR="#338800" CREATED="1796521697120" ID="ID_491454289" MODIFIED="1796568673698" TEXT="Custom-Allocator f&#xfc;r Linked-Elements mitbenutzen">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#5b280f" CREATED="1796522079903" ID="ID_1143149553" MODIFIED="1796568683425" TEXT="k&#xf6;nne man DelStash nach diesem Muster umschreiben?">
 <icon BUILTIN="help"/>
+<icon BUILTIN="button_cancel"/>
 <node CREATED="1796522094379" ID="ID_1248196478" MODIFIED="1796522117545">
 <richcontent TYPE="NODE"><html>
   <head/>
@@ -143788,7 +143792,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 </node>
-<node CREATED="1796522119125" ID="ID_1564930349" MODIFIED="1796522279446" TEXT="aber: vector-Storage liegt kompakt">
+<node CREATED="1796559267620" ID="ID_1356661953" MODIFIED="1796559271548" TEXT="Einw&#xe4;nde">
+<node CREATED="1796522119125" ID="ID_1564930349" MODIFIED="1796559275716" TEXT="vector-Storage liegt kompakt">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -143801,8 +143806,160 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 </node>
+<node CREATED="1796559280088" ID="ID_1260521122" MODIFIED="1796559324134" TEXT="der custom-Allocator macht die &#xbb;Kills&#xab; komplexer"/>
+<node CREATED="1796559484757" ID="ID_1540994652" MODIFIED="1796559522852" TEXT="DelStash hat erweiterte Features">
+<node CREATED="1796559532405" ID="ID_168303571" MODIFIED="1796559624744" TEXT="custom Kill nicht mit custom-Allocator vereinbar">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ....denn der custom-Allocator liegt privat <i>im </i>Service-Objekt (w&#228;re dann hier eine Basisklasse von DelStash), aber eine custom killer-Funktion wird von au&#223;en hereingereicht
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796559684264" ID="ID_51692557" MODIFIED="1796559702148" TEXT="einzel-Kills erfordern lineare Suche (langsam mit linked-List)"/>
+<node COLOR="#5b280f" CREATED="1796559718262" ID="ID_1105891350" MODIFIED="1796560260896" TEXT="DelStash ist gar kein Allokator &#x2014; sondern ein spezieller killer-Service">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      DelStash wurde seinerzeit f&#252;r das Advice-Framework entwickelt, und dort ist bereits ein anderweitiger Allocator im Einsatz (genauer gesagt: einfach Heap-Allocations). Man w&#252;rde also seinen Zweck &#228;ndern m&#252;ssen
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
 </node>
 </node>
+<node COLOR="#5b280f" CREATED="1796560262901" ID="ID_1889088609" MODIFIED="1796560826966" TEXT="das w&#xe4;re ein Komplett-Umbau des Advice-Systems (sinnvoll?)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Advice war ein <i>erster Entwurf</i>&#160;damals, und ich war noch nicht so erfahren in C++. Dieses Framework war dasmals <i>erst mal eine verr&#252;ckte Idee</i>&#160;(und tats&#228;chlich habe ich es im Fr&#252;hjahr 2010 geschrieben, weil ich vor der LAC Utrecht eine &#187;Closure&#171; wollte &#8212; also aus einer im R&#252;ckblick zweifelhaten Motivation); sp&#228;ter hat sich aber das Advice-System durchaus als n&#252;tzlich erwiesen.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Wenn man es also irgendwann mal &#252;berarbeitet, dann wird man vermutlich versuchen, die Koh&#228;sion zwischen den Bestandteilen zu verringern &#8212; ein separater Objekt-Manager f&#252;r die Advice-Elemente w&#228;re durchaus ein Ansatz &#8212; <i>dagegen spricht allerdings</i>, da&#223; f&#252;r den Use-Case von Advice vermutlich einfache Heap-Allokationen dauerhaft die beste L&#246;sung sind; nur wenn das Advice-System einen massiven Durchsatz h&#228;tte, w&#252;rde sich ein small-Objects-Pool vielleicht lohnen, aber auch das nur bedingt, sofern die Advice-Objekte wirklich sehr klein sind, und massiv erneuert werden, so da&#223; sich Heap-Fragmentierung ergeben k&#246;nnte.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      <b>Fazit</b>:
+    </p>
+    <ul>
+      <li>
+        eine &#220;berarbeitung des Advice-Systems ist irgendwann wahrscheinlich
+      </li>
+      <li>
+        aber es ist selbst dann unwahrscheinlich, da&#223; deshalb ein Custom-Allocator sinnvoll w&#228;re
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<icon BUILTIN="stop-sign"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796560846355" ID="ID_1221255009" MODIFIED="1796560859239" TEXT="das ist dann wohl &#xbb;&#xe4;rgerlich&#xab;">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1796560866228" ID="ID_795131875" MODIFIED="1796560886430" TEXT="weil nun eine Duplikation im System ist"/>
+<node CREATED="1796560890004" ID="ID_1887456730" MODIFIED="1796560917076" TEXT="und zudem eine abgegrenzte low-Level-Funktionalit&#xe4;t im Parameter-Store h&#xe4;ngt"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796560933283" ID="ID_775738976" MODIFIED="1796561322328" TEXT="Beschlu&#xdf;: den Allocator als Komponente herausziehen &#x2014; aber im gleichen Header lassen">
+<font ITALIC="true" NAME="SansSerif" SIZE="13"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1796561324920" ID="ID_506176204" MODIFIED="1796561340656" TEXT="das Ding ist-und-bleibt etwas schr&#xe4;g">
+<node CREATED="1796561384256" ID="ID_300786706" MODIFIED="1796561586361" TEXT="im Grunde ist das eine Duplikation des Allocation-Clusters">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      man kippt Objekte dort einmal rein und k&#252;mmert sich dann nicht mehr darum &#8212; und trotzdem wird am Ende alles sauber wegger&#228;umt. W&#228;ren die Objekte homogen, k&#246;nnte man direkt eine STL-Collection nehmen. W&#228;ren sie heterogen mit Array-Zugriff, w&#228;re lib::Several die L&#246;sung. Aber beides trifft nicht zu, also ist AllocationCluster praktisch ma&#223;geschneidert f&#252;r diesen Zweck
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796561408220" ID="ID_422835541" MODIFIED="1796561771297" TEXT="ich will mich blo&#xdf; darauf nicht festlegen &#x2014; deshalb das Gsumms seit gestern">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Direkte Motivation ist: ich will hier einen <b>einfachen</b>&#160;Test, der nur das Interface herausstreicht. Ich will nicht <i>schon wieder </i>Infrastruktur bauen, die im Moment gar nicht auf der Agenda steht. Und der tiefere Grund ist: ich hatte doch gestern sehr klar gesehen, wie sich die Parameter gliedern, und insofern steht dieser spezielle use-Case <i>etwas am Rand,</i>&#160;und es ist <i>durchaus nicht klar</i>&#160;ob diese Art Parameter nicht am Ende doch &#252;berfl&#252;ssig werden. Aber debattieren oder entscheiden kann ich das JETZT nicht.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796561448574" ID="ID_230046221" MODIFIED="1796561941190" TEXT="es k&#xf6;nnte eine generische Manager-Komponente sein (das w&#xe4;re aber Arbeit)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Sofern das ganze Allocator-Framework tats&#228;chlich w&#228;chst und ausgebaut wird, k&#246;nnte es weitere Use-Cases geben, in denen die relativ starken Limitierungen des Allocation-Cluster doch noch ein Hemmnis w&#228;ren. Rein nach dem Baukasten-System k&#246;nnte eine solche Komponente aus &#8222;fast gar nichts&#8220; aufgebaut werden: es br&#228;uchte lediglich einen managing-Layer....
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Das Kernproblem bei allen diesen &#220;berlegungen ist aber: es gibt vermutlich f&#252;r jede Komponente h&#246;chstens einen Use-Case, und ein Framework zahlt eine &#187;Komplexity Tax&#171;
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1796561945927" ID="ID_983989528" MODIFIED="1796561961610" TEXT="also gewinne ich wenigstens eine klarere Formulierung"/>
+<node CREATED="1796561962579" ID="ID_765234495" MODIFIED="1796561971757" TEXT="kann es separat in einem Testfall abdecken"/>
+<node CREATED="1796561972705" ID="ID_83597188" MODIFIED="1796561991443" TEXT="und mir sonst keine Gedanken machen"/>
+</node>
+<node COLOR="#338800" CREATED="1796562009828" ID="ID_1502628270" MODIFIED="1796566679426" TEXT="also: Komponente StashManager&lt;ALO&gt;">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1796562186381" ID="ID_1977004472" MODIFIED="1796562314500" TEXT="das wird dann eine Member-Komponente (ohne EBO)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      da wegen LinkedElements hier stets ein Storage-Feld notwendig ist, stellt EBO keinen relevanten Belang mehr dar.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node COLOR="#338800" CREATED="1796564257571" ID="ID_516678656" MODIFIED="1796564282602" TEXT="erst mal (funktionierenden) Code aus ParamStore extrahieren &#x2014; incl. die StdFactory baseclass">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1796564284303" ID="ID_1181364529" MODIFIED="1796565819288" TEXT="mit test::TrackingAllocator verifizieren">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1796566682509" ID="ID_1852689613" MODIFIED="1796566709882" TEXT="dies als Komponente sourceStash_ nutzen (anstelle der StdFactory-Base-Class)">
+<icon BUILTIN="button_ok"/>
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796522913590" HGAP="35" ID="ID_935690486" MODIFIED="1796566744410" STYLE="bubble" TEXT="Test tuuut" VSHIFT="17">
+<edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
+<arrowlink COLOR="#e3fea9" DESTINATION="ID_387970687" ENDARROW="Default" ENDINCLINATION="412;32;" ID="Arrow_ID_251972205" STARTARROW="None" STARTINCLINATION="-697;21;"/>
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+</node>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796568460679" ID="ID_1478194503" MODIFIED="1796568486022" TEXT="sollte die Signatur &#xe4;ndern: auch hier RRef nehmen">
+<icon BUILTIN="flag-pink"/>
+<node CREATED="1796568488227" ID="ID_891884825" MODIFIED="1796568534784" TEXT="hatte zun&#xe4;chst die emplace&lt;TY&gt;(ARGS...)-Signatur von der Implementierung durchgereicht"/>
+<node CREATED="1796568538900" ID="ID_687941003" MODIFIED="1796568577805" TEXT="das ist aber unsinnig f&#xfc;r den intendierten Use-case">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      man kennt ja den Typ der erzeugen ParamSource nicht
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796568579903" ID="ID_1999057385" MODIFIED="1796568648492" TEXT="sollte tats&#xe4;chliches Usage-Scenario demonstrieren">
+<arrowlink COLOR="#fe4e69" DESTINATION="ID_498994349" ENDARROW="Default" ENDINCLINATION="300;-9;" ID="Arrow_ID_1727960200" STARTARROW="None" STARTINCLINATION="0;85;"/>
+<icon BUILTIN="yes"/>
 </node>
 </node>
 </node>
@@ -143827,7 +143984,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 <node CREATED="1796522788760" ID="ID_1385345027" MODIFIED="1796522790876" TEXT="verify_attachedObjects">
-<node COLOR="#338800" CREATED="1796522792781" ID="ID_387970687" MODIFIED="1796522937128" TEXT="hier kann ich wirklich was testen!">
+<node COLOR="#338800" CREATED="1796522792781" ID="ID_387970687" MODIFIED="1796566744411" TEXT="hier kann ich wirklich was testen!">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -143840,9 +143997,14 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 <linktarget COLOR="#e3fea9" DESTINATION="ID_387970687" ENDARROW="Default" ENDINCLINATION="412;32;" ID="Arrow_ID_1866706667" SOURCE="ID_856213953" STARTARROW="None" STARTINCLINATION="-707;20;"/>
+<linktarget COLOR="#e3fea9" DESTINATION="ID_387970687" ENDARROW="Default" ENDINCLINATION="412;32;" ID="Arrow_ID_251972205" SOURCE="ID_935690486" STARTARROW="None" STARTINCLINATION="-697;21;"/>
 <icon BUILTIN="ksmiletris"/>
 </node>
 <node CREATED="1796522803603" ID="ID_1181664833" MODIFIED="1796522810167" TEXT="n&#xe4;mlich mit Tracking-Dummies"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796568599317" ID="ID_498994349" MODIFIED="1796568630812" TEXT="au&#xdf;erdem: einen echten Use-case demonstrieren">
+<linktarget COLOR="#fe4e69" DESTINATION="ID_498994349" ENDARROW="Default" ENDINCLINATION="300;-9;" ID="Arrow_ID_1727960200" SOURCE="ID_1999057385" STARTARROW="None" STARTINCLINATION="0;85;"/>
+<icon BUILTIN="flag-yellow"/>
+</node>
 </node>
 <node CREATED="1796513640571" ID="ID_1870945715" MODIFIED="1796513643010" TEXT="verify_customAllocation">
 <node CREATED="1796513644279" ID="ID_683430082" MODIFIED="1796513656174" TEXT="verwende hier &#xbb;zum Beispiel&#xab; einen AllocationCluster"/>

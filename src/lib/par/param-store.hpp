@@ -50,23 +50,32 @@ namespace par {
   
   
   /**
-   * A container to manage a set of Parameters.
-   * @note const-ness relates to the set of entries, yet even a
-   *       const ParamStore exposes the managed Parameters as mutable.
+   * Generic helper: manage a stash of objects.
+   * Built as adaptor over a STL compliant custom allocator,
+   * used to delegate allocations and deallocations. All objects
+   * emplaced into this stash will be deallocated once it is discarded.
+   * @tparam ALO a template that is compatible with STL allocation_traits.
+   * @remark While built to fulfil a special requirement, it was split out
+   *   to improve clarity of the code. The functionality is similar (and inspired)
+   *   by lib::DelStash, yet this component here is also an allocator and needs
+   *   to support integration with custom memory management, which does not
+   *   fit well with the requirements for DelStash (by the Advice system)
+   * @see ParamStore_test::verify_customAllocation()
+   * @see del-stash-test.hpp
+   * @see advice.cpp
    */
   template<template<typename> class ALO>
-  class ParameterStorage
-    : private allo::StdFactory<ALO<std::byte>>
-    , util::NonCopyable
+  class StashManager
+    : protected allo::StdFactory<ALO<std::byte>>
     {
-      using _Factory = allo::StdFactory<ALO<std::byte>>;
+      using Factory = allo::StdFactory<ALO<std::byte>>;
       
       /** helper to register objects for destruction
        * @remark used with the intrusive LinkedElements,
        *         thus the kill-order is reversed  */
       struct Killer
         {
-          using KillFun = void(void*, _Factory*);
+          using KillFun = void(void*, Factory*);
           
           void* target;
           KillFun* job;
@@ -83,7 +92,7 @@ namespace par {
           KillFun*
           killInstruction()
             {
-              return [](void* target, _Factory* fac)
+              return [](void* target, Factory* fac)
                       {
                         REQUIRE (target);
                         X* victim = static_cast<X*> (target);
@@ -91,7 +100,53 @@ namespace par {
                       };
             }
         };
-      using SourceKillers = LinkedElements<Killer>;
+      using KillList = LinkedElements<Killer>;
+      
+      KillList toKill_{};
+      
+    public:
+      using Factory::Factory;
+      
+     ~StashManager()
+        {
+          for (auto& kill : toKill_)
+            (*kill.job) (kill.target, this);
+        }
+      
+      /**
+       * Create and attach an arbitrary object, that will stay alive and
+       * at the allocated memory location until this container is destroyed.
+       * @return reference to the emplaced instance
+       */
+      template<typename TY, typename...INIT>
+      TY&
+      emplace (INIT&& ...initArgs)
+        {
+          TY& obj = * Factory::template create<TY> (std::forward<INIT> (initArgs)...);
+          toKill_.emplace (obj);
+          return obj;
+        }
+      
+      /** convenience: rebind the underlying STL allocator if possible */
+      template<typename X>
+      auto
+      adaptAllocator()
+        {
+          return Factory::template adaptAllocator<X>();
+        }
+    };
+  
+  
+  
+  /**
+   * A container to manage a set of Parameters.
+   * @note const-ness relates to the set of entries, yet even a
+   *       const ParamStore exposes the managed Parameters as mutable.
+   */
+  template<template<typename> class ALO>
+  class ParameterStorage
+    : util::NonCopyable
+    {
       
       // Setup for a Map backed by a custom allocator...
       using AssocPair  = std::pair<const std::string, Parameter>;
@@ -99,9 +154,10 @@ namespace par {
       using AssocAlloc = ALO<AssocPair>;
       
       using NamedParameters = std::map<std::string, Parameter, Comparator, AssocAlloc>;
+      using SourceStash = StashManager<ALO>;
       
+      SourceStash sourceStash_;
       NamedParameters paramMap_;
-      SourceKillers   deleters_;
       
     public:
       class ParMap;
@@ -110,15 +166,9 @@ namespace par {
       
       template<class ALX>
       ParameterStorage (ALX&& someBaseAllocator)
-        : _Factory{std::forward<ALX> (someBaseAllocator)}
-        , paramMap_{_Factory::template adaptAllocator<Parameter>()}
+        : sourceStash_{std::forward<ALX> (someBaseAllocator)}
+        , paramMap_{sourceStash_.template adaptAllocator<Parameter>()}
         { }
-      
-     ~ParameterStorage()
-        {
-          for (auto& kill : deleters_)
-            (*kill.job) (kill.target, this);
-        }
       
       
       bool
@@ -170,9 +220,7 @@ namespace par {
       TY&
       emplace (INIT&& ...initArgs)
         {
-          TY& obj = * _Factory::template create<TY> (std::forward<INIT> (initArgs)...);
-          deleters_.emplace (obj);
-          return obj;
+          return sourceStash_.template emplace<TY> (std::forward<INIT> (initArgs)...);
         }
     };
   

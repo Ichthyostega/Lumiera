@@ -171,6 +171,7 @@ namespace test{
         {
           // setup a common event-log for the tracking objects and -allocator
           auto& log = TrackingAllocator::log;
+          log.clear();
           Tracker::log.clear("Tracking-Allocator-Test");
           Tracker::log.joinInto(log);
           
