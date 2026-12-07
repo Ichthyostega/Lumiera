@@ -94,13 +94,14 @@ namespace out {
       PlaybackUrgency playbackUrgency;
       boost::rational<FrameCnt> playbackSpeed;                     /////////////TICKET #902 we need a more generic representation for variable speed playback
       Time scheduledDelivery;                           ///< a wall clock time corresponding to the Grid's origin. Can be Time::Never (=not time bound)
+      FrameCnt outputAnchor;                            ///< the frame number on the timeline when the external output system started to count.
       Duration outputLatency;                                    ///////////////TICKET #802 this information is necessary, but it is not clear who maintains and updates the latency
       Duration engineLatency;                           ///< reasonable guess at the scheduling and dispatch-delay of the render engine
       
       explicit
       Timings (FrameRate fps);
       
-      Timings (FrameRate fps, Time realTimeAnchor);
+      Timings (FrameRate fps, Time realTimeAnchor, FrameCnt start =0);
       
       // default copy acceptable
       
@@ -146,7 +147,19 @@ namespace out {
        * @warning not clear as of 1/13 if it is even possible to have such a function
        *          on the Timings record.
        */
-      Time getTimeDue(FrameCnt frameOffset)  const;
+      Time getTimeDue (FrameCnt frameOffset)  const;
+      
+      /** translate from a timeline time specification into the actual
+       *  output buffer number expected by an activated output-system.
+       * @note two parameters must be configured properly in this Timings
+       *       record for this translation to work:
+       *     - the #scheduledDelivery defines the wall-clock time
+       *       corresponding to the origin of the timeline
+       *     - the #outputAnchor designates the _nominal_ frame number
+       *       according to the #grid_ where the output-system is
+       *       synchronised and starts rolling with output-buffer #0
+       */
+      FrameCnt getOutputFrame (TimeValue nominalTime)  const;
       
       /** the minimum time span to be covered by frame calculation jobs
        *  planned in one sway. The ongoing planning of additional jobs
@@ -165,7 +178,7 @@ namespace out {
        *         the planning chunk duration into the future
        * @remarks this value is used by the frame dispatcher to create a
        *          follow-up planning job */
-      FrameCnt establishNextPlanningChunkStart(FrameCnt anchorFrame)  const;
+      FrameCnt establishNextPlanningChunkStart (FrameCnt anchorFrame)  const;
       
       
       bool isOriginalSpeed()  const;

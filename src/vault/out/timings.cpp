@@ -71,17 +71,30 @@ namespace out {
     , playbackUrgency {ASAP}
     , playbackSpeed {1}
     , scheduledDelivery{Time::NEVER}
+    , outputAnchor {0}
     , outputLatency{Duration::NIL}
     , engineLatency{DEFAULT_ENGINE_LATENCY}    //////////////////////////////////////////////////////////////TICKET #802 : derive from engine state -- but make it adjustable for unit tests!!!
-    { 
+    {
       ENSURE (grid_);
     }
   
-  Timings::Timings (FrameRate fps, Time realTimeAnchor)
+  /** Create a Timing definition that is anchored at »wall-clock time«.
+   * The time specifications used by the Dispatchers are always denoted
+   * in nominal-time (of the current timeline); to establish the relation...
+   * - it must be defined at what nominal frame number the actual output
+   *   back-end starts with accepting frames, which relates to the
+   *   output frame-number zero.
+   * - it must be established what wall-clock time corresponds to the
+   *   _origin_ of the timeline's nominal time grid
+   * @param realTimeAnchor wall-clock time »now« when the output starts
+   * @param start          nominal frame when output starts rolling
+   */
+  Timings::Timings (FrameRate fps, Time realTimeAnchor, FrameCnt start)
     : grid_{buildStandardGridForFramerate(fps)}
     , playbackUrgency {TIMEBOUND}
     , playbackSpeed {1}
-    , scheduledDelivery{realTimeAnchor}
+    , scheduledDelivery{realTimeAnchor - grid_->timeOf(start)}
+    , outputAnchor{start}
     , outputLatency {Duration::NIL}
     , engineLatency{DEFAULT_ENGINE_LATENCY}
     {
@@ -183,6 +196,19 @@ namespace out {
     return isOriginalSpeed()? nominalOffset
                             : nominalOffset * playbackSpeed;
                                              ////////////////////////TICKET #902  for full-featured variable speed playback, we need to integrate (sum up step wise) instead of just using a fixed factor
+  }
+  
+  
+  /** @remark this function allows the actual node invocation
+   * to establish the output buffer number for the nominal time
+   * given in the invocation job; this buffer slot can then be
+   * allocated and passed as output buffer to the node to pull. */
+  FrameCnt
+  Timings::getOutputFrame (TimeValue nominalTime)  const
+  {
+    REQUIRE (scheduledDelivery != Time::NEVER);
+    FrameCnt nominalFrame = grid_->gridPoint (nominalTime);
+    return nominalFrame - outputAnchor;
   }
   
   

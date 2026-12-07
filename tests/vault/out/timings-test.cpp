@@ -82,6 +82,7 @@ namespace test  {
           seedRand();
            verify_simpleFrameStep();
            verify_next_startPoint();
+           verify_outputFrameAnchor();
         }
       
       
@@ -115,6 +116,28 @@ namespace test  {
           
           CHECK (frameStart >= refPoint);
           CHECK (frameStart <  refPoint + frameDuration);
+        }
+      
+      
+      /** @test translate a nominal time into the output buffer number of a running output-system
+       *      - setup a wall-clock correlation so that the output starts rolling
+       *        at wall-clock time ≡ 12sec with nominal frame number 50
+       *      - since we use a 25fps-grid, this implies that the origin of the time grid
+       *        corresponds to wall-clock time ≡ 12sec
+       *      - given nominal time specifications can then be mapped to output buffer numbers
+       */
+      void
+      verify_outputFrameAnchor()
+        {
+          Time realTimeAnchor{0,12};
+          FrameCnt startFrame{50};
+          Timings timings (FrameRate::PAL, realTimeAnchor, startFrame);
+          
+          CHECK (Time(0,10) == timings.getTimeDue(0));
+          CHECK ( 0 == timings.getOutputFrame (Time( 0,2)));
+          CHECK (25 == timings.getOutputFrame (Time( 0,3)));
+          CHECK (25 == timings.getOutputFrame (Time( 5,3)));
+          CHECK (26 == timings.getOutputFrame (Time(40,3)));
         }
     };
   
