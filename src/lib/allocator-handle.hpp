@@ -187,6 +187,7 @@ namespace lib {
         template<class TY>
         void
         dispose (TY* elm)
+        try
           {
             if constexpr (std::is_same_v<TY, BaseType>)
               {
@@ -199,6 +200,7 @@ namespace lib {
                 destroy<XAlloT> (xAllo, elm);
               }
           }
+        ERROR_LOG_AND_IGNORE (memory, "destroying")
         
         /** convenience: rebind the underlying STL allocator if possible */
         template<typename X>

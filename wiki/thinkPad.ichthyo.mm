@@ -81036,8 +81036,8 @@
     </p>
   </body>
 </html></richcontent>
-<linktarget COLOR="#6c4255" DESTINATION="ID_1887527502" ENDARROW="Default" ENDINCLINATION="2162;87;" ID="Arrow_ID_466445191" SOURCE="ID_241128967" STARTARROW="None" STARTINCLINATION="1093;42;"/>
 <linktarget COLOR="#322dcb" DESTINATION="ID_1887527502" ENDARROW="Default" ENDINCLINATION="302;-11;" ID="Arrow_ID_1321916686" SOURCE="ID_127171569" STARTARROW="None" STARTINCLINATION="347;21;"/>
+<linktarget COLOR="#6c4255" DESTINATION="ID_1887527502" ENDARROW="Default" ENDINCLINATION="2162;87;" ID="Arrow_ID_466445191" SOURCE="ID_241128967" STARTARROW="None" STARTINCLINATION="1093;42;"/>
 </node>
 </node>
 <node CREATED="1563022664127" ID="ID_1843874673" MODIFIED="1563022698843" TEXT="Probleme">
@@ -134886,9 +134886,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="idea"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796413867834" ID="ID_899475928" MODIFIED="1796414199931" TEXT="mu&#xdf; daf&#xfc;r auch die Parameter-Storage-bedenken">
-<arrowlink COLOR="#bf3029" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-348;-402;" ID="Arrow_ID_344434071" STARTARROW="None" STARTINCLINATION="-1236;69;"/>
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#338800" CREATED="1796413867834" ID="ID_899475928" MODIFIED="1796670656498" TEXT="mu&#xdf; daf&#xfc;r auch die Parameter-Storage-bedenken">
+<arrowlink COLOR="#297dbf" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-348;-402;" ID="Arrow_ID_344434071" STARTARROW="None" STARTINCLINATION="-1236;69;"/>
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 </node>
@@ -143503,29 +143503,42 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796413913838" ID="ID_762293720" MODIFIED="1796414199931" TEXT="Skizze f&#xfc;r Parameter-Storage und Zugriff">
-<linktarget COLOR="#bf3029" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-348;-402;" ID="Arrow_ID_344434071" SOURCE="ID_899475928" STARTARROW="None" STARTINCLINATION="-1236;69;"/>
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1796413913838" FOLDED="true" ID="ID_762293720" MODIFIED="1796670936226" TEXT="Skizze f&#xfc;r Parameter-Storage und Zugriff">
+<linktarget COLOR="#297dbf" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-348;-402;" ID="Arrow_ID_344434071" SOURCE="ID_899475928" STARTARROW="None" STARTINCLINATION="-1236;69;"/>
+<icon BUILTIN="button_ok"/>
 <node CREATED="1796414216076" ID="ID_1088985541" MODIFIED="1796414245848" TEXT="Vorgriff auf den Nutzen">
 <node CREATED="1796414247902" ID="ID_1365373864" MODIFIED="1796414266366" TEXT="so ein Parameter-Store soll &#xbb;irgendwo&#xab; stehen k&#xf6;nnen"/>
 <node CREATED="1796414282634" ID="ID_542770002" MODIFIED="1796414301270" TEXT="er soll aber auch direkt in einen AllocationCluster integrierbar sein"/>
 <node CREATED="1796414319082" ID="ID_1549842557" MODIFIED="1796414330800" TEXT="typischerweise erwarte ich so einen Store in jedem Segment"/>
 <node CREATED="1796414411574" ID="ID_1789495343" MODIFIED="1796414453162" TEXT="m&#xf6;glicherweise gibt es aber auch einen weiteren Store im Play-Process"/>
 </node>
-<node CREATED="1796414462302" ID="ID_1074180189" MODIFIED="1796414579527" TEXT="Herangehensweise: &#xbb;ohne viel Aufhebens&#xab;">
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796414462302" ID="ID_1074180189" MODIFIED="1796670705547" TEXT="Herangehensweise: &#xbb;ohne viel Aufhebens&#xab;">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
 <node CREATED="1796414582871" ID="ID_101003796" MODIFIED="1796414591381" TEXT="ich wei&#xdf; jetzt eh nicht was gebraucht wird"/>
 <node CREATED="1796414592553" ID="ID_965838253" MODIFIED="1796414603096" TEXT="also wird das Ding hier mitwachsen m&#xfc;ssen"/>
 <node CREATED="1796414604199" ID="ID_634753893" MODIFIED="1796414609650" TEXT="und irgendwann dann neu gebaut"/>
 </node>
-<node CREATED="1796414643011" ID="ID_854236418" MODIFIED="1796414647364" TEXT="Anforderungen">
+<node COLOR="#435e98" CREATED="1796414643011" ID="ID_854236418" MODIFIED="1796670921322" TEXT="Anforderungen">
+<icon BUILTIN="yes"/>
 <node CREATED="1796414648758" ID="ID_678931314" MODIFIED="1796414697189" TEXT="front-End-Handle mit Map-Zugriff"/>
 <node CREATED="1796414699021" ID="ID_1921068148" MODIFIED="1796414711877" TEXT="Kann Parameter per Key hinterlegen"/>
 <node CREATED="1796414790132" ID="ID_1076637444" MODIFIED="1796414861775" TEXT="kenn beliebige weitere Objekte (Param-Sources) dazupacken"/>
 <node CREATED="1796414877487" ID="ID_1559583747" MODIFIED="1796414899588" TEXT="Objekte werden gemeinsam gemanaged und verworfen"/>
-<node CREATED="1796414912247" ID="ID_927445713" MODIFIED="1796414967506" TEXT="man kann ein weiteres Delegate dahinter koppeln (catch-all)"/>
+<node CREATED="1796414912247" ID="ID_927445713" MODIFIED="1796670916036" TEXT="Custom-Allocator kann angebunden werden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Ich lege mich explizit nicht direkt auf den AllocationCluster fest (obwohl das vermutlich dann der Standardfall im produktiven Einsatz wird). Stattdessen baue ich auf einen STL-konformen Allocator auf und verwende meine StdFactory. Denn dieser Aufbau ist dann so konfiguriert, da&#223; man auch einen Allocator durchverdrahten kann, der <i>kein Monostate ist.</i>&#160;(Und das deckt den AllocationCluster mit ab, der ja jeweils als eine ganz bestimmte Instanz vorliegt, die dann auch den Lebenszyklus steuert). Als Begr&#252;ndung f&#252;r diesen <i>etwas indirekten Ansatz</i>&#160;f&#252;hre ich an, da&#223; f&#252;r eine tats&#228;chliche Festlegung noch viel zu wenig bekannt ist...
+    </p>
+  </body>
+</html></richcontent>
 </node>
-<node CREATED="1796414988520" ID="ID_79865887" MODIFIED="1796414997354" TEXT="testgetriebene Entwicklung">
-<node CREATED="1796414999846" ID="ID_1746418448" MODIFIED="1796415060580" TEXT="erst mal als Library-Komponente">
+</node>
+<node COLOR="#2b6671" CREATED="1796414988520" ID="ID_79865887" MODIFIED="1796670623215" TEXT="testgetriebene Entwicklung">
+<node COLOR="#435e98" CREATED="1796414999846" ID="ID_1746418448" MODIFIED="1796667453267" TEXT="erst mal als Library-Komponente">
+<icon BUILTIN="yes"/>
 <node CREATED="1796423979334" ID="ID_615384804" MODIFIED="1796423983533" TEXT="Interface">
 <node CREATED="1796423985981" ID="ID_1542158050" MODIFIED="1796423996275" TEXT="so schmal wie m&#xf6;glich">
 <icon BUILTIN="yes"/>
@@ -143555,7 +143568,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796423512667" ID="ID_1134066104" MODIFIED="1796423537552" TEXT="die Bindings in den Render-Nodes greifen sich ohnehin die direkte Referenz"/>
 </node>
 </node>
-<node COLOR="#5b280f" CREATED="1796415120585" ID="ID_872103443" MODIFIED="1796502472208" TEXT="Allocation-Cluster einbinden">
+<node COLOR="#5b280f" CREATED="1796415120585" FOLDED="true" ID="ID_872103443" MODIFIED="1796502472208" TEXT="Allocation-Cluster einbinden">
 <icon BUILTIN="button_cancel"/>
 <node BACKGROUND_COLOR="#ebc7b6" COLOR="#a50125" CREATED="1796432098618" ID="ID_907333012" MODIFIED="1796500340422" TEXT="mu&#xdf; hier einen Template-Parameter einf&#xfc;hren">
 <icon BUILTIN="messagebox_warning"/>
@@ -143658,16 +143671,17 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1796502473791" ID="ID_222039591" MODIFIED="1796603580562" TEXT="Setup f&#xfc;r Custom-Allocator">
+<node COLOR="#338800" CREATED="1796502473791" ID="ID_222039591" MODIFIED="1796667488637" TEXT="Setup f&#xfc;r Custom-Allocator">
 <linktarget COLOR="#772b40" DESTINATION="ID_222039591" ENDARROW="Default" ENDINCLINATION="18;-59;" ID="Arrow_ID_660852442" SOURCE="ID_1743693247" STARTARROW="None" STARTINCLINATION="-89;4;"/>
 <icon BUILTIN="button_ok"/>
-<node CREATED="1796502540254" ID="ID_44078656" MODIFIED="1796513625373" TEXT="brauche deshalb ein anderes Namens-Schema">
+<node COLOR="#435e98" CREATED="1796502540254" ID="ID_44078656" MODIFIED="1796667509355" TEXT="brauche deshalb ein anderes Namens-Schema">
 <icon BUILTIN="yes"/>
 <node BACKGROUND_COLOR="#eee4a6" COLOR="#435e98" CREATED="1796502554578" ID="ID_162451559" MODIFIED="1796513613071" TEXT="einfach den Namen &#xbb;aufblasen&#xab;">
 <icon BUILTIN="idea"/>
 </node>
 <node CREATED="1796502578426" ID="ID_1994493705" MODIFIED="1796502589824" TEXT="ParameterStorage&lt;ALO&gt;"/>
-<node CREATED="1796502591344" ID="ID_440233411" MODIFIED="1796502599773" TEXT="und die ParMap wird innere Klasse"/>
+<node CREATED="1796502591344" ID="ID_440233411" MODIFIED="1796670573980" TEXT="und die ParamMap wird innere Klasse"/>
+<node COLOR="#435e98" CREATED="1796670581267" ID="ID_532739659" MODIFIED="1796670581267" TEXT="ParamStore als type-Alias (Heap-allo)"/>
 </node>
 <node COLOR="#435e98" CREATED="1796503868390" ID="ID_1993460303" MODIFIED="1796603585868" TEXT="dann die Frage: wie bindet man sinnvollerweise einen &#xbb;custom Allocator&#xab; ein?">
 <icon BUILTIN="help"/>
@@ -143685,7 +143699,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <linktarget COLOR="#295a7b" DESTINATION="ID_1874901560" ENDARROW="Default" ENDINCLINATION="2003;0;" ID="Arrow_ID_1932314565" SOURCE="ID_453113632" STARTARROW="None" STARTINCLINATION="1402;79;"/>
 </node>
 </node>
-<node CREATED="1796510646582" ID="ID_818164320" MODIFIED="1796510702315" TEXT="dann bleibt hier ein spezieller Twist: adaptieren des Basis-Allocators">
+<node COLOR="#338800" CREATED="1796510646582" FOLDED="true" ID="ID_818164320" MODIFIED="1796667498301" TEXT="dann bleibt hier ein spezieller Twist: adaptieren des Basis-Allocators">
+<icon BUILTIN="button_ok"/>
 <node CREATED="1796510703907" ID="ID_1771151076" MODIFIED="1796510720650" TEXT="das liegt daran, da&#xdf; hier zwei verschiedene Verwendungen in eine Klasse gepackt sind">
 <node CREATED="1796510721718" ID="ID_604539167" MODIFIED="1796510725770" TEXT="die Parameter-Map"/>
 <node CREATED="1796510726659" ID="ID_1516591066" MODIFIED="1796510736557" TEXT="ein Storage-Space f&#xfc;r beliebige ParamSources"/>
@@ -143742,9 +143757,10 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="idea"/>
 </node>
 </node>
-<node CREATED="1796521095264" ID="ID_1443437208" MODIFIED="1796521108933" TEXT="Verwalten zus&#xe4;tzlicher Param-Sources">
+<node COLOR="#338800" CREATED="1796521095264" ID="ID_1443437208" MODIFIED="1796667444071" TEXT="Verwalten zus&#xe4;tzlicher Param-Sources">
+<icon BUILTIN="button_ok"/>
 <node CREATED="1796521110389" ID="ID_1171800568" MODIFIED="1796521129093" TEXT="eigentlich: ankoppeln beliebiger Objekt-Instanzen"/>
-<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1796521130399" ID="ID_1630489524" MODIFIED="1796603570528" TEXT="Problem: wie speichern wir die Deleter?">
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1796521130399" FOLDED="true" ID="ID_1630489524" MODIFIED="1796603570528" TEXT="Problem: wie speichern wir die Deleter?">
 <icon BUILTIN="help"/>
 <node COLOR="#5b280f" CREATED="1796521146757" ID="ID_565871421" MODIFIED="1796521155258" TEXT="DelStash nutzen">
 <icon BUILTIN="button_cancel"/>
@@ -143803,10 +143819,12 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796521681677" ID="ID_1628871546" MODIFIED="1796568696246" TEXT="dann rund machen">
-<icon BUILTIN="pencil"/>
-<node CREATED="1796521687063" ID="ID_1759198317" MODIFIED="1796521696268" TEXT="Destruktor failsafe"/>
-<node CREATED="1796522282759" ID="ID_1922358441" MODIFIED="1796522366698" TEXT="auch an Alloc-Failure f&#xfc;r den Deleter denken">
+<node COLOR="#338800" CREATED="1796521681677" ID="ID_1628871546" MODIFIED="1796667438169" TEXT="dann rund machen">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#338800" CREATED="1796521687063" ID="ID_1759198317" MODIFIED="1796667210092" TEXT="Destruktor failsafe">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1796522282759" ID="ID_1922358441" MODIFIED="1796667212438" TEXT="auch an Alloc-Failure f&#xfc;r den Deleter denken">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -143815,6 +143833,20 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
     </p>
   </body>
 </html></richcontent>
+<icon BUILTIN="button_ok"/>
+<node COLOR="#435e98" CREATED="1796665677937" ID="ID_476558558" MODIFIED="1796667216919" TEXT="dann das bereits erzeugte Objekt wieder zerst&#xf6;ren"/>
+<node COLOR="#435e98" CREATED="1796665703033" ID="ID_1581865863" MODIFIED="1796667216921" TEXT="sollte auch an Folgefehler denken"/>
+<node COLOR="#338800" CREATED="1796665712616" ID="ID_226535527" MODIFIED="1796667133611" TEXT="das geh&#xf6;rt aber in die StdFactory">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      die dispose()-Funktion sollte Fehler unterdr&#252;cken (weil man sowas typischerweise aus Destruktoren aufruft &#8212; wo man ohnehin nichts anderes machen kann, als einen Fehler zu adsorbieren
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
+</node>
 </node>
 <node COLOR="#338800" CREATED="1796521697120" ID="ID_491454289" MODIFIED="1796568673698" TEXT="Custom-Allocator f&#xfc;r Linked-Elements mitbenutzen">
 <icon BUILTIN="button_ok"/>
@@ -143976,6 +144008,21 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node COLOR="#338800" CREATED="1796564284303" ID="ID_1181364529" MODIFIED="1796565819288" TEXT="mit test::TrackingAllocator verifizieren">
 <icon BUILTIN="button_ok"/>
 </node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#420f69" CREATED="1796665261499" ID="ID_1634173782" MODIFIED="1796667235239" TEXT="Allocator an LinkedElements durchgeben">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1796667239025" ID="ID_1938660936" MODIFIED="1796667387923" TEXT="puh ... dann sieht man eine heftige Speicherverschwendung">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...und zwar gleich <b>drei &#171;slots&#171;</b>&#160;&#8212; denn hier <i>mu&#223;</i>&#160; ich mir einen Pointer auf das zu zerst&#246;rende Objekt merken, weil ich das vom Allocator getrennt habe (Allocation-Cluster kommt f&#252;r die gleiche Funktionalit&#228;t mit zwei &#171;slot&#187; aus, da er das Objekt direkt in das destruktor-Handle selber pflanzen kann)
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="smily_bad"/>
+</node>
+<node CREATED="1796667396339" ID="ID_1410824332" MODIFIED="1796667431050" TEXT="relativiert sich aber, da eine Param-Source auch 4 Slots braucht, zuz&#xfc;glich des Funktors"/>
+</node>
 </node>
 <node COLOR="#338800" CREATED="1796566682509" ID="ID_1852689613" MODIFIED="1796566709882" TEXT="dies als Komponente sourceStash_ nutzen (anstelle der StdFactory-Base-Class)">
 <icon BUILTIN="button_ok"/>
@@ -144008,8 +144055,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796415072759" ID="ID_431775611" MODIFIED="1796603537261" TEXT="ParamStore_test">
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1796415072759" ID="ID_431775611" MODIFIED="1796670609707" TEXT="ParamStore_test">
+<icon BUILTIN="button_ok"/>
 <node COLOR="#435e98" CREATED="1796415135842" ID="ID_1373127176" MODIFIED="1796603533254" TEXT="simpleUsage">
 <node CREATED="1796421401670" ID="ID_146010394" MODIFIED="1796421409719" TEXT="emplace() eines neuen Parameters"/>
 <node CREATED="1796421528253" ID="ID_458429886" MODIFIED="1796421534851" TEXT="front-End-Handle"/>

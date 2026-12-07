@@ -14,9 +14,30 @@
 
 /** @file param-store.hpp
  ** Storage setup and access front-end for parameters in the Render Node model.
- ** @see ParamStore_test
+ ** The purpose of this managing container is to provide a stable memory location
+ ** for a set of parameters, together with any adapters, converters and automation
+ ** data sources they are connected to. Optionally, any STL compliant custom allocator
+ ** can be used to manage the backing storage. The primary parameters intended for
+ ** external use will be registered using a symbolic ID as access key, while the
+ ** additional service objects will be just attached and connected initially.
+ ** A lightweight [access-handle](\ref lib::par::ParameterStorage::ParamMap)
+ ** can be attached to expose the named parameters with map-style access.
  ** 
- ** @todo WIP-WIP 2026-12 integration of parameters into the Render Node invocation
+ ** Generally speaking, Parameters define and control those parts of the Render Node
+ ** network that is not fixed and predetermined, but can be manipulated dynamically.
+ ** Parameters can be connected to further, parameter-like data sources — which is
+ ** how Automation is integrated in Lumiera. The parameters directly connected to
+ ** the clips and effects are configured from the Session, and will be translated
+ ** by the Builder into a network of control connections that spans the primary
+ ** render pipeline. Those parameters are attached per Segment of the Node model
+ ** and connected directly through the closure of a parameter-functor that is
+ ** defined alongside of the Render Node to be controlled by those parameters.
+ ** Further parameters relate to a global scope, and can control aspects of
+ ** the playback process; these are passed through the RenderOutputCtx and
+ ** can be accessed from the Nodes through the TurnoutSystem established
+ ** for each render invocation.
+ ** @see ParamStore_test
+ ** @see render-invocation.hpp
  */
 
 
@@ -26,12 +47,10 @@
 
 #include "lib/error.hpp"
 #include "lib/par/parameter.hpp"
-//#include "lib/meta/variadic-helper.hpp"
 #include "lib/allocator-handle.hpp"
 #include "lib/linked-elements.hpp"
 #include "lib/format-string.hpp"
 #include "lib/nocopy.hpp"
-//#include "lib/util.hpp"
 
 #include <string_view>
 #include <utility>
@@ -42,11 +61,10 @@ namespace lib {
 namespace par {
   namespace err = lumiera::error;
   
-//  using std::string;
-  using util::_Fmt;
-  using util::unConst;
-  using std::move;
   using StrView = std::string_view;
+  using util::unConst;
+  using util::_Fmt;
+  using std::move;
   
   
   /**
@@ -79,7 +97,13 @@ namespace par {
           
           void* target;
           KillFun* job;
-          Killer* next;
+          Killer* next;  // intrusive list
+          
+          void
+          execute (Factory* cleaner)
+            {
+              (*job) (target,cleaner);
+            }
           
           template<typename X>
           Killer (X& victim)
@@ -100,30 +124,47 @@ namespace par {
                       };
             }
         };
-      using KillList = LinkedElements<Killer>;
+      using Killocator = linked_elements::OwningAllocated<ALO<Killer>>;
+      using KillList = LinkedElements<Killer,Killocator>;
       
-      KillList toKill_{};
+      KillList toKill_;
+      
       
     public:
-      using Factory::Factory;
+      StashManager() = default;
+      
+      template<class ALX>
+      StashManager (ALX&& someAllo)
+        : Factory{std::forward<ALX> (someAllo)}
+        , toKill_{Factory::template adaptAllocator<Killer>()}
+        { }
       
      ~StashManager()
-        {
-          for (auto& kill : toKill_)
-            (*kill.job) (kill.target, this);
-        }
+        try {
+            for (auto& kill : toKill_)
+              kill.execute (this);
+          }
+        ERROR_LOG_AND_IGNORE (engine, "clean-up of parameter-sources")
       
       /**
-       * Create and attach an arbitrary object, that will stay alive and
+       * Create and attach an arbitrary object, that will stay alive and fixed
        * at the allocated memory location until this container is destroyed.
        * @return reference to the emplaced instance
+       * @note EX_STRONG
        */
       template<typename TY, typename...INIT>
       TY&
       emplace (INIT&& ...initArgs)
         {
           TY& obj = * Factory::template create<TY> (std::forward<INIT> (initArgs)...);
-          toKill_.emplace (obj);
+          try {
+              toKill_.emplace (obj);
+            }
+          catch(...)
+            {
+              Factory::template dispose (&obj);
+              throw;
+            }
           return obj;
         }
       
@@ -140,6 +181,13 @@ namespace par {
   
   /**
    * A container to manage a set of Parameters.
+   * This storage manager provides two distinct functions
+   * - emplace a Parameter record, registered with a symbolic name
+   * - emplace some additional service object anonymously
+   * Typically some parameters and associated automation sources
+   * are configured here, and then a \ref ParameterStorage::ParMap
+   * is passed on as handle to access the named parameters.
+   * @tparam ALO any STL compliant allocator template
    * @note const-ness relates to the set of entries, yet even a
    *       const ParamStore exposes the managed Parameters as mutable.
    */
@@ -147,7 +195,6 @@ namespace par {
   class ParameterStorage
     : util::NonCopyable
     {
-      
       // Setup for a Map backed by a custom allocator...
       using AssocPair  = std::pair<const std::string, Parameter>;
       using Comparator = std::less<std::string>;
@@ -159,15 +206,16 @@ namespace par {
       SourceStash sourceStash_;
       NamedParameters paramMap_;
       
+      
     public:
-      class ParMap;
+      class ParamMap;
       
       ParameterStorage() = default;
       
       template<class ALX>
       ParameterStorage (ALX&& someBaseAllocator)
         : sourceStash_{std::forward<ALX> (someBaseAllocator)}
-        , paramMap_{sourceStash_.template adaptAllocator<Parameter>()}
+        , paramMap_{sourceStash_.template adaptAllocator<AssocPair>()}
         { }
       
       
@@ -230,13 +278,13 @@ namespace par {
    * Accessor handle linked to a ParamStore.
    */
   template<template<typename> class ALO>
-  class ParameterStorage<ALO>::ParMap
+  class ParameterStorage<ALO>::ParamMap
     : util::NonAssign
     {
       ParameterStorage const& store_;
       
     public:
-      ParMap (ParameterStorage const& store)
+      ParamMap (ParameterStorage const& store)
         : store_{store}
         { }
       // standard copy but no assignment
@@ -255,9 +303,9 @@ namespace par {
     };
   
   
-  /** shorthand type name for common use case */
+  /** shorthand type name for common use case (heap-allocated) */
   using ParamStore = ParameterStorage<std::allocator>;
-  using ParMap = ParamStore::ParMap;
+  using ParamMap = ParamStore::ParamMap;
   
   
 }} // namespace lib::par

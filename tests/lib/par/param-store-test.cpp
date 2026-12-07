@@ -26,13 +26,11 @@
 #include "lib/time/timevalue.hpp"
 #include "lib/format-cout.hpp"
 #include "lib/util.hpp"
-#include "test/diagnostic-output.hpp"////////////////TODO
 
-//#include <string>
 
+using std::string;
 using util::isnil;
 using util::isSameObject;
-using std::string;
 using test::Dummy;
 using test::TrackingAllocator;
 using lib::time::Time;
@@ -43,16 +41,13 @@ namespace lib {
 namespace par {
 namespace test{
   
-  namespace {
-    auto const GLOBAL = ::test::GLOBAL;
-  }
-  
-  
-  
   
   
   /*******************************************************************************//**
    * @test verify a setup for storage and access to parameters, keyed by symbolic ID.
+   *     - named parameters intended for public use are stored in a map
+   *     - further objects, notably the parameter-sources can be attached
+   *     - custom allocators are supported, all allocations are cleared.
    */
   class ParamStore_test : public Test
     {
@@ -70,14 +65,12 @@ namespace test{
         }
       
       
-      /** @test demonstrate usage of a parameter storage block
-       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
-       */
+      /** @test demonstrate usage of a parameter storage block */
       void
       simpleUsage()
         {
           ParamStore store;
-          ParMap parMap{store};
+          ParamMap parMap{store};
           
           CHECK (isnil (store));
           CHECK (isnil (parMap));
@@ -89,13 +82,12 @@ namespace test{
       
       
       /** @test map-style storage of parameters and access handle.
-       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_storageAccess()
         {
           ParamStore store;
-          ParMap parMap{store};
+          ParamMap parMap{store};
           
           // the store maintains and owns a new object
           auto p1 = Parameter::forValue(23).build();
@@ -126,7 +118,7 @@ namespace test{
           CHECK ( 5 == parMap["p2"].getVal<int>());
           
           // access-handles can be shallow-copied
-          ParMap pm2{parMap};
+          ParamMap pm2{parMap};
           CHECK ( 5 == pm2["p2"].getVal<int>());
           
           // Further content can be added to a store....
@@ -146,7 +138,6 @@ namespace test{
        *      - but also demonstrate the **intended use**: to setup a ParamSource for
        *        automation and connect it to a parameter, managing all storage automatically.
        * @see Parameter_test::verify_Automation
-       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_attachedObjects()
@@ -194,7 +185,6 @@ namespace test{
        *        as custom allocator; emplace a Parameter and a ParamSource,
        *        demonstrate they can be used and all allocations are
        *        cleared properly when the ParamStore is destroyed
-       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_customAllocation()
@@ -216,8 +206,8 @@ namespace test{
             CHECK (-55   == ii);
             CHECK ( 42   == cc);
             CHECK ( 23.5 == dd);
-            CHECK (TrackingAllocator::numAlloc() == 3);
-            CHECK (TrackingAllocator::numBytes() == sizeof(int)+sizeof(char)+sizeof(double));
+            CHECK (TrackingAllocator::numAlloc() == 3*2);                                     // for destructor-list
+            CHECK (TrackingAllocator::numBytes() == sizeof(int)+sizeof(char)+sizeof(double) + 3*3*sizeof(void*));
           }
           CHECK (TrackingAllocator::numAlloc() == 0);
           CHECK (TrackingAllocator::numBytes() == 0);
@@ -225,12 +215,12 @@ namespace test{
 
           CHECK (log.verify("EventLogHeader").on("verify_customAllocation")
                     .beforeEvent("Case-1: verify StashManager")
-                    .beforeCall("allocate").on(GLOBAL).argPos(0, sizeof(int))
-                    .beforeCall("allocate").on(GLOBAL).argPos(0, sizeof(char))
-                    .beforeCall("allocate").on(GLOBAL).argPos(0, sizeof(double))
-                    .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(double))
-                    .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(char))
-                    .beforeCall("deallocate").on(GLOBAL).argPos(0, sizeof(int)));
+                    .beforeCall("allocate").argPos(0, sizeof(int))
+                    .beforeCall("allocate").argPos(0, sizeof(char))
+                    .beforeCall("allocate").argPos(0, sizeof(double))
+                    .beforeCall("deallocate").argPos(0, sizeof(double))
+                    .beforeCall("deallocate").argPos(0, sizeof(char))
+                    .beforeCall("deallocate").argPos(0, sizeof(int)));
           
           
           {// ...now configure a ParamStore with this custom tracking allocator
@@ -244,7 +234,7 @@ namespace test{
             CHECK (21.0 == store.get("par").getVal<double>());
             CHECK (23.0 == store.get("par").pullAt<double>(Time::ZERO));
             
-            CHECK (TrackingAllocator::numAlloc() == 2);
+            CHECK (TrackingAllocator::numAlloc() == 3);
             CHECK (TrackingAllocator::numBytes() >  sizeof(string) + 2*sizeof(Parameter));
             
           }// when the store goes out of scope, all allocations unwind cleanly...
@@ -264,12 +254,11 @@ namespace test{
        *        backend to handle all memory allocations
        *      - place the ParamStore itself into the AllocationCluster
        *      - add some named parameters and some additional tracker objects
-       *      - show that the tracker objects (and presumably all further
-       *        allocations) when the AllocationCluster winds down
+       *      - demonstrate that the tracker objects (and presumably all further
+       *        allocations) are deleted when the AllocationCluster winds down
        * @remark this test can not verify complete memory clean-up,
        *        which would require to track every allocation.
        *        This has been shown in other tests however.
-       * @todo WIP 12/26 ✔ define ⟶ ✔ implement
        */
       void
       verify_AllocationCluster()
@@ -279,7 +268,6 @@ namespace test{
             AllocationCluster clu;
             
             using AlloParamStore = ParameterStorage<AllocationCluster::Allocator>;
-            using ParMap = AlloParamStore::ParMap;
             
             CHECK (0 == clu.numExtents());
             size_t alloc = clu.numBytes();
@@ -293,7 +281,7 @@ namespace test{
               
               // emplace a new named Parameter...
               store.emplace ("p1", Parameter::forValue(13).build());
-              ParMap parMap{store};
+              AlloParamStore::ParamMap parMap{store};
               CHECK (not isnil (parMap));
               CHECK (13 == parMap["p1"].getVal<int>());
               
@@ -322,7 +310,7 @@ namespace test{
               store.emplace (Dummy{});
               CHECK (0 < Dummy::checksum());
               addedStorage = clu.numBytes() - alloc;
-              CHECK (addedStorage == 3*sizeof(Dummy));
+              CHECK (addedStorage > 3*sizeof(Dummy));
               alloc = clu.numBytes();
             }// the ParamStore goes out of scope
             //  yet the allocations themselves stay put (as always with AllocationCluster)

@@ -38,8 +38,8 @@
 
 
 #include "vault/gear/job.h"
+#include "lib/par/param-store.hpp"
 #include "steam/engine/proc-node.hpp"
-#include "steam/engine/param-map.hpp"
 #include "steam/engine/render-output-ctx.hpp"
 //#include "steam/engine/buffhandle.hpp"
 
@@ -55,8 +55,8 @@ namespace engine {
    * Engages the operations encoded in the Node Network, when outfitted with...
    * - an ExitNode in the _source parameter_
    * - a RenderOutputCtx in the _target parameter_
-   * Here, the latter embeds an active DataSink, selectors for _model port_ and _flavour_
-   * of the render, while the ParamMap determines further dynamic control and automation settings.
+   * Here, the latter embeds an active DataSink, selectors for _model port_ and _flavour_ of the
+   * render, while the Parameter-map determines further dynamic control and automation settings.
    * @todo write type comment
    * @warning WIP-WIP 2024-12 rework render node invocation for »Playback Vertical Slice«
    */
