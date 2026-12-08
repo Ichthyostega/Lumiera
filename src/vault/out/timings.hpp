@@ -61,6 +61,7 @@ namespace out {
   using lib::time::FrameCnt;
   using lib::time::FrameRate;
   using lib::time::TimeValue;
+  using lib::time::TimeVar;
   using lib::time::Duration;
   using lib::time::Offset;
   using lib::time::Time;
@@ -93,13 +94,16 @@ namespace out {
     public:
       PlaybackUrgency playbackUrgency;
       boost::rational<FrameCnt> playbackSpeed;                     /////////////TICKET #902 we need a more generic representation for variable speed playback
-      Time scheduledDelivery;                           ///< a wall clock time corresponding to the Grid's origin. Can be Time::Never (=not time bound)
+      TimeVar scheduledDelivery;                        ///< a wall clock time corresponding to the Grid's origin. Can be Time::Never (=not time bound)
       FrameCnt outputAnchor;                            ///< the frame number on the timeline when the external output system started to count.
       Duration outputLatency;                                    ///////////////TICKET #802 this information is necessary, but it is not clear who maintains and updates the latency
       Duration engineLatency;                           ///< reasonable guess at the scheduling and dispatch-delay of the render engine
       
       explicit
-      Timings (FrameRate fps);
+      Timings (FrameRate fps, FrameCnt start =0);
+      
+      explicit
+      Timings (lib::time::PQuant grid, Time realTimeAnchor =Time::NEVER);
       
       Timings (FrameRate fps, Time realTimeAnchor, FrameCnt start =0);
       
@@ -160,6 +164,51 @@ namespace out {
        *       synchronised and starts rolling with output-buffer #0
        */
       FrameCnt getOutputFrame (TimeValue nominalTime)  const;
+      
+      /** establish or adjust the output start point, while possibly
+       * also accommodating the frame grid by a minimal right shift.
+       * The actual relation of nominal- and real-time is not altered,
+       * but since the grid is shifted, the effective resulting deadlines
+       * possibly reflect that shift.
+       * @param nominalTime the synchronisation point, designated in nominal
+       *         timeline time, where the output starts, precisely.
+       * @return the nominal frame number at which the output starts;
+       *         the corresponding nominal time is guaranteed to be
+       *         exactly as specified.
+       * @warning alters this Timing spec in-place
+       * @remark This is seemingly the natural / naive way to handle the
+       *         synchronisation, but has the downside that the grid alignment
+       *         of a partial render does not necessarily mesh up in all media
+       *         with the grid alignment of a complete render of the timeline;
+       *         an attempt to stitch together several partial renders might
+       *         lead to minor discrepancies at the seam, like typically
+       *         a sound click, or a sub-frame discrepancy in sound sync,
+       *         depending on the software used to perform said stitch.
+       */
+      FrameCnt startOutputAt (TimeValue nominalTime);
+      
+      /** establish or adjust the output start point, while strictly retaining
+       * the frame grid as originally defined. Since the given \a nominalTime
+       * does not necessarily align with a grid point, the discrepancy is
+       * resolved with this alternative synchronisation method by starting
+       * the output _a bit earlier,_ so that the defined sync point lands
+       * within the first output frame.
+       * @param nominalTime the synchronisation point, designated in nominal
+       *         timeline time, when the first frame of output is in flight.
+       * @return the nominal frame number at which the output starts;
+       *         the corresponding nominal time can be slightly below
+       *         the defined sync point, by at most one frame duration.
+       * @warning alters this Timing spec in-place
+       * @remark using this alternative synchronisation method requires that
+       *         the _software used down-stream_ can somehow recognise and
+       *         handle the resulting slight discrepancies in the start time
+       *         of each stream; for example, the sound stream might start
+       *         some sample words earlier than the first video frame appears.
+       *         The benefit of such an arrangement is that partial renders
+       *         can be stitched together perfectly, when accommodating for
+       *         those tiny start offsets.
+       */
+      FrameCnt startOutputBefore (TimeValue nominalTime);
       
       /** the minimum time span to be covered by frame calculation jobs
        *  planned in one sway. The ongoing planning of additional jobs

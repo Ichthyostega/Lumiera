@@ -105570,8 +105570,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
     </p>
   </body>
 </html></richcontent>
-<linktarget COLOR="#1035b5" DESTINATION="ID_701389469" ENDARROW="Default" ENDINCLINATION="1946;89;" ID="Arrow_ID_669629107" SOURCE="ID_1082230221" STARTARROW="None" STARTINCLINATION="1615;-131;"/>
 <linktarget COLOR="#5d65e9" DESTINATION="ID_701389469" ENDARROW="Default" ENDINCLINATION="1353;50;" ID="Arrow_ID_928554827" SOURCE="ID_1764307639" STARTARROW="None" STARTINCLINATION="341;13;"/>
+<linktarget COLOR="#1035b5" DESTINATION="ID_701389469" ENDARROW="Default" ENDINCLINATION="1946;89;" ID="Arrow_ID_669629107" SOURCE="ID_1082230221" STARTARROW="None" STARTINCLINATION="1615;-131;"/>
 <icon BUILTIN="forward"/>
 </node>
 </node>
@@ -105661,10 +105661,12 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1796689246856" ID="ID_1171852627" MODIFIED="1796689249921" TEXT="Implementierung">
 <node COLOR="#338800" CREATED="1796689251048" ID="ID_843667887" MODIFIED="1796689289180" TEXT="neues Timing-Datenfeld outputAnchor im zweiten Constructor mit definieren">
 <icon BUILTIN="button_ok"/>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796690876264" ID="ID_1552505184" MODIFIED="1796690892854" TEXT="&#xe4;ndere aber die Bedeutung des realtime-Parameters">
+<node COLOR="#5b280f" CREATED="1796690876264" ID="ID_1552505184" MODIFIED="1796775872738" TEXT="&#xe4;ndere aber die Bedeutung des realtime-Parameters">
 <icon BUILTIN="messagebox_warning"/>
+<icon BUILTIN="button_cancel"/>
 </node>
-<node CREATED="1796690894156" ID="ID_1704622899" MODIFIED="1796690910869" TEXT="er bestimmt jetzt die Zeit &#xbb;now&#xab; am Anker-Punkt">
+<node COLOR="#5b280f" CREATED="1796690894156" ID="ID_1704622899" MODIFIED="1796775876265" TEXT="er bestimmt jetzt die Zeit &#xbb;now&#xab; am Anker-Punkt">
+<icon BUILTIN="button_cancel"/>
 <node COLOR="#435e98" CREATED="1796692194314" HGAP="35" ID="ID_897722372" MODIFIED="1796692300311" TEXT="diese &#xc4;nderung ist quasi-kompatibel" VSHIFT="1">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -105676,7 +105678,6 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </html></richcontent>
 <font NAME="SansSerif" SIZE="11"/>
 <icon BUILTIN="idea"/>
-</node>
 </node>
 <node CREATED="1796692160038" ID="ID_1101818689" MODIFIED="1796692578588" TEXT="das ist realistischer, wen interessiert schon der nominelle Origin?">
 <richcontent TYPE="NOTE"><html>
@@ -105699,6 +105700,400 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
   </body>
 </html></richcontent>
 </node>
+<node CREATED="1796775884470" ID="ID_870230241" MODIFIED="1796775951875" TEXT="&#xc4;nderung nach Diskussion am n&#xe4;chsten Tag wieder zur&#xfc;ckgenommen">
+<linktarget COLOR="#894258" DESTINATION="ID_870230241" ENDARROW="Default" ENDINCLINATION="161;7;" ID="Arrow_ID_1408792685" SOURCE="ID_1533484464" STARTARROW="None" STARTINCLINATION="-279;0;"/>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1796747605704" ID="ID_1176723114" MODIFIED="1796775859650" TEXT="Form der Definition">
+<font BOLD="true" NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1796747637692" ID="ID_1515260836" MODIFIED="1796747657888" TEXT="sollte es besser eine Zeitangabe sein?">
+<node CREATED="1796747894087" ID="ID_1361022261" MODIFIED="1796748142136" TEXT="aus Nutzer-Sicht w&#xe4;re das besser">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      auch wenn Nutzer oft in Frame-Nummern denken, ist doch letztlich die Timeline in nominal-Time notiert; man m&#252;&#223;te also konkret jeweils eine Umrechnung machen um diese Frame-Nummer zu bekommen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796748144412" ID="ID_79287407" MODIFIED="1796748524740" TEXT="die Quantisierung f&#xfc;hrt aber zu einer Unbestimmtheit">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      denn theoretisch w&#228;ren zwei verschiedene Auslegungen denkbar:
+    </p>
+    <ul>
+      <li>
+        die Zeitangabe mu&#223; einen Grid-Point bezeichnen, und deshalb ggfs. auf das tats&#228;chliche Grid quantisiert werden (also stillschweigend modifiziert)
+      </li>
+      <li>
+        oder die Zeitangabe binden, so wie gegeben, direkt an die gleichzeitig gegebene real-Time; dann stellt sich aber die Frage, wo der Frame-#0 liegt: der n&#228;chstm&#246;giche davor oder dahinter?
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796748526377" ID="ID_944180423" MODIFIED="1796748885624" TEXT="es gibt dann Zweideutigkeiten im API-Design">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      In der aktuellen Form kann der start-Frame eine optionale Angabe sein, und man k&#246;nnte den sogar auch auf den anderen Konstruktor nehmen, weil sich alle Signaturen klar unterscheiden. Wohingegen eine Zeitangabe f&#252;r sich noch nicht sagt, ob sie nominal oder real-clock-bezogen ist. Im Besonderen gibt es dann ein Problem f&#252;r ein nicht real-time-gebundes Setup, f&#252;r das unter Umst&#228;ndern manchmal eben doch eine (nominelle) Startzeit festgelegt werden mu&#223;, die dann Output-Frame-#0 entspricht
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796749228324" ID="ID_676739868" MODIFIED="1796749257177" TEXT="mehrere kombinierte Ausrabestr&#xf6;me sorgen f&#xfc;r Komplexit&#xe4;t">
+<node CREATED="1796749265335" ID="ID_1603176241" MODIFIED="1796749278098" TEXT="es gibt dann f&#xfc;r jeden einen Timings-Record"/>
+<node CREATED="1796749278853" ID="ID_811818162" MODIFIED="1796749437564" TEXT="und deren Grid-Punkte fallen nicht zwangsl&#xe4;ufig zusammen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      die Frameraten m&#252;ssen nicht untereinander glatt aufgehen, und k&#246;nnten sogar teilerfremd sein.
+    </p>
+  </body>
+</html></richcontent>
+<node CREATED="1796749439461" ID="ID_525601347" MODIFIED="1796750775494" TEXT="es m&#xfc;&#xdf;ten dann die Output-Vorg&#xe4;nge gestaffelt starten">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...demnach w&#228;re die plausibelste L&#246;sung eben doch, da&#223; wir mit dem n&#228;chst-fr&#252;heren Grid-Punkt anfangen. Das hei&#223;t, jeder Medienstrom m&#252;&#223;te den nominellen Startpunkt enthalten; beispielsweise w&#252;rde u.U. der Sound bereits ein paar Samples vorher starten
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796749590532" ID="ID_224170855" MODIFIED="1796750775498" TEXT="oder einige der Grids m&#xfc;&#xdf;ten verschoben werden">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      diese L&#246;sung w&#228;re sinnvoll im Hinblick auf gerenderte Output-Medien; ich wei&#223; nicht inwiefern Medien-Container &#252;berhaupt einen fraktionalen Offset in den Teilstr&#246;men unterst&#252;tzen. Naiverweise fangen Bild- und Sound jeweils synchron mit einem neuen Datenblock an. Das w&#252;rde dann aber dazu f&#252;hren, da&#223; ein Teil-Render sich nicht nahtlos mit einem anderen Teil-Render verbinden l&#228;&#223;t: entweder im Sound ist dann ein Klick, oder der Sound ist um den Bruchteil eines Frames verschoben.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796750747320" ID="ID_1250933962" MODIFIED="1796750996757" TEXT="allerdings stellt sich hier die Frage nach der Relevanz">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Bei dieser Betrachtung stellt sich dann aber auch die Frage, welche Software wird &#187;downstream&#171; verwendet? Und spielt das im Workflow &#252;berhaupt eine Rolle?
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Meine eigenen Erfahrungen zeigen, da&#223; solche Diskrepanzen ein Problem darstellen k&#246;nnen &#8212; ich habe aber mein Leben lang die Erfahrung gemacht, da&#223; &#8222;alle Anderen&#8220; diesbez&#252;glich v&#246;llig unverkrampft sind, und dann ba&#223; erstaunt, wenn ihre s&#252;ndhaft teure &#187;Profi-Software&#171; nicht einmal zwei Teil-Renders fehlerfrei zusammensetzen kann. Daraus wird dann der Schlu&#223; gezogen, da&#223; es &#8222;vern&#252;nftiger ist&#8220; wenn man den ganzen Film in einem einzigen finalen Render herstellt. Und da&#223; man sowiso den Sound in einer &#187;richtigen DAW&#171; final mischt, und dann nur noch als Ganzes dazupackt. Und die Sound-Designer wissen ohnehin schon aus eigener schmerzhafter Erfahrung, da&#223; man mit <i>knalligen Soundeffekten</i>&#160;besser f&#228;hrt, und ein subtiler Athmo-Mix meist irgendwann doch &#8222;unter die R&#228;der kommt&#8220;: irgend ein Distributor waltzt dann mit der Datenreduktion dr&#252;ber und knallt mal eben nen Kompressor rein, damit der Sound mehr &#187;Punch&#171; hat.
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
+<node CREATED="1796755734043" ID="ID_1968616784" MODIFIED="1796755765463" TEXT="meine Haltung ist klar: alle Varianten der Komplexit&#xe4;t sind zu unterst&#xfc;tzen">
+<icon BUILTIN="yes"/>
+<node CREATED="1796755792092" ID="ID_520173859" MODIFIED="1796756088824" TEXT="(a) neu-Ausrichten aller Medienstr&#xf6;me am definierten Startpunkt">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Alle Str&#246;me fangen glatt am gleichen Zeitpunkt an, die Frame-Quantisierung wird verschoben.
+    </p>
+    <ul>
+      <li>
+        Der Zeitpunkt kann auch mitten in einem Quell-Frame liengen, in dem Fall wird eben implizit die Zeitbasis des Videostroms verschoben.
+      </li>
+      <li>
+        F&#252;r Sound-Str&#246;me bedeutet das, da&#223; das Quellmaterial innerhalb der Sound-Bl&#246;cke <i>umgepackt </i>werden mu&#223;, d.h. es ist jetzt bez&#252;glich der Block-Grenzen anders ausgerichtet.
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796755811415" ID="ID_1771880059" MODIFIED="1796756186755" TEXT="(b) Ausrichtung am Timeline-Grid beibehalten (Offset propagieren)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das Material bleibt exakt in der Quantisierung, wie sie sich bei Render-Start vom Ursprung des Timeline-grid ergeben w&#252;rde. Manche Str&#246;me fangen eben etwas fr&#252;her / sp&#228;ter an. <i>Wenn m&#246;glich,</i>&#160; wird der sich ergebende Start-Offset in einen Ausgabe-Container &#252;bertragen und dort in den Metadaten vermerkt.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+</node>
+<node CREATED="1796756245499" ID="ID_1046130410" MODIFIED="1796756265452" TEXT="&#x27f9; Konsequenz: das Thema mu&#xdf; auf mehrere Ebenen aufgeteilt werden">
+<node CREATED="1796756321009" ID="ID_836812607" MODIFIED="1796756347617" TEXT="alle Justierungen von Frame-Grids und Start-Offsets passieren im Render-Start"/>
+<node CREATED="1796756349929" ID="ID_1777305683" MODIFIED="1796756397642" TEXT="die Timings enthalten stets das definitiv g&#xfc;ltige nominelle Frame-Grid"/>
+<node CREATED="1796756402182" ID="ID_1235466116" MODIFIED="1796756489579" TEXT="das bedeutet auch: wir m&#xfc;ssen einen Grid-Origin mit unterst&#xfc;tzen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      ...was unser Quantisation-Framework im Prinzip bereits kann; konkret bedeutet das dann, da&#223; die Frame-Grenzen eben nicht am Nullpunkt der Zeitachse beginnen
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796758694429" ID="ID_1469851253" MODIFIED="1796758890728" TEXT="weiterhin: Synchronisations-Primitive bereitstellen">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      F&#252;r die beiden Modelle zur Output-Synchronisation m&#252;ssen Primitive direkt auf dem Timings-API bereitgestellt werden. Diese sollten dann in Zeitangaben ausgedr&#252;ckt werden, und ggfs. auch das Grid modifizieren so da&#223; der zur Ausrichtung notwendige Offset beaufschlagt wird
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796758892364" ID="ID_1533484464" MODIFIED="1796775951875" TEXT="im Gegenzug sollte implizite &#xbb;Magie&#xab; vermieden werden">
+<arrowlink COLOR="#894258" DESTINATION="ID_870230241" ENDARROW="Default" ENDINCLINATION="161;7;" ID="Arrow_ID_1408792685" STARTARROW="None" STARTINCLINATION="-279;0;"/>
+<node CREATED="1796758912194" ID="ID_364335685" MODIFIED="1796758924382" TEXT="es bleibt bei einem outputAnchor">
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1796758929890" ID="ID_1518778452" MODIFIED="1796765371652" TEXT="und scheduledDelivery bezieht sich auf den Grid-Origin">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      beachte den feinen Punkt: nicht auf den absoluten Nullpunkt der nominal-time-Axis, sondern den Zeitpunkt von Frame-#0 im zugrundeliegenden Grid. Man k&#246;nnte das auch anders w&#228;hlen, aber ich entscheide mich f&#252;r diese Variante aus zwei Gr&#252;nden:
+    </p>
+    <ul>
+      <li>
+        die Implementierung bleibt damit gradlinig und delegiert lediglich an das Grid
+      </li>
+      <li>
+        &#187;Principle of least surprise&#171; : der nominelle Nullpunkt der Zeitachse w&#252;rde lediglich ein weiteres Bezugssystem einf&#252;hren, was nur die Komplexit&#228;t erh&#246;ht und keine neuen Ausdrucksm&#246;glichkeiten liefert (Konsequenz: bei einer Grid-Verschiebung zur nachtr&#228;glichen Synchronisation m&#252;ssen wir hier aber explizit <b>nachjustieren</b>)
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
+</node>
+</node>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1796759020883" ID="ID_1578429967" MODIFIED="1796775851466" TEXT="Ergebnis der Diskussion">
+<icon BUILTIN="forward"/>
+<node CREATED="1796759035086" ID="ID_1126278706" MODIFIED="1796759042862" TEXT="Timings definiert die Basiswerte"/>
+<node CREATED="1796759043674" ID="ID_1040534496" MODIFIED="1796759067554" TEXT="&#xbb;convenience&#xab;-Anpassungen zur&#xfc;ckbauen"/>
+<node CREATED="1796759070115" ID="ID_1471984605" MODIFIED="1796759082998" TEXT="stattdessen zwei Synchronisations-Primitive bereitstellen"/>
+<node CREATED="1796759209083" ID="ID_102242239" MODIFIED="1796759225275" TEXT="auch den Fall des non-realtime-Render integrieren"/>
+</node>
+<node COLOR="#338800" CREATED="1796759085957" ID="ID_1176379531" MODIFIED="1796775788318" TEXT="Anpassungen implementieren">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#435e98" CREATED="1796759119120" ID="ID_434138070" MODIFIED="1796760704327" TEXT="Kl&#xe4;rung: wer verwaltet das Grid?">
+<icon BUILTIN="idea"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1796760314723" ID="ID_38528796" MODIFIED="1796760712010" TEXT="den Knoten hatte ich bereits vorl&#xe4;ufig durchschlagen....">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Der &#187;Knoten&#171; besteht darin, da&#223; es auch ein Grid-Asset gibt &#8212; und damit den Anspruch, da&#223; &#187;Grid-Definition&#171; eine zentral verwaltete und referenzierbare Angelegenheit ist. Da aber die Idee der Assets noch &#187;in der Luft h&#228;ngt&#171; und selber gradezu einen Problempunkt im Session-Design darstellt, bin ich stets davor zur&#252;ckgeschreckt, einen Registrierungs-Service f&#252;r &#187;Grids&#171; bereitzustellen. Und damit ergab sich regelm&#228;&#223;ig ein <i>Deadlock,</i>&#160;vor allem f&#252;r testgetriebene Entw&#252;rfe.
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      Im Code steht hier ein Kommentar, welcher dieses Problem implizit anzeigt, und nahelegt, es <i>in die Zukunft zu verschieben....</i>
+    </p>
+    <div style="background-color: #eee0b5; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 2px">
+      <div style="color: #202020; background-color: #eee0b5; font-family: DejaVu Sans Mono; font-size: 9pt; white-space: pre">
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65"><b>inline</b></font><font color="#3a1f18">&#160;</font><font color="#8c505c"><b>PQuant</b></font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#000000"><b>buildStandardGridForFramerate</b></font><font color="#3a1f18">&#160;</font><font color="#11123a">(</font><font color="#635e96"><b>FrameRate</b></font><font color="#3a1f18">&#160; fps</font><font color="#11123a">)</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#11123a">&#160;&#160;{</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#4a1a65"><b>&#160;&#160;&#160;&#160;return</b></font><font color="#3a1f18">&#160;</font><font color="#8c505c"><b>PQuant</b></font><font color="#3a1f18">&#160; </font><font color="#11123a">(</font><font color="#4a1a65"><b>new</b></font><font color="#3a1f18">&#160;</font><font color="#535773">lib</font><font color="#65533c">::</font><font color="#535773">time</font><font color="#65533c">::</font><font color="#635e96"><b>FixedFrameQuantiser</b></font><font color="#3a1f18">&#160; </font><font color="#11123a">(</font><font color="#3a1f18">fps</font><font color="#11123a">))</font><font color="#65533c">;</font>
+        </p>
+        <p style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0">
+          <font color="#11123a">&#160;&#160;}</font><font color="#3a1f18">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; </font><font color="#ab815c">//////</font><font color="#7f9fbf"><b>TODO</b></font><font color="#ab815c">&#160; maybe caching these quantisers? they are immutable and threadsafe</font>
+        </p>
+      </div>
+    </div>
+  </body>
+</html></richcontent>
+<icon BUILTIN="ksmiletris"/>
+</node>
+<node CREATED="1796760338520" ID="ID_132125483" MODIFIED="1796760350730" TEXT="wir erzeugen das hier ad-hoc und h&#xe4;ngen es an einen shared-ptr"/>
+</node>
+<node COLOR="#338800" CREATED="1796759158384" ID="ID_1684219443" MODIFIED="1796762225373" TEXT="Implementierung pr&#xfc;fen und &#xbb;convenience-adjustments&#xab; zur&#xfc;ckbauen">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1796759185676" ID="ID_430899193" MODIFIED="1796762219705" TEXT="Konstruktor-Varianten bereitstellen">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1796761217441" ID="ID_575077912" MODIFIED="1796761226652" TEXT="die zwei per FrameRate">
+<node CREATED="1796761229571" ID="ID_1997766958" MODIFIED="1796761246618" TEXT="der ohne RealTime-Anchor bekommt auch noch einen optionalen start-Frame"/>
+<node CREATED="1796761253724" ID="ID_1585103791" MODIFIED="1796761274431" TEXT="diese Start-Frames sind &#xbb;conveniance&#xab; f&#xfc;r tests"/>
+</node>
+<node CREATED="1796761279987" ID="ID_1627006147" MODIFIED="1796761299611" TEXT="au&#xdf;er dem einen direkt mit PQuant + optionalem RealTimeAnchor"/>
+</node>
+<node COLOR="#338800" CREATED="1796759229102" ID="ID_259015210" MODIFIED="1796762359997" TEXT="non-realtime-Fall unterst&#xfc;tzen">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1796762361090" ID="ID_1311823767" MODIFIED="1796762469172" TEXT="trivial m&#xf6;glich">
+<icon BUILTIN="idea"/>
+</node>
+<node CREATED="1796762369255" ID="ID_58624604" MODIFIED="1796762413347">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      da ich einen Grid-Ankerpunkt definiert habe,
+    </p>
+    <p>
+      geht die Relation zur &#187;wall-clock-Time&#171; hier garnicht ein
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1796759241900" ID="ID_1046925491" MODIFIED="1796775790540" TEXT="Output-Synchronisations-Primitive bereitstellen">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1796759360884" ID="ID_1875495121" MODIFIED="1796759408420">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      diese &#228;ndern/definieren <b>nicht</b>&#160;scheduledDelivery
+    </p>
+  </body>
+</html></richcontent>
+<icon BUILTIN="yes"/>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796759410941" ID="ID_1163526718" MODIFIED="1796775842082" TEXT="sondern legen nur die exakten Output-Start-Modalit&#xe4;ten fest">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="forward"/>
+<node BACKGROUND_COLOR="#eeda91" CREATED="1796759456543" ID="ID_899343375" MODIFIED="1796775832803" TEXT="(a) &#x2014; startOutputAt(nominalTime)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Der Output-Frame-#0 wird verankert an <b>exakt</b>&#160;der gegebenen nominalTime. Dazu wird das interne Grid ggfs. minimal verschoben, so da&#223; nun die gegebene NominalTime exakt auf einem Grid-Punkt liegt. Absolut gesehen &#228;ndert sich der Bezug zur real-Time dadurch <b>nicht</b>&#160;&#8212; was aber bedeutet da&#223; intern die Verschiebung des Grid kompensiert wird.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node BACKGROUND_COLOR="#eeda91" CREATED="1796759482388" ID="ID_272036108" MODIFIED="1796775832804" TEXT="(b) &#x2014; startOutputBefore(nominalTime)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Der Output-Frame-#0 wird verankert am n&#228;chstkleineren Grid-Punkt <i>vor &#8804; der gegebenen </i>nominal-Time. Das Grid wird nicht verschoben, und am Bezug zur real-Time &#228;ndert sich nichts.
+    </p>
+  </body>
+</html></richcontent>
+</node>
+</node>
+<node CREATED="1796774294444" ID="ID_733184272" MODIFIED="1796774308959" TEXT="definiere erst mal das erwartete Verhalten im Test">
+<node CREATED="1796774353149" ID="ID_308997241" MODIFIED="1796774363408" TEXT="verwende ein bewu&#xdf;t komplexes Setup">
+<node CREATED="1796774369188" ID="ID_966289562" MODIFIED="1796774397642" TEXT="ein 25fps-Grid mit Origin bei  5&#xbd; sec"/>
+<node CREATED="1796774399599" ID="ID_1537463455" MODIFIED="1796774422171" TEXT="das ist bewu&#xdf;t so gew&#xe4;hlt, da&#xdf; glatte Sekunden in die MItte eines Frame fallen"/>
+<node COLOR="#338800" CREATED="1796774432762" ID="ID_190413135" MODIFIED="1796774447572" TEXT="verifiziere erst mal direkt da&#xdf; sich der Quantiser verh&#xe4;lt wie erwartet">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node CREATED="1796774458711" ID="ID_794181007" MODIFIED="1796774484409" TEXT="definiere dann Timings die diesen Grid-Origin an real-time &#x2261; 1min binden">
+<node COLOR="#338800" CREATED="1796774503294" ID="ID_14901803" MODIFIED="1796774512472" TEXT="verifiziere da&#xdf; Origin korrekt reproduziert wird">
+<icon BUILTIN="button_ok"/>
+</node>
+<node COLOR="#338800" CREATED="1796774513503" ID="ID_58370998" MODIFIED="1796774526836" TEXT="verifizier da&#xdf; Deadlines wie erwartet berechnet werden in real-time">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node COLOR="#435e98" CREATED="1796774538322" ID="ID_680138794" MODIFIED="1796774580762" TEXT="Testf&#xe4;lle bewu&#xdf;t direkt hintereinander, um Modifikation per Seiteneffekt zu dokumentieren">
+<icon BUILTIN="yes"/>
+</node>
+<node CREATED="1796774585750" ID="ID_367274703" MODIFIED="1796774589217" TEXT="Fall-1">
+<node CREATED="1796774592893" ID="ID_1556202784" MODIFIED="1796774610255" TEXT="Model(a) : definiere output-Start auf nominal-time &#x2261; 4sec"/>
+<node CREATED="1796774612418" ID="ID_1357048015" MODIFIED="1796774622770" TEXT="also absichtlich...">
+<node CREATED="1796774623537" ID="ID_1220622809" MODIFIED="1796774627974" TEXT="in der Mitte eines Frame"/>
+<node CREATED="1796774628696" ID="ID_1394318269" MODIFIED="1796774635923" TEXT="und vor dem Grid-Origin"/>
+</node>
+<node CREATED="1796774689676" ID="ID_31166900" MODIFIED="1796774702554" TEXT="zeige um +20ms verschobenen Origin"/>
+<node CREATED="1796774667872" ID="ID_1280669433" MODIFIED="1796774681914" TEXT="zeige Deadline-Berechnung mit Grid-Shift +20ms"/>
+<node CREATED="1796774709941" ID="ID_168373009" MODIFIED="1796774746170" TEXT="zeige da&#xdf; nominal-Time am Output-Start-Frame exakt reproduziert wird">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      was jetzt geht, da wir um einen halben Frame verschoben haben
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796774769701" ID="ID_589565956" MODIFIED="1796774782944" TEXT="zeige schlie&#xdf;lich auch die exakt produzierten Output-Frames"/>
+<node CREATED="1796774783787" ID="ID_1128561838" MODIFIED="1796774790766" TEXT="und die Quantisierung derselben"/>
+</node>
+<node CREATED="1796774792100" ID="ID_309234757" MODIFIED="1796774796325" TEXT="Fall-2">
+<node CREATED="1796774797345" ID="ID_1230381813" MODIFIED="1796774830768" TEXT="Model(a) : definiere nun den output-Start dorthin wo vorher der Origin war (5&#xbd; sec)"/>
+<node CREATED="1796774832766" ID="ID_1824678785" MODIFIED="1796774847478" TEXT="das mu&#xdf; nun wieder zu einer Verschiebung um einen halben Frame f&#xfc;hren"/>
+<node CREATED="1796774848378" ID="ID_974771445" MODIFIED="1796774860085" TEXT="d.h. jetzt mu&#xdf; der Grid-Origin um +1 Frame verschoben liegen"/>
+<node CREATED="1796774865951" ID="ID_1656615956" MODIFIED="1796774885144" TEXT="alle die Verifikationen analog zu Fall-1"/>
+</node>
+<node CREATED="1796774899436" ID="ID_1593723364" MODIFIED="1796774902128" TEXT="Fall-3">
+<node CREATED="1796774903186" ID="ID_1286874907" MODIFIED="1796774932955" TEXT="Model(b) : definiere nun den Output-Start wieder auf nominal-time  &#x2261; 4sec"/>
+<node CREATED="1796774937116" ID="ID_1534818542" MODIFIED="1796774948577" TEXT="das liegt jetzt absichtlich wieder mitten in einem Frame"/>
+<node CREATED="1796774949661" ID="ID_1246630094" MODIFIED="1796774960959" TEXT="aber zudem ist das Grid noch vom vorherigen Fall verschoben"/>
+<node CREATED="1796774993023" ID="ID_1715397517" MODIFIED="1796775069471" TEXT="zeige da&#xdf; die deadlines jetzt alle um -40ms verschoben sind">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      d.h. formal ist die Relation zur real-time in allen Testf&#228;llen exakt gleich geblieben
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796775071201" ID="ID_263145904" MODIFIED="1796775088446" TEXT="demonstriere da&#xdf; der Output-Frame #0 um -20ms vor dem Sync-Punkt beginnt"/>
+</node>
+<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1796774641472" ID="ID_1618351324" MODIFIED="1796774655412" TEXT="puh ... m&#xfc;hsam">
+<icon BUILTIN="smiley-oh"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796775611080" ID="ID_1063242380" MODIFIED="1796775639227" TEXT="und habe 5 Denkfehler gemacht beim Konstruieren der erwarteten Zahlen">
+<font NAME="SansSerif" SIZE="10"/>
+</node>
+<node COLOR="#435e98" CREATED="1796775640400" ID="ID_1131704732" MODIFIED="1796775667502" TEXT="(waren aber allesamt offensichtlich, sobald man auf die falsche Zeile draufschaut)">
+<font NAME="SansSerif" SIZE="9"/>
+</node>
+</node>
+</node>
+<node CREATED="1796775096249" ID="ID_1109110923" MODIFIED="1796775109379" TEXT="dagegen die Implementierung ist &#xbb;einfach&#xab; und in 10 Minuten runtergecodet">
+<node CREATED="1796775117214" ID="ID_1231048465" MODIFIED="1796775139743" TEXT="sie ergibt sich n&#xe4;mlich direkt aus der Logik der Spezifikation"/>
+<node CREATED="1796775140427" ID="ID_446799312" MODIFIED="1796775194323" TEXT="witzigerweise ist das komplexe Model(b) einfachst zu implementieren">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      die Grid-Quantisierung erledigt die gesamte Arbeit; man mu&#223; lediglich den gridAnchor vom Quantiser holen und speichern
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node CREATED="1796775196339" ID="ID_640370448" MODIFIED="1796775205870" TEXT="Model(a) ist etwas umst&#xe4;ndlicher">
+<node CREATED="1796775207778" ID="ID_1043749982" MODIFIED="1796775224236" TEXT="mu&#xdf; jetzt die timeDue &#xe4;ndern k&#xf6;nnen &#x27f9; timeVar verwenden"/>
+<node CREATED="1796775225114" ID="ID_1496734423" MODIFIED="1796775235455" TEXT="mu&#xdf; das Grid umbauen &#x27f9; in Hilfsmethode auslagern"/>
+<node CREATED="1796775236408" ID="ID_335678437" MODIFIED="1796775257247" TEXT="mu&#xdf; dort die Frame-Duration durch &#xbb;probing&#xab; erschlie&#xdf;en (es gibt kein API)"/>
+<node CREATED="1796775263348" ID="ID_514793848" MODIFIED="1796775278413" TEXT="der Rest ist einfach, dank der Arithmetik auf Time-Values"/>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796775691793" ID="ID_1267415210" MODIFIED="1796775732876" TEXT="Fl&#xfc;chtigkeitsfehler: mu&#xdf; outputAnchor tats&#xe4;chlich auf den neu berechneten Wert setzen">
+<icon BUILTIN="broken-line"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796774328640" HGAP="-9" ID="ID_474782207" MODIFIED="1796775783978" STYLE="bubble" TEXT="Timings_test::verify_realTime_binding() &#x2014; GR&#xdc;N" VSHIFT="31">
+<edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+</node>
+</node>
+</node>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796689290114" ID="ID_811995688" MODIFIED="1796689315429" TEXT="TODO: auch eine M&#xf6;glichkeit zur nachtr&#xe4;glichen re-Synchronisation schaffen?">
 <icon BUILTIN="help"/>
@@ -105706,6 +106101,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node COLOR="#338800" CREATED="1796689414033" ID="ID_1053273338" MODIFIED="1796692625430" TEXT="Hilfsfunktion getOutputFrame(nominalTime)  &#x27f6; f&#xfc;r die Buffer-Koordination">
 <linktarget COLOR="#247b9c" DESTINATION="ID_1053273338" ENDARROW="Default" ENDINCLINATION="-2787;101;" ID="Arrow_ID_1496358854" SOURCE="ID_792784996" STARTARROW="None" STARTINCLINATION="-1168;-90;"/>
 <icon BUILTIN="button_ok"/>
+<node CREATED="1796747546795" ID="ID_1636852967" MODIFIED="1796747591940" TEXT="use-Cases erweitern"/>
 <node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796692591716" HGAP="35" ID="ID_1714412446" MODIFIED="1796692736398" STYLE="bubble" TEXT="verifiziert per Timings_test::verify_outputFrameAnchor()" VSHIFT="15">
 <edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="11"/>
@@ -134766,8 +135162,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 <arrowlink COLOR="#0d72c9" DESTINATION="ID_14036913" ENDARROW="Default" ENDINCLINATION="-305;1295;" ID="Arrow_ID_1179454576" STARTARROW="None" STARTINCLINATION="-2340;108;"/>
-<linktarget COLOR="#cee4fd" DESTINATION="ID_570229743" ENDARROW="Default" ENDINCLINATION="-51;-220;" ID="Arrow_ID_871042637" SOURCE="ID_805920893" STARTARROW="None" STARTINCLINATION="339;21;"/>
 <linktarget COLOR="#ddfda1" DESTINATION="ID_570229743" ENDARROW="Default" ENDINCLINATION="224;-25;" ID="Arrow_ID_323051414" SOURCE="ID_600476001" STARTARROW="None" STARTINCLINATION="1426;84;"/>
+<linktarget COLOR="#cee4fd" DESTINATION="ID_570229743" ENDARROW="Default" ENDINCLINATION="-51;-220;" ID="Arrow_ID_871042637" SOURCE="ID_805920893" STARTARROW="None" STARTINCLINATION="339;21;"/>
 <node COLOR="#31677c" CREATED="1787784066855" HGAP="36" ID="ID_384932628" LINK="#ID_1779718376" MODIFIED="1787784131254" TEXT="Design-Skizze" VSHIFT="8">
 <font NAME="SansSerif" SIZE="11"/>
 </node>
