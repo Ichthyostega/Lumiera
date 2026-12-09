@@ -35,7 +35,10 @@ namespace engine{
 namespace test  {
   
 //  using util::isSameObject;
+  using vault::out::Timings;
+  using lib::par::ParamStore;
   
+  using lib::time::FrameRate;
   using lib::time::Duration;
   using lib::time::Offset;
   using lib::time::FSecs;
@@ -100,8 +103,11 @@ namespace test  {
           
           vault::out::DiagnosticOutputSlot oSlot;
           auto sink0 = * oSlot.getOpenedSinks();
+
+          Timings renderTimings{FrameRate::PAL};
+          ParamStore globalParams;
           
-          RenderOutputCtx outputCtx{sink0};
+          RenderOutputCtx outputCtx{sink0, renderTimings, ParamMap{globalParams}};
           
           RenderInvocation invoker;
           

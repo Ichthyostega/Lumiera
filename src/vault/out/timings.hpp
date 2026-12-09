@@ -207,6 +207,7 @@ namespace out {
        *         The benefit of such an arrangement is that partial renders
        *         can be stitched together perfectly, when accommodating for
        *         those tiny start offsets.
+       * @todo this solution must be made accessible at higher level interfaces /////////////////////////////TICKET #1457 : integrate partial renders
        */
       FrameCnt startOutputBefore (TimeValue nominalTime);
       

@@ -99198,6 +99198,24 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="flag-yellow"/>
 </node>
 </node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796829141040" ID="ID_1108953529" MODIFIED="1796829161666" TEXT="Anforderungen &#x2014; notwendig bereitzustellen">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796828950428" ID="ID_990935369" MODIFIED="1796829327136" TEXT="die globalen Parameter sind auf eine Barriere zum Play-Start angewiesen">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      in den RenderOutputCtx wird per ParamMap eine Referenz auf einen globalen Satz Parameter bereitgestellt, welche eine gewisse live-dynamische-Steuerung erm&#246;glichen (Layer aktivieren, Masken ausblenden, Spatialisierungen / Visualisierungen). Die Parameter-Records werden bereits zu Beginn fest aufgebaut, m&#252;ssen aber <b>als Solche f&#252;r die Worker-Threads sichtbar werden</b>. Das Thema Live-Updates wird (geplant) in speziellen Param-Sources abgefedert
+    </p>
+  </body>
+</html>
+</richcontent>
+<linktarget COLOR="#b80433" DESTINATION="ID_990935369" ENDARROW="Default" ENDINCLINATION="1931;76;" ID="Arrow_ID_378509255" SOURCE="ID_1958854075" STARTARROW="None" STARTINCLINATION="870;33;"/>
+<icon BUILTIN="messagebox_warning"/>
+</node>
+</node>
 </node>
 <node CREATED="1776785925839" ID="ID_1696881156" MODIFIED="1776786938861" TEXT="Thema: Play-Konfiguration">
 <linktarget COLOR="#772653" DESTINATION="ID_1696881156" ENDARROW="Default" ENDINCLINATION="-3131;327;" ID="Arrow_ID_1686071140" SOURCE="ID_1481650021" STARTARROW="None" STARTINCLINATION="1216;87;"/>
@@ -105557,7 +105575,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796685212228" ID="ID_107727956" MODIFIED="1796685239620" TEXT="es gibt aber trotzdem einen festzulegenden &#xbb;Start-Punkt&#xab;">
 <icon BUILTIN="messagebox_warning"/>
 <node CREATED="1796685243496" ID="ID_1225403862" MODIFIED="1796685272731" TEXT="und zwar zur Verbindung mit der &#xbb;wall-clock-Time&#xab; und dem Takt des Ausgabesystems"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796685315718" ID="ID_1002547100" MODIFIED="1796685337750" TEXT="es sind hier drei Gegebenheiten zu verkn&#xfc;pfen">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#4c0f69" CREATED="1796685315718" ID="ID_1002547100" MODIFIED="1796825047132" TEXT="es sind hier drei Gegebenheiten zu verkn&#xfc;pfen">
 <icon BUILTIN="yes"/>
 <node CREATED="1796685339829" ID="ID_963850899" MODIFIED="1796685360523" TEXT="ein Time-Grid der Timeline &#x2014; in nominal-Time"/>
 <node CREATED="1796685364248" ID="ID_1318922305" MODIFIED="1796685384881" TEXT="eine Verkn&#xfc;pfung des Ursprungs der Timeline mit der &#xbb;wall-clock-Time&#xab;"/>
@@ -105575,8 +105593,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="forward"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796685686805" ID="ID_530897389" MODIFIED="1796685703195" TEXT="2026/12 : kl&#xe4;ren was davon bereits umgesetzt ist">
-<icon BUILTIN="flag-pink"/>
+<node COLOR="#435e98" CREATED="1796685686805" FOLDED="true" ID="ID_530897389" MODIFIED="1796825205287" TEXT="2026/12 : kl&#xe4;ren was davon bereits umgesetzt ist">
+<icon BUILTIN="yes"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796685705610" ID="ID_1407334007" MODIFIED="1796685729294" TEXT="Arbeitshypothese: die start-Frame-# fehlt in den Timings">
 <icon BUILTIN="broken-line"/>
 </node>
@@ -105590,7 +105608,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1796686091332" ID="ID_421477084" MODIFIED="1796686100510" TEXT="Hypothese scheint sich zu best&#xe4;tigen...">
 <node CREATED="1796686103605" ID="ID_38082191" MODIFIED="1796686122033" TEXT="der Dispatcher wird aufgebaut mit einer Zeitspanne (start, after)"/>
 <node CREATED="1796686125330" ID="ID_1123581431" MODIFIED="1796686131337" TEXT="das ist aber alles nominal-Time">
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796686133033" ID="ID_1797033530" MODIFIED="1796686318462" TEXT="au&#xdf;erdem: in der Praxis braucht es eine Variante mit Frame-Nrn">
+<node COLOR="#5b280f" CREATED="1796686133033" ID="ID_1797033530" MODIFIED="1796825077967" TEXT="au&#xdf;erdem: in der Praxis braucht es eine Variante mit Frame-Nrn">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -105602,7 +105620,11 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
     </p>
   </body>
 </html></richcontent>
-<icon BUILTIN="messagebox_warning"/>
+<icon BUILTIN="stop-sign"/>
+<node COLOR="#780224" CREATED="1796825083699" ID="ID_100006406" MODIFIED="1796825198393" TEXT="Nein! das geh&#xf6;rt auf einen h&#xf6;heren Layer &#x27f9; Konfoguration des Play-Prozesses">
+<arrowlink COLOR="#ce476e" DESTINATION="ID_836812607" ENDARROW="Default" ENDINCLINATION="-11;-216;" ID="Arrow_ID_1719366573" STARTARROW="None" STARTINCLINATION="123;93;"/>
+<font NAME="SansSerif" SIZE="11"/>
+</node>
 </node>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796686864488" ID="ID_298792217" MODIFIED="1796686906362" TEXT="und die Information wird nicht erhalten (PipeFrameTick::frameNr z&#xe4;hlt weiter...)"/>
 </node>
@@ -105627,7 +105649,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 <node CREATED="1796686938033" ID="ID_1513225609" MODIFIED="1796686945376" TEXT="Thema-2 : den Dispatcher konfigurieren">
 <node CREATED="1796687151854" ID="ID_22751524" MODIFIED="1796687173929" TEXT="das ist grunds&#xe4;tzlich frei w&#xe4;hlbar"/>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796687174902" ID="ID_938496282" MODIFIED="1796687226599" TEXT="aber k&#xf6;nnte mit der Konfiguration in den Timings in Widerspruch geraten">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796687174902" ID="ID_938496282" MODIFIED="1796825351170" TEXT="aber k&#xf6;nnte mit der Konfiguration in den Timings in Widerspruch geraten">
+<arrowlink COLOR="#af416d" DESTINATION="ID_250577296" ENDARROW="Default" ENDINCLINATION="-76;-122;" ID="Arrow_ID_1284601538" STARTARROW="None" STARTINCLINATION="-186;7;"/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
 </node>
@@ -105658,8 +105681,9 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1796688168816" ID="ID_1942081240" MODIFIED="1796688483555" TEXT="&#x27f9; Name: outputAnchor"/>
 </node>
 </node>
-<node CREATED="1796689246856" ID="ID_1171852627" MODIFIED="1796689249921" TEXT="Implementierung">
-<node COLOR="#338800" CREATED="1796689251048" ID="ID_843667887" MODIFIED="1796689289180" TEXT="neues Timing-Datenfeld outputAnchor im zweiten Constructor mit definieren">
+<node COLOR="#338800" CREATED="1796689246856" ID="ID_1171852627" MODIFIED="1796825016453" TEXT="Implementierung">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#338800" CREATED="1796689251048" FOLDED="true" ID="ID_843667887" MODIFIED="1796825544858" TEXT="neues Timing-Datenfeld outputAnchor mit neuen Definitionsm&#xf6;glichkeiten">
 <icon BUILTIN="button_ok"/>
 <node COLOR="#5b280f" CREATED="1796690876264" ID="ID_1552505184" MODIFIED="1796775872738" TEXT="&#xe4;ndere aber die Bedeutung des realtime-Parameters">
 <icon BUILTIN="messagebox_warning"/>
@@ -105707,7 +105731,9 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node COLOR="#435e98" CREATED="1796747605704" ID="ID_1176723114" MODIFIED="1796775859650" TEXT="Form der Definition">
 <font BOLD="true" NAME="SansSerif" SIZE="12"/>
 <icon BUILTIN="yes"/>
-<node CREATED="1796747637692" ID="ID_1515260836" MODIFIED="1796747657888" TEXT="sollte es besser eine Zeitangabe sein?">
+<node COLOR="#5b280f" CREATED="1796747637692" FOLDED="true" ID="ID_1515260836" MODIFIED="1796825183177" TEXT="sollte es besser eine Zeitangabe sein?">
+<icon BUILTIN="help"/>
+<icon BUILTIN="button_cancel"/>
 <node CREATED="1796747894087" ID="ID_1361022261" MODIFIED="1796748142136" TEXT="aus Nutzer-Sicht w&#xe4;re das besser">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -105827,8 +105853,11 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 </node>
-<node CREATED="1796756245499" ID="ID_1046130410" MODIFIED="1796756265452" TEXT="&#x27f9; Konsequenz: das Thema mu&#xdf; auf mehrere Ebenen aufgeteilt werden">
-<node CREATED="1796756321009" ID="ID_836812607" MODIFIED="1796756347617" TEXT="alle Justierungen von Frame-Grids und Start-Offsets passieren im Render-Start"/>
+<node CREATED="1796756245499" ID="ID_1046130410" MODIFIED="1796824783355" TEXT="&#x27f9; Konsequenz: das Thema mu&#xdf; auf mehrere Ebenen aufgeteilt werden">
+<arrowlink COLOR="#506175" DESTINATION="ID_1578429967" ENDARROW="Default" ENDINCLINATION="0;-72;" ID="Arrow_ID_22986942" STARTARROW="None" STARTINCLINATION="-170;7;"/>
+<node CREATED="1796756321009" ID="ID_836812607" MODIFIED="1796825171122" TEXT="alle Justierungen von Frame-Grids und Start-Offsets passieren im Render-Start">
+<linktarget COLOR="#ce476e" DESTINATION="ID_836812607" ENDARROW="Default" ENDINCLINATION="-11;-216;" ID="Arrow_ID_1719366573" SOURCE="ID_100006406" STARTARROW="None" STARTINCLINATION="123;93;"/>
+</node>
 <node CREATED="1796756349929" ID="ID_1777305683" MODIFIED="1796756397642" TEXT="die Timings enthalten stets das definitiv g&#xfc;ltige nominelle Frame-Grid"/>
 <node CREATED="1796756402182" ID="ID_1235466116" MODIFIED="1796756489579" TEXT="das bedeutet auch: wir m&#xfc;ssen einen Grid-Origin mit unterst&#xfc;tzen">
 <richcontent TYPE="NOTE"><html>
@@ -105877,7 +105906,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 </node>
-<node COLOR="#435e98" CREATED="1796759020883" ID="ID_1578429967" MODIFIED="1796775851466" TEXT="Ergebnis der Diskussion">
+<node COLOR="#435e98" CREATED="1796759020883" ID="ID_1578429967" MODIFIED="1796824778375" TEXT="Ergebnis der Diskussion">
+<linktarget COLOR="#506175" DESTINATION="ID_1578429967" ENDARROW="Default" ENDINCLINATION="0;-72;" ID="Arrow_ID_22986942" SOURCE="ID_1046130410" STARTARROW="None" STARTINCLINATION="-170;7;"/>
 <icon BUILTIN="forward"/>
 <node CREATED="1796759035086" ID="ID_1126278706" MODIFIED="1796759042862" TEXT="Timings definiert die Basiswerte"/>
 <node CREATED="1796759043674" ID="ID_1040534496" MODIFIED="1796759067554" TEXT="&#xbb;convenience&#xab;-Anpassungen zur&#xfc;ckbauen"/>
@@ -105956,7 +105986,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </html></richcontent>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1796759241900" ID="ID_1046925491" MODIFIED="1796775790540" TEXT="Output-Synchronisations-Primitive bereitstellen">
+<node COLOR="#338800" CREATED="1796759241900" ID="ID_1046925491" MODIFIED="1796824862068" TEXT="Output-Synchronisations-Primitive bereitstellen">
+<linktarget COLOR="#293bcd" DESTINATION="ID_1046925491" ENDARROW="Default" ENDINCLINATION="-262;14;" ID="Arrow_ID_1232812197" SOURCE="ID_811995688" STARTARROW="None" STARTINCLINATION="273;-12;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1796759360884" ID="ID_1875495121" MODIFIED="1796759408420">
 <richcontent TYPE="NODE"><html>
@@ -105993,7 +106024,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </html></richcontent>
 </node>
 </node>
-<node CREATED="1796774294444" ID="ID_733184272" MODIFIED="1796774308959" TEXT="definiere erst mal das erwartete Verhalten im Test">
+<node CREATED="1796774294444" FOLDED="true" ID="ID_733184272" MODIFIED="1796824742921" TEXT="definiere erst mal das erwartete Verhalten im Test">
+<icon BUILTIN="edit"/>
 <node CREATED="1796774353149" ID="ID_308997241" MODIFIED="1796774363408" TEXT="verwende ein bewu&#xdf;t komplexes Setup">
 <node CREATED="1796774369188" ID="ID_966289562" MODIFIED="1796774397642" TEXT="ein 25fps-Grid mit Origin bei  5&#xbd; sec"/>
 <node CREATED="1796774399599" ID="ID_1537463455" MODIFIED="1796774422171" TEXT="das ist bewu&#xdf;t so gew&#xe4;hlt, da&#xdf; glatte Sekunden in die MItte eines Frame fallen"/>
@@ -106065,7 +106097,8 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 </node>
-<node CREATED="1796775096249" ID="ID_1109110923" MODIFIED="1796775109379" TEXT="dagegen die Implementierung ist &#xbb;einfach&#xab; und in 10 Minuten runtergecodet">
+<node COLOR="#435e98" CREATED="1796775096249" ID="ID_1109110923" MODIFIED="1796824749839" TEXT="dagegen die Implementierung ist &#xbb;einfach&#xab; und in 10 Minuten runtergecodet">
+<icon BUILTIN="idea"/>
 <node CREATED="1796775117214" ID="ID_1231048465" MODIFIED="1796775139743" TEXT="sie ergibt sich n&#xe4;mlich direkt aus der Logik der Spezifikation"/>
 <node CREATED="1796775140427" ID="ID_446799312" MODIFIED="1796775194323" TEXT="witzigerweise ist das komplexe Model(b) einfachst zu implementieren">
 <richcontent TYPE="NOTE"><html>
@@ -106095,16 +106128,55 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796689290114" ID="ID_811995688" MODIFIED="1796689315429" TEXT="TODO: auch eine M&#xf6;glichkeit zur nachtr&#xe4;glichen re-Synchronisation schaffen?">
-<icon BUILTIN="help"/>
+<node COLOR="#338800" CREATED="1796689290114" ID="ID_811995688" MODIFIED="1796824878708" TEXT="Auch eine M&#xf6;glichkeit zur nachtr&#xe4;glichen re-Synchronisation schaffen?">
+<arrowlink COLOR="#293bcd" DESTINATION="ID_1046925491" ENDARROW="Default" ENDINCLINATION="-262;14;" ID="Arrow_ID_1232812197" STARTARROW="None" STARTINCLINATION="273;-12;"/>
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796824881604" HGAP="32" ID="ID_932300286" LINK="https://issues.lumiera.org/ticket/1457" MODIFIED="1796825267022" TEXT="subtiles Thema &#x27f9;  #1457 handle partial rendering of a timeline" VSHIFT="7">
+<linktarget COLOR="#4124cb" DESTINATION="ID_932300286" ENDARROW="Default" ENDINCLINATION="-199;8;" ID="Arrow_ID_875875835" SOURCE="ID_1966524285" STARTARROW="None" STARTINCLINATION="60;-39;"/>
+<icon BUILTIN="hourglass"/>
+<icon BUILTIN="messagebox_warning"/>
 </node>
-<node COLOR="#338800" CREATED="1796689414033" ID="ID_1053273338" MODIFIED="1796692625430" TEXT="Hilfsfunktion getOutputFrame(nominalTime)  &#x27f6; f&#xfc;r die Buffer-Koordination">
-<linktarget COLOR="#247b9c" DESTINATION="ID_1053273338" ENDARROW="Default" ENDINCLINATION="-2787;101;" ID="Arrow_ID_1496358854" SOURCE="ID_792784996" STARTARROW="None" STARTINCLINATION="-1168;-90;"/>
+</node>
+<node COLOR="#338800" CREATED="1796689414033" ID="ID_1053273338" MODIFIED="1796826600252" TEXT="Hilfsfunktion getOutputFrame(nominalTime)  &#x27f6; f&#xfc;r die Buffer-Koordination">
+<linktarget COLOR="#247b9c" DESTINATION="ID_1053273338" ENDARROW="Default" ENDINCLINATION="-2787;101;" ID="Arrow_ID_1496358854" SOURCE="ID_792784996" STARTARROW="None" STARTINCLINATION="-1251;-43;"/>
 <icon BUILTIN="button_ok"/>
-<node CREATED="1796747546795" ID="ID_1636852967" MODIFIED="1796747591940" TEXT="use-Cases erweitern"/>
+<node COLOR="#338800" CREATED="1796747546795" ID="ID_1636852967" MODIFIED="1796824999162" TEXT="use-Cases erweitern">
+<icon BUILTIN="button_ok"/>
+<node COLOR="#435e98" CREATED="1796824944380" ID="ID_694843759" MODIFIED="1796825001676" TEXT="geht jetzt auch ohne real-Time-Bindung"/>
+<node COLOR="#435e98" CREATED="1796824953826" ID="ID_1577110163" LINK="#ID_1046925491" MODIFIED="1796825001676" TEXT="kann nachtr&#xe4;glich justieren f&#xfc;r Output-Synchronisation"/>
+</node>
 <node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796692591716" HGAP="35" ID="ID_1714412446" MODIFIED="1796692736398" STYLE="bubble" TEXT="verifiziert per Timings_test::verify_outputFrameAnchor()" VSHIFT="15">
 <edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
 <font NAME="SansSerif" SIZE="11"/>
+</node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796825227507" ID="ID_1567677833" MODIFIED="1796825566103" TEXT="nun zu integrieren">
+<icon BUILTIN="yes"/>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796825234356" ID="ID_1966524285" MODIFIED="1796825272461" TEXT="in die Konfiguration eines Render-Vorgangs">
+<arrowlink COLOR="#4124cb" DESTINATION="ID_932300286" ENDARROW="Default" ENDINCLINATION="-199;8;" ID="Arrow_ID_875875835" STARTARROW="None" STARTINCLINATION="60;-39;"/>
+<icon BUILTIN="hourglass"/>
+</node>
+<node CREATED="1796825278343" ID="ID_362249301" MODIFIED="1796825289848" TEXT="abstimmen mit dem Aufbau des Dispatchers">
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796825293370" ID="ID_250577296" MODIFIED="1796825345202" TEXT="ich sehe Potential f&#xfc;r Widerspr&#xfc;che">
+<linktarget COLOR="#af416d" DESTINATION="ID_250577296" ENDARROW="Default" ENDINCLINATION="-76;-122;" ID="Arrow_ID_1284601538" SOURCE="ID_938496282" STARTARROW="None" STARTINCLINATION="-186;7;"/>
+<icon BUILTIN="clanbomber"/>
+<node CREATED="1796825368554" ID="ID_215568352" MODIFIED="1796825385047" TEXT="der Dispatcher bekommt ein Zeitinterval (start,after)"/>
+<node CREATED="1796825385803" ID="ID_750632328" MODIFIED="1796825400106" TEXT="der Startzeitpunkt k&#xf6;nnte von der Konfiguration in den Timings abweichen"/>
+<node CREATED="1796825401093" ID="ID_219313997" LINK="#ID_1163526718" MODIFIED="1796825542739" TEXT="das gleiche Problem mit nicht-konkruenten Grids tritt auch am Ende auf">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      auch hier k&#246;nnte man die &#187;zwei Modelle&#171; verfolgen, wobei hier Modell-(a) bedeuten w&#252;rde, ggfs sogar leer-content zum Auff&#252;llen eines Blocks zu generieren
+    </p>
+  </body>
+</html>
+</richcontent>
+<icon BUILTIN="bell"/>
+</node>
 </node>
 </node>
 </node>
@@ -134645,10 +134717,36 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node CREATED="1796689382253" ID="ID_1857225266" MODIFIED="1796689396064" TEXT="Entscheidung: das wird in den Timings verankert">
-<node COLOR="#338800" CREATED="1796689397948" ID="ID_792784996" MODIFIED="1796692965202" TEXT="Hilfsfunktion dort implementieren">
-<arrowlink COLOR="#247b9c" DESTINATION="ID_1053273338" ENDARROW="Default" ENDINCLINATION="-2787;101;" ID="Arrow_ID_1496358854" STARTARROW="None" STARTINCLINATION="-1168;-90;"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796689382253" ID="ID_1857225266" MODIFIED="1796826574982" TEXT="Entscheidung: das wird in den Timings verankert">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+<node COLOR="#338800" CREATED="1796689397948" ID="ID_792784996" MODIFIED="1796826600252" TEXT="Hilfsfunktion dort implementieren : leistet nun die komplette &#xfc;bersetzung">
+<arrowlink COLOR="#247b9c" DESTINATION="ID_1053273338" ENDARROW="Default" ENDINCLINATION="-2787;101;" ID="Arrow_ID_1496358854" STARTARROW="None" STARTINCLINATION="-1251;-43;"/>
 <icon BUILTIN="button_ok"/>
+</node>
+<node BACKGROUND_COLOR="#dfc5b6" COLOR="#690f14" CREATED="1796825665129" ID="ID_705771623" LINK="https://issues.lumiera.org/ticket/1457" MODIFIED="1796826552860" TEXT="am n&#xe4;chsten Tag: differenzierte Analyse macht subtile Probleme deutlich">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...genauer gesagt: ich hab die Probleme sofort wiedererkannt, weil ich in der Vergangenheit bereits darunter zu leiden hatte, da&#223; die typische Software naiv implementiert ist. Die T&#252;cke steckt hier in den Frame-Grids von parallel laufenden Medien-Str&#246;men, denn diese Grids gehen nicht notwendigerweise auf, <i>zum Beispiel:<b>&#160;</b></i>44.1kHz / 8-smp-Bl&#246;cke(oder h&#246;her), oder 48kHz / 256-smp-Bl&#246;cke ...
+    </p>
+    <p>
+      <u>Fazit</u>:
+    </p>
+    <ul>
+      <li>
+        habe jetzt zwei Modelle definiert, wie man damit umgeht
+      </li>
+      <li>
+        das Thema mu&#223; auf h&#246;heren Ebenen wieder beachtet und integriert werden
+      </li>
+    </ul>
+  </body>
+</html></richcontent>
+<icon BUILTIN="messagebox_warning"/>
 </node>
 </node>
 </node>
@@ -135063,10 +135161,19 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1782750522676" ID="ID_998089844" MODIFIED="1782782371142" TEXT="oder besser gleich eine getOutputBuffer(nominalTime)">
 <arrowlink COLOR="#d03b0a" DESTINATION="ID_838641685" ENDARROW="Default" ENDINCLINATION="-655;30;" ID="Arrow_ID_809736708" STARTARROW="None" STARTINCLINATION="253;-406;"/>
 <linktarget COLOR="#565c67" DESTINATION="ID_998089844" ENDARROW="Default" ENDINCLINATION="-826;45;" ID="Arrow_ID_696250842" SOURCE="ID_586390251" STARTARROW="None" STARTINCLINATION="1232;40;"/>
-<node BACKGROUND_COLOR="#fafe99" COLOR="#fa002a" CREATED="1782782378687" ID="ID_1148721271" MODIFIED="1782782398438" TEXT="n&#xe4;chstes Problem: Time-Grid WTF ???">
+<node BACKGROUND_COLOR="#f0e494" COLOR="#5b07af" CREATED="1782782378687" ID="ID_1148721271" MODIFIED="1796827559896" TEXT="n&#xe4;chstes Problem: Time-Grid WTF ???">
 <icon BUILTIN="smiley-angry"/>
 <node CREATED="1782782406252" ID="ID_1927647339" MODIFIED="1782782429013" TEXT="damit bin ich mitten in dem Thema &#xbb;Timings&#xab;...."/>
 <node CREATED="1782782430197" ID="ID_800213439" MODIFIED="1782782511686" TEXT="ein Thema, das ich m&#xf6;glichst vertagen wollte !!"/>
+<node CREATED="1796827451286" ID="ID_758150776" LINK="#ID_107727956" MODIFIED="1796827497004" TEXT="hab das Thema aber jetzt angepackt &#x2014; und aufgekl&#xe4;rt"/>
+<node COLOR="#435e98" CREATED="1796827569790" ID="ID_623024570" MODIFIED="1796827595627" TEXT="(Kurzfassung: Timings sind by-value gegeben, incl. Output-Start-Frame)">
+<font NAME="SansSerif" SIZE="10"/>
+</node>
+</node>
+<node CREATED="1796830484889" ID="ID_852238204" MODIFIED="1796831228494" TEXT="erfolgt in zwei Schritten">
+<icon BUILTIN="info"/>
+<node CREATED="1796830497215" ID="ID_1885711765" MODIFIED="1796830516224" TEXT="Output-Buffer-# ermitteln (&#x27f5; Timings)"/>
+<node CREATED="1796830540097" ID="ID_1566748972" MODIFIED="1796830551148" TEXT="DataSink::lockFrame(buff#)"/>
 </node>
 </node>
 <node CREATED="1782750562197" ID="ID_873040349" MODIFIED="1782750586341" TEXT="enth&#xe4;lt die Spielart des ModelPort als freier Parameter"/>
@@ -135894,13 +136001,16 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1782599623915" ID="ID_531991894" MODIFIED="1782599883698" TEXT="m&#xf6;glicherweise aber bereits durch das Grooming-Token gel&#xf6;st">
 <richcontent TYPE="NOTE"><html>
-  <head/>
+  <head>
+    
+  </head>
   <body>
     <p>
       Da der Worker ja das Grooming-Token erlangen mu&#223;, bevor er den Job aus dem Scheduler nimmt, und au&#223;erdem die Job-Planung ebenfalls in einem Job erfolgt (unter Grooming-Token, wenn ich mich recht erinnere...), dann w&#252;rder der ausf&#252;hrende Worker implizit alles sehen, was der planende Worker in den Speicher geschrieben hat
     </p>
   </body>
-</html></richcontent>
+</html>
+</richcontent>
 <icon BUILTIN="idea"/>
 </node>
 </node>
@@ -136019,9 +136129,15 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <arrowlink COLOR="#498ad6" DESTINATION="ID_1023733837" ENDARROW="Default" ENDINCLINATION="-757;-817;" ID="Arrow_ID_867939478" STARTARROW="None" STARTINCLINATION="888;64;"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1782768599417" ID="ID_586390251" MODIFIED="1782768812809" TEXT="6/2026 : DataSink lebt im RenderOutputCtx &#x27f5; Zugriffs-Funktion claimBuffer(nominal-time)">
+<node COLOR="#338800" CREATED="1782768599417" ID="ID_586390251" MODIFIED="1796831402530" TEXT="6/2026 : DataSink im RenderOutputCtx &#x27f5; Zugriffs-Funktion claimOutputBuffer(nominal-time)">
 <arrowlink COLOR="#565c67" DESTINATION="ID_998089844" ENDARROW="Default" ENDINCLINATION="-826;45;" ID="Arrow_ID_696250842" STARTARROW="None" STARTINCLINATION="1232;40;"/>
-<icon BUILTIN="flag-yellow"/>
+<icon BUILTIN="button_ok"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1796827645336" HGAP="40" ID="ID_1178360396" LINK="#ID_1146510862" MODIFIED="1796831329453" TEXT="12/2026 : Basis f&#xfc;r die Zuordnung nominal-Time &#x27fc; buffer# steckt in den Timings" VSHIFT="31">
+<icon BUILTIN="idea"/>
+</node>
+<node COLOR="#434498" CREATED="1796831286330" HGAP="72" ID="ID_1129188887" MODIFIED="1796831335542" TEXT="(und mit dieser buffer# kann direkt die DataSink aktiviert werden)" VSHIFT="-2">
+<font NAME="SansSerif" SIZE="11"/>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395489230" ID="ID_748464003" MODIFIED="1796414041458" TEXT="testgetrieben aufbauen (RenderOutputCtx_test)">
@@ -136029,6 +136145,127 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="pencil"/>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395574282" ID="ID_1566361470" MODIFIED="1796395592593" TEXT="buildOutputCtx() &#x27f6; was wird minimal gebraucht?">
 <icon BUILTIN="pencil"/>
+<node CREATED="1796827824580" ID="ID_1174774583" MODIFIED="1796827837990" TEXT="eine bereits allozierte DataSink (f&#xfc;r den jeweiligen Stream)"/>
+<node CREATED="1796827839754" ID="ID_973291209" MODIFIED="1796827949316" TEXT="die Timings f&#xfc;r diesen Stream und konkreten Render-Vorgang">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...darin steckt:
+    </p>
+    <ul>
+      <li>
+        die Framerate
+      </li>
+      <li>
+        der <i>Origin</i>&#160;des Frame-Grid (is nicht notwendigerweise der Nullpunkt der Zeitachse)
+      </li>
+      <li>
+        (optional) eine Kopplung nominal-Time &#10231; wall-clock-Time
+      </li>
+      <li>
+        ein (nomineller) Start-Frame, an dem der Ouput-Vorgang mit Buffer-#0 beginnt
+      </li>
+    </ul>
+  </body>
+</html>
+</richcontent>
+</node>
+<node CREATED="1796827974713" ID="ID_1655149325" MODIFIED="1796828036989" TEXT="ein Param-Store">
+<arrowlink COLOR="#24677b" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-608;-19;" ID="Arrow_ID_269018948" STARTARROW="None" STARTINCLINATION="-692;117;"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#520f69" CREATED="1796828058141" ID="ID_1240021219" MODIFIED="1796830021827" TEXT="Hier stellen sich Fragen zur Struktur und Konfiguration">
+<icon BUILTIN="messagebox_warning"/>
+<node COLOR="#435e98" CREATED="1796828086271" ID="ID_1381034644" MODIFIED="1796828575944" TEXT="werden die Parameter f&#xfc;r alle CalcStreams &#xfc;bergreifend verwaltet?">
+<icon BUILTIN="help"/>
+<node CREATED="1796828136098" ID="ID_1170309447" MODIFIED="1796828554292" TEXT="f&#xfc;r und wider">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      Grunds&#228;tzlich handelt es sich um &#187;sonstige&#171; Parameter &#8212; denn f&#252;r die &#187;automations-artigen&#171; Parameter habe ich bereits entschieden, da&#223; sie an das Segment gebunden werden und verm&#246;ge des Node-Builders direkt in die Closure des Parameter-Funktors im FeedPrototype gelinkt sind. Weiterhin ist noch nicht wirklich klar, um welche <i>sonstigen Parameter </i>es sich handelt &#8212; hier &#187;halte ich mir lediglich eine T&#252;r offen&#171;...
+    </p>
+    <ul>
+      <li>
+        f&#252;r separate Parameter pro CalcStream spricht, da&#223; alles, was ich mir im Moment vorstellen kann, sich jeweils auf eine Art Medium bezieht (Masken und Layer an/aus, Kan&#228;le w&#228;hlen, oder einen Sound-Spatialiser)
+      </li>
+      <li>
+        dagegen spricht, da&#223; ich mir dadurch wieder ein weiteres komplexes Mapping-System ans Bein binden w&#252;rde, f&#252;r einen Zweck den ich noch gar nicht beurteilen kann
+      </li>
+    </ul>
+  </body>
+</html>
+</richcontent>
+<icon BUILTIN="info"/>
+</node>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796828557818" ID="ID_836853790" MODIFIED="1796828571459" TEXT="Beschlu&#xdf;: vorerst global">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eadaa2" COLOR="#682706" CREATED="1796829910231" ID="ID_1222477838" MODIFIED="1796830007242" TEXT="Allokation: ich gehe davon aus da&#xdf; hier dauerhaft eine Heap-Allokation ad&#xe4;quat ist">
+<icon BUILTIN="yes"/>
+<node CREATED="1796829942090" ID="ID_1924518284" MODIFIED="1796829953027" TEXT="das bedeutet: kein custom-Allocator"/>
+<node CREATED="1796829954494" ID="ID_848778586" MODIFIED="1796829983811" TEXT="deshalb: direkt die Typedef ParamMap fest verwenden">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      wir m&#252;ssen nicht das Fa&#223; aufmachen mit einem Template-Parameter
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+<node COLOR="#5a032e" CREATED="1796828691473" ID="ID_145291843" MODIFIED="1796830040033" TEXT="Thread-Safety">
+<icon BUILTIN="clanbomber"/>
+<node CREATED="1796828744777" ID="ID_28239524" MODIFIED="1796828765954" TEXT="die Parameter-Records sind somit schon da wenn der Play-Proze&#xdf; startet"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796828766942" ID="ID_1958854075" MODIFIED="1796829335250" TEXT="ABER die Worker k&#xf6;nnten bereits laufen &#x27f9; Sichtbarkeits-Barriere notwendig">
+<arrowlink COLOR="#b80433" DESTINATION="ID_990935369" ENDARROW="Default" ENDINCLINATION="1931;76;" ID="Arrow_ID_378509255" STARTARROW="None" STARTINCLINATION="870;33;"/>
+<icon BUILTIN="bell"/>
+</node>
+<node CREATED="1796828816001" ID="ID_829832065" MODIFIED="1796828939073" TEXT="LIve-Update in Parametern ist ein separates Thema &#x2014; auf sp&#xe4;ter vertagt">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      Aktueller Stand ist, da&#223; es daf&#252;r dann eine spezielle Param-Source geben mu&#223;, die das Sichtbarkeits-Problem l&#246;st; abgesehen davon hat das Setup eine gute thread-safety, da wir per pull() auswerten und m&#246;glichst pure-functions verwenden. Aber <b>Interpolation</b>&#160;ist ein Schmerzpunkt
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+</node>
+</node>
+<node CREATED="1796828705839" ID="ID_224326885" MODIFIED="1796828735132" TEXT="konkret: es wird nur das ParamMap-Handle in den RrenderOutputCtx gebunden">
+<icon BUILTIN="idea"/>
+<node CREATED="1796829451950" ID="ID_1919248602" MODIFIED="1796829532074" TEXT="die gibt es aber nicht in &#xbb;leeer&#xab;">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...das w&#228;re so ein typischer <i>hexagonaler Schmerz</i>&#160;&#8212; im realen Einsatz wird es den zugeh&#246;rigen ParamStore stets geben, er mu&#223; ja gemanaged werden. Und in der Param-Store-Implementierung existiert bereits Fehlerbehandlung f&#252;r unbekannte Parameter
+    </p>
+  </body>
+</html>
+</richcontent>
+<icon BUILTIN="stop-sign"/>
+</node>
+</node>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1796831246539" ID="ID_303292330" MODIFIED="1796831270267" TEXT="erster Erfolg: kann nun (endlich) einen RenderOutputCtx konstruieren">
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 </node>
@@ -144166,6 +144403,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node COLOR="#338800" CREATED="1796413913838" FOLDED="true" ID="ID_762293720" MODIFIED="1796670936226" TEXT="Skizze f&#xfc;r Parameter-Storage und Zugriff">
 <linktarget COLOR="#297dbf" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-348;-402;" ID="Arrow_ID_344434071" SOURCE="ID_899475928" STARTARROW="None" STARTINCLINATION="-1236;69;"/>
+<linktarget COLOR="#24677b" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-608;-19;" ID="Arrow_ID_269018948" SOURCE="ID_1655149325" STARTARROW="None" STARTINCLINATION="-692;117;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1796414216076" ID="ID_1088985541" MODIFIED="1796414245848" TEXT="Vorgriff auf den Nutzen">
 <node CREATED="1796414247902" ID="ID_1365373864" MODIFIED="1796414266366" TEXT="so ein Parameter-Store soll &#xbb;irgendwo&#xab; stehen k&#xf6;nnen"/>

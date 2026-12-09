@@ -177,16 +177,12 @@ namespace test  {
           
           
           // Adjust for a fixed given output start point
-SHOW_EXPR(timings.getOrigin())
           CHECK (     -50+12  == timings.startOutputAt (Time(FSecs(4))));        // specify that output must start at nominal-time ≔ 4sec (before grid origin!)
-SHOW_EXPR(timings.getOrigin())
           CHECK (Time(520, 5) == timings.getOrigin());                           // this would land in the middle of a frame ⟹ shift grid by +½ frame
           CHECK (Time( 20,60) == timings.getTimeDue(0));                         // NOTE: relation to wall-clock was retained, thus deadline is 20ms later
           CHECK (Time( 20,64) == timings.getTimeDue(100));
-SHOW_EXPR(timings.getTimeDue(-50+12))
           CHECK (Time(500,58) == timings.getTimeDue(-50+12));                    // deadline at output start point is -1½ sec earlier, matching exactly
           CHECK (Time(  0, 4) == timings.getFrameStartAt(-50+12));               // ...and the nominal time at the anchor point is precisely reproduced
-SHOW_EXPR(timings.getOutputFrame (Time( 0,4)))
           CHECK (          0  == timings.getOutputFrame (Time( 0,4)));
           CHECK (         25  == timings.getOutputFrame (Time( 0,5)));           // nominal-time mapped onto output buffer numbers as defined
           CHECK (         25  == timings.getOutputFrame (Time( 3,5)));

@@ -35,6 +35,10 @@ namespace test  {
   
 //  using util::isSameObject;
   
+  using vault::out::Timings;
+  using lib::par::ParamStore;
+  
+  using lib::time::FrameRate;
   using lib::time::Duration;
   using lib::time::Offset;
   using lib::time::FSecs;
@@ -74,10 +78,17 @@ namespace test  {
       void
       buildOutputCtx()
         {
+          // need an already established and running output connection
           vault::out::DiagnosticOutputSlot oSlot;
           auto dummySink = * oSlot.getOpenedSinks();
           
-          RenderOutputCtx outputCtx{dummySink};
+          // frame timings and alignment to the output connection
+          Timings renderTimings{FrameRate::PAL};
+          
+          // control parameter for global aspects (like layer visibility)
+          ParamStore globalParams;
+          
+          RenderOutputCtx outputCtx{dummySink, renderTimings, ParamMap{globalParams}};
           UNIMPLEMENTED ("the simplest setup context for render engine output");
         }
       

@@ -231,10 +231,11 @@ namespace out  {
             { }
           
         public:
+          /** @param bufferID counting relative to the output instance */
           BuffHandle
-          lockFrame (FrameID frame)
+          lockFrame (FrameID bufferID)
             {
-              return outputBufferType_.lockBuffer (frame);
+              return outputBufferType_.lockBuffer (bufferID);
             }
           
                                                                     /////////////////////////////////////////////TICKET #1377 : presumably we want some stream-type hash ID here -- to allow building a processing-ID for each Render Node invocation

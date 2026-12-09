@@ -32,6 +32,8 @@
 #include "steam/common.hpp"
 #include "vault/mem/buffhandle.hpp"
 #include "vault/out/output-slot.hpp"
+#include "vault/out/timings.hpp"
+#include "lib/par/param-store.hpp"
 #include "lib/time/timevalue.hpp"
 #include "lib/nocopy.hpp"
 
@@ -42,7 +44,10 @@ namespace steam {
 namespace engine{
   
   using lib::time::Time;
+  using lib::time::FrameCnt;
   using vault::mem::BuffHandle;
+  using vault::out::Timings;
+  using lib::par::ParamMap;
   using std::move;  ////////////////////TODO RLY?
   
   
@@ -55,13 +60,22 @@ namespace engine{
     {
       using Output = vault::out::OutputSlot::DataSink;
       Output sink_;
+      Timings timings_;
+      ParamMap params_;
       
     public:
-      RenderOutputCtx (Output sink)
+      RenderOutputCtx (Output sink, Timings timings, ParamMap params)
         : sink_{move(sink)}
+        , timings_{move(timings)}
+        , params_{params}
         { }
         
-      BuffHandle getOutputBuffer (Time absoluteNominalTime);
+      BuffHandle
+      claimOutputBuffer (Time nominalTime)
+        {
+          FrameCnt bufferID = timings_.getOutputFrame (nominalTime);
+          return sink_.lockFrame (bufferID);
+        }
     };
   
   
