@@ -34,6 +34,12 @@
  ** @todo 4/2026 the plan is to add the ability to define constraints and
  **       limitations through the configuration passed at construction.
  ** 
+ ** \par pre-configuration for tests
+ ** By default, the DiagnosticOutputSlot provides 5 data feeds, for which
+ ** buffers can be obtained, used and emitted; these buffers are sized
+ ** to hold a test::TestFrame, and are initially zero-filled. Every
+ ** step of the usage protocol is recorded and can be verified later.
+ ** 
  ** After invoking the code under test, it is necessary to hold onto
  ** one copy of DiagnostricOutputSlot, which maintains the internal
  ** connection to the diagnostic information collected. Using the

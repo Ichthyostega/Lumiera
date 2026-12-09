@@ -14,15 +14,11 @@
 
 /** @file render-output-ctx.hpp
  ** A configuration context with output control parameters for render processing.
- ** This context parameter store is associated with the [calculation streams](\ref CalcStream)
+ ** This context parameter store is associated with the [play/render process](\ref PlayProcess)
  ** and accessed from the [render node invocation](\ref RenderInvocation) to retrieve additional
  ** and context dependent settings for aspects beyond the automated parameters and the actual
  ** render function. Notably the output DataSink is abstracted and the corresponding target
  ** data buffer is exposed through this context.
- ** @todo »Playback Vertical Slice« -- effort towards first integration of render process ///////////////////TICKET #1221
- ** @todo 6/2026 still not entirely decided regarding the organisation of Render Job parameters;
- **       introducing such a context seems a good way to retain some limited flexibility while
- **       keeping matters focused.
  */
 
 
@@ -48,12 +44,20 @@ namespace engine{
   using vault::mem::BuffHandle;
   using vault::out::Timings;
   using lib::par::ParamMap;
-  using std::move;  ////////////////////TODO RLY?
   
   
   
   /**
    * Render output control parameters and configuration details.
+   * A reference to such a context is passed as the _target parameter_
+   * through the render-job into the Render Node invocation:
+   * - it provides a function to access the output buffer, thereby
+   *   mapping the nominla-time, as given to the invocation, into
+   *   an actual output frame/buffer number, by means of the
+   *   \ref vault::out::Timings
+   * - furthermore, a ParamMap handle is provided, so that the
+   *   TurnoutSystem can bind to global control parameters for
+   *   the play / render, e.g. enabling/disabling layers.
    */
   class RenderOutputCtx
     : util::MoveOnly
@@ -61,13 +65,14 @@ namespace engine{
       using Output = vault::out::OutputSlot::DataSink;
       Output sink_;
       Timings timings_;
-      ParamMap params_;
       
     public:
+      const ParamMap paramMap;
+      
       RenderOutputCtx (Output sink, Timings timings, ParamMap params)
-        : sink_{move(sink)}
-        , timings_{move(timings)}
-        , params_{params}
+        : sink_{std::move(sink)}
+        , timings_{std::move(timings)}
+        , paramMap{params}
         { }
         
       BuffHandle
@@ -77,7 +82,6 @@ namespace engine{
           return sink_.lockFrame (bufferID);
         }
     };
-  
   
   
   

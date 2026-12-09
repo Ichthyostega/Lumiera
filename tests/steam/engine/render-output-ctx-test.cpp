@@ -17,49 +17,30 @@
 
 
 #include "test/run.hpp"
-//#include "test/test-helper.hpp"
-//#include "lib/util.hpp"
-
-//#include "vault/gear/job.h"
-//#include "vault/real-clock.hpp"
-#include "lib/time/timevalue.hpp"
 #include "steam/engine/render-output-ctx.hpp"
 #include "vault/out/diagnostic-output-slot.hpp"
-//#include "vault/mem/naive-buffer-setup.hpp"
-//#include "steam/engine/mock-dispatcher.hpp"
+#include "lib/time/timevalue.hpp"
 
 
 namespace steam {
 namespace engine{
 namespace test  {
   
-//  using util::isSameObject;
-  
   using vault::out::Timings;
   using lib::par::ParamStore;
+  using lib::par::Parameter;
   
   using lib::time::FrameRate;
-  using lib::time::Duration;
-  using lib::time::Offset;
-  using lib::time::FSecs;
   using lib::time::Time;
   
-//  using steam::engine::test::MockJob;
-  
-  
-  namespace { // test fixture ...
-  
-  } //(End) test fixture
   
   
   
-  
-  
-  
-  /***********************************************************************************//**
-   * @test demonstrate setup and invocation of the JobFunctor for Render Node invocation.
-   * @see render-invocation.hpp
-   * @see NodeOpera_test
+  /*************************************************************************//**
+   * @test demonstrate setup of the output-context used for render-invocation.
+   * @see RenderInvocatoin_test
+   * @see OutputSlotProtocol_test
+   * @see Timings_test::verify_outputFrameAnchor()
    */
   class RenderOutputCtx_test : public Test
     {
@@ -67,16 +48,18 @@ namespace test  {
       virtual void
       run (Arg)
         {
-          seedRand();
+          use_outputCtx();
         }
       
       
-      /** @test demonstrate all ingredients for a render invocation:
-       *      - use a simple setup with test services and heap allocation
-       *      - use just a generator function that outputs a (known) random number
+      /** @test demonstrate the constituents of the output-contex
+       *      - use a mock output-connection to provide some buffer space for test
+       *      - setup render-timings with 25fps, by default starting output at time ≡ 0sec
+       *      - also implant some control parameter
+       *      - build the RenderOutputCtx and demonstrate buffer- and parameter access.
        */
       void
-      buildOutputCtx()
+      use_outputCtx()
         {
           // need an already established and running output connection
           vault::out::DiagnosticOutputSlot oSlot;
@@ -87,16 +70,20 @@ namespace test  {
           
           // control parameter for global aspects (like layer visibility)
           ParamStore globalParams;
+          globalParams.emplace ("mayhem", Parameter::forValue(13).build());
           
           RenderOutputCtx outputCtx{dummySink, renderTimings, ParamMap{globalParams}};
-          UNIMPLEMENTED ("the simplest setup context for render engine output");
-        }
-      
-      
-      void
-      invoke_withParameters()
-        {
-          UNIMPLEMENTED ("demonstrate a realistic setup, including link to a parameter-network");
+          
+          // demonstrate usage from within node-invocation
+          BuffHandle buff = outputCtx.claimOutputBuffer (Time{42,0});
+          buff.accessAs<int64_t>() =outputCtx.paramMap["mayhem"].getVal<int64_t>();
+          buff.release();
+          
+          CHECK (not watch(oSlot).feed(0).frame(0).wasLocked());
+          CHECK (    watch(oSlot).feed(0).frame(1).wasLocked());
+          CHECK (not watch(oSlot).feed(0).frame(2).wasLocked());
+          
+          CHECK (13 == watch(oSlot).feed(0).frame(1).accessAs<int64_t>());   // note: buffer was zero-initialised
         }
     };
   

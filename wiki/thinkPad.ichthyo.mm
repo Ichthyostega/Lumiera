@@ -99202,16 +99202,13 @@ Prop.1: dist%3       1  2  0  1  2  0
 <icon BUILTIN="yes"/>
 <node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796828950428" ID="ID_990935369" MODIFIED="1796829327136" TEXT="die globalen Parameter sind auf eine Barriere zum Play-Start angewiesen">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       in den RenderOutputCtx wird per ParamMap eine Referenz auf einen globalen Satz Parameter bereitgestellt, welche eine gewisse live-dynamische-Steuerung erm&#246;glichen (Layer aktivieren, Masken ausblenden, Spatialisierungen / Visualisierungen). Die Parameter-Records werden bereits zu Beginn fest aufgebaut, m&#252;ssen aber <b>als Solche f&#252;r die Worker-Threads sichtbar werden</b>. Das Thema Live-Updates wird (geplant) in speziellen Param-Sources abgefedert
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <linktarget COLOR="#b80433" DESTINATION="ID_990935369" ENDARROW="Default" ENDINCLINATION="1931;76;" ID="Arrow_ID_378509255" SOURCE="ID_1958854075" STARTARROW="None" STARTINCLINATION="870;33;"/>
 <icon BUILTIN="messagebox_warning"/>
 </node>
@@ -106165,16 +106162,13 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1796825385803" ID="ID_750632328" MODIFIED="1796825400106" TEXT="der Startzeitpunkt k&#xf6;nnte von der Konfiguration in den Timings abweichen"/>
 <node CREATED="1796825401093" ID="ID_219313997" LINK="#ID_1163526718" MODIFIED="1796825542739" TEXT="das gleiche Problem mit nicht-konkruenten Grids tritt auch am Ende auf">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       auch hier k&#246;nnte man die &#187;zwei Modelle&#171; verfolgen, wobei hier Modell-(a) bedeuten w&#252;rde, ggfs sogar leer-content zum Auff&#252;llen eines Blocks zu generieren
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="bell"/>
 </node>
 </node>
@@ -134670,9 +134664,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="idea"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1782782310945" ID="ID_838641685" MODIFIED="1782782371142" TEXT="mu&#xdf; nun implementieren: getOutputBuffer(nominalTime)">
-<linktarget COLOR="#d03b0a" DESTINATION="ID_838641685" ENDARROW="Default" ENDINCLINATION="-655;30;" ID="Arrow_ID_809736708" SOURCE="ID_998089844" STARTARROW="None" STARTINCLINATION="253;-406;"/>
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#338800" CREATED="1782782310945" ID="ID_838641685" MODIFIED="1796856685219" TEXT="mu&#xdf; nun implementieren: getOutputBuffer(nominalTime)">
+<linktarget COLOR="#0a60d0" DESTINATION="ID_838641685" ENDARROW="Default" ENDINCLINATION="-655;30;" ID="Arrow_ID_809736708" SOURCE="ID_998089844" STARTARROW="None" STARTINCLINATION="253;-406;"/>
+<icon BUILTIN="button_ok"/>
 <node CREATED="1796681480401" ID="ID_1470821730" MODIFIED="1796681488938" TEXT="Rekapitulation: worum geht es?">
 <node CREATED="1796681491983" ID="ID_1872037858" MODIFIED="1796682671672" TEXT="die Verkn&#xfc;pfung der &#xbb;zwei Zeitachsen&#xab;">
 <richcontent TYPE="NOTE"><html>
@@ -134726,9 +134720,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node BACKGROUND_COLOR="#dfc5b6" COLOR="#690f14" CREATED="1796825665129" ID="ID_705771623" LINK="https://issues.lumiera.org/ticket/1457" MODIFIED="1796826552860" TEXT="am n&#xe4;chsten Tag: differenzierte Analyse macht subtile Probleme deutlich">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...genauer gesagt: ich hab die Probleme sofort wiedererkannt, weil ich in der Vergangenheit bereits darunter zu leiden hatte, da&#223; die typische Software naiv implementiert ist. Die T&#252;cke steckt hier in den Frame-Grids von parallel laufenden Medien-Str&#246;men, denn diese Grids gehen nicht notwendigerweise auf, <i>zum Beispiel:<b>&#160;</b></i>44.1kHz / 8-smp-Bl&#246;cke(oder h&#246;her), oder 48kHz / 256-smp-Bl&#246;cke ...
@@ -134747,6 +134739,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 <icon BUILTIN="messagebox_warning"/>
+</node>
+<node COLOR="#1d2177" CREATED="1796856687731" ID="ID_1755683998" MODIFIED="1796856720455" STYLE="fork" TEXT="der Rest war einfach &#x2014; und funktioniert im Test">
+<icon BUILTIN="idea"/>
 </node>
 </node>
 </node>
@@ -134777,6 +134772,19 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
     </p>
   </body>
 </html></richcontent>
+<node COLOR="#624398" CREATED="1796856827101" ID="ID_77289524" MODIFIED="1796856898028" TEXT="ein halbes Jahr sp&#xe4;ter: habe das Parameter-design-Projekt durchgezogen">
+<font NAME="SansSerif" SIZE="10"/>
+</node>
+<node BACKGROUND_COLOR="#e9cea2" COLOR="#435e98" CREATED="1796856845435" ID="ID_1334620508" MODIFIED="1796856887221">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      nun ist die Architektur reif &#8212; es <i>legt sich alles wie von selber</i>
+    </p>
+  </body>
+</html></richcontent>
+</node>
 </node>
 <node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1782662062990" ID="ID_1868130509" MODIFIED="1782662062990">
 <richcontent TYPE="NODE"><html>
@@ -134797,7 +134805,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </html></richcontent>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
-<node CREATED="1782664993927" ID="ID_1075759138" MODIFIED="1782664998141" TEXT="Diskrepanzen">
+<node CREATED="1782664993927" ID="ID_1075759138" MODIFIED="1796856790184" TEXT="Diskrepanzen">
+<icon BUILTIN="down"/>
 <node CREATED="1782665009111" ID="ID_315060004" MODIFIED="1782665384153" TEXT="port-Index-Nr vs. Node-Ports">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -135158,9 +135167,10 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1782750500157" ID="ID_1882429127" MODIFIED="1782768825207" TEXT="also dann ein RenderOutputCtx">
 <node CREATED="1782750516959" ID="ID_218292766" MODIFIED="1782750521848" TEXT="enth&#xe4;lt die DataSink"/>
-<node CREATED="1782750522676" ID="ID_998089844" MODIFIED="1782782371142" TEXT="oder besser gleich eine getOutputBuffer(nominalTime)">
-<arrowlink COLOR="#d03b0a" DESTINATION="ID_838641685" ENDARROW="Default" ENDINCLINATION="-655;30;" ID="Arrow_ID_809736708" STARTARROW="None" STARTINCLINATION="253;-406;"/>
-<linktarget COLOR="#565c67" DESTINATION="ID_998089844" ENDARROW="Default" ENDINCLINATION="-826;45;" ID="Arrow_ID_696250842" SOURCE="ID_586390251" STARTARROW="None" STARTINCLINATION="1232;40;"/>
+<node COLOR="#338800" CREATED="1782750522676" ID="ID_998089844" MODIFIED="1796856669853" TEXT="oder besser gleich eine getOutputBuffer(nominalTime)">
+<arrowlink COLOR="#0a60d0" DESTINATION="ID_838641685" ENDARROW="Default" ENDINCLINATION="-655;30;" ID="Arrow_ID_809736708" STARTARROW="None" STARTINCLINATION="253;-406;"/>
+<linktarget COLOR="#565c67" DESTINATION="ID_998089844" ENDARROW="Default" ENDINCLINATION="-870;42;" ID="Arrow_ID_696250842" SOURCE="ID_586390251" STARTARROW="None" STARTINCLINATION="1232;40;"/>
+<icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#f0e494" COLOR="#5b07af" CREATED="1782782378687" ID="ID_1148721271" MODIFIED="1796827559896" TEXT="n&#xe4;chstes Problem: Time-Grid WTF ???">
 <icon BUILTIN="smiley-angry"/>
 <node CREATED="1782782406252" ID="ID_1927647339" MODIFIED="1782782429013" TEXT="damit bin ich mitten in dem Thema &#xbb;Timings&#xab;...."/>
@@ -135375,7 +135385,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node COLOR="#8d024e" CREATED="1796492646829" ID="ID_15436206" MODIFIED="1796492673071" TEXT="hatte gehofft, das auf &#xbb;sp&#xe4;ter&#xab; wegschieben zu k&#xf6;nnen...">
 <icon BUILTIN="smily_bad"/>
 </node>
-<node CREATED="1796492693880" ID="ID_1781990140" MODIFIED="1796492704956" TEXT="Analyse (aktueller Stand)...">
+<node COLOR="#1a225c" CREATED="1796492693880" FOLDED="true" ID="ID_1781990140" MODIFIED="1796856623428" TEXT="Analyse (aktueller Stand)...">
+<icon BUILTIN="info"/>
 <node CREATED="1796492713668" ID="ID_1751427057" MODIFIED="1796492721039" TEXT="erkenne zwei Kategorien">
 <node CREATED="1796492740039" ID="ID_1353369232" MODIFIED="1796492748584" TEXT="&#xbb;Automations-artige&#xab; Parameter">
 <node CREATED="1796492753980" ID="ID_1755934982" MODIFIED="1796492772315" TEXT="diese sind &#x201e;irgendwie durch die Session vordefiniert&#x201c;"/>
@@ -135646,12 +135657,15 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796395316942" ID="ID_1159687834" MODIFIED="1796395344341" TEXT="verwendet den default-Engine-Ctx &#x27f5; NaiveBufferSetup"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796414041458" TEXT="einen RenderOutputCtx">
-<arrowlink COLOR="#fd5369" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" STARTARROW="None" STARTINCLINATION="-823;87;"/>
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796856525013" TEXT="einen RenderOutputCtx">
+<arrowlink COLOR="#32fe5f" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" STARTARROW="None" STARTINCLINATION="-823;87;"/>
+<icon BUILTIN="button_ok"/>
 <node CREATED="1796395625690" ID="ID_566281180" MODIFIED="1796395632406" TEXT="daf&#xfc;r eine DataSink"/>
 <node CREATED="1796395633954" ID="ID_64922823" MODIFIED="1796395665651" TEXT="Handles f&#xfc;r bis zu 5 Kan&#xe4;le bekommt man per Default vom DiagnosticOutputSlot">
 <icon BUILTIN="idea"/>
+</node>
+<node COLOR="#213767" CREATED="1796856535227" ID="ID_279323986" MODIFIED="1796856572191" TEXT="au&#xdf;erdem: hier werden die render/play-Timings abgelegt &#x27f9; output-Frame-#">
+<icon BUILTIN="yes"/>
 </node>
 </node>
 <node COLOR="#338800" CREATED="1796413867834" ID="ID_899475928" MODIFIED="1796670656498" TEXT="mu&#xdf; daf&#xfc;r auch die Parameter-Storage-bedenken">
@@ -135959,7 +135973,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1713820001615" ID="ID_1711530409" MODIFIED="1713820004276" TEXT="zum Test"/>
 </node>
-<node CREATED="1782598544982" ID="ID_1996566281" MODIFIED="1782768567889" TEXT="Render-Output-Context">
+<node COLOR="#435e98" CREATED="1782598544982" ID="ID_1996566281" MODIFIED="1796856513021" TEXT="Render-Output-Context">
 <node CREATED="1782598568344" ID="ID_1335551307" MODIFIED="1782598931855" TEXT="Bezug zwischen Render-Proze&#xdf; und Job-Invocation">
 <linktarget COLOR="#6d1735" DESTINATION="ID_1335551307" ENDARROW="Default" ENDINCLINATION="1033;-76;" ID="Arrow_ID_689843460" SOURCE="ID_1200572345" STARTARROW="None" STARTINCLINATION="-50;419;"/>
 <icon BUILTIN="info"/>
@@ -136001,16 +136015,13 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1782599623915" ID="ID_531991894" MODIFIED="1782599883698" TEXT="m&#xf6;glicherweise aber bereits durch das Grooming-Token gel&#xf6;st">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Da der Worker ja das Grooming-Token erlangen mu&#223;, bevor er den Job aus dem Scheduler nimmt, und au&#223;erdem die Job-Planung ebenfalls in einem Job erfolgt (unter Grooming-Token, wenn ich mich recht erinnere...), dann w&#252;rder der ausf&#252;hrende Worker implizit alles sehen, was der planende Worker in den Speicher geschrieben hat
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="idea"/>
 </node>
 </node>
@@ -136129,8 +136140,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <arrowlink COLOR="#498ad6" DESTINATION="ID_1023733837" ENDARROW="Default" ENDINCLINATION="-757;-817;" ID="Arrow_ID_867939478" STARTARROW="None" STARTINCLINATION="888;64;"/>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1782768599417" ID="ID_586390251" MODIFIED="1796831402530" TEXT="6/2026 : DataSink im RenderOutputCtx &#x27f5; Zugriffs-Funktion claimOutputBuffer(nominal-time)">
-<arrowlink COLOR="#565c67" DESTINATION="ID_998089844" ENDARROW="Default" ENDINCLINATION="-826;45;" ID="Arrow_ID_696250842" STARTARROW="None" STARTINCLINATION="1232;40;"/>
+<node COLOR="#338800" CREATED="1782768599417" ID="ID_586390251" MODIFIED="1796856662365" TEXT="6/2026 : DataSink im RenderOutputCtx &#x27f5; Zugriffs-Funktion claimOutputBuffer(nominal-time)">
+<arrowlink COLOR="#565c67" DESTINATION="ID_998089844" ENDARROW="Default" ENDINCLINATION="-870;42;" ID="Arrow_ID_696250842" STARTARROW="None" STARTINCLINATION="1232;40;"/>
 <icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1796827645336" HGAP="40" ID="ID_1178360396" LINK="#ID_1146510862" MODIFIED="1796831329453" TEXT="12/2026 : Basis f&#xfc;r die Zuordnung nominal-Time &#x27fc; buffer# steckt in den Timings" VSHIFT="31">
 <icon BUILTIN="idea"/>
@@ -136140,17 +136151,16 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395489230" ID="ID_748464003" MODIFIED="1796414041458" TEXT="testgetrieben aufbauen (RenderOutputCtx_test)">
-<linktarget COLOR="#fd5369" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" SOURCE="ID_647232893" STARTARROW="None" STARTINCLINATION="-823;87;"/>
-<icon BUILTIN="pencil"/>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796395574282" ID="ID_1566361470" MODIFIED="1796395592593" TEXT="buildOutputCtx() &#x27f6; was wird minimal gebraucht?">
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1796395489230" ID="ID_748464003" MODIFIED="1796856427541" TEXT="testgetrieben aufbauen (RenderOutputCtx_test)">
+<linktarget COLOR="#32fe5f" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" SOURCE="ID_647232893" STARTARROW="None" STARTINCLINATION="-823;87;"/>
+<icon BUILTIN="button_ok"/>
+<node COLOR="#435e98" CREATED="1796395574282" FOLDED="true" ID="ID_1566361470" MODIFIED="1796856481968" TEXT="buildOutputCtx() &#x27f6; was wird minimal gebraucht?">
+<font NAME="SansSerif" SIZE="12"/>
+<icon BUILTIN="help"/>
 <node CREATED="1796827824580" ID="ID_1174774583" MODIFIED="1796827837990" TEXT="eine bereits allozierte DataSink (f&#xfc;r den jeweiligen Stream)"/>
 <node CREATED="1796827839754" ID="ID_973291209" MODIFIED="1796827949316" TEXT="die Timings f&#xfc;r diesen Stream und konkreten Render-Vorgang">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...darin steckt:
@@ -136170,10 +136180,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
       </li>
     </ul>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
-<node CREATED="1796827974713" ID="ID_1655149325" MODIFIED="1796828036989" TEXT="ein Param-Store">
+<node COLOR="#224f55" CREATED="1796827974713" ID="ID_1655149325" MODIFIED="1796856474246" TEXT="ein Param-Store">
 <arrowlink COLOR="#24677b" DESTINATION="ID_762293720" ENDARROW="Default" ENDINCLINATION="-608;-19;" ID="Arrow_ID_269018948" STARTARROW="None" STARTINCLINATION="-692;117;"/>
 <node BACKGROUND_COLOR="#e0ceaa" COLOR="#520f69" CREATED="1796828058141" ID="ID_1240021219" MODIFIED="1796830021827" TEXT="Hier stellen sich Fragen zur Struktur und Konfiguration">
 <icon BUILTIN="messagebox_warning"/>
@@ -136181,9 +136190,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="help"/>
 <node CREATED="1796828136098" ID="ID_1170309447" MODIFIED="1796828554292" TEXT="f&#xfc;r und wider">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Grunds&#228;tzlich handelt es sich um &#187;sonstige&#171; Parameter &#8212; denn f&#252;r die &#187;automations-artigen&#171; Parameter habe ich bereits entschieden, da&#223; sie an das Segment gebunden werden und verm&#246;ge des Node-Builders direkt in die Closure des Parameter-Funktors im FeedPrototype gelinkt sind. Weiterhin ist noch nicht wirklich klar, um welche <i>sonstigen Parameter </i>es sich handelt &#8212; hier &#187;halte ich mir lediglich eine T&#252;r offen&#171;...
@@ -136197,8 +136204,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
       </li>
     </ul>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="info"/>
 </node>
 <node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796828557818" ID="ID_836853790" MODIFIED="1796828571459" TEXT="Beschlu&#xdf;: vorerst global">
@@ -136211,16 +136217,13 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796829942090" ID="ID_1924518284" MODIFIED="1796829953027" TEXT="das bedeutet: kein custom-Allocator"/>
 <node CREATED="1796829954494" ID="ID_848778586" MODIFIED="1796829983811" TEXT="deshalb: direkt die Typedef ParamMap fest verwenden">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       wir m&#252;ssen nicht das Fa&#223; aufmachen mit einem Template-Parameter
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 <node COLOR="#5a032e" CREATED="1796828691473" ID="ID_145291843" MODIFIED="1796830040033" TEXT="Thread-Safety">
@@ -136232,16 +136235,13 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1796828816001" ID="ID_829832065" MODIFIED="1796828939073" TEXT="LIve-Update in Parametern ist ein separates Thema &#x2014; auf sp&#xe4;ter vertagt">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Aktueller Stand ist, da&#223; es daf&#252;r dann eine spezielle Param-Source geben mu&#223;, die das Sichtbarkeits-Problem l&#246;st; abgesehen davon hat das Setup eine gute thread-safety, da wir per pull() auswerten und m&#246;glichst pure-functions verwenden. Aber <b>Interpolation</b>&#160;ist ein Schmerzpunkt
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 </node>
@@ -136249,16 +136249,13 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="idea"/>
 <node CREATED="1796829451950" ID="ID_1919248602" MODIFIED="1796829532074" TEXT="die gibt es aber nicht in &#xbb;leeer&#xab;">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...das w&#228;re so ein typischer <i>hexagonaler Schmerz</i>&#160;&#8212; im realen Einsatz wird es den zugeh&#246;rigen ParamStore stets geben, er mu&#223; ja gemanaged werden. Und in der Param-Store-Implementierung existiert bereits Fehlerbehandlung f&#252;r unbekannte Parameter
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="stop-sign"/>
 </node>
 </node>
@@ -136266,6 +136263,15 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node COLOR="#338800" CREATED="1796831246539" ID="ID_303292330" MODIFIED="1796831270267" TEXT="erster Erfolg: kann nun (endlich) einen RenderOutputCtx konstruieren">
 <icon BUILTIN="button_ok"/>
+<node COLOR="#514398" CREATED="1796832030362" ID="ID_1157323336" MODIFIED="1796832046976" TEXT="(puh ... Erleichterung)">
+<font NAME="SansSerif" SIZE="11"/>
+</node>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#222255" CREATED="1796832049024" ID="ID_1265170958" MODIFIED="1796832108519" TEXT="zuletzt gind dann alles &#xfc;berraschend einfach und direkt">
+<icon BUILTIN="ksmiletris"/>
+</node>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#222255" CREATED="1796832063030" ID="ID_1043631036" MODIFIED="1796832108536" TEXT="werte das als ein gutes Zeichen : die Architektur scheint zu stimmen">
+<icon BUILTIN="idea"/>
+</node>
 </node>
 </node>
 </node>
