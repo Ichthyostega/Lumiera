@@ -47,7 +47,7 @@ namespace test    {
    *       contains an Sequence, we can get at the Fixture, we have at least
    *       one Fork and the corresponding Fork-ID (asset) can be retrieved.
    * @todo define further criteria to be checked
-   * @todo implement Sequence, Fixture, Session#rebuildFixture, handling of EntryID<Fork>
+   * @todo implement Sequence, Fork and handling of EntryID<Fork>
    */
   class SessionStructure_test : public Test
     {
@@ -75,7 +75,7 @@ namespace test    {
 /////TODO the following is code from the old session mockup... try to rephrase it into the new (real) session API
 //        
           CHECK (0 <= sess->currEDL().size());                // TODO implement
-          CHECK (0 <= sess->getFixture()->size());             // TODO implement
+          CHECK (0 <= sess->getFixture()->size());             // TODO implement   ////TODO 2026-12 there is no reason for such an accessor
           CHECK (sess->currEDL().getTracks()->isValid());
           
 //              PAsset track = sess->currEDL().getTracks()[0];    // TODO obsolete

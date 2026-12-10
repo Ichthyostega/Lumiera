@@ -36,6 +36,7 @@
 #ifndef STEAM_FIXTURE_FIXTURE_H
 #define STEAM_FIXTURE_FIXTURE_H
 
+#include "steam/fixture/terms.hpp"
 #include "steam/fixture/segmentation.hpp"
 #include "steam/mobject/session/fork.hpp"
 #include "steam/mobject/explicitplacement.hpp"

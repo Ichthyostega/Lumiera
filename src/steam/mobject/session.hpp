@@ -58,10 +58,6 @@ namespace asset {
   class Timeline;    typedef lib::P<Timeline> PTimeline;
   class Sequence;    typedef lib::P<Sequence> PSequence;
 }
-namespace fixture {
-    class Fixture;
-    using PFixture = std::shared_ptr<Fixture>;
-}
 
 namespace mobject {
   
@@ -129,9 +125,6 @@ namespace mobject {
       virtual bool       detach (PMO const& placement) = 0;
       
       virtual MObjectRef getRoot()                     = 0;
-      
-      virtual fixture::PFixture& getFixture ()         = 0;
-      virtual void rebuildFixture ()                   = 0;
       
     };
   

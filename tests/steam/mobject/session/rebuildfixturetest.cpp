@@ -48,14 +48,20 @@ namespace test    {
           sess.clear();
           buildTestsession1();
           CHECK (sess->isValid());
-          sess->rebuildFixture();
 #if false ////////////////////////////////////////////////////////////////////////////////////////////////////////////////TICKET #548
+          
+          
+          ///////////////////////////////////////////////////////////TODO 12/2026 this approach is obsolete;
+          //////////////////////////////////////////////////////////              the fixture is no longer connected to a "session data model"
+          
+          
+          sess->rebuildFixture();
           TODO ("check the fixture has been touched. e.g. by hash.");
           TODO ("query all Placements of all Clips (via AssetManager). Verify explicit plac contained in Fixture.");
           
           UNIMPLEMENTED ("iterate over fixture");
 // TODO              
-//        for_each (sess->getFixture(), 
+//        for_each (sess->getFixture(),  ////////////////////////////TODO 12/2026 access path removed
 //                  bind (&check_is_from_EDL, _1, sess.getEDL()));
           
           TODO ("can we check the other direction, from EDL to Fixture??");

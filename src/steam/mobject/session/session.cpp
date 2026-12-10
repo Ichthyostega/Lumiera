@@ -59,7 +59,7 @@ namespace mobject {
    * 
    *  Consequently, if you want to talk to the _session manager_,
    *  you use dot-notation, while you access the _session object_
-   *  via arrow notation (e.g. `Session::current->getFixture()` )
+   *  via arrow notation (e.g. `Session::current->getRoot()` )
    */
   SessManager& Session::current = theSessionManager();
   

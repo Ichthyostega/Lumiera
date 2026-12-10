@@ -108636,6 +108636,66 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </html></richcontent>
 <icon BUILTIN="yes"/>
 </node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796918321970" ID="ID_912414059" MODIFIED="1796918382235" TEXT="2026/12 : der Builder soll die &#xdc;bersetzung leisten">
+<icon BUILTIN="yes"/>
+<node COLOR="#5b280f" CREATED="1796918435998" ID="ID_1938638307" MODIFIED="1796918686568" TEXT="wenn ich das jetzt &#xfc;berdenke &#x2014; bezweifle warum in der Engine ein ModelPort auftaucht">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      Im alten Design aus der Anfangszeit des Projekts ging ich implizit davon aus, da&#223; in der Session letztlich ein <b>Datenmodell als globaler Bezugspunkt</b>&#160;liegt. Inzwischen hat sich in meinem Denken der globale Bezugspunkt in ein Struktur-Schema verwandelt, welches zwar weiterhin an der Session h&#228;ngt, aber nicht mehr literal, in der Implementierung als Datenzugriff auftreten mu&#223;. Letztlich ist diese <i>Betonungsverschiebung</i>&#160; lediglich die Konsequenz, einen Compiler-artigen Builder einzusetzen.
+    </p>
+  </body>
+</html>
+</richcontent>
+<icon BUILTIN="stop-sign"/>
+</node>
+<node CREATED="1796918403090" ID="ID_558400695" MODIFIED="1796918720966" TEXT="denn jede andere L&#xf6;sung l&#xe4;uft darauf hinaus, da&#xdf; der Builder eine Mapping-Table generiert">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      ...und das alles tr&#228;gt wenig zur Lesbarkeit bei, und macht tats&#228;chlich das Testen schwieriger
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796918798062" ID="ID_1497926218" MODIFIED="1796918809021" TEXT="Anpassung zur Entkoppelung">
+<icon BUILTIN="flag-yellow"/>
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796918811478" ID="ID_69238328" MODIFIED="1796919098643" TEXT="es gibt eine fixture::ModelPortRegistry">
+<linktarget COLOR="#ec1d42" DESTINATION="ID_69238328" ENDARROW="Default" ENDINCLINATION="-125;-12;" ID="Arrow_ID_1872203349" SOURCE="ID_1523741879" STARTARROW="None" STARTINCLINATION="160;9;"/>
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1796918839106" ID="ID_235032196" MODIFIED="1796918867137" TEXT="die wird nur via DummyBuilderContext &#x27f6; DummyPlayConnection verwendet"/>
+<node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1796919114492" ID="ID_837560450" MODIFIED="1796919120889" TEXT="davon sollten wir uns l&#xf6;sen">
+<font ITALIC="true" NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="yes"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796919130448" ID="ID_1226526176" MODIFIED="1796926647564" TEXT="f&#xfc;hre einen &#xbb;Vokabular&#xab;-Header ein">
+<arrowlink COLOR="#1a2395" DESTINATION="ID_460513838" ENDARROW="Default" ENDINCLINATION="1256;0;" ID="Arrow_ID_1037697188" STARTARROW="None" STARTINCLINATION="-737;55;"/>
+<icon BUILTIN="flag-yellow"/>
+<node CREATED="1796919148671" ID="ID_1208394175" MODIFIED="1796919167280" TEXT="steam/fixture/terms.hpp"/>
+<node CREATED="1796919236178" ID="ID_227237092" MODIFIED="1796919259546" TEXT="hierher kommen alle Typ-Mareker, Konstanten, Enums und Metaprogramming">
+<icon BUILTIN="forward"/>
+<node CREATED="1796919305743" ID="ID_86125676" MODIFIED="1796919321083" TEXT="ModelPortIDX"/>
+<node CREATED="1796919335333" ID="ID_1728855066" MODIFIED="1796926751054" TEXT="StreamFlavour">
+<arrowlink COLOR="#515e85" DESTINATION="ID_856737791" ENDARROW="Default" ENDINCLINATION="-259;12;" ID="Arrow_ID_1994957856" STARTARROW="None" STARTINCLINATION="218;-56;"/>
+</node>
+</node>
+<node CREATED="1796919175276" ID="ID_1742338336" MODIFIED="1796919209005" TEXT="steam/fixture/fixture.hpp wird dann &#xbb;das ganze Ding&#xab;">
+<icon BUILTIN="idea"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796919507879" ID="ID_449655330" MODIFIED="1796919524246" TEXT="Abh&#xe4;ngigkeit von ModelPort objekt reduzieren">
+<icon BUILTIN="hourglass"/>
+</node>
+</node>
+</node>
 </node>
 </node>
 </node>
@@ -145344,6 +145404,49 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1683809196931" ID="ID_1982770217" MODIFIED="1683809220505" TEXT="ModelPorts entstehen also als effektives Residuum des Build-Vorganges"/>
 <node CREATED="1683809222486" ID="ID_407178268" MODIFIED="1683809261695" TEXT="ModelPorts sind jeweils noch einer Timeline (und separaten Segmentation) zugeordnet"/>
 <node CREATED="1683809266764" ID="ID_742096528" LINK="#ID_945659088" MODIFIED="1683809302469" TEXT="innerhalb einer Timeline gilt die Segmentation f&#xfc;r alle Ports gleicherma&#xdf;en"/>
+</node>
+<node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1796924975778" ID="ID_93634720" MODIFIED="1796924990976" TEXT="wie ist das Verh&#xe4;ltnis zur Session">
+<icon BUILTIN="help"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796924992605" ID="ID_1210147879" MODIFIED="1796925021121" TEXT="von Anfang an bis 2026-12 war die Fixture ein Teil des Session-Datenmodells">
+<icon BUILTIN="info"/>
+</node>
+<node CREATED="1796925022636" ID="ID_1176449310" MODIFIED="1796925538158">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      das war aber von Anfang an bereits ein <b>obsoleter Ansatz</b>
+    </p>
+  </body>
+</html>
+</richcontent>
+<icon BUILTIN="stop-sign"/>
+<node CREATED="1796925420561" ID="ID_1105624445" MODIFIED="1796925457552" TEXT="ich wollte zu Beginn &#xbb;pragmatisch&#xab; sein"/>
+<node CREATED="1796925458877" ID="ID_329693753" MODIFIED="1796925495823" TEXT="und habe meine Zweifel bez&#xfc;glich Datenmodell zur&#xfc;ckgestellt"/>
+<node CREATED="1796925480112" ID="ID_70499604" MODIFIED="1796925493219" TEXT="die Session war &#xbb;das Modell&#xab; und die Fixture sollte daran h&#xe4;ngen"/>
+<node COLOR="#5b280f" CREATED="1796925506278" ID="ID_1773210583" MODIFIED="1796925534780" TEXT="auf dieser Basis sind immer nur Mock-Setups entstanden, die sich nicht implementieren lie&#xdf;en">
+<icon BUILTIN="button_cancel"/>
+</node>
+</node>
+<node CREATED="1796925545089" ID="ID_1726203334" MODIFIED="1796925589052" TEXT="Ich trenne nun die Fixture ab &#x2014; sie wird &#xbb;irgendwo&#xab; eigenst&#xe4;ndig untergebracht">
+<icon BUILTIN="yes"/>
+<node CREATED="1796926405589" ID="ID_460513838" MODIFIED="1796926647564">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      die Fixture definiert ihr eigenes <b>Vocabular</b>&#160;&#10233; fixture/terms.hpp
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#1a2395" DESTINATION="ID_460513838" ENDARROW="Default" ENDINCLINATION="1256;0;" ID="Arrow_ID_1037697188" SOURCE="ID_1226526176" STARTARROW="None" STARTINCLINATION="-737;55;"/>
+<icon BUILTIN="info"/>
+</node>
+</node>
 </node>
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1686696552906" ID="ID_1183618451" MODIFIED="1686696573197" TEXT="Verbindung zur Speicherverwaltung">

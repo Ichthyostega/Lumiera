@@ -37,6 +37,7 @@
 #define STEAM_FIXTURE_SEGMENTATION_H
 
 
+#include "steam/fixture/terms.hpp"
 #include "steam/fixture/segment.hpp"
 #include "lib/time/timevalue.hpp"
 #include "lib/iter-adapter-stl.hpp"

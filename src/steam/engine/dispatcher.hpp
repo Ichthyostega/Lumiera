@@ -26,7 +26,7 @@
 #ifndef STEAM_ENGINE_DISPATCHER_H
 #define STEAM_ENGINE_DISPATCHER_H
 
-#include "steam/common.hpp"
+#include "steam/fixture/terms.hpp"
 #include "steam/mobject/model-port.hpp"
 #include "steam/engine/job-ticket.hpp"
 #include "steam/engine/job-planning.hpp"

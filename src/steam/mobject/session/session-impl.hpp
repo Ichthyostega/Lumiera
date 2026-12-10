@@ -70,9 +70,6 @@ namespace session {
     {
       PlacementIndex contents_;
       
-      PFixture fixture_;
-      
-      
       
       
       /* ==== Session API ==== */
@@ -82,8 +79,6 @@ namespace session {
       
       virtual MObjectRef getRoot()   override;
 
-      virtual PFixture& getFixture() override;
-      virtual void rebuildFixture()  override;
       
     protected: /* == management API === */
       SessionImpl ();

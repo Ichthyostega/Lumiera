@@ -45,7 +45,6 @@ namespace session {
              , timelineRegistry_
              , sequenceRegistry_ )
     , contents_( MObject::create (defaultsManager_))
-    , fixture_(new fixture::Fixture)
     {
       INFO (session, "new Session created.");
     }
@@ -128,21 +127,6 @@ namespace session {
     MObjectRef refRoot;
     refRoot.activate (contents_.getRoot());
     return refRoot;
-  }
-
-  
-  
-  PFixture&
-  SessionImpl::getFixture ()
-  {
-    return fixture_;
-  }
-  
-  
-  void
-  SessionImpl::rebuildFixture ()
-  {
-    UNIMPLEMENTED ("rebuild Fixture");
   }
   
   

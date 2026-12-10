@@ -24,7 +24,7 @@
 #define STEAM_FIXTURE_SEGMENT_H
 
 
-#include "steam/common.hpp"
+#include "steam/fixture/terms.hpp"
 #include "steam/fixture/node-graph-attachment.hpp"
 #include "steam/mobject/explicitplacement.hpp"
 #include "steam/engine/job-ticket.hpp"
