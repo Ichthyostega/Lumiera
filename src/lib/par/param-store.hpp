@@ -33,8 +33,8 @@
  ** and connected directly through the closure of a parameter-functor that is
  ** defined alongside of the Render Node to be controlled by those parameters.
  ** Further parameters relate to a global scope, and can control aspects of
- ** the playback process; these are passed through the RenderOutputCtx and
- ** can be accessed from the Nodes through the TurnoutSystem established
+ ** the playback process; these are passed through the OutputCtx and can be
+ ** accessed from the Nodes through the TurnoutSystem established
  ** for each render invocation.
  ** @see ParamStore_test
  ** @see render-invocation.hpp

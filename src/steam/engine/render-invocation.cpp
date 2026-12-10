@@ -21,7 +21,7 @@
 
 #include "steam/engine/turnout-system.hpp"
 #include "steam/engine/render-invocation.hpp"
-#include "steam/engine/render-output-ctx.hpp"
+#include "steam/engine/output-ctx.hpp"
 
 
 using vault::gear::JobParameter;
@@ -70,7 +70,7 @@ namespace engine {
     REQUIRE (invoParam.sourceParam);
     REQUIRE (invoParam.targetParam);
     ProcNode const& exitNode = * reinterpret_cast<ProcNode const*> (invoParam.sourceParam);
-    RenderOutputCtx const& outputCtx = * reinterpret_cast<RenderOutputCtx const*> (invoParam.targetParam);
+    OutputCtx const& outputCtx = * reinterpret_cast<OutputCtx const*> (invoParam.targetParam);
     UNIMPLEMENTED ("how to »doIt«");
     
 #if false /////////////////////////////////////////////////////////////////////////////////////////////////////////////UNIMPLEMENTED :: TICKET #1367 : Rebuild the Node Invocation

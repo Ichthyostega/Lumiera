@@ -1,5 +1,5 @@
 /*
-  RENDER-OUTPUT-CTX.hpp  -  output control parameters for rendering
+  OUTPUT-CTX.hpp  -  output control parameters for rendering
 
    Copyright (C)
      2026,            Hermann Vosseler <Ichthyostega@web.de>
@@ -12,19 +12,19 @@
 */
 
 
-/** @file render-output-ctx.hpp
+/** @file output-ctx.hpp
  ** A configuration context with output control parameters for render processing.
  ** This context parameter store is associated with the [play/render process](\ref PlayProcess)
  ** and accessed from the [render node invocation](\ref RenderInvocation) to retrieve additional
  ** and context dependent settings for aspects beyond the automated parameters and the actual
  ** render function. Notably the output DataSink is abstracted and the corresponding target
  ** data buffer is exposed through this context.
- ** @see RenderOutputCtx_test
+ ** @see OutputCtx_test
  */
 
 
-#ifndef STEAM_ENGINE_RENDER_OUTPUT_CTX_H
-#define STEAM_ENGINE_RENDER_OUTPUT_CTX_H
+#ifndef STEAM_ENGINE_OUTPUT_CTX_H
+#define STEAM_ENGINE_OUTPUT_CTX_H
 
 #include "steam/fixture/terms.hpp"
 #include "vault/mem/buffhandle.hpp"
@@ -61,7 +61,7 @@ namespace engine{
    *   TurnoutSystem can bind to global control parameters for
    *   the play / render, e.g. enabling/disabling layers.
    */
-  class RenderOutputCtx
+  class OutputCtx
     : util::MoveOnly
     {
       using Output = vault::out::OutputSlot::DataSink;
@@ -72,7 +72,7 @@ namespace engine{
       const ParamMap paramMap;
       const StreamFlavour flavour;
       
-      RenderOutputCtx (Output sink, Timings timings, ParamMap params, StreamFlavour sflvr =StreamFlavour(0))
+      OutputCtx (Output sink, Timings timings, ParamMap params, StreamFlavour sflvr =StreamFlavour(0))
         : sink_{std::move(sink)}
         , timings_{std::move(timings)}
         , paramMap{params}
@@ -90,4 +90,4 @@ namespace engine{
   
   
 }} // namespace steam::engine
-#endif /*STEAM_ENGINE_RENDER_OUTPUT_CTX_H*/
+#endif /*STEAM_ENGINE_OUTPUT_CTX_H*/

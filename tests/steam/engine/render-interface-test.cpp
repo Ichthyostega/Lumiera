@@ -107,7 +107,7 @@ namespace test  {
           Timings renderTimings{FrameRate::PAL};
           ParamStore globalParams;
           
-          RenderOutputCtx outputCtx{sink0, renderTimings, ParamMap{globalParams}};
+          OutputCtx outputCtx{sink0, renderTimings, ParamMap{globalParams}};
           
           RenderInvocation invoker;
           

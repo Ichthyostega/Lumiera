@@ -1,5 +1,5 @@
 /*
-  RenderOutputCtx(Test)  -  verify invocation context for render engine output
+  OutputCtx(Test)  -  verify invocation context for render engine output
   
    Copyright (C)
      2026,            Hermann Vosseler <Ichthyostega@web.de>
@@ -11,13 +11,13 @@
 
 * *****************************************************************/
 
-/** @file render-output-ctx-test.cpp
- ** unit test \ref RenderOutputCtx_test
+/** @file output-ctx-test.cpp
+ ** unit test \ref OutputCtx_test
  */
 
 
 #include "test/run.hpp"
-#include "steam/engine/render-output-ctx.hpp"
+#include "steam/engine/output-ctx.hpp"
 #include "vault/out/diagnostic-output-slot.hpp"
 #include "lib/time/timevalue.hpp"
 
@@ -42,7 +42,7 @@ namespace test  {
    * @see OutputSlotProtocol_test
    * @see Timings_test::verify_outputFrameAnchor()
    */
-  class RenderOutputCtx_test : public Test
+  class OutputCtx_test : public Test
     {
       
       virtual void
@@ -56,7 +56,7 @@ namespace test  {
        *      - use a mock output-connection to provide some buffer space for test
        *      - setup render-timings with 25fps, by default starting output at time ≡ 0sec
        *      - also implant some control parameter
-       *      - build the RenderOutputCtx and demonstrate buffer- and parameter access.
+       *      - build the OutputCtx and demonstrate buffer- and parameter access.
        */
       void
       use_outputCtx()
@@ -72,7 +72,7 @@ namespace test  {
           ParamStore globalParams;
           globalParams.emplace ("mayhem", Parameter::forValue(13).build());
           
-          RenderOutputCtx outputCtx{dummySink, renderTimings, ParamMap{globalParams}};
+          OutputCtx outputCtx{dummySink, renderTimings, ParamMap{globalParams}};
           
           // demonstrate usage from within node-invocation
           BuffHandle buff = outputCtx.claimOutputBuffer (Time{42,0});
@@ -89,6 +89,6 @@ namespace test  {
   
   
   /** Register this test class... */
-  LAUNCHER(RenderOutputCtx_test, "unit engine");
+  LAUNCHER(OutputCtx_test, "unit engine");
   
 }}} // namespace steam::engine::test

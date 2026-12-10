@@ -99200,12 +99200,12 @@ Prop.1: dist%3       1  2  0  1  2  0
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796829141040" ID="ID_1108953529" MODIFIED="1796829161666" TEXT="Anforderungen &#x2014; notwendig bereitzustellen">
 <icon BUILTIN="yes"/>
-<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796828950428" ID="ID_990935369" MODIFIED="1796829327136" TEXT="die globalen Parameter sind auf eine Barriere zum Play-Start angewiesen">
+<node BACKGROUND_COLOR="#f8f1cb" COLOR="#a50125" CREATED="1796828950428" ID="ID_990935369" MODIFIED="1796934874117" TEXT="die globalen Parameter sind auf eine Barriere zum Play-Start angewiesen">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
     <p>
-      in den RenderOutputCtx wird per ParamMap eine Referenz auf einen globalen Satz Parameter bereitgestellt, welche eine gewisse live-dynamische-Steuerung erm&#246;glichen (Layer aktivieren, Masken ausblenden, Spatialisierungen / Visualisierungen). Die Parameter-Records werden bereits zu Beginn fest aufgebaut, m&#252;ssen aber <b>als Solche f&#252;r die Worker-Threads sichtbar werden</b>. Das Thema Live-Updates wird (geplant) in speziellen Param-Sources abgefedert
+      in den (render)OutputCtx wird per ParamMap eine Referenz auf einen globalen Satz Parameter bereitgestellt, welche eine gewisse live-dynamische-Steuerung erm&#246;glichen (Layer aktivieren, Masken ausblenden, Spatialisierungen / Visualisierungen). Die Parameter-Records werden bereits zu Beginn fest aufgebaut, m&#252;ssen aber <b>als Solche f&#252;r die Worker-Threads sichtbar werden</b>. Das Thema Live-Updates wird (geplant) in speziellen Param-Sources abgefedert
     </p>
   </body>
 </html></richcontent>
@@ -105658,7 +105658,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node COLOR="#5b280f" CREATED="1796687821044" ID="ID_1945003316" MODIFIED="1796688070755" TEXT="das Thema Output-Grid k&#xf6;nnte man &#xbb;woanders&#xab; ansiedeln">
 <icon BUILTIN="button_cancel"/>
 <node CREATED="1796687864118" ID="ID_132955303" MODIFIED="1796687873971" TEXT="das w&#xe4;re dann ein weiteres Grid"/>
-<node CREATED="1796687874727" ID="ID_528120296" MODIFIED="1796687889133" TEXT="und w&#xfc;rde mutma&#xdf;lich im RenderOutputCtx liegen"/>
+<node CREATED="1796687874727" ID="ID_528120296" MODIFIED="1796934804555" TEXT="und w&#xfc;rde mutma&#xdf;lich im (Render)OutputCtx liegen"/>
 </node>
 <node CREATED="1796687932064" ID="ID_1712731558" MODIFIED="1796688065834" TEXT="ich halte es f&#xfc;r sinnvoller alle Timing-Informationen in einem Record zu b&#xfc;ndeln">
 <richcontent TYPE="NOTE"><html>
@@ -107056,8 +107056,9 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1796166094013" ID="ID_239374023" MODIFIED="1796166106031" TEXT="der Verweis auf ein bestimmtes Seglment"/>
 </node>
 </node>
-<node CREATED="1782768311015" ID="ID_210627672" MODIFIED="1782768498649" TEXT="ein RenderOutputCtx">
-<arrowlink COLOR="#3354b9" DESTINATION="ID_1448024210" ENDARROW="Default" ENDINCLINATION="-1323;0;" ID="Arrow_ID_1623593835" STARTARROW="None" STARTINCLINATION="1213;154;"/>
+<node CREATED="1782768311015" ID="ID_210627672" MODIFIED="1796934495693" TEXT="ein OutputCtx">
+<arrowlink COLOR="#3354b9" DESTINATION="ID_1448024210" ENDARROW="Default" ENDINCLINATION="-1323;0;" ID="Arrow_ID_1623593835" STARTARROW="None" STARTINCLINATION="1478;286;"/>
+<node CREATED="1796934501135" ID="ID_296068266" MODIFIED="1796934528720" TEXT="Output-DataSink, Kanal-Konfiguration und Parameter"/>
 </node>
 </node>
 </node>
@@ -108425,16 +108426,13 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1714779721668" ID="ID_1336128105" MODIFIED="1714779733276" TEXT="f&#xfc;r L&#xf6;sung-4 sprechen praktische Gr&#xfc;nde">
 <node CREATED="1714779735813" ID="ID_13794811" MODIFIED="1782261805094" TEXT="Polymorphismus nicht notwendig (da Aufgaben disjunkt)">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...will sagen, eine &#187;ExitNode&#171; mu&#223; nicht eine besondere Art von Node sein, denn der Zweck von Nodes und der/den ExitNodes &#252;berschneidet sich &#252;berhaupt nicht
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 <node CREATED="1714779813301" ID="ID_1649955148" MODIFIED="1714779831820" TEXT="auch ExitNodes m&#xfc;ssen irgendwo alloziert werden"/>
 <node CREATED="1714779832600" ID="ID_619705135" MODIFIED="1714779852506" TEXT="f&#xfc;r mehrere ExitNodes br&#xe4;uchte man dann wieder einen Index oder Zugangs-Deskriptor"/>
@@ -108520,13 +108518,13 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1718840235653" ID="ID_1193824692" MODIFIED="1718840248359" TEXT="einfache Liste direkt renderbare Model-Ports"/>
 </node>
 <node CREATED="1718840493478" ID="ID_1818629071" MODIFIED="1796334124635" TEXT="RenderDrive &#x27fc; ExitNode &#x27fc; konkreter Node-Port">
-<node CREATED="1796910940332" ID="ID_856737791" MODIFIED="1796926751054" TEXT="bereits vom Builder wird ein StreamFlavour (optional) festgelegt">
+<node CREATED="1796910940332" ID="ID_856737791" MODIFIED="1796934993563" TEXT="bereits vom Builder wird ein StreamFlavour (optional) festgelegt">
 <linktarget COLOR="#425dd6" DESTINATION="ID_856737791" ENDARROW="Default" ENDINCLINATION="631;-23;" ID="Arrow_ID_64691007" SOURCE="ID_1420894306" STARTARROW="None" STARTINCLINATION="280;13;"/>
-<linktarget COLOR="#4644da" DESTINATION="ID_856737791" ENDARROW="Default" ENDINCLINATION="1008;46;" ID="Arrow_ID_1271409466" SOURCE="ID_1359368123" STARTARROW="None" STARTINCLINATION="999;64;"/>
 <linktarget COLOR="#515e85" DESTINATION="ID_856737791" ENDARROW="Default" ENDINCLINATION="-259;12;" ID="Arrow_ID_1994957856" SOURCE="ID_1728855066" STARTARROW="None" STARTINCLINATION="218;-56;"/>
+<linktarget COLOR="#4644da" DESTINATION="ID_856737791" ENDARROW="Default" ENDINCLINATION="1008;46;" ID="Arrow_ID_1271409466" SOURCE="ID_1359368123" STARTARROW="None" STARTINCLINATION="1024;59;"/>
 </node>
 <node CREATED="1718840533377" ID="ID_384875437" MODIFIED="1796911322386" TEXT="dieser ist auch im RenderDrive fest als Selector-ID hinterlegt"/>
-<node CREATED="1718840546287" ID="ID_1115734390" MODIFIED="1796911339211" TEXT="via RenderOutputCtx gelangt der zur Render Node invocation"/>
+<node CREATED="1718840546287" ID="ID_1115734390" MODIFIED="1796934967190" TEXT="via OutputCtx gelangt der zur Render Node invocation"/>
 <node CREATED="1718841574472" ID="ID_272649775" MODIFIED="1796911355281" TEXT="und f&#xfc;hrt so zur richtigen top-Level-Node + Node-Port"/>
 </node>
 <node CREATED="1718841610297" ID="ID_1668830479" MODIFIED="1718841624857" TEXT="wenn es mehrere CalcStreams zum Feed gibt....">
@@ -108570,16 +108568,13 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <node CREATED="1714329014208" ID="ID_1766738306" MODIFIED="1714329023547" TEXT="dies erzeugt eine Folge von Frame-Jobs"/>
 <node CREATED="1719267709323" ID="ID_1324726117" MODIFIED="1782688574918" TEXT="&#xbb;Kanal&#xab; bedeutet hier: gemeinsame Datensequenz">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Diese Sequenz ist ein atomarer Strom an der Ausgabeschnittstelle und besteht nur noch aus Daten-Frames f&#252;r jeden Zeit-Schritt. Das ist ein Kriterium auf der explizit-technischen Implementierungs-Ebene. Unabh&#228;ngig davon k&#246;nnen die Daten in jedem Frame noch mehrere <i>logische Kan&#228;le</i>&#160;als Multiplex enthalten, aber nur unter der Bedingung da&#223; der Frame <i>als Ganzes ohne weiteres de-Multiplexing</i>&#160;an die unterliegende Ausgabe-Technologie weiterzugeben ist.
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 </node>
@@ -108660,30 +108655,24 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="yes"/>
 <node COLOR="#5b280f" CREATED="1796918435998" ID="ID_1938638307" MODIFIED="1796918686568" TEXT="wenn ich das jetzt &#xfc;berdenke &#x2014; bezweifle warum in der Engine ein ModelPort auftaucht">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Im alten Design aus der Anfangszeit des Projekts ging ich implizit davon aus, da&#223; in der Session letztlich ein <b>Datenmodell als globaler Bezugspunkt</b>&#160;liegt. Inzwischen hat sich in meinem Denken der globale Bezugspunkt in ein Struktur-Schema verwandelt, welches zwar weiterhin an der Session h&#228;ngt, aber nicht mehr literal, in der Implementierung als Datenzugriff auftreten mu&#223;. Letztlich ist diese <i>Betonungsverschiebung</i>&#160; lediglich die Konsequenz, einen Compiler-artigen Builder einzusetzen.
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="stop-sign"/>
 </node>
 <node CREATED="1796918403090" ID="ID_558400695" MODIFIED="1796918720966" TEXT="denn jede andere L&#xf6;sung l&#xe4;uft darauf hinaus, da&#xdf; der Builder eine Mapping-Table generiert">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...und das alles tr&#228;gt wenig zur Lesbarkeit bei, und macht tats&#228;chlich das Testen schwieriger
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796918798062" ID="ID_1497926218" MODIFIED="1796918809021" TEXT="Anpassung zur Entkoppelung">
 <icon BUILTIN="flag-yellow"/>
@@ -123827,12 +123816,12 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
     </ul>
   </body>
 </html></richcontent>
-<arrowlink DESTINATION="ID_1333031416" ENDARROW="Default" ENDINCLINATION="86;0;" ID="Arrow_ID_818357501" STARTARROW="None" STARTINCLINATION="77;7;"/>
+<arrowlink DESTINATION="ID_1333031416" ENDARROW="Default" ENDINCLINATION="137;6;" ID="Arrow_ID_818357501" STARTARROW="None" STARTINCLINATION="65;17;"/>
 <icon BUILTIN="idea"/>
 </node>
 </node>
 <node CREATED="1722279985641" ID="ID_1333031416" MODIFIED="1734920740713" TEXT="dieses ist so verdrahtet, da&#xdf; es den emit()-Aufruf weitergibt">
-<linktarget COLOR="#a9b4c1" DESTINATION="ID_1333031416" ENDARROW="Default" ENDINCLINATION="86;0;" ID="Arrow_ID_818357501" SOURCE="ID_416353249" STARTARROW="None" STARTINCLINATION="77;7;"/>
+<linktarget COLOR="#a9b4c1" DESTINATION="ID_1333031416" ENDARROW="Default" ENDINCLINATION="137;6;" ID="Arrow_ID_818357501" SOURCE="ID_416353249" STARTARROW="None" STARTINCLINATION="65;17;"/>
 </node>
 </node>
 </node>
@@ -134658,19 +134647,22 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <arrowlink COLOR="#454784" DESTINATION="ID_998290585" ENDARROW="Default" ENDINCLINATION="439;0;" ID="Arrow_ID_1496641793" STARTARROW="None" STARTINCLINATION="-9;370;"/>
 </node>
 <node BACKGROUND_COLOR="#ccb59b" COLOR="#6e2a38" CREATED="1782768344027" HGAP="36" ID="ID_1448024210" MODIFIED="1782768508067" TEXT="Aber: eingeschr&#xe4;nkt auf Output-Belange" VSHIFT="15">
-<linktarget COLOR="#3354b9" DESTINATION="ID_1448024210" ENDARROW="Default" ENDINCLINATION="-1323;0;" ID="Arrow_ID_1623593835" SOURCE="ID_210627672" STARTARROW="None" STARTINCLINATION="1213;154;"/>
+<linktarget COLOR="#3354b9" DESTINATION="ID_1448024210" ENDARROW="Default" ENDINCLINATION="-1323;0;" ID="Arrow_ID_1623593835" SOURCE="ID_210627672" STARTARROW="None" STARTINCLINATION="1478;286;"/>
 <font ITALIC="true" NAME="SansSerif" SIZE="14"/>
 <icon BUILTIN="yes"/>
-<node CREATED="1782768510651" ID="ID_645713077" MODIFIED="1782768538637">
+<node CREATED="1782768510651" ID="ID_645713077" MODIFIED="1796934558973">
 <richcontent TYPE="NODE"><html>
   <head/>
   <body>
     <p>
-      <u>Name</u>: &#187;<font face="Monospaced" color="#1920a9">RenderOutputCtx</font>&#171;
+      <u>Name</u>: &#187;<font color="#1920a9" face="Monospaced">OutputCtx</font>&#171;
     </p>
   </body>
 </html></richcontent>
-<linktarget COLOR="#494676" DESTINATION="ID_645713077" ENDARROW="Default" ENDINCLINATION="-436;47;" ID="Arrow_ID_370576995" SOURCE="ID_1733131478" STARTARROW="None" STARTINCLINATION="252;12;"/>
+<linktarget COLOR="#494676" DESTINATION="ID_645713077" ENDARROW="Default" ENDINCLINATION="-495;72;" ID="Arrow_ID_370576995" SOURCE="ID_1733131478" STARTARROW="None" STARTINCLINATION="252;12;"/>
+<node COLOR="#6b4398" CREATED="1796934563046" HGAP="36" ID="ID_1606291790" MODIFIED="1796934596233" TEXT="(hie&#xdf; zun&#xe4;chst RenderOutputCtx)" VSHIFT="6">
+<font NAME="SansSerif" SIZE="8"/>
+</node>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1782772829381" ID="ID_342661161" MODIFIED="1782772852327" TEXT="Frage: wie optional kann der sein?">
 <font NAME="SansSerif" SIZE="12"/>
@@ -135245,7 +135237,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <linktarget COLOR="#5065cc" DESTINATION="ID_262249590" ENDARROW="Default" ENDINCLINATION="53;-115;" ID="Arrow_ID_77786381" SOURCE="ID_563827475" STARTARROW="None" STARTINCLINATION="-569;19;"/>
 </node>
 </node>
-<node CREATED="1782750500157" ID="ID_1882429127" MODIFIED="1782768825207" TEXT="also dann ein RenderOutputCtx">
+<node CREATED="1782750500157" ID="ID_1882429127" MODIFIED="1796934644472" TEXT="also dann ein OutputCtx f&#xfc;r das Rendern">
 <node CREATED="1782750516959" ID="ID_218292766" MODIFIED="1782750521848" TEXT="enth&#xe4;lt die DataSink"/>
 <node COLOR="#338800" CREATED="1782750522676" ID="ID_998089844" MODIFIED="1796856669853" TEXT="oder besser gleich eine getOutputBuffer(nominalTime)">
 <arrowlink COLOR="#0a60d0" DESTINATION="ID_838641685" ENDARROW="Default" ENDINCLINATION="-655;30;" ID="Arrow_ID_809736708" STARTARROW="None" STARTINCLINATION="253;-406;"/>
@@ -135375,9 +135367,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796166541233" HGAP="56" ID="ID_1294774476" MODIFIED="1796330672320" TEXT="Nun eine definitive Anordnung schaffen">
-<linktarget COLOR="#f43c5e" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" SOURCE="ID_1662791572" STARTARROW="None" STARTINCLINATION="531;-19;"/>
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1796166541233" HGAP="56" ID="ID_1294774476" MODIFIED="1796933460727" TEXT="Nun eine definitive Anordnung schaffen">
+<linktarget COLOR="#02e546" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" SOURCE="ID_1662791572" STARTARROW="None" STARTINCLINATION="531;-19;"/>
+<icon BUILTIN="button_ok"/>
 <node CREATED="1796166555275" ID="ID_721307624" MODIFIED="1796166573442" TEXT="der JobFunktor &#x2259; RenderInvocation">
 <node CREATED="1796166575453" ID="ID_1826665184" MODIFIED="1796166580304" TEXT="ist praktisch statisch"/>
 <node CREATED="1796166581375" ID="ID_1826651954" MODIFIED="1796166593615" TEXT="k&#xf6;nnte ggfs. noch gewisse Parametrisierung tragen"/>
@@ -135394,9 +135386,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796319898358" ID="ID_1890850161" MODIFIED="1796319926030" TEXT="auf Ebene der Fixture ist keine symbolische Markierung mehr notwendig"/>
 <node CREATED="1796909127390" ID="ID_725077574" MODIFIED="1796909758982" TEXT="das Thema r&#xfc;ckt nach oben (&#x27f9; Vereinfachung hier)">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       ...insofern die Analyse bereits ergab, da&#223; bei der Anbindung des Node-Mesh an die Segmentation offensichtlich kein weiteres Mapping mehr erforderlich ist, da die &#220;bersetzung bereits vom Builder geleistet werden mu&#223; (des Genaueren l&#228;uft das Argument darauf hinaus, da&#223; der Builder bereits abschlie&#223;end feststellen kann, <i>und mu&#223;,</i>&#160;ob eine Ausgabe-M&#246;glichkeit derzeit &#252;berhaupt aktivierbar ist; aus dieser Bewertung f&#228;llt eine konsolidierte Liste nebenbei ab, und diese Liste mu&#223; nur solange g&#252;ltig sein, wie das jeweilige Segment besteht, da ein Ausgabeproze&#223; ohnehin unterwegs rekonfiguriert werden mu&#223;).
@@ -135408,15 +135398,14 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
       Da mithin die Mappiing-Funktionalit&#228;t der ExitNode wegf&#228;llt, kann man sie als Typ/Entit&#228;t streichen, und stattdessen direkt auf das Node-Mesh verweisen &#8212; diese Gelegenheit zur Entflechtung greife ich gerne auf, weil damit die render-Invocation davon unabh&#228;ngig wird...
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <arrowlink COLOR="#dffd8d" DESTINATION="ID_1936284189" ENDARROW="Default" ENDINCLINATION="2356;-126;" ID="Arrow_ID_1467262566" STARTARROW="None" STARTINCLINATION="-933;49;"/>
 <arrowlink COLOR="#1f3dca" DESTINATION="ID_995638936" ENDARROW="Default" ENDINCLINATION="240;-431;" ID="Arrow_ID_1552483830" STARTARROW="None" STARTINCLINATION="298;1453;"/>
 </node>
 </node>
 </node>
 <node CREATED="1796166741578" ID="ID_1665713206" MODIFIED="1796166745667" TEXT="der targetParam">
-<node CREATED="1796166747627" ID="ID_381521669" MODIFIED="1796166762245" TEXT="verweist auf den RenderOutputCtx im CalcStream"/>
+<node CREATED="1796166747627" ID="ID_381521669" MODIFIED="1796934725931" TEXT="verweist auf den OutputCtx im CalcStream"/>
 <node CREATED="1796166772459" ID="ID_1295448601" MODIFIED="1796166777735" TEXT="dort zug&#xe4;nglich">
 <node CREATED="1796166779666" ID="ID_1409399157" MODIFIED="1796166784174" TEXT="eine DataSink"/>
 <node CREATED="1796166788266" ID="ID_1900473603" MODIFIED="1796166807379" TEXT="eine Auspr&#xe4;gung im ModelPort"/>
@@ -135425,7 +135414,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 <node CREATED="1796166869047" ID="ID_1856866043" MODIFIED="1796166887866" TEXT="Aufruf der Job-Funktion...">
-<node CREATED="1796166930828" ID="ID_750440448" MODIFIED="1796166944530" TEXT="holt sich die Auspr&#xe4;gung aus dem RenderOutputCtx"/>
+<node CREATED="1796166930828" ID="ID_750440448" MODIFIED="1796934739829" TEXT="holt sich die Auspr&#xe4;gung aus dem (Render)OutputCtx"/>
 <node COLOR="#338800" CREATED="1796167101655" ID="ID_508668289" MODIFIED="1796909888678" TEXT="l&#xf6;st auf nominalTime &#x27fc; output-frame-Nr">
 <icon BUILTIN="button_ok"/>
 </node>
@@ -135440,10 +135429,10 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1796909910949" ID="ID_1914005665" MODIFIED="1796910022341" TEXT="Netzzugang-Infos sind (jetzt) direkt gegeben">
 <linktarget COLOR="#873044" DESTINATION="ID_1914005665" ENDARROW="None" ENDINCLINATION="-3;-17;" ID="Arrow_ID_1633877034" SOURCE="ID_1243971169" STARTARROW="None" STARTINCLINATION="4;20;"/>
-<node CREATED="1796910027854" ID="ID_1660679482" MODIFIED="1796910043879" TEXT="der &#xbb;source-param&#xab; ist direkt ein Link ins Node-Netzwerk"/>
-<node CREATED="1796910129952" ID="ID_1359368123" MODIFIED="1796926683167" TEXT="ein StreamFlavour liegt im RenderOutputCtx">
+<node COLOR="#435e98" CREATED="1796910027854" ID="ID_1660679482" MODIFIED="1796933507454" TEXT="der &#xbb;source-param&#xab; ist direkt ein Link ins Node-Netzwerk"/>
+<node COLOR="#435e98" CREATED="1796910129952" ID="ID_1359368123" MODIFIED="1796934993563" TEXT="ein StreamFlavour liegt im OutputCtx zum Rendern">
 <arrowlink COLOR="#4e5f73" DESTINATION="ID_1521394227" ENDARROW="Default" ENDINCLINATION="1791;0;" ID="Arrow_ID_938459346" STARTARROW="None" STARTINCLINATION="-1;696;"/>
-<arrowlink COLOR="#4644da" DESTINATION="ID_856737791" ENDARROW="Default" ENDINCLINATION="1008;46;" ID="Arrow_ID_1271409466" STARTARROW="None" STARTINCLINATION="999;64;"/>
+<arrowlink COLOR="#4644da" DESTINATION="ID_856737791" ENDARROW="Default" ENDINCLINATION="1008;46;" ID="Arrow_ID_1271409466" STARTARROW="None" STARTINCLINATION="1024;59;"/>
 </node>
 </node>
 <node CREATED="1796167177491" ID="ID_888985533" MODIFIED="1796167222078" TEXT="Node-Pull (port, buffHandle, nomTime, paramMap)"/>
@@ -135466,7 +135455,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
   </body>
 </html></richcontent>
 <node CREATED="1796330754777" ID="ID_1243059039" MODIFIED="1796330769136" TEXT="die ExitNode w&#xe4;re im JobTicket bereits verkn&#xfc;pft"/>
-<node CREATED="1796330806664" ID="ID_1298460001" MODIFIED="1796330849606" TEXT="aber der targetParam (RenderOutputCtx) &#xbb;sperrt sich&#xab; in diesem Entwurf">
+<node CREATED="1796330806664" ID="ID_1298460001" MODIFIED="1796934751193" TEXT="aber der targetParam (OutputCtx) &#xbb;sperrt sich&#xab; in diesem Entwurf">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -135734,11 +135723,11 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="pencil"/>
 <node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169770352" ID="ID_1407952588" MODIFIED="1796169794414" TEXT="mu&#xdf; hier Kontext bereitstellen">
 <icon BUILTIN="yes"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796169798953" ID="ID_1662791572" MODIFIED="1796334195105" TEXT="damit Festlegung auf eine definitive Anordnung">
-<arrowlink COLOR="#f43c5e" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" STARTARROW="None" STARTINCLINATION="531;-19;"/>
-<linktarget COLOR="#781e4b" DESTINATION="ID_1662791572" ENDARROW="Default" ENDINCLINATION="-794;42;" ID="Arrow_ID_187348411" SOURCE="ID_1050512321" STARTARROW="None" STARTINCLINATION="648;0;"/>
-<icon BUILTIN="flag-pink"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169967216" HGAP="43" ID="ID_1424776843" MODIFIED="1796169987562" TEXT="auch vorl&#xe4;ufig..." VSHIFT="19">
+<node COLOR="#338800" CREATED="1796169798953" ID="ID_1662791572" MODIFIED="1796933523553" TEXT="damit Festlegung auf eine definitive Anordnung">
+<arrowlink COLOR="#02e546" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" STARTARROW="None" STARTINCLINATION="531;-19;"/>
+<linktarget COLOR="#2c1e78" DESTINATION="ID_1662791572" ENDARROW="Default" ENDINCLINATION="-794;42;" ID="Arrow_ID_187348411" SOURCE="ID_1050512321" STARTARROW="None" STARTINCLINATION="648;0;"/>
+<icon BUILTIN="button_ok"/>
+<node BACKGROUND_COLOR="#d2beaf" COLOR="#120479" CREATED="1796169967216" HGAP="43" ID="ID_1424776843" MODIFIED="1796933560680" TEXT="auch vorl&#xe4;ufig..." VSHIFT="19">
 <icon BUILTIN="yes"/>
 <node CREATED="1796169989299" ID="ID_1246141907" LINK="#ID_1668474609" MODIFIED="1796170010393" TEXT="Festlegung bzgl. Auspr&#xe4;gungen / Node-Ports"/>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796332022989" ID="ID_1742920541" MODIFIED="1796332132189" TEXT="kann schon mal bottom-up vom Aufruf ausgehen...">
@@ -135773,7 +135762,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796395316942" ID="ID_1159687834" MODIFIED="1796395344341" TEXT="verwendet den default-Engine-Ctx &#x27f5; NaiveBufferSetup"/>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796856525013" TEXT="einen RenderOutputCtx">
+<node COLOR="#338800" CREATED="1796169865076" ID="ID_647232893" MODIFIED="1796934923502" TEXT="einen OutputCtx">
 <arrowlink COLOR="#32fe5f" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" STARTARROW="None" STARTINCLINATION="-823;87;"/>
 <icon BUILTIN="button_ok"/>
 <node CREATED="1796395625690" ID="ID_566281180" MODIFIED="1796395632406" TEXT="daf&#xfc;r eine DataSink"/>
@@ -135783,7 +135772,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node COLOR="#213767" CREATED="1796856535227" ID="ID_279323986" MODIFIED="1796856572191" TEXT="au&#xdf;erdem: hier werden die render/play-Timings abgelegt &#x27f9; output-Frame-#">
 <icon BUILTIN="yes"/>
 </node>
-<node CREATED="1796910234842" ID="ID_1521394227" MODIFIED="1796911479770" TEXT="und ein StreamFlavour">
+<node COLOR="#435e98" CREATED="1796910234842" ID="ID_1521394227" MODIFIED="1796933491595" TEXT="und ein StreamFlavour">
 <linktarget COLOR="#4e5f73" DESTINATION="ID_1521394227" ENDARROW="Default" ENDINCLINATION="1791;0;" ID="Arrow_ID_938459346" SOURCE="ID_1359368123" STARTARROW="None" STARTINCLINATION="-1;696;"/>
 </node>
 </node>
@@ -136096,7 +136085,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node COLOR="#435e98" CREATED="1782598568344" ID="ID_1335551307" MODIFIED="1796908695079" TEXT="Bezug zwischen Render-Proze&#xdf; und Job-Invocation">
 <linktarget COLOR="#6d1735" DESTINATION="ID_1335551307" ENDARROW="Default" ENDINCLINATION="1033;-76;" ID="Arrow_ID_689843460" SOURCE="ID_1200572345" STARTARROW="None" STARTINCLINATION="-50;419;"/>
 <icon BUILTIN="info"/>
-<node CREATED="1796071391354" ID="ID_1733131478" MODIFIED="1796084113492" TEXT="Abgrenzung: ist kein Engine-Ctx / RenderEnvironment">
+<node CREATED="1796071391354" ID="ID_1733131478" MODIFIED="1796934558973" TEXT="Abgrenzung: ist kein Engine-Ctx / RenderEnvironment">
 <richcontent TYPE="NOTE"><html>
   <head/>
   <body>
@@ -136105,7 +136094,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
     </p>
   </body>
 </html></richcontent>
-<arrowlink COLOR="#494676" DESTINATION="ID_645713077" ENDARROW="Default" ENDINCLINATION="-436;47;" ID="Arrow_ID_370576995" STARTARROW="None" STARTINCLINATION="252;12;"/>
+<arrowlink COLOR="#494676" DESTINATION="ID_645713077" ENDARROW="Default" ENDINCLINATION="-495;72;" ID="Arrow_ID_370576995" STARTARROW="None" STARTINCLINATION="252;12;"/>
 <icon BUILTIN="stop-sign"/>
 </node>
 </node>
@@ -136259,7 +136248,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <arrowlink COLOR="#498ad6" DESTINATION="ID_1023733837" ENDARROW="Default" ENDINCLINATION="-757;-817;" ID="Arrow_ID_867939478" STARTARROW="None" STARTINCLINATION="888;64;"/>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1782768599417" ID="ID_586390251" MODIFIED="1796856662365" TEXT="6/2026 : DataSink im RenderOutputCtx &#x27f5; Zugriffs-Funktion claimOutputBuffer(nominal-time)">
+<node COLOR="#338800" CREATED="1782768599417" ID="ID_586390251" MODIFIED="1796856662365" TEXT="6/2026 : DataSink im (Render)OutputCtx &#x27f5; Zugriffs-Funktion claimOutputBuffer(nominal-time)">
 <arrowlink COLOR="#565c67" DESTINATION="ID_998089844" ENDARROW="Default" ENDINCLINATION="-870;42;" ID="Arrow_ID_696250842" STARTARROW="None" STARTINCLINATION="1232;40;"/>
 <icon BUILTIN="button_ok"/>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1796827645336" HGAP="40" ID="ID_1178360396" LINK="#ID_1146510862" MODIFIED="1796831329453" TEXT="12/2026 : Basis f&#xfc;r die Zuordnung nominal-Time &#x27fc; buffer# steckt in den Timings" VSHIFT="31">
@@ -136270,7 +136259,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1796395489230" ID="ID_748464003" MODIFIED="1796856427541" TEXT="testgetrieben aufbauen (RenderOutputCtx_test)">
+<node COLOR="#338800" CREATED="1796395489230" ID="ID_748464003" MODIFIED="1796934897831" TEXT="testgetrieben aufbauen (OutputCtx_test)">
 <linktarget COLOR="#32fe5f" DESTINATION="ID_748464003" ENDARROW="Default" ENDINCLINATION="-540;-25;" ID="Arrow_ID_1305442780" SOURCE="ID_647232893" STARTARROW="None" STARTINCLINATION="-823;87;"/>
 <icon BUILTIN="button_ok"/>
 <node COLOR="#435e98" CREATED="1796395574282" FOLDED="true" ID="ID_1566361470" MODIFIED="1796856481968" TEXT="buildOutputCtx() &#x27f6; was wird minimal gebraucht?">
@@ -136380,7 +136369,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node COLOR="#338800" CREATED="1796831246539" ID="ID_303292330" MODIFIED="1796831270267" TEXT="erster Erfolg: kann nun (endlich) einen RenderOutputCtx konstruieren">
+<node COLOR="#338800" CREATED="1796831246539" ID="ID_303292330" MODIFIED="1796831270267" TEXT="erster Erfolg: kann nun (endlich) einen (Render)OutputCtx konstruieren">
 <icon BUILTIN="button_ok"/>
 <node COLOR="#514398" CREATED="1796832030362" ID="ID_1157323336" MODIFIED="1796832046976" TEXT="(puh ... Erleichterung)">
 <font NAME="SansSerif" SIZE="11"/>
@@ -143542,16 +143531,13 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1770413110227" ID="ID_544701583" MODIFIED="1770413475005" TEXT="als Puffer habe ich mir das &#xbb;Announcment&#xab; geschaffen">
 <richcontent TYPE="NOTE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       Das ist inspiriert von einer &#228;hnlichen Idee in <b>Christian's Mem-Mapping</b>-Backend: F&#252;r die latenz gef&#228;hrliche Vorbereitungen schickt man mit einem gewissen Vorlauf bereits auf den Weg, so da&#223; h&#246;chstwahrscheinlich nur noch ein Fence notwenig ist, um das vorbereitete Ergebnis aufzugreifen. In meinem Fall k&#246;nnte inzwischen eine asynchrone Resourcen-Anfrage bearbeitet werden.
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 </node>
 </node>
 <node CREATED="1770413475793" FOLDED="true" ID="ID_1422513265" MODIFIED="1780346001471" TEXT="dahinter steht das ungel&#xf6;ste Problem mit den Typ-Deskriptoren">
@@ -144504,8 +144490,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <font BOLD="true" NAME="SansSerif" SIZE="12"/>
 <icon BUILTIN="idea"/>
 </node>
-<node CREATED="1796319016307" ID="ID_1050512321" MODIFIED="1796334195105" TEXT="per RenderInterface_test nun definitiv machen">
-<arrowlink COLOR="#781e4b" DESTINATION="ID_1662791572" ENDARROW="Default" ENDINCLINATION="-794;42;" ID="Arrow_ID_187348411" STARTARROW="None" STARTINCLINATION="648;0;"/>
+<node CREATED="1796319016307" ID="ID_1050512321" MODIFIED="1796933540169" TEXT="per RenderInterface_test nun definitiv machen">
+<arrowlink COLOR="#2c1e78" DESTINATION="ID_1662791572" ENDARROW="Default" ENDINCLINATION="-794;42;" ID="Arrow_ID_187348411" STARTARROW="None" STARTINCLINATION="648;0;"/>
 <icon BUILTIN="yes"/>
 </node>
 </node>
@@ -145478,16 +145464,13 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1796925022636" ID="ID_1176449310" MODIFIED="1796925538158">
 <richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       das war aber von Anfang an bereits ein <b>obsoleter Ansatz</b>
     </p>
   </body>
-</html>
-</richcontent>
+</html></richcontent>
 <icon BUILTIN="stop-sign"/>
 <node CREATED="1796925420561" ID="ID_1105624445" MODIFIED="1796925457552" TEXT="ich wollte zu Beginn &#xbb;pragmatisch&#xab; sein"/>
 <node CREATED="1796925458877" ID="ID_329693753" MODIFIED="1796925495823" TEXT="und habe meine Zweifel bez&#xfc;glich Datenmodell zur&#xfc;ckgestellt"/>
@@ -145500,9 +145483,7 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="yes"/>
 <node CREATED="1796926405589" ID="ID_460513838" MODIFIED="1796926647564">
 <richcontent TYPE="NODE"><html>
-  <head>
-    
-  </head>
+  <head/>
   <body>
     <p>
       die Fixture definiert ihr eigenes <b>Vocabular</b>&#160;&#10233; fixture/terms.hpp

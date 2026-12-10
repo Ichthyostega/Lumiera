@@ -101,11 +101,11 @@ return: 0
 END
 
 
-PLANNED "Render Node network activation" RenderInterface_test <<END
+TEST "Render output configuration" OutputCtx_test <<END
 END
 
 
-TEST "Render output configuration" RenderOutputCtx_test <<END
+PLANNED "Render Node network activation" RenderInterface_test <<END
 END
 
 
