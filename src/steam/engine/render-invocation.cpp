@@ -13,9 +13,12 @@
 
 
 /** @file render-invocation.cpp
- ** Implementation details regarding the invocation of a single render node
- ** @todo WIP-WIP-WIP 12/2024 about to build a Render Node invocation, combining the old
- **                   unfinished draft from 2009 with the new Render Engine code
+ ** Implementation details regarding the invocation of a single render node.
+ ** @note RenderInvocation::invokeJobOperation() is the heart of the Lumiera Render Engine.
+ ** 
+ ** @todo WIP 12/2026 the actual Render-incovation is now complete and integrated.
+ **       Several further topics need to be resolved, notably the generation of
+ **       topology-based [cache-keys](\ref RenderInvocation::hashOfInstance).
  */
 
 
@@ -25,6 +28,7 @@
 
 
 using vault::gear::JobParameter;
+using lib::time::TimeValue;
 
 
 namespace steam {
@@ -61,34 +65,28 @@ namespace engine {
   
   
   /** @note this builds a one-way off invocation state context
-   *        and then forwards the call; this may or may not cause
-   *        actual calculations, depending on the cache.
+   *        and then activates the Render Node network with the
+   *        coordinates and parameters passed through the job.
    */
   void
   RenderInvocation::invokeJobOperation (JobParameter invoParam)
-  {                                                          ////////////////////////////////////////////////TICKET #905 : yess.... finally DO IT
+  {
     REQUIRE (invoParam.sourceParam);
     REQUIRE (invoParam.targetParam);
-    ProcNode const& exitNode = * reinterpret_cast<ProcNode const*> (invoParam.sourceParam);
-    OutputCtx const& outputCtx = * reinterpret_cast<OutputCtx const*> (invoParam.targetParam);
-    UNIMPLEMENTED ("how to »doIt«");
+    ProcNode & exitNode = * reinterpret_cast<ProcNode*> (invoParam.sourceParam);
+    OutputCtx& outputCtx = * reinterpret_cast<OutputCtx*> (invoParam.targetParam);
+                                                        /////////////////////////////////////////////////////TICKET #1287 : rework Job representation
+    Time nomTime{TimeValue{invoParam.nominalTime}};    //////////////////////////////////////////////////////TICKET #1295 : how to represent the Job parameters actually (the raw-time is a consequence of using a plain-C-struct)
+    uint nodePort = outputCtx.flavour;
+    ProcessKey key{0};                                       ////////////////////////////////////////////////TICKET #1447 : Replace the ProcessKey by a parameter map
     
-#if false /////////////////////////////////////////////////////////////////////////////////////////////////////////////UNIMPLEMENTED :: TICKET #1367 : Rebuild the Node Invocation
+    BuffHandle outBuff = outputCtx.claimOutputBuffer(nomTime);
+    ENSURE (outBuff.isValid());   // lock the destination
     
-    // the follwing is from NodeOpera_test, and defines completely what needs to happen here...
-    
-    Time nomTime{rani(60'000),0};  // drive test with a random »nominal Time« <60s with ms granularity
-    ProcessKey key{0};
-    uint port{0};
-    
-    BuffHandle buff = sink0.lockFrame (OUTPUT_FRAME);   // claim output buffer
-    CHECK (not buff.accessAs<TestFrame>().isValid());   // underlying buffer is zero initialised, thus no valid TestFrame yet
-    
-    // Trigger Node invocation...
-    buff = pipeline.exitNode.pull (port, buff, nomTime, key);
-    buff.release();
-#endif    /////////////////////////////////////////////////////////////////////////////////////////////////////////////UNIMPLEMENTED :: TICKET #1367 : Rebuild the Node Invocation
-  }
+    // Trigger recursive Node invocation...
+    outBuff = exitNode.pull (nodePort, outBuff, nomTime, key);
+    outBuff.release();
+  }      // ^^^ was already emitted() in the fix()-step
   
   
 }} // namespace engine

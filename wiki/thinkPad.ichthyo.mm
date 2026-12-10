@@ -1,6 +1,6 @@
 <map version="1.0.1">
 <!-- To view this file, download free mind mapping software FreeMind from http://freemind.sourceforge.net -->
-<node BACKGROUND_COLOR="#6666ff" CREATED="1434127882200" ID="ID_1452170048" MODIFIED="1795870840216" STYLE="fork" TEXT="Lumi">
+<node BACKGROUND_COLOR="#6666ff" CREATED="1434127882200" ID="ID_1452170048" MODIFIED="1796940837997" STYLE="fork" TEXT="Lumi">
 <font NAME="SansSerif" SIZE="25"/>
 <node CREATED="1434128046296" FOLDED="true" ID="ID_1900827283" MODIFIED="1679363052358" POSITION="right" TEXT="GUI">
 <font BOLD="true" NAME="SansSerif" SIZE="14"/>
@@ -109501,6 +109501,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 </node>
 <node BACKGROUND_COLOR="#f0d5c5" COLOR="#990033" CREATED="1714912786638" ID="ID_258322349" MODIFIED="1714912843046" TEXT="gibt es Mehrfach-Verbindungen?">
 <linktarget COLOR="#c65566" DESTINATION="ID_258322349" ENDARROW="Default" ENDINCLINATION="38;-195;" ID="Arrow_ID_1387680951" SOURCE="ID_910049756" STARTARROW="None" STARTINCLINATION="225;9;"/>
+<linktarget COLOR="#3a3868" DESTINATION="ID_258322349" ENDARROW="Default" ENDINCLINATION="-333;1376;" ID="Arrow_ID_1878353041" SOURCE="ID_757728052" STARTARROW="None" STARTINCLINATION="324;-975;"/>
 <icon BUILTIN="help"/>
 <node CREATED="1714914539911" ID="ID_1680014607" MODIFIED="1714914587397" TEXT="&#xdc;bersetzen von Mehrfach-Ausg&#xe4;ngen in konkrete Node-Topologie"/>
 <node CREATED="1714914601183" ID="ID_1715004462" MODIFIED="1714914609858" TEXT="es gibt mehrere M&#xf6;glichkeiten">
@@ -118646,6 +118647,7 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
   </body>
 </html></richcontent>
 <linktarget COLOR="#67434d" DESTINATION="ID_1186198930" ENDARROW="Default" ENDINCLINATION="-3;-54;" ID="Arrow_ID_43760137" SOURCE="ID_1979667669" STARTARROW="None" STARTINCLINATION="-125;4;"/>
+<linktarget COLOR="#4c557b" DESTINATION="ID_1186198930" ENDARROW="Default" ENDINCLINATION="-1256;53;" ID="Arrow_ID_833399041" SOURCE="ID_6322027" STARTARROW="None" STARTINCLINATION="1044;37;"/>
 <icon BUILTIN="yes"/>
 <node CREATED="1719962133644" ID="ID_227187176" MODIFIED="1719967032585">
 <richcontent TYPE="NODE"><html>
@@ -118881,13 +118883,16 @@ Date:&#160;&#160;&#160;Thu Apr 20 18:53:17 2023 +0200<br/>
 <icon BUILTIN="yes"/>
 <node CREATED="1728437057352" ID="ID_1304076960" MODIFIED="1728437129665" TEXT="was das Weaving-Pattern konkret sein kann">
 <richcontent TYPE="NOTE"><html>
-  <head/>
+  <head>
+    
+  </head>
   <body>
     <p>
       will sagen: ich gehe erst mal im Prototyping von einer Test-Ontology aus, die sich aber informell bereits auf meine Kenntnis der Dom&#228;ne (Video-Processing) abst&#252;tzt
     </p>
   </body>
-</html></richcontent>
+</html>
+</richcontent>
 </node>
 <node CREATED="1728437140586" ID="ID_316855073" MODIFIED="1728437523623" TEXT="wie der InvocationAdapter in diesem liegt">
 <arrowlink COLOR="#5d315c" DESTINATION="ID_424860567" ENDARROW="Default" ENDINCLINATION="-1137;-1326;" ID="Arrow_ID_1907915651" STARTARROW="None" STARTINCLINATION="475;34;"/>
@@ -129445,13 +129450,16 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node CREATED="1739062506548" ID="ID_783079164" MODIFIED="1739063325785" TEXT="eigentliches Problem: unerlaubter Buffer-reuse">
 <richcontent TYPE="NOTE"><html>
-  <head/>
+  <head>
+    
+  </head>
   <body>
     <p>
       ich wollte einen schnellen Test coden und hab daher immer wieder den gleichen Output-Buffer reingegeben; das ist so nicht erlaubt, denn der erste Aufruf hat diesen in den EMITTED-State gebracht.
     </p>
   </body>
-</html></richcontent>
+</html>
+</richcontent>
 <linktarget COLOR="#fefed1" DESTINATION="ID_783079164" ENDARROW="Default" ENDINCLINATION="193;10;" ID="Arrow_ID_330692053" SOURCE="ID_1648777322" STARTARROW="None" STARTINCLINATION="44;65;"/>
 <icon BUILTIN="idea"/>
 </node>
@@ -135252,7 +135260,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <font NAME="SansSerif" SIZE="10"/>
 </node>
 </node>
-<node CREATED="1796830484889" ID="ID_852238204" MODIFIED="1796831228494" TEXT="erfolgt in zwei Schritten">
+<node CREATED="1796830484889" ID="ID_852238204" MODIFIED="1796942274109" TEXT="erfolgt in zwei Schritten">
+<linktarget COLOR="#7791a3" DESTINATION="ID_852238204" ENDARROW="Default" ENDINCLINATION="-932;102;" ID="Arrow_ID_652076089" SOURCE="ID_74924435" STARTARROW="None" STARTINCLINATION="371;15;"/>
 <icon BUILTIN="info"/>
 <node CREATED="1796830497215" ID="ID_1885711765" MODIFIED="1796830516224" TEXT="Output-Buffer-# ermitteln (&#x27f5; Timings)"/>
 <node CREATED="1796830540097" ID="ID_1566748972" MODIFIED="1796830551148" TEXT="DataSink::lockFrame(buff#)"/>
@@ -135719,9 +135728,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169733773" ID="ID_629455023" MODIFIED="1796169750066" TEXT="Szenarien aufbauen">
 <icon BUILTIN="pencil"/>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169751531" ID="ID_1230968900" MODIFIED="1796169766817" TEXT="einfachst m&#xf6;gliche Node">
-<icon BUILTIN="pencil"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169770352" ID="ID_1407952588" MODIFIED="1796169794414" TEXT="mu&#xdf; hier Kontext bereitstellen">
+<node COLOR="#338800" CREATED="1796169751531" ID="ID_1230968900" MODIFIED="1796944073598" TEXT="einfachst m&#xf6;gliche Node">
+<icon BUILTIN="button_ok"/>
+<node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1796169770352" ID="ID_1407952588" MODIFIED="1796944060431" TEXT="mu&#xdf; hier Kontext bereitstellen">
 <icon BUILTIN="yes"/>
 <node COLOR="#338800" CREATED="1796169798953" ID="ID_1662791572" MODIFIED="1796933523553" TEXT="damit Festlegung auf eine definitive Anordnung">
 <arrowlink COLOR="#02e546" DESTINATION="ID_1294774476" ENDARROW="Default" ENDINCLINATION="-508;35;" ID="Arrow_ID_1386824064" STARTARROW="None" STARTINCLINATION="531;-19;"/>
@@ -135736,10 +135745,10 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1796332035971" ID="ID_1418209801" LINK="#ID_306374232" MODIFIED="1796332087413" TEXT="auf der Ebene der JobTickets zeichnet sich bereits eine Kl&#xe4;rung ab"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1796169854549" ID="ID_148752337" MODIFIED="1796395616627" TEXT="brauche">
+<node BACKGROUND_COLOR="#c0cde0" COLOR="#435e98" CREATED="1796169854549" ID="ID_148752337" MODIFIED="1796944050264" TEXT="brauche">
 <icon BUILTIN="yes"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1796169860396" ID="ID_6954168" MODIFIED="1796170022946" TEXT="eine ExitNode">
-<icon BUILTIN="flag-yellow"/>
+<node COLOR="#338800" CREATED="1796169860396" ID="ID_6954168" MODIFIED="1796944024422" TEXT="eine ExitNode">
+<icon BUILTIN="button_ok"/>
 <node CREATED="1796395355674" ID="ID_1936284189" MODIFIED="1796909217663" TEXT="die Analyse ergab: &quot;exit-node&quot; &#x2259; eine direkte Referenz in das Node-mesh">
 <arrowlink COLOR="#e1fea4" DESTINATION="ID_1747271525" ENDARROW="Default" ENDINCLINATION="352;-15;" ID="Arrow_ID_1434884904" STARTARROW="None" STARTINCLINATION="811;32;"/>
 <linktarget COLOR="#dffd8d" DESTINATION="ID_1936284189" ENDARROW="Default" ENDINCLINATION="2356;-126;" ID="Arrow_ID_1467262566" SOURCE="ID_725077574" STARTARROW="None" STARTINCLINATION="-933;49;"/>
@@ -135781,6 +135790,91 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <icon BUILTIN="button_ok"/>
 </node>
 </node>
+</node>
+<node COLOR="#338800" CREATED="1796938015350" ID="ID_170179458" MODIFIED="1796943264285" TEXT="nun noch die (bekannte) Node-Invocation-Sequenz integrieren">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1796938046950" ID="ID_1465646984" MODIFIED="1796938063344" TEXT="explizit ausformuliert in diversen Tests"/>
+<node CREATED="1796938064313" ID="ID_249509936" MODIFIED="1796938070087" TEXT="z.B. NodeOpera_test">
+<node COLOR="#435e98" CREATED="1796938177873" ID="ID_414624080" MODIFIED="1796941999927" TEXT="Konsistenz-Check: wo passiert der emit()-Aufruf?">
+<icon BUILTIN="help"/>
+<node CREATED="1796938206801" ID="ID_1759348553" MODIFIED="1796938212726" TEXT="in MediaWeavingPattern::fix()"/>
+<node CREATED="1796938213862" ID="ID_1627469915" MODIFIED="1796938223778" TEXT="und zwar f&#xfc;r alle output-Buffer"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796938237612" ID="ID_683714952" MODIFIED="1796940747445" TEXT="alle bis auf den resultSlot_ werden auch released()">
+<icon BUILTIN="messagebox_warning"/>
+</node>
+<node COLOR="#435e98" CREATED="1796938453415" ID="ID_863679413" MODIFIED="1796941185445" TEXT="ist das korrekt???">
+<linktarget COLOR="#90478a" DESTINATION="ID_863679413" ENDARROW="Default" ENDINCLINATION="-159;976;" ID="Arrow_ID_1048409905" SOURCE="ID_1041271000" STARTARROW="None" STARTINCLINATION="1165;55;"/>
+<icon BUILTIN="broken-line"/>
+<icon BUILTIN="button_cancel"/>
+<node CREATED="1796939247513" ID="ID_199820148" LINK="#ID_192039671" MODIFIED="1796939303109" TEXT="das wurde auch 2026-01 f&#xfc;r den BufferProviderPrototcol_test exakt so best&#xe4;tigt"/>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796940144485" ID="ID_82269214" MODIFIED="1796940172558" TEXT="ja dann werden ja die output-Buffer released bevor sie ein Nachfolger verwenden kann...!!!">
+<icon BUILTIN="clanbomber"/>
+</node>
+<node CREATED="1796940174392" ID="ID_346826298" MODIFIED="1796940227635" TEXT="aber das KANN doch gar nicht funktionieren &#x2014; State-Engine in Buffer-Metadata">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      die gibt ja sogar eindeutig die Allokation frei, und erlaubt kein doppeltes emit()
+    </p>
+  </body>
+</html></richcontent>
+</node>
+<node COLOR="#7f154a" CREATED="1796940230280" ID="ID_209426971" MODIFIED="1796940309415" TEXT="zOMG ... geben wir Buffer frei und belegen da neue nach dem rekursiven Call">
+<icon BUILTIN="smiley-oh"/>
+</node>
+<node CREATED="1796940082020" ID="ID_6322027" MODIFIED="1796940303595">
+<richcontent TYPE="NODE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      <b><u>Entwarnung</u></b>! hatte mich Jul.2024 gegen Mehrfach-Verbindungen entschieden
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#4c557b" DESTINATION="ID_1186198930" ENDARROW="Default" ENDINCLINATION="-1256;53;" ID="Arrow_ID_833399041" STARTARROW="None" STARTINCLINATION="1044;37;"/>
+<icon BUILTIN="idea"/>
+<node CREATED="1796940513405" HGAP="58" ID="ID_757728052" MODIFIED="1796941271040" TEXT="Hatte die Frage bei der Anforderungs-Analyse Mai 2024 aufgeworfen" VSHIFT="2">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      Auf den ersten Blick erscheint das verlockend, ja gradezu die nat&#252;rliche Konsequenz einer solchen Verdrahtung, wie wir sie hier machen. <i>Im Prinzip stimmt das auch,</i>&#160;aber konzeptionell bin ich damals an meine Grenzen gesto&#223;en, und habe keinen Sinn darin gesehen, diese Komplexit&#228;t mit Gewalt zu durchdringen...
+    </p>
+  </body>
+</html>
+</richcontent>
+<arrowlink COLOR="#3a3868" DESTINATION="ID_258322349" ENDARROW="Default" ENDINCLINATION="-333;1376;" ID="Arrow_ID_1878353041" STARTARROW="None" STARTINCLINATION="324;-975;"/>
+</node>
+</node>
+<node CREATED="1796940326219" ID="ID_1228123060" MODIFIED="1796941192775" TEXT="Fazit: es wird nur ein &#xbb;resultSlot&#xab; weitergegeben &#x2014; und der Rest weggeworfen">
+<icon BUILTIN="forward"/>
+</node>
+</node>
+</node>
+<node COLOR="#338800" CREATED="1796942003091" ID="ID_1064556646" MODIFIED="1796942037552" TEXT="best&#xe4;tigt: nur noch release() auf dem output-Buffer">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#e0ceaa" COLOR="#690f14" CREATED="1796942343854" ID="ID_1783868222" MODIFIED="1796942372751" TEXT="kleine Gemeinheit: es kommt ein raw_time_64 aus dem JobParameter">
+<icon BUILTIN="messagebox_warning"/>
+<node CREATED="1796942374754" ID="ID_1587585698" MODIFIED="1796942384641" TEXT="vermutlich eine Folge der C-Structs"/>
+</node>
+<node COLOR="#338800" CREATED="1796942048797" ID="ID_74924435" LINK="#ID_586390251" MODIFIED="1796942274108" TEXT="hier die neue claimOutputBuffer()-Funktion auf dem OutputCtx einbinden">
+<arrowlink COLOR="#7791a3" DESTINATION="ID_852238204" ENDARROW="Default" ENDINCLINATION="-932;102;" ID="Arrow_ID_652076089" STARTARROW="None" STARTINCLINATION="371;15;"/>
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1796212265606" HGAP="4" ID="ID_1875722367" MODIFIED="1796943479020" STYLE="bubble" TEXT="Erfolg: erste Render-Invocation auf Interface-Ebene !!!" VSHIFT="15">
+<edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
+<linktarget COLOR="#e1ddff" DESTINATION="ID_1875722367" ENDARROW="Default" ENDINCLINATION="-265;-6;" ID="Arrow_ID_44376855" SOURCE="ID_1875722366" STARTARROW="None" STARTINCLINATION="-1290;-89;"/>
+<font NAME="SansSerif" SIZE="17"/>
 </node>
 </node>
 <node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796169758266" ID="ID_385508003" MODIFIED="1796169764538" TEXT="Aufruf mit Parametern">
@@ -135836,13 +135930,9 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <arrowlink COLOR="#e1ddff" DESTINATION="ID_1770846637" ENDARROW="Default" ENDINCLINATION="-207;6;" ID="Arrow_ID_44376856" STARTARROW="None" STARTINCLINATION="-1341;-91;"/>
 <icon BUILTIN="full-7"/>
 </node>
-<node BACKGROUND_COLOR="#ebdfc9" COLOR="#0f065a" CREATED="1796161694261" ID="ID_1875722366" MODIFIED="1796211263042" TEXT="Render-Invocation als Job-Funktor">
-<arrowlink COLOR="#e1ddff" DESTINATION="ID_1875722367" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_44376855" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
+<node BACKGROUND_COLOR="#ebdfc9" COLOR="#0f065a" CREATED="1796161694261" ID="ID_1875722366" MODIFIED="1796943479020" TEXT="Render-Invocation als Job-Funktor">
+<arrowlink COLOR="#e1ddff" DESTINATION="ID_1875722367" ENDARROW="Default" ENDINCLINATION="-265;-6;" ID="Arrow_ID_44376855" STARTARROW="None" STARTINCLINATION="-1290;-89;"/>
 <icon BUILTIN="full-8"/>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1796212265606" ID="ID_1875722367" MODIFIED="1796218384436" TEXT="TODO">
-<linktarget COLOR="#e1ddff" DESTINATION="ID_1875722367" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_44376855" SOURCE="ID_1875722366" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
-<icon BUILTIN="bell"/>
-</node>
 </node>
 <node BACKGROUND_COLOR="#ebdfc9" COLOR="#0f065a" CREATED="1796161723091" ID="ID_1453124201" MODIFIED="1796211263042" TEXT="Aufruf desselben per Scheduler">
 <arrowlink COLOR="#e1ddff" DESTINATION="ID_1875722368" ENDARROW="Default" ENDINCLINATION="-1540;54;" ID="Arrow_ID_44376854" STARTARROW="None" STARTINCLINATION="-2158;-135;"/>
@@ -193600,7 +193690,35 @@ std::cout &lt;&lt; tmpl.render({&quot;what&quot;, &quot;World&quot;}) &lt;&lt; s
 <node CREATED="1713824862942" ID="ID_1909421670" MODIFIED="1713824877100" TEXT="ProcNode &#x2014; Einstiegsseite"/>
 <node CREATED="1713824933924" ID="ID_493944146" MODIFIED="1713824943191" TEXT="RenderProcess &#x2014; &#xdc;bersicht"/>
 <node CREATED="1713824953018" ID="ID_276155929" MODIFIED="1713824968468" TEXT="NodeOperationProtocol &#x2014; Konzept"/>
-<node CREATED="1713825035029" ID="ID_549287819" MODIFIED="1713825083212" TEXT="RenderMechanics &#x2014; Invocation-Struktur"/>
+<node CREATED="1713825035029" ID="ID_549287819" MODIFIED="1713825083212" TEXT="RenderMechanics &#x2014; Invocation-Struktur">
+<node CREATED="1796940780590" ID="ID_1885234754" MODIFIED="1796940826552" TEXT="TODO: hier unbedingt Details dokumentieren">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      im Moment sind die Node*-Tests und diese Mindmap in ihrer glorreichen Verworrenheit die einzige Dokumentation
+    </p>
+  </body>
+</html>
+</richcontent>
+</node>
+<node CREATED="1796940830151" ID="ID_1041271000" MODIFIED="1796941185445" TEXT="siehe meinen eisigen Schreck ob der verworfenen Buffer...">
+<richcontent TYPE="NOTE"><html>
+  <head>
+    
+  </head>
+  <body>
+    <p>
+      Wollte nur mal eben ganz vertr&#228;umt die Node-Invocation fertig bauen, &#187;nach Schema-F&#171;. Da fiel mir auf, da&#223; der zur&#252;ckgegebene Buffer explizit released() wird. Bei der Kl&#228;rung, wo das emit() pasiert, bin ich auf die MediaWeavingPattern::fix()-Methode gesto&#223;en, und bekomme einen furchtbaren Schreck: da werden ja <i>alle anderen Ergebnis-Buffer sofort weggeworfen.</i>&#160;Ja, so ist das; und das war Ergebnis einer Diskussion in 2024, die sich &#252;ber Monate hinzog; ich hatte immer wieder an &#187;Mehrfach-Verbindungen&#171; gedacht, dann aber beschlossen, da&#223; dies die Komplexit&#228;t nicht wert ist, weil man damit ja beliebige Topologien erm&#246;glichen w&#252;rde. Also habe ich explizit auf <b>einen einzigen Ergebnis-Buffer</b>&#160;beschr&#228;nkt (und mich damit getr&#246;stet, da&#223; man die anderen ja in den Cache kippen k&#246;nnte). Und zwei Jahre sp&#228;ter hatte ich <b>das alles wieder vergessen</b>....
+    </p>
+  </body>
+</html>
+</richcontent>
+<arrowlink COLOR="#90478a" DESTINATION="ID_863679413" ENDARROW="Default" ENDINCLINATION="-159;976;" ID="Arrow_ID_1048409905" STARTARROW="None" STARTINCLINATION="1165;55;"/>
+</node>
+</node>
 <node CREATED="1713825093447" ID="ID_1279773508" MODIFIED="1713825107025" TEXT="RenderImplDetails &#x2014; Sammlung von Detailaspekten"/>
 <node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1734633240020" ID="ID_752355031" MODIFIED="1736106196843" TEXT="RenderParamHandling &#x2014; Konzept-Ebene darstellen">
 <linktarget COLOR="#82878e" DESTINATION="ID_752355031" ENDARROW="Default" ENDINCLINATION="866;-41;" ID="Arrow_ID_1173350920" SOURCE="ID_1743414160" STARTARROW="None" STARTINCLINATION="1975;177;"/>
