@@ -19,13 +19,14 @@
  ** and context dependent settings for aspects beyond the automated parameters and the actual
  ** render function. Notably the output DataSink is abstracted and the corresponding target
  ** data buffer is exposed through this context.
+ ** @see RenderOutputCtx_test
  */
 
 
 #ifndef STEAM_ENGINE_RENDER_OUTPUT_CTX_H
 #define STEAM_ENGINE_RENDER_OUTPUT_CTX_H
 
-#include "steam/common.hpp"
+#include "steam/fixture/terms.hpp"
 #include "vault/mem/buffhandle.hpp"
 #include "vault/out/output-slot.hpp"
 #include "vault/out/timings.hpp"
@@ -41,6 +42,7 @@ namespace engine{
   
   using lib::time::Time;
   using lib::time::FrameCnt;
+  using fixture::StreamFlavour;
   using vault::mem::BuffHandle;
   using vault::out::Timings;
   using lib::par::ParamMap;
@@ -68,11 +70,13 @@ namespace engine{
       
     public:
       const ParamMap paramMap;
+      const StreamFlavour flavour;
       
-      RenderOutputCtx (Output sink, Timings timings, ParamMap params)
+      RenderOutputCtx (Output sink, Timings timings, ParamMap params, StreamFlavour sflvr =StreamFlavour(0))
         : sink_{std::move(sink)}
         , timings_{std::move(timings)}
         , paramMap{params}
+        , flavour{sflvr}
         { }
         
       BuffHandle

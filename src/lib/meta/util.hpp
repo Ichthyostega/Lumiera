@@ -254,6 +254,23 @@ namespace meta {
       using BAS::BAS;
     };
   
+  /**
+   * Helper to express intent:
+   * a plain value encapsulated into a tinted shell.
+   * @remark the typical usage is to _bless_ an array index with meaning.
+   */
+  template<class VAL>
+  class Tinted
+    {
+      VAL val_;
+      
+    public:
+      explicit Tinted (VAL v =VAL{}) : val_{v} { }
+      // default copy operations
+      
+      operator VAL() const { return val_; }
+    };
+  
   
   
   

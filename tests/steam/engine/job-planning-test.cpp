@@ -72,7 +72,7 @@ namespace test  {
           
           FrameCnt frameNr{5};
           TimeVar nominalTime{Time{200,0}};
-          size_t portIDX = dispatcher.resolveModelPort (port);
+          ModelPortIDX portIDX{dispatcher.resolveModelPort (port)};
           JobTicket& ticket = dispatcher.getJobTicketFor(portIDX, nominalTime);
           
           JobPlanning plan{ticket,nominalTime,frameNr};
@@ -95,7 +95,7 @@ namespace test  {
           
           FrameCnt frameNr{5};
           Time nominalTime{200,0};
-          size_t portIDX = dispatcher.resolveModelPort (port);
+          ModelPortIDX portIDX{dispatcher.resolveModelPort (port)};
           JobTicket& ticket = dispatcher.getJobTicketFor(portIDX, nominalTime);
           
           JobPlanning plan{ticket,nominalTime,frameNr};
@@ -147,7 +147,7 @@ namespace test  {
           
           FrameCnt frameNr{5};
           Time nominalTime{200,0};
-          size_t portIDX = dispatcher.resolveModelPort (port);
+          ModelPortIDX portIDX{dispatcher.resolveModelPort (port)};
           JobTicket& ticket = dispatcher.getJobTicketFor(portIDX, nominalTime);
           JobTicket& prereq = *(ticket.getPrerequisites());                         // pick up the (only) prerequisite
           

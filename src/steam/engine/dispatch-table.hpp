@@ -44,8 +44,8 @@ namespace engine {
       
       /* ==== Dispatcher interface ==== */
       
-      size_t     resolveModelPort (ModelPort)                      override;
-      JobTicket& getJobTicketFor  (size_t, TimeValue nominalTime)  override;
+      uint       resolveModelPort (ModelPort)                      override;   ////TODO 12/2026 remove this API
+      JobTicket& getJobTicketFor  (ModelPortIDX, TimeValue nominalTime)  override;
       
     protected:
       /** timerange covered by this RenderGraph */

@@ -62,29 +62,9 @@ namespace test  {
       run (Arg)
         {
            seedRand();
-           resolveModelPort();
            accessJobTicket();
            pipelineBuilder();
         }
-      
-      
-      /** @test the dispatcher can resolve a known ModelPort
-       *        into the internal index number used on the Segmentation
-       *        for the corresponding timeline (which exposes this ModelPort)
-       */
-      void
-      resolveModelPort()
-        {
-          MockDispatcher dispatcher;
-          auto [port,sink] = dispatcher.getDummyConnection(1);
-          CHECK (1 == dispatcher.resolveModelPort (port));
-          
-          // but when using some arbitrary unrelated ModelPort...
-          PID dazedPipe = Pipe::query ("id(dazed)");
-          ModelPort evil = reinterpret_cast<ModelPort&> (dazedPipe);
-          VERIFY_ERROR (LOGIC, dispatcher.resolveModelPort(evil));
-        }
-      
       
       
       /** @test the dispatcher knows how to pick the right JobTicket
@@ -104,7 +84,7 @@ namespace test  {
                                      .attrib("start", Time{0,20})                   // covering the rest of the timeline from 20s on
                                      .attrib("mark", 45)
                                    .genNode()};
-          size_t portIDX = 1;
+          ModelPortIDX portIDX{1};
           // Dispatcher-Interface: access JobTicket
           JobTicket& ticket0 = dispatcher.getJobTicketFor (portIDX, -Time{0,5});
           JobTicket& ticket1 = dispatcher.getJobTicketFor (portIDX, Time{0,15});

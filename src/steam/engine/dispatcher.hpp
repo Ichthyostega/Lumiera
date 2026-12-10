@@ -54,6 +54,7 @@ namespace engine {
   using lib::time::FSecs;
   using lib::time::Time;
   
+  using ModelPortIDX = fixture::ModelPortIDX;
   using DataSink = vault::out::OutputSlot::DataSink;
   
   
@@ -125,19 +126,20 @@ namespace engine {
        *         ModelPort was derived on the Builder run triggered by preparing
        *         this specific output possibility. Thus it's an application logic
        *         error if attempting to dispatch on a unknown ModelPort.
+       * @deprecated 12/2026 this mapping shall be handled rather by the Builder!
        */
-      virtual size_t resolveModelPort (ModelPort)                                  =0;
+      virtual uint resolveModelPort (ModelPort)                                        =0;
       
       /**
        * Core Dispatcher operation: locate the appropriate Segment and
        * retrieve/derive  a »blueprint« for render job generation.
-       * @param portIDX index-number for a ModelPort [as resolved](\ref #resolveModelPort)
+       * @param portIDX index-number corresponding to a \ref ModelPort.
        * @param nominalTime time of the frame to calculate, relative to Timeline origin
        */
-      virtual JobTicket& getJobTicketFor (size_t portIDX, TimeValue nominalTime)   =0;
+      virtual JobTicket& getJobTicketFor (ModelPortIDX portIDX, TimeValue nominalTime) =0;
       
       /** Convenience shortcut for tests: JobTicket ⟼ Job */
-      Job createJobFor (size_t portIDX, TimeValue nominalTime);
+      Job createJobFor (ModelPortIDX portIDX, TimeValue nominalTime);
     };
   
   
@@ -225,7 +227,7 @@ namespace engine {
       auto
       pullFrom (mobject::ModelPort port)
         {
-          size_t portIDX = SRC::dispatcher->resolveModelPort(port);
+          ModelPortIDX portIDX{SRC::dispatcher->resolveModelPort(port)};
           return buildPipeline (
                    SRC::transform(
                      [portIDX](PipeFrameTick& core)
@@ -348,7 +350,7 @@ namespace engine {
   }
   
   inline Job
-  Dispatcher::createJobFor (size_t portIDX, TimeValue nominalTime)
+  Dispatcher::createJobFor (ModelPortIDX portIDX, TimeValue nominalTime)
   {
     return getJobTicketFor (portIDX, nominalTime)
              .createJobFor (Time{nominalTime});

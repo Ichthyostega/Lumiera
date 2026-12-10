@@ -43,6 +43,8 @@
 namespace steam {
 namespace fixture {
   
+  using ModelPortIDX = lib::meta::Tinted<uint>;
+  using StreamFlavour = lib::meta::Tinted<uint>;
   
   
   

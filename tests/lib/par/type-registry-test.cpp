@@ -90,7 +90,7 @@ namespace test{
           CHECK (MARK == entry.getID());
           CHECK (isSameObject (entry, registry[id]));
           
-          VERIFY_FAIL ("not yet allocated", registry[12345]);
+          VERIFY_FAIL ("not yet allocated", registry[RegID{12345}]);
         }
       
       
@@ -142,7 +142,8 @@ namespace test{
             CHECK (rand0 == registry[i0] .getID());
             
             // Verify no leak in case of Exceptions during slot allocation
-            int rand257 = registry[257].getID();
+            RegID iX{257};
+            int rand257 = registry[iX].getID();
             CHECK (0 < rand257);
             long checkPre = Dummy::checksum();
             Dummy::activateCtorFailure();
@@ -162,9 +163,9 @@ namespace test{
             CHECK (256+2 == registry.size());    // next slot was not marked as claimed
             CHECK (2     == registry.numExtents());
             CHECK (Dummy::checksum() == checkPre);
-            CHECK (rand257 == registry[257].getID());
-            CHECK (rand1   == registry[i1] .getID());
-            CHECK (rand0   == registry[i0] .getID());
+            CHECK (rand257 == registry[iX].getID());
+            CHECK (rand1   == registry[i1].getID());
+            CHECK (rand0   == registry[i0].getID());
             
             // fill-up the second Extent completely
             for (uint i=2; i<256; ++i)
@@ -185,9 +186,9 @@ namespace test{
             
             // yet the registry is in sane state
             CHECK (Dummy::checksum() == checkPre);
-            CHECK (rand0   == registry[i0] .getID());
-            CHECK (rand1   == registry[i1] .getID());
-            CHECK (rand257 == registry[257].getID());
+            CHECK (rand0   == registry[i0].getID());
+            CHECK (rand1   == registry[i1].getID());
+            CHECK (rand257 == registry[iX].getID());
             
           }//automatic clean-up of Registry triggered here
           CHECK (0 == Dummy::checksum());
@@ -233,7 +234,7 @@ namespace test{
                                             
                                             //--------------------------------------- read other entries
                                             for (int e=entryID; e > lastSeen; --e)
-                                              mySum += testRegistry[e];
+                                              mySum += testRegistry[RegID(e)];
                                             
                                             lastSeen = int(entryID);
                                           }
@@ -242,7 +243,7 @@ namespace test{
                                         
                                         // complete to read all other entries
                                         for (uint e=lastSeen+1; e < NUM_THREADS*NUM_ENTRIES; ++e)
-                                          mySum += testRegistry[e];
+                                          mySum += testRegistry[RegID{e}];
                                         
                                         CHECK (mySum == NUM_THREADS * expectedSum (NUM_ENTRIES));
                                       };

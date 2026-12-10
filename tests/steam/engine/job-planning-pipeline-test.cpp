@@ -118,7 +118,7 @@ namespace test  {
                                            )
                                    .genNode()};
           fixture::Segment const& seg = mockSegs[Time{0,15}];              // access anywhere 10s <= t < 20s
-          JobTicket& ticket = seg.jobTicket(0);                            // get the master-JobTicket from this segment
+          JobTicket& ticket = seg.jobTicket(ModelPortIDX(0));              // get the master-JobTicket from this segment
           JobTicket& prereq = *(ticket.getPrerequisites());                // pull a prerequisite JobTicket
           
           Job jobP = prereq.createJobFor(Time{0,15});                      // create an instance of the prerequisites for some time(irrelevant)
@@ -136,7 +136,7 @@ namespace test  {
           // (3) demonstrate mocked frame dispatcher...
           MockDispatcher dispatcher;                                       // a complete dispatcher backed by a mock Segment for the whole timeline
           auto [port1,sink1] = dispatcher.getDummyConnection(1);           // also some fake ModelPort and DataSink entries are registered
-          Job jobD = dispatcher.createJobFor (1, Time{0,30});
+          Job jobD = dispatcher.createJobFor(ModelPortIDX(1), Time{0,30});
           CHECK (dispatcher.verify(jobD, port1, sink1));                   // the generated job uses the associated ModelPort and DataSink and JobTicket
         }
       

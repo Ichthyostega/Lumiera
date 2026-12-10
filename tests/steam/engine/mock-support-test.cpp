@@ -80,7 +80,7 @@ namespace test  {
             CHECK (3 == mockSegs.size());
             fixture::Segment const& seg = mockSegs[Time{0,15}];              // access anywhere 10s <= t < 20s
             
-            JobTicket& ticket = seg.jobTicket(0);
+            JobTicket& ticket = seg.jobTicket (ModelPortIDX(0));
             
             Job job = ticket.createJobFor (Time{0,15});
             CHECK (MockJobTicket::isAssociated (job, ticket));
@@ -151,13 +151,14 @@ namespace test  {
       void
       verify_MockSegmentation()
         {
+          ModelPortIDX p0(0);
           Time someTime{randTime()};
           //
           //-----------------------------------------------------------------/// Empty default Segmentation
           {
             MockSegmentation mockSeg;
             CHECK (1 == mockSeg.size());
-            JobTicket const& ticket = mockSeg[someTime].jobTicket(0);         // just probe JobTicket generated for Model-Port-Nr.0
+            JobTicket const& ticket = mockSeg[someTime].jobTicket(p0);       // just probe JobTicket generated for Model-Port-Nr.0
             CHECK (util::isSameObject (ticket, JobTicket::NOP));
           }
           //-----------------------------------------------------------------/// Segmentation with one default segment spanning complete timeline
@@ -166,7 +167,7 @@ namespace test  {
             CHECK (1 == mockSegs.size());
             CHECK (Time::MIN == mockSegs[someTime].start());
             CHECK (Time::MAX == mockSegs[someTime].after());
-            JobTicket& ticket = mockSegs[someTime].jobTicket(0);
+            JobTicket& ticket = mockSegs[someTime].jobTicket(p0);
             CHECK (not util::isSameObject (ticket, JobTicket::NOP));
             
             Job someJob = ticket.createJobFor(someTime);                       // JobTicket uses, but does not check the time given
@@ -193,14 +194,14 @@ namespace test  {
             // since only start-time was given, the SplitSplice-Algo will attach
             // the new Segment starting at 10s and expand towards +∞,
             // while the left part of the axis is marked as NOP / empty
-            fixture::Segment const& seg1 = mockSegs[Time::ZERO];              // access anywhere < 10s
-            fixture::Segment const& seg2 = mockSegs[Time{0,20}];              // access anywhere >= 10s
-            CHECK (    util::isSameObject (seg1.jobTicket(0),JobTicket::NOP));
-            CHECK (not util::isSameObject (seg2.jobTicket(0),JobTicket::NOP));// this one is the active segment
+            fixture::Segment const& seg1 = mockSegs[Time::ZERO];               // access anywhere < 10s
+            fixture::Segment const& seg2 = mockSegs[Time{0,20}];               // access anywhere >= 10s
+            CHECK (    util::isSameObject (seg1.jobTicket(p0),JobTicket::NOP));
+            CHECK (not util::isSameObject (seg2.jobTicket(p0),JobTicket::NOP));// this one is the active segment
             
-            Job job = seg2.jobTicket(0).createJobFor(someTime);
-            CHECK (not MockJobTicket::isAssociated (job, seg1.jobTicket(0)));
-            CHECK (    MockJobTicket::isAssociated (job, seg2.jobTicket(0)));
+            Job job = seg2.jobTicket(p0).createJobFor(someTime);
+            CHECK (not MockJobTicket::isAssociated (job, seg1.jobTicket(p0)));
+            CHECK (    MockJobTicket::isAssociated (job, seg2.jobTicket(p0)));
             CHECK (marker == job.parameter.invoKey.part.a);
             
             job.triggerJob();
@@ -209,10 +210,10 @@ namespace test  {
             CHECK (marker == MockJob::invocationAdditionalKey (job));         // DummyClosure is rigged such as to feed back the seed in `part.a`
                                                                               // and thus we can prove this job really belongs to the marked segment
             // create another job from the (empty) seg1
-            job = seg1.jobTicket(0).createJobFor (someTime);
+            job = seg1.jobTicket(p0).createJobFor (someTime);
             InvocationInstanceID empty; /////////////////////////////////////////////////////////////////////TICKET #1287 : temporary workaround until we get rid of the C base structs
             CHECK (job.parameter.invoKey == empty);                           // indicates that it's just a placeholder to mark a "NOP"-Job
-            CHECK (seg1.jobTicket(0).empty());
+            CHECK (seg1.jobTicket(p0).empty());
             CHECK (seg1.empty());
             CHECK (not seg2.empty());
           }
@@ -238,7 +239,7 @@ namespace test  {
             CHECK (Time(0,20) == s3.start());
             CHECK (Time::MAX  == s3.after());
             
-            Job job = s2.jobTicket(0).createJobFor(someTime);
+            Job job = s2.jobTicket(p0).createJobFor(someTime);
             job.triggerJob();
             CHECK (marker == MockJob::invocationAdditionalKey (job));
           }
@@ -281,7 +282,7 @@ namespace test  {
                               {
                                 if (segment.empty()) return 0;
                                 
-                                Job job = segment.jobTicket(0).createJobFor(someTime);
+                                Job job = segment.jobTicket(p0).createJobFor(someTime);
                                 job.triggerJob();
                                 CHECK (MockJob::was_invoked (job));
                                 CHECK (RealClock::wasRecently (MockJob::invocationTime (job)));
@@ -306,6 +307,7 @@ namespace test  {
       void
       verify_MockPrerequisites()
         {
+          ModelPortIDX p0(0);
           Time someTime{randTime()};
           //-----------------------------------------------------------------/// one Segment with one additional prerequisite
           {
@@ -316,7 +318,7 @@ namespace test  {
                                            .genNode())
                                      .genNode()};
             CHECK (1 == mockSegs.size());
-            JobTicket& ticket = mockSegs[Time::ZERO].jobTicket(0);            // Model-PortNr.0
+            JobTicket& ticket = mockSegs[Time::ZERO].jobTicket(p0);           // Model-PortNr.0
             auto prereq = ticket.getPrerequisites();
             CHECK (not isnil (prereq));
             
@@ -351,7 +353,7 @@ namespace test  {
                                              .genNode())
                                      .genNode()};
             
-            auto start = singletonIter (mockSegs[Time::ZERO].jobTicket(0));
+            auto start = singletonIter (mockSegs[Time::ZERO].jobTicket(p0));
             
             auto it = lib::explore(start)
                           .expand ([](JobTicket& ticket)
@@ -398,10 +400,10 @@ namespace test  {
             CHECK (1 == dispatcher.resolveModelPort(port1));
             
             Time frameTime{0,30};
-            size_t modelPortIDX = 0;
-            Job job0 = dispatcher.createJobFor (modelPortIDX, frameTime);
-            modelPortIDX = 1;
-            Job job1 = dispatcher.createJobFor (modelPortIDX, frameTime);
+            ModelPortIDX pIX0(0);
+            ModelPortIDX pIX1(1);
+            Job job0 = dispatcher.createJobFor (pIX0, frameTime);
+            Job job1 = dispatcher.createJobFor (pIX1, frameTime);
             CHECK (dispatcher.verify(job0, port0, sink0));
             CHECK (dispatcher.verify(job1, port1, sink1));
           }
@@ -415,7 +417,7 @@ namespace test  {
                                        .attrib("start", Time{0,10})           // second segment covers 10s … +Time::MAX
                                      .genNode()};
             
-            size_t modelPortIDX = 1;
+            ModelPortIDX modelPortIDX(1);
             Job job0 = dispatcher.createJobFor (modelPortIDX, Time{0,5});
             Job job1 = dispatcher.createJobFor (modelPortIDX, Time{0,25});
             

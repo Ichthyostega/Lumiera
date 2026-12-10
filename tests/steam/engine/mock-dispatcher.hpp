@@ -337,14 +337,15 @@ namespace test   {
       DummyPlaybackSetup dummySetup_;
       MockSegmentation mockSeg_;
       
-      using PortIdxMap = std::map<ModelPort, size_t>;
+      using PortIdxMap = std::map<ModelPort, uint>;
       
       const PortIdxMap portIdx_;
       
     public:
       /* == mock implementation of the Dispatcher interface == */
       
-      size_t
+      /// @deprecated 12/2026 this mapping shall be handled rather by the Builder!
+      uint
       resolveModelPort (ModelPort modelPort)  override
         {
           auto entry = portIdx_.find(modelPort);
@@ -356,7 +357,7 @@ namespace test   {
       
       
       JobTicket&
-      getJobTicketFor (size_t portIDX, TimeValue nominalTime)  override
+      getJobTicketFor (ModelPortIDX portIDX, TimeValue nominalTime)  override
         {
           auto& seg = mockSeg_[nominalTime];
           return seg.jobTicket(portIDX);
@@ -411,7 +412,7 @@ namespace test   {
           if (not dummySetup_.isSupported (port, sink)) return false;
           
           TimeValue nominalTime{job.parameter.nominalTime};
-          size_t portIDX = resolveModelPort (port);
+          ModelPortIDX portIDX{resolveModelPort (port)};
           JobTicket& ticket = getJobTicketFor (portIDX, nominalTime);
           return isnil (ticket)? MockJob::isNopJob (job)
                                : MockJobTicket::isAssociated (job, ticket);

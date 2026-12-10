@@ -39,7 +39,7 @@
 #include "lib/nocopy.hpp"
 #include "lib/format-string.hpp"
 #include "lib/uninitialised-storage.hpp"
-#include "lib/util.hpp"
+#include "lib/meta/util.hpp"
 
 #include <atomic>
 #include <array>
@@ -73,7 +73,8 @@ namespace par {
       uint  size_{0};
       
     public:
-      class ID;
+      /** type-tagged numeric registry entry ID */
+      using ID = meta::Tinted<uint>;
       
       template<typename...INIT>
       ID makeSlot (INIT&&...);
@@ -93,21 +94,6 @@ namespace par {
     };
   
   
-  
-  
-  /**
-   * type-tagged numeric registry entry ID
-   */
-  template<class ELM>
-  class TypeRegistry<ELM>::ID
-    {
-      uint idx_;
-      
-    public:
-      ID (uint ix =0) : idx_{ix} { }
-      operator uint() const { return idx_; }
-      // default copy operations
-    };
   
   
   
@@ -155,7 +141,7 @@ namespace par {
   try {
     for (uint slot=0; slot<size_; ++slot)
       {
-        Extent* extent = UN_CONST (accessExtent (slot));
+        Extent* extent = UN_CONST (accessExtent (ID{slot}));
         extent->destroyAt (slot % EXTENT_SIZ);
       }
     for (uint idxSlot=0; idxSlot<INDEX_SIZ; ++idxSlot)

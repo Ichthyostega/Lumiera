@@ -27,12 +27,13 @@ namespace steam {
 namespace engine {
   
   JobTicket&
-  DispatchTable::getJobTicketFor (size_t, TimeValue nominalTime)
+  DispatchTable::getJobTicketFor (ModelPortIDX, TimeValue nominalTime)
   {
     UNIMPLEMENTED ("hook into the real implementation of the model backbone / segmentation");
   }
   
-  size_t
+  /// @deprecated 12/2026 this mapping shall be handled rather by the Builder!
+  uint
   DispatchTable::resolveModelPort (ModelPort modelPort)
   {
     UNIMPLEMENTED ("some Map lookup in a prepared table to find out the actual slot number");

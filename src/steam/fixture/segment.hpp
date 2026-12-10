@@ -121,7 +121,7 @@ namespace fixture {
        * @remark will be created on-demand and remain stable thereafter.
        */
       engine::JobTicket&
-      jobTicket (size_t portNr)  const
+      jobTicket (ModelPortIDX portNr)  const
         {
           if (portNr >= portTable_.size())
             unConst(this)->generateTickets_onDemand (portNr);
@@ -138,7 +138,7 @@ namespace fixture {
       
     private:
       void
-      generateTickets_onDemand (size_t portNr)
+      generateTickets_onDemand (ModelPortIDX portNr)
         {
           for (size_t i = portTable_.size(); i <= portNr; ++i)
             if (isnil (exitNode[portNr]))                      // ‣ disable this slot

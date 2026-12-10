@@ -173,8 +173,9 @@ _Pragma("GCC diagnostic ignored \"-Woverloaded-virtual\"")
           ID<VAL> scaleID{table.makeSlot (std::move (scale))};
           if (not scaleID and not emptyScale)
             { // the first slot must mark an empty scale
-              scaleID = table.makeSlot (std::move (table[0]));
-              table[0] = Scale<VAL>{};
+              typename TypedReg<VAL>::Table::ID i0{0};
+              scaleID = table.makeSlot (std::move (table[i0]));
+              table[i0] = Scale<VAL>{};
             }
           if (scaleID > MAX_SCALES)
             throw err::State{"Registration space for parameter scales is exhausted"};
