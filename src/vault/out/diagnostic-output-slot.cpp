@@ -219,10 +219,11 @@ namespace out   {
    * By default, it supports an unlimited number of frames
    * and exposes a new buffer for each different frame requested.
    * @remark the implementation uses an index table to detect if
-   *         buffer memory address passed back from the client
+   *         a buffer memory address passed back from the client
    *         was actually a buffer handed out by this connection,
    *         and to retrieve the associated BuffHandle that was used
    *         to get this buffer from a backing memory manager.
+   * @note to state the obvious: doing so is ***not threadsafe**
    */
   class DiagnosticOutputSlot::DummyConnection
     : public OutputSlot::Connection

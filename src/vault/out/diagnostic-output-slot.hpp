@@ -44,6 +44,7 @@
  ** one copy of DiagnostricOutputSlot, which maintains the internal
  ** connection to the diagnostic information collected. Using the
  ** `watch(slot)` syntax, this information can be investigated.
+ ** @warning this pseudo "output connection" is **not threadsafe**
  ** @see output-slot-protocol-test.cpp
  ** @see output-slot.hpp
  */

@@ -28,6 +28,8 @@
 #include "steam/engine/engine-facilities.hpp"
 #include "steam/engine/node-builder.hpp"
 #include "steam/asset/meta/time-grid.hpp"
+#include "lib/par/param-source.hpp"
+#include "lib/par/param-store.hpp"
 #include "lib/time/timequant.hpp"
 #include "lib/time/timecode.hpp"
 #include "lib/depend-inject.hpp"
@@ -36,6 +38,7 @@
 #include "lib/util.hpp"
 #include "test/diagnostic-output.hpp"///////////////TODO
 
+#include <utility>
 
 //using std::string;
 using lib::Thread;
@@ -49,6 +52,10 @@ using lib::time::FrameNr;
 using lib::time::FrameCnt;
 using lib::time::FrameRate;
 using lib::time::PGrid;
+using lib::par::Parameter;
+using lib::par::wrapSource;
+using lib::par::ParamStore;
+using lib::par::ParamMap;
 using steam::asset::meta::TimeGrid;
 using vault::out::DiagnosticOutputSlot;
 //using lib::Symbol;
@@ -124,6 +131,7 @@ namespace test  {
           
           invokeSimpleNode();
           invokeNodeTree();
+          invokeParam();
         }
       
       
@@ -388,6 +396,78 @@ namespace test  {
               return parNode;
             }
         };
+      
+      
+      
+      /** @test demonstrate how a parameter-functor in the Render Node
+       *        can bind to dynamic parameters and automation setup
+       *      - use a render-functor that accepts a parameter tuple and
+       *        returns the sum; note: typed language parameters here.
+       *      - build a parameter-functor that creates said param tuple by
+       *        connecting through its closure to _dynamic parameter records._
+       *      - wire these two functors into a simple Render Node
+       *      - later, _after the node was built,_ configure the two parameters
+       *        dynamically, with a random value, and connecting to automation.
+       *      - notably the automation is evaluated with the nominal-time that
+       *        is passed through the Render Node invocation.
+       * @remark this is the [integration-probe] for the new design of
+       *        parameters and parameter data-sources, developed in 2026.
+       *        The point of this demonstration is to show how the explicit
+       *        compiletime-typed notion of »parameters« from the render engine
+       *        fits into the runtime-dynamic parameter and automation scheme.
+       * [integration-probe]: https://issues.lumiera.org/ticket/1443
+       */
+      void
+      invokeParam()
+        {
+          using Params = std::pair<int,uint>;
+          
+          auto p1 = Parameter::forType<int>().build();
+          auto p2 = Parameter::forType<uint>().build();
+          
+          // use a »render function« that returns the sum of two parameters
+          auto procFun = [](Params par, ulong* outBuff){ *outBuff = par.first + par.second; };
+          auto paramFun = [&](TurnoutSystem& tSys){ return Params{p1.getVal<int>(), p2.pullAt<uint> (tSys.getNomTime())}; };
+          
+          ProcNode node{prepareNode("Test")
+                          .preparePort()
+                            .invoke("fun()", procFun)
+                            .attachParamFun (paramFun)
+                            .completePort()
+                          .build()};
+
+          // NOTE: further parameter setup is dynamic (after the node was built)
+          
+          // The following demonstration uses a fake "automation" function
+          auto autoFun = [](Time t){ return int(_raw(t) / Time::SCALE); };
+                                  // this is a hack for the test, do not handle Time this way!
+          
+          auto paramSrc = wrapSource(autoFun).forType<uint>();
+          p2.connect(paramSrc);
+          
+          int randNum{rani(1000)};
+          p1.setVal(randNum);
+          
+          CHECK (randNum == p1.getVal<int>());
+          CHECK (    555 == p2.pullAt<int>(Time(0,555)));
+          
+          BufferProvider& provider = EngineCtx::access().mem;
+          BuffDescr buffDescr = provider.getDescriptor<ulong>();
+          
+                                ProcessKey key{0};
+                                uint port{0};
+          
+          BuffHandle buff = buffDescr.lockBuffer();
+          Time nomTime{0,55};
+          
+          CHECK (0 == buff.accessAs<ulong>());
+          
+          // Trigger Node invocation...
+          buff = node.pull (port, buff, nomTime, key);
+          
+          CHECK (randNum + 55u == buff.accessAs<ulong>());
+          buff.release();
+        }
     };
   
   
