@@ -75,7 +75,7 @@ namespace test{
     
     
     /**
-     * Statefull receiver of verb-tokens.
+     * Stateful receiver of verb-tokens.
      */
     class RecollectingReceiver
       : public Receiver

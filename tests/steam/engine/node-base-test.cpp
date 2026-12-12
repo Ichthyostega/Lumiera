@@ -36,6 +36,8 @@ using std::array;
 using vault::mem::BuffHandle;
 using util::isSameAdr;
 using ::test::showType;
+using lib::par::Parameter;
+using lib::par::ParamStore;
 using lib::makeSeveral;
 using lib::izip;
 
@@ -91,10 +93,14 @@ namespace test  {
       verify_TurnoutSystem()
         {
           Time nomTime{rani(10'000),0};                    // drive test with a random »nominal Time« <10s with ms granularity
-          TurnoutSystem tuSys{nomTime};                    // a time spec is mandatory, all further parameters are optional
+          int  ctrlPar{rani(1000)};
+          ParamStore params;
+          params.emplace("stir", Parameter::forValue(ctrlPar).build());
           
-          CHECK (tuSys.getNomTime() == nomTime);           // can access those basic params from within the render invocation.
-          CHECK (tuSys.getProcKey() == ProcessKey{});
+          TurnoutSystem tuSys{nomTime, ParamMap{params}};  // a time spec is mandatory, all further parameters are optional
+          
+          CHECK (nomTime == tuSys.nomTime());              // can access those basic params from within the render invocation.
+          CHECK (ctrlPar == tuSys.param("stir").getVal<int>());
           
           /* == That's all required for basic usage. == */
           
@@ -116,7 +122,7 @@ namespace test  {
             tuSys.detachChainBlock (dataBlock);
           }
           // base block continues to be usable...
-          CHECK (tuSys.getNomTime() == nomTime);
+          CHECK (tuSys.nomTime() == nomTime);
         }
       
       
@@ -151,6 +157,8 @@ namespace test  {
       void
       verify_NodeStructure()
         {
+          static constexpr CStr KEY = "someThing";
+          
               class DummyProcessing
                 : public Port
                 {
@@ -163,7 +171,7 @@ namespace test  {
                   BuffHandle
                   weave (TurnoutSystem& turnoutSystem, OptionalBuff outBuffer)  override
                     {// do something deeply relevant, like feeding a dummy parameter...
-                      outBuffer->accessAs<long>() = turnoutSystem.getProcKey();
+                      outBuffer->accessAs<long>() = turnoutSystem.param(KEY).getVal<int>();
                       return *outBuffer;
                     }
                 };
@@ -191,14 +199,16 @@ namespace test  {
           BuffHandle buff = EngineCtx::access().mem.lockBufferFor<long> (-55);
           CHECK (-55 == buff.accessAs<long>());            // allocated some data buffer for the result, with a marker-value
           
-          Time nomTime{Time::ZERO};
-          ProcessKey key = 1 + rani(100);                  // here we »hide« some data value in the ProcessKey
           uint port{0};                                    // we will pull port-#0 of the node
+          Time nomTime{Time::ZERO};                        // and just evaluate at "some time"
+          int something = 1 + rani(100);                   // here we »hide« some data value in a parameter
+          ParamStore ctrlParams;                           // (and note: these settings are dynamic)
+          ctrlParams.emplace(KEY, Parameter::forValue(something).build());
           
           // Trigger Node invocation...
-          buff = theNode.pull (port, buff, nomTime, key);
+          buff = theNode.pull (port, buff, nomTime, ParamMap{ctrlParams});
           
-          CHECK (key == buff.accessAs<uint>());            // DummyProcessing port placed ProcessKey into the output-buffer
+          CHECK (something == buff.accessAs<long>());      // DummyProcessing port picked `something` from the parameter -> output-buffer
           buff.release();
         }
       

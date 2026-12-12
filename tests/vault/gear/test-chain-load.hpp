@@ -1648,7 +1648,7 @@ namespace test {
       size_t maxCnt_;
       Node* nodes_;
       
-      size_t currIdx_{0}; // Note: this test-JobFunctor is statefull
+      size_t currIdx_{0}; // Note: this test-JobFunctor is stateful
       
     public:
       template<class CAL, class DEP, class CON>

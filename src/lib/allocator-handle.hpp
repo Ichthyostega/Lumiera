@@ -234,7 +234,7 @@ namespace lib {
      * Generated objects are attached to a `std::unique_ptr` handle,
      * which enforces scoped ownership and destroys automatically.
      * The factory can either be stateless (≙monostate) or tied
-     * to a distinct, statefull allocator or manager backend.
+     * to a distinct, stateful allocator or manager backend.
      * In the latter case, this adapter must be created with
      * appropriate wiring and each generated `unique_ptr` handle
      * will also carry a back-reference to the manager instance.
@@ -252,7 +252,7 @@ namespace lib {
           };
         
         template<typename TY>
-        struct StatefulDeleter       ///< @internal callback for unique_ptr using statefull FAC
+        struct StatefulDeleter       ///< @internal callback for unique_ptr using stateful FAC
           : protected FAC
           {
             void

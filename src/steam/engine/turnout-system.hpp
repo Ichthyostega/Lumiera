@@ -39,6 +39,7 @@
 
 #include "lib/nocopy.hpp"
 #include "lib/time/timevalue.hpp"
+#include "lib/par/param-store.hpp"
 #include "lib/hetero-data.hpp"
 
 #include <optional>
@@ -48,46 +49,51 @@ namespace steam  {
 namespace engine {
   
   using lib::time::Time;
-  using ProcessKey = uint64_t;  /////////////////////////////////////////////////////////////////////////////TICKET #1447
+  using lib::par::ParamMap;
+  using lib::par::Parameter;
+  using StrView = std::string_view;
   
+  extern const ParamMap NOPARAM;
 
   /**
    * Communication hub to coordinate and activate the »Render Node Network« performance.
    * An instance will be created on the stack for each evaluation of a [render job](\ref RenderInvocation).
    * It provides access to common invocation parameters, an extension system to register further _data slots,_
    * and initiates the recursive pull()-call into the render node network as attached for this call.
+   * @note the nominal timeline time for the actual invocation is always exposed by default, and a
+   *       \ref ParamMap front-end handle to access generic parameters (which can be left empty).
    */
   class TurnoutSystem
     : util::NonCopyable
     {
     public:
-      using FrontBlock = lib::HeteroData<Time,ProcessKey>;
+      using FrontBlock = lib::HeteroData<Time,ParamMap>;
       enum {SLOT_TIME = 0
-           ,SLOT_KEY  = 1
+           ,SLOT_PMAP = 1
            };
       
     private:
       FrontBlock invoParam_;
       
     public:
-      TurnoutSystem (Time absoluteNominalTime, ProcessKey procKey =0)    ////////////////////////////////////TICKET #1447 : replace ProcessKey by a ParamMap
-        : invoParam_{FrontBlock::build (absoluteNominalTime,procKey)}
+      TurnoutSystem (Time nominalTime, ParamMap procKey =NOPARAM)
+        : invoParam_{FrontBlock::build (nominalTime,procKey)}
         { }
       
       Time
-      getNomTime()
+      nomTime()             ///< @return nominal timeline time for this invocation
         {
           return invoParam_.get<SLOT_TIME>();
         }
       
-      ProcessKey
-      getProcKey()
+      Parameter&
+      param (StrView key)   ///< access a _dynamic parameter_ by name-ID
         {
-          return invoParam_.get<SLOT_KEY>();
+          return invoParam_.get<SLOT_PMAP>()[key];
         }
       
       /**
-       * get parameter from extension block,
+       * get parameter data from some extension block,
        * as configured by the provided getter functor
        * @remark convenience front-end, will deflect to #retrieveData
        * @warning only works if an extension block has been attached,

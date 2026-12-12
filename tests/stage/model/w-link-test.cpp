@@ -153,7 +153,7 @@ namespace test {
           CHECK (l3);
           CHECK (w1->val == l3->val);
           
-          CHECK (not l1); // they are statefull and independent
+          CHECK (not l1); // they are stateful and independent
           l1 = move(l2);
           CHECK (not l2);
           CHECK (l1);

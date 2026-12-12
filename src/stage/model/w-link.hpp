@@ -15,7 +15,7 @@
 /** @file w-link.hpp
  ** A smart link to an GTK widget with automatic disconnection.
  ** Allows to hold a connection to a [trackable] without taking ownership.
- ** The link is statefull, can be reconnected, and automatically transitions
+ ** The link is stateful, can be reconnected, and automatically transitions
  ** into disconnected state when the target dies. The link state can be tested
  ** by `bool` conversion. WLink objects are fully copyable, and each copy has
  ** its own attachment state and can be reconnected independently.

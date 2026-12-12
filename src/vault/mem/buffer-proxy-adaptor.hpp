@@ -57,7 +57,7 @@ namespace mem  {
    * This template is an implementation building block and needs to be instantiated
    * with a policy or configuration to define the flexible parts of the behaviour
    * - what a Buffer Type means
-   * - is there only one resource or is this setup statefull?
+   * - is there only one resource or is this setup stateful?
    * - callback functors for the lifecycle stages related to the client's access
    * @todo 3/2026 this is prototyping code and was retained for demonstration purposes.
    * @see output-buffer-proxy.hpp (the actual solution derived from this)

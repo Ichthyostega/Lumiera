@@ -174,7 +174,7 @@ namespace test {
           CHECK (isSameObject (*n0.pred[1],  n2));
           
           CHECK (n00.hash == 0xECA6BE804934CAF2);
-          n00.calculate();                                                  // calculation is NOT idempotent (inherently statefull)
+          n00.calculate();                                                  // calculation is NOT idempotent (inherently stateful)
           CHECK (n00.hash == 0xB682F06D29B165C0);
           
           CHECK (isnil (n0.succ));                                          // number of predecessors or successors properly accounted for

@@ -329,7 +329,7 @@ namespace test  {
           CHECK (not buffHandle.accessAs<TestFrame>().isSane()); // no valid data yet in the buffer...
           
           // Trigger Node invocation...
-          buffHandle = node.pull (port, buffHandle, Time::ZERO, ProcessKey{0});
+          buffHandle = node.pull (port, buffHandle, Time::ZERO);
           
           TestFrame& result = buffHandle.accessAs<TestFrame>();
           CHECK (result.isSane());
@@ -423,7 +423,7 @@ namespace test  {
           CHECK (not buffHandle.accessAs<TestFrame>().isValid());
           
           // Trigger Node invocation...
-          buffHandle = nFilt.pull (port, buffHandle, Time::ZERO, ProcessKey{0});
+          buffHandle = nFilt.pull (port, buffHandle, Time::ZERO);
           
           TestFrame& result = buffHandle.accessAs<TestFrame>();
           CHECK (    result.isValid());
@@ -480,7 +480,7 @@ namespace test  {
           uint port{0};
           
           // Trigger Node invocation...
-          buffHandle = nMix.pull (port, buffHandle, Time::ZERO, ProcessKey{0});
+          buffHandle = nMix.pull (port, buffHandle, Time::ZERO);
           
           CHECK (buffHandle.accessAs<TestFrame>().isValid());
           HashVal checksum = buffHandle.accessAs<TestFrame>().getChecksum();

@@ -78,13 +78,13 @@ namespace engine {
                                                         /////////////////////////////////////////////////////TICKET #1287 : rework Job representation
     Time nomTime{TimeValue{invoParam.nominalTime}};    //////////////////////////////////////////////////////TICKET #1295 : how to represent the Job parameters actually (the raw-time is a consequence of using a plain-C-struct)
     uint nodePort = outputCtx.flavour;
-    ProcessKey key{0};                                       ////////////////////////////////////////////////TICKET #1447 : Replace the ProcessKey by a parameter map
+    auto params = outputCtx.paramMap;
     
     BuffHandle outBuff = outputCtx.claimOutputBuffer(nomTime);
     ENSURE (outBuff.isValid());   // lock the destination
     
     // Trigger recursive Node invocation...
-    outBuff = exitNode.pull (nodePort, outBuff, nomTime, key);
+    outBuff = exitNode.pull (nodePort, outBuff, nomTime, params);
     outBuff.release();
   }      // ^^^ was already emitted() in the fix()-step
   

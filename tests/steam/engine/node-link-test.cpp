@@ -309,7 +309,7 @@ namespace test  {
                             { // Sequence to invoke a Node...
                               BuffHandle buff = EngineCtx::access().mem.lockBufferFor<int> (-55);
                               CHECK (-55 == buff.accessAs<int>());
-                              buff = node.pull (port, buff, Time::ZERO, ProcessKey{0});
+                              buff = node.pull (port, buff, Time::ZERO);
                               int result = buff.accessAs<int>();
                               buff.release();
                               return result;
@@ -362,7 +362,7 @@ namespace test  {
 
           
           // Prepare a precomputed parameter for the complete tree
-          auto selectFrameNo = [&](TurnoutSystem& turSys){ return quantSecs(turSys.getNomTime()); };
+          auto selectFrameNo = [&](TurnoutSystem& turSys){ return quantSecs(turSys.nomTime()); };
           auto paramSpec = buildParamSpec()
                             .addSlot (selectFrameNo);
           
@@ -494,7 +494,7 @@ namespace test  {
                               BuffHandle buff = provider.lockBuffer(buffDescr);
                               TestFrame& result = buff.accessAs<TestFrame>();
                               CHECK (    result.isPristine());
-                              buff = parNode.pull (port, buff, nomTime, ProcessKey{});
+                              buff = parNode.pull (port, buff, nomTime);
                               CHECK (    result.isValid());
                               CHECK (not result.isPristine());
                               HashVal checksum = result.getChecksum();

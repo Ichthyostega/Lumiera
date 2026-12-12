@@ -199,7 +199,7 @@ namespace out   {
        * where each element is a DataSink functor that uses this connection
        * to start an output cycle by locking a buffer by invoking Connection::claimBufferFor(FrameID)
        * @param lifecycleManager the ref-counting shared_ptr which controls the lifecycle of this Allocation
-       * @note two statefull objects are embedded into the DataSink handle
+       * @note two stateful objects are embedded into the DataSink handle
        *     - a BuffDescr preconfigured to point into this connection, using the proper buffer size
        *     - the \a lifecycleManager, so that the DataSink participates in the ref-count
        */

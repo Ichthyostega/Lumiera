@@ -438,7 +438,7 @@ namespace engine {
           return attachParamFun ([automation = forward<AUTO>(aFun)]
                                  (TurnoutSystem& turnoutSys)
                                     {
-                                      return automation (turnoutSys.getNomTime());
+                                      return automation (turnoutSys.nomTime());
                                     });
         }
       
@@ -745,7 +745,7 @@ namespace engine {
    * - such a setup is not necessary for simple parameters based on nominal timeline time.
    * - the purpose is either to avoid redundancy or to draw from additional contextual
    *   parameter sources (which must be accessible via `OutputCtx` and the `ParamMap`,
-   *   or some other suitable global service)                                                 ///////////////TICKET #1447
+   *   or some other suitable global service)
    * - another special scenario could be to synthesise further data based on the consolidated
    *   set of current automation values, possibly together with contextual data; basically
    *   some kind of _parameter fusion_ that can not reasonably be pre-defined in the

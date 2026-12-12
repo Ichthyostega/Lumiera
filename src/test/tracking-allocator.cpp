@@ -20,7 +20,7 @@
  ** - in this setup, the pool with ID="GLOBAL" is just one further pool, which
  **   will be established when a front-end function is used with the default
  **   pool-ID (i.e. without explicit pool specification). Note however, that
- **   such a factory is still statefull (since it embeds a shared-ownership
+ **   such a factory is still stateful (since it embeds a shared-ownership
  **   smart-pointer)
  ** - each MemoryPool contains a hashtable, where each active allocation is
  **   stored, using the storage-location as hashtable key. Each such entry

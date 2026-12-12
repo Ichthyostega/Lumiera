@@ -39,8 +39,8 @@
  ** this application an edit and media arrangement is compiled into „executable“ form,
  ** ready for rendering and performance. In this context _performance_ implies to »play«
  ** (render) part of a »Timeline«, which is accomplished through a PlayProcess, which
- ** in turn breaks down the work into individual »Render Jobs« organised through the
- ** [Scheduler](\ref scheduler.hpp). Through such a sequence of translations, the
+ ** in turn breaks down the work into individual »Render Jobs« that are organised through
+ ** the [Scheduler](\ref scheduler.hpp). Through such a sequence of translations, the
  ** processing of a frame ends up as a [job to invoke](\ref render-invocation.hpp)
  ** some entrance point into the Render Node network.
  ** 
@@ -71,8 +71,8 @@
  ** other Weaving Patterns may be configured to adapt to different processing needs (e.g. hardware
  ** accelerated computation).
  ** 
- ** Templates in C++ _must be instantiated,_ with arguments specific to the usage. Which would be
- ** the signature of the processing function, the types and number of input- and output buffers
+ ** Templates in C++ _must be instantiated,_ with arguments specific to the usage. Which here would
+ ** be the signature of the processing function, the types and number of input- and output buffers
  ** and an additional tuple of specific parameters to pass, like e.g. the frame number or the
  ** (possibly automated) parameter settings for an effect. The invocation of a Port thus calls
  ** through a (classical, function-virtual) interface into specific code instantiated within the
@@ -80,11 +80,13 @@
  ** signatures and memory allocation schemes can be ensured, so that no further checks and dynamic
  ** adaptation and transformation is necessary at runtime. The engine implementation works on
  ** data tuples, typed buffer pointers and helpers checked for memory safety — and not on
- ** plain arrays and void pointers.
- ** @remark A future extension to this scheme is conceivable, where common processing pipelines
- **         are pre-compiled in entirety, possibly combined with hardware acceleration.
+ ** plain arrays and void pointers. To complement this pre-configured processing scheme, the
+ ** Render Nodes can (optionally) rely on a set of [dynamic parameters](\ref lib::par::Parameter),
+ ** that are either directly linked into the function binding, or passed as lib::par::ParamMap
+ ** into the actual [render invocation](\ref RenderInvocation) through the OutputCtx configured
+ ** within the PlayProcess or CalcStream.
  ** 
- ** @todo WIP 2/2025 Node-Invocation is reworked from ground up for the »Playback Vertical Slice«
+ ** @todo WIP 12/2026 Node-Invocation is reworked from ground up for the »Playback Vertical Slice«
  ** 
  ** @see turnout.hpp
  ** @see turnout-system.hpp
@@ -157,15 +159,6 @@ namespace engine {
   /**
    * Interface: Description of the input and output ports,
    * processing function and predecessor nodes for a given ProcNode.
-   * 
-   * @todo the design of this part is messy in several respects.
-   *       Basically, its left-over from a first prototypical implementation from 2008
-   *       As of 1/2012, we're re-shaping that engine interface and invocation with a top-down approach,
-   *       starting from the player. Anyhow, you can expect the basic setup to remain as-is: there will
-   *       be a ProcNode and a Connectivity descriptor, telling how it's connected to its predecessors,
-   *       and defining how the Node is supposed to operate
-   * 
-   * @todo WIP-WIP-WIP 2024 Node-Invocation is reworked from ground up for the »Playback Vertical Slice«
    */
   class Connectivity
     {
@@ -229,13 +222,13 @@ namespace engine {
        * @param portIdx the port (≙flavour) to activate
        * @param output  a BuffHandle configured suitably to hold results
        * @param nomTime _absolute nominal Time_ to key this invocation
-       * @param procKey additional process key for context parameters
-       * @return handle to the buffer containing the calculated result.
+       * @param paramMap (optional) dynamic params to fine-tune behaviour
+       * @return handle to the buffer that received the calculated result.
        */
       BuffHandle
-      pull (uint portIdx, BuffHandle output, Time nomTime, ProcessKey procKey)
+      pull (uint portIdx, BuffHandle output, Time nomTime, ParamMap paramMap =NOPARAM)
         {
-          TurnoutSystem turnoutSystem{nomTime, procKey};
+          TurnoutSystem turnoutSystem{nomTime, paramMap};
           return getPort(portIdx).weave (turnoutSystem, output);
         }
       

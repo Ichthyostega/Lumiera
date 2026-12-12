@@ -168,7 +168,7 @@ IterSource::
   This allows e.g. to send a Diff to the UI through the UI-Bus, while the actual generation
   and application both happen demand-driven or _lazy..._
 State Core::
-  When some algorithm involves a statefull evaluation, it might be helpful to package that into
+  When some algorithm involves a stateful evaluation, it might be helpful to package that into
   a _State Core_ container. This is a class that is expected to expose three operations, which
   allow to build an iteration on top. The header 'iter-adapter.hpp' provides several adapters
   and wrappers, notable `lib::IterStateWrapper` wraps any _state core_ and provides a

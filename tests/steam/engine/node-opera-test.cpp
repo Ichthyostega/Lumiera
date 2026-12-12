@@ -168,13 +168,12 @@ namespace test  {
                               {
                                 BuffHandle buff = EngineCtx::access().mem.lockBufferFor<int> (-55);
                                 Time nomTime{Time::ZERO};
-                                ProcessKey key{0};
                                 uint port{0};
                                 
                                 CHECK (-55 == buff.accessAs<int>());
                                 
                                 // Trigger Node invocation...
-                                buff = node.pull (port, buff, nomTime, key);
+                                buff = node.pull (port, buff, nomTime);
                                 
                                 CHECK (randNum == buff.accessAs<int>());
                                 buff.release();
@@ -226,14 +225,13 @@ namespace test  {
           Thread testWorker{[&] /* === perform a render invocation === */
                               {
                                 Time nomTime{rani(60'000),0};  // drive test with a random »nominal Time« <60s with ms granularity
-                                ProcessKey key{0};
                                 uint port{0};
                                 
                                 BuffHandle buff = sink0.lockFrame (OUTPUT_FRAME);   // claim output buffer
                                 CHECK (not buff.accessAs<TestFrame>().isValid());   // underlying buffer is zero initialised, thus no valid TestFrame yet
                                 
                                 // Trigger Node invocation...
-                                buff = pipeline.exitNode.pull (port, buff, nomTime, key);
+                                buff = pipeline.exitNode.pull (port, buff, nomTime);
                                 buff.release();
                                 
                                 // DiagnosticOutputSlot allows to investigate the data sent into the DataSink...
@@ -317,7 +315,7 @@ namespace test  {
           buildTree()
             {
               // Prepare a precomputed parameter for the complete tree
-              auto selectFrameNo = [&](TurnoutSystem& turSys){ return quantSecs (turSys.getNomTime()); };
+              auto selectFrameNo = [&](TurnoutSystem& turSys){ return quantSecs (turSys.nomTime()); };
               auto paramSpec = buildParamSpec()
                                 .addSlot (selectFrameNo);
               auto accFrameNo = paramSpec.makeAccessor<0>();
@@ -427,7 +425,7 @@ namespace test  {
           
           // use a »render function« that returns the sum of two parameters
           auto procFun = [](Params par, ulong* outBuff){ *outBuff = par.first + par.second; };
-          auto paramFun = [&](TurnoutSystem& tSys){ return Params{p1.getVal<int>(), p2.pullAt<uint> (tSys.getNomTime())}; };
+          auto paramFun = [&](TurnoutSystem& tSys){ return Params{p1.getVal<int>(), p2.pullAt<uint> (tSys.nomTime())}; };
           
           ProcNode node{prepareNode("Test")
                           .preparePort()
@@ -454,16 +452,14 @@ namespace test  {
           BufferProvider& provider = EngineCtx::access().mem;
           BuffDescr buffDescr = provider.getDescriptor<ulong>();
           
-                                ProcessKey key{0};
-                                uint port{0};
-          
           BuffHandle buff = buffDescr.lockBuffer();
           Time nomTime{0,55};
+          uint port{0};
           
           CHECK (0 == buff.accessAs<ulong>());
           
           // Trigger Node invocation...
-          buff = node.pull (port, buff, nomTime, key);
+          buff = node.pull (port, buff, nomTime, NOPARAM);
           
           CHECK (randNum + 55u == buff.accessAs<ulong>());
           buff.release();

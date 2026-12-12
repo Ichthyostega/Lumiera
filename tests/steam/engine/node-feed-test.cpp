@@ -140,7 +140,7 @@ namespace test  {
           // one of these is generated from time-quantisation into a 1-seconds-grid
           auto createParmFun = [](TurnoutSystem& turnoutSys) -> long
                                   {
-                                    return FrameNr::quant (turnoutSys.getNomTime(), "grid_sec");
+                                    return FrameNr::quant (turnoutSys.nomTime(), "grid_sec");
                                   };
           
           // The »Param-Spec« is used to coordinate type-safe access

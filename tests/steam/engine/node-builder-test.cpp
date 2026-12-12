@@ -102,12 +102,11 @@ namespace test  {
       invokeRenderNode (ProcNode& theNode, Time nomTime =Time::ZERO, uint port =0)
         {
           BuffHandle buff = EngineCtx::access().mem.lockBufferFor<long> (-55);
-          ProcessKey key{0};
           
           CHECK (-55 == buff.accessAs<long>());
           
           // Trigger Node invocation...
-          buff = theNode.pull (port, buff, nomTime, key);
+          buff = theNode.pull (port, buff, nomTime);
           
           uint result = buff.accessAs<uint>();
           buff.release();
