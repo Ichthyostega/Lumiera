@@ -93,6 +93,9 @@ namespace lib {
       
       /** wrapper to use this generator for seeding other generators */
       class Seed;
+      
+      /** directly use the embedded generator (for library calls) */
+      GEN& gen() { return generator_; }
     };
   
   template<class GEN>

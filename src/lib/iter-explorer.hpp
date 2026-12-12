@@ -2412,7 +2412,8 @@ namespace lib {
       void
       effuse (CON& con)
         {
-          for (auto& val : *this)
+          using Yield = iter::Yield<SRC>;
+          for (Yield val : *this)
             con.push_back (val);
         }
     };

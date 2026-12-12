@@ -128881,6 +128881,11 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <font ITALIC="true" NAME="SansSerif" SIZE="11"/>
 </node>
 </node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1797124066922" ID="ID_330849290" MODIFIED="1797124776504" TEXT="announce(): Buffer-Bedarf aus jeder Node-Invocation">
+<arrowlink COLOR="#d50121" DESTINATION="ID_509251644" ENDARROW="Default" ENDINCLINATION="1281;-48;" ID="Arrow_ID_1466199512" STARTARROW="None" STARTINCLINATION="-844;44;"/>
+<linktarget COLOR="#fe3a0d" DESTINATION="ID_330849290" ENDARROW="Default" ENDINCLINATION="599;826;" ID="Arrow_ID_773721336" SOURCE="ID_1125597408" STARTARROW="None" STARTINCLINATION="902;39;"/>
+<icon BUILTIN="flag-pink"/>
+</node>
 </node>
 <node COLOR="#338800" CREATED="1734893714728" ID="ID_1390040531" MODIFIED="1735016474202" TEXT="Invocation auf Node-Level">
 <linktarget COLOR="#462fca" DESTINATION="ID_1390040531" ENDARROW="Default" ENDINCLINATION="-1708;-131;" ID="Arrow_ID_25129790" SOURCE="ID_22640844" STARTARROW="None" STARTINCLINATION="353;26;"/>
@@ -133526,6 +133531,16 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1718975300492" ID="ID_1007921082" MODIFIED="1733428325955" TEXT="verbunden mit dem Port-Interface">
 <node CREATED="1719621489005" ID="ID_637473391" MODIFIED="1719621515534" TEXT="ist mithin nicht generisch parametrisiert"/>
 <node CREATED="1733428332967" ID="ID_1712648267" MODIFIED="1733428345641" TEXT="ist aber konkret und generisch nutzbar"/>
+<node CREATED="1797123155291" ID="ID_525303096" MODIFIED="1797123314875" TEXT="ist ein &#xbb;conduit&#xab; und transportiert dynamische Parameter">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      2026-12: nun wurde in das TurnoutSystem die ParamMap integriert (#1447). Das bedeutet, an allen relevanten Verbindungsstellen, und im Besonderen im parameter-functor in der Node kann nun per name-ID auf einen dynamischen Parameter zugegriffen werden. Des weiteren kann der parameter-functor auch &#252;ber seine Closure direkt auf Parameter verlinken, die im gleichen Segment abgelegt sind (erwartungsgem&#228;&#223; ist letzteres der Weg, &#252;ber dem wir auf alle eigentlich &#187;automations-artigen&#171; Parameter zugreifen werden)
+    </p>
+  </body>
+</html></richcontent>
+</node>
 </node>
 <node CREATED="1718975309547" ID="ID_154889872" MODIFIED="1718975315360" TEXT="wird vom Turnout erzeugt">
 <node CREATED="1719621545549" ID="ID_1777820850" MODIFIED="1719621574190" TEXT="bedeutet: das Turnout injiziert hier &#x3bb;-Flexibilit&#xe4;t"/>
@@ -135347,7 +135362,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
-<node CREATED="1782750617909" ID="ID_1929677175" MODIFIED="1782750628775" TEXT="im Gegenzug w&#xe4;re dann keine Proze&#xdf;-ID mehr notwendig">
+<node BACKGROUND_COLOR="#a7d2a9" COLOR="#20456f" CREATED="1782750617909" ID="ID_1929677175" MODIFIED="1797122369017" TEXT="im Gegenzug ist dann keine Proze&#xdf;-ID mehr notwendig">
+<icon BUILTIN="idea"/>
 <node CREATED="1782751339818" ID="ID_337291090" MODIFIED="1782751952404" TEXT="damit wird die InvocationInstanceID letztlich &#xfc;berfl&#xfc;ssig">
 <richcontent TYPE="NOTE"><html>
   <head/>
@@ -135690,8 +135706,23 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1782657184140" ID="ID_1357760054" MODIFIED="1782657200052" TEXT="die eigentliche Invocation auszuf&#xfc;hren">
 <node CREATED="1782604926129" ID="ID_1508367693" MODIFIED="1782604960984" TEXT="den Output-Buffer zu locken(frameNr)"/>
 <node CREATED="1782604969099" ID="ID_1826526451" MODIFIED="1782604984573" TEXT="das resultierende BuffHandle weiterzugeben und nachher zu releasen()"/>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1782604994735" ID="ID_852548551" MODIFIED="1797009785422" TEXT="au&#xdf;erdem: den Buffer-Bedarf zu announcen">
-<icon BUILTIN="flag-yellow"/>
+<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1782604994735" ID="ID_852548551" MODIFIED="1797124786767" TEXT="au&#xdf;erdem: den Buffer-Bedarf zu announcen (Test-Integration)">
+<richcontent TYPE="NOTE"><html>
+  <head/>
+  <body>
+    <p>
+      Das ist 2026-12 noch ein offener Punkt &#8212; habe noch nicht konkret dar&#252;ber nachgedacht, wie dieser Bedarf ermittelt werden kann. Grunds&#228;tzlich mu&#223; die eigentliche Arbeit hierf&#252;r vom Node-Mesh geleistet werden; im Test kann ich nur diesen Aufruf integrieren (und es ist wohl kaum m&#246;glich, zu verifizieren, ob das auch den beabsichtigten Effekt gehabt hat).
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      <i>Wie dem auch sei</i>&#160;&#8212; das hier ist ein Integrations-Test, und deshalb mu&#223; die Invocation-Sequenz <b>vollst&#228;ndig</b>&#160;sein.
+    </p>
+  </body>
+</html></richcontent>
+<arrowlink COLOR="#f6165c" DESTINATION="ID_1750719882" ENDARROW="Default" ENDINCLINATION="-1758;-132;" ID="Arrow_ID_1891115472" STARTARROW="Default" STARTINCLINATION="-1035;44;"/>
+<icon BUILTIN="bell"/>
 </node>
 </node>
 </node>
@@ -135807,8 +135838,8 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <node CREATED="1797029003514" ID="ID_1975551805" MODIFIED="1797029016964" TEXT="in einem direkten Aufruf-Setup ohne allen &#xbb;Firlefanz&#xab;"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eef0c5" COLOR="#990000" CREATED="1797030369028" ID="ID_1275390933" MODIFIED="1797032986942" TEXT="Test-Aufbau">
-<icon BUILTIN="pencil"/>
+<node COLOR="#338800" CREATED="1797030369028" ID="ID_1275390933" MODIFIED="1797123913036" TEXT="Test-Aufbau">
+<icon BUILTIN="button_ok"/>
 <node CREATED="1797030375647" ID="ID_1244307304" MODIFIED="1797030380463" TEXT="ein Parameter-Tupel"/>
 <node CREATED="1797030381445" ID="ID_1647910625" MODIFIED="1797030394309" TEXT="ein parameter-functor der ein Tupel liefert">
 <node COLOR="#5b280f" CREATED="1797030395794" ID="ID_971911474" MODIFIED="1797030586196" TEXT="wirklich?">
@@ -135826,21 +135857,43 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </html></richcontent>
 </node>
 </node>
-<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1797030592106" ID="ID_1075213885" MODIFIED="1797030608607" TEXT="also brauchen wir dann direkt auch den Durchgriff via Turnout-System">
-<icon BUILTIN="flag-pink"/>
+<node COLOR="#338800" CREATED="1797030592106" ID="ID_1075213885" MODIFIED="1797123722195" TEXT="also brauchen wir dann direkt auch den Durchgriff via Turnout-System">
+<icon BUILTIN="yes"/>
 <node COLOR="#265268" CREATED="1797090866553" ID="ID_1112487105" MODIFIED="1797113166190" TEXT="mu&#xdf; daf&#xfc;r den ProcessKey abl&#xf6;sen">
 <arrowlink COLOR="#2c7071" DESTINATION="ID_1809668216" ENDARROW="Default" ENDINCLINATION="-1218;63;" ID="Arrow_ID_1115163263" STARTARROW="Default" STARTINCLINATION="304;24;"/>
 <icon BUILTIN="yes"/>
 </node>
+<node COLOR="#338800" CREATED="1797123733397" ID="ID_885260573" MODIFIED="1797123751533" TEXT="kann nun eine Parameter per name-ID durchreichen und zugreifen">
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#eee5c3" COLOR="#990000" CREATED="1797032904584" ID="ID_1718475952" MODIFIED="1797032937355" TEXT="beachte: Parameter-Verdrahtung passiert dynamisch &#x2014; nachdem die Node schon gebaut ist">
+</node>
+<node BACKGROUND_COLOR="#e0d0a2" COLOR="#650099" CREATED="1797032904584" ID="ID_1718475952" MODIFIED="1797123774952" TEXT="beachte: Parameter-Verdrahtung passiert dynamisch &#x2014; nachdem die Node schon gebaut ist">
 <icon BUILTIN="idea"/>
 </node>
 <node CREATED="1797032941148" ID="ID_213265776" MODIFIED="1797032963942" TEXT="Node-Invocation: direkt in einen heap-allozierten Buffer, ohne weitere Umst&#xe4;nde"/>
-<node COLOR="#338800" CREATED="1797032968208" ID="ID_1206338379" MODIFIED="1797032992461" TEXT="...und die richtigen Zahlen liegen am Ende im Buffer">
-<icon BUILTIN="button_ok"/>
+<node CREATED="1797123788200" ID="ID_1699870479" MODIFIED="1797124920629">
+<richcontent TYPE="NODE"><html>
+  <head/>
+  <body>
+    <p>
+      zeige nun <b>beide</b>&#160;Transport-Wege f&#252;r Parameter
+    </p>
+  </body>
+</html></richcontent>
+<linktarget COLOR="#377ccf" DESTINATION="ID_1699870479" ENDARROW="Default" ENDINCLINATION="-672;37;" ID="Arrow_ID_1509116321" SOURCE="ID_412822495" STARTARROW="None" STARTINCLINATION="-507;-18;"/>
+<icon BUILTIN="yes"/>
+<node CREATED="1797123834434" ID="ID_1664325966" MODIFIED="1797123850579" TEXT="ein Parameter is per Closure gebunden und mit Automations-Funktor verschaltet"/>
+<node CREATED="1797123851919" ID="ID_1702361187" MODIFIED="1797123869393" TEXT="ein weiterer Parameter wird per name-ID via Turnout-System zugegriffen"/>
 </node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1797123881531" ID="ID_1490153676" MODIFIED="1797123898265" TEXT="Versch&#xe4;rfung: rufe die nominalTime mit einer random-Permutation auf">
+<icon BUILTIN="flag-pink"/>
+</node>
+</node>
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1797032968208" HGAP="11" ID="ID_1206338379" MODIFIED="1797123999275" STYLE="bubble" TEXT="Erfolg: die Zahlenwerte aus beiden Parametern kommen am Ende im Buffer an" VSHIFT="13">
+<edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
+<font NAME="SansSerif" SIZE="14"/>
+<icon BUILTIN="button_ok"/>
 </node>
 </node>
 </node>
@@ -136082,8 +136135,26 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 <font NAME="SansSerif" SIZE="17"/>
 </node>
 </node>
-<node BACKGROUND_COLOR="#d2beaf" COLOR="#5c4d6e" CREATED="1796169758266" ID="ID_385508003" MODIFIED="1796169764538" TEXT="Aufruf mit Parametern">
-<icon BUILTIN="hourglass"/>
+<node COLOR="#338800" CREATED="1796169758266" ID="ID_385508003" MODIFIED="1797126645717" TEXT="Aufruf mit Parametern">
+<icon BUILTIN="button_ok"/>
+<node CREATED="1797124806235" ID="ID_977003427" MODIFIED="1797124829352" TEXT="auch hier: es geht ums Interface &#x2014; einfaches Implementierungs-Szenario">
+<node CREATED="1797124845666" ID="ID_412822495" MODIFIED="1797124920629" TEXT="anders als in NodeOpera_test : hier interessiert nur die ParamMap &#x27f6; TurnoutSystem">
+<arrowlink COLOR="#377ccf" DESTINATION="ID_1699870479" ENDARROW="Default" ENDINCLINATION="-672;37;" ID="Arrow_ID_1509116321" STARTARROW="None" STARTINCLINATION="-507;-18;"/>
+</node>
+<node CREATED="1797126454683" ID="ID_159039193" MODIFIED="1797126468365" TEXT="verwende...">
+<node CREATED="1797126469281" ID="ID_199670291" MODIFIED="1797126486851" TEXT="eine procFun die den Parameter in den Ausgabepuffer schreibt"/>
+<node CREATED="1797126487735" ID="ID_1086725213" MODIFIED="1797126509927" TEXT="eine paramFun die vom TurnoutSystem einen Parameter per fester Namens-ID holt"/>
+</node>
+<node CREATED="1797126525833" ID="ID_1684419052" MODIFIED="1797126536992" TEXT="erst nachdem die Node bereits konstruiert ist...."/>
+<node CREATED="1797126537925" ID="ID_1440015775" MODIFIED="1797126553769" TEXT="...wird der konkrete Parameter registriert und mit einem Wert best&#xfc;ckt"/>
+</node>
+<node COLOR="#338800" CREATED="1797126592224" ID="ID_1998438463" MODIFIED="1797126635604" TEXT="den ParamStore &#x27f6; OutputCtx &#x27f6; RenderInvocation">
+<icon BUILTIN="button_ok"/>
+</node>
+<node BACKGROUND_COLOR="#174956" COLOR="#8dfd49" CREATED="1797126569788" HGAP="18" ID="ID_1337313291" MODIFIED="1797126712504" STYLE="bubble" TEXT="Erfolg: der Parameter-Wert kommt im Buffer an" VSHIFT="5">
+<edge COLOR="#61fe5b" STYLE="bezier" WIDTH="thin"/>
+<font NAME="SansSerif" SIZE="13"/>
+</node>
 </node>
 </node>
 </node>
@@ -144188,6 +144259,16 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 <node BACKGROUND_COLOR="#c8c0b6" COLOR="#435e98" CREATED="1775871488385" ID="ID_1717235847" MODIFIED="1780345422554" TEXT="(und war der richtige Ansatz)"/>
 </node>
+</node>
+</node>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1797124044351" ID="ID_1750719882" MODIFIED="1797124786767" TEXT="Thema: announce Buffers">
+<arrowlink COLOR="#b9427a" DESTINATION="ID_509251644" ENDARROW="Default" ENDINCLINATION="-1462;-37;" ID="Arrow_ID_1797458586" STARTARROW="None" STARTINCLINATION="510;0;"/>
+<linktarget COLOR="#f6165c" DESTINATION="ID_1750719882" ENDARROW="Default" ENDINCLINATION="-1758;-132;" ID="Arrow_ID_1891115472" SOURCE="ID_852548551" STARTARROW="Default" STARTINCLINATION="-1035;44;"/>
+<icon BUILTIN="flag-pink"/>
+<node BACKGROUND_COLOR="#fdfdcf" COLOR="#ff0000" CREATED="1797124117790" ID="ID_1125597408" MODIFIED="1797124776504" TEXT="(vorl&#xe4;ufige) L&#xf6;sung finden und in die Node-Invocation integrieren">
+<arrowlink COLOR="#fe3a0d" DESTINATION="ID_330849290" ENDARROW="Default" ENDINCLINATION="599;826;" ID="Arrow_ID_773721336" STARTARROW="None" STARTINCLINATION="902;39;"/>
+<icon BUILTIN="yes"/>
+<icon BUILTIN="flag-pink"/>
 </node>
 </node>
 </node>
@@ -165017,6 +165098,10 @@ StM_bind(Builder&lt;R1&gt; b1, Extension&lt;R1,R2&gt; extension)
 </node>
 </node>
 </node>
+</node>
+<node CREATED="1797124179539" ID="ID_509251644" MODIFIED="1797124744212" TEXT="Entwurf einer L&#xf6;sung f&#xfc;r die Absch&#xe4;tzung des Buffer-Bedarfs (&#x27f6; announce)">
+<linktarget COLOR="#b9427a" DESTINATION="ID_509251644" ENDARROW="Default" ENDINCLINATION="-1462;-37;" ID="Arrow_ID_1797458586" SOURCE="ID_1750719882" STARTARROW="None" STARTINCLINATION="510;0;"/>
+<linktarget COLOR="#d50121" DESTINATION="ID_509251644" ENDARROW="Default" ENDINCLINATION="1281;-48;" ID="Arrow_ID_1466199512" SOURCE="ID_330849290" STARTARROW="None" STARTINCLINATION="-844;44;"/>
 </node>
 <node CREATED="1780260195236" ID="ID_761417774" MODIFIED="1780260206879" TEXT="Allokations-Management">
 <node COLOR="#435e98" CREATED="1780260208251" ID="ID_9231521" MODIFIED="1780260305579" TEXT="Heuristik zum Aufr&#xe4;umen der lokalen Pools">

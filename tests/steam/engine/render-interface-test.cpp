@@ -17,50 +17,25 @@
 
 
 #include "test/run.hpp"
-//#include "test/test-helper.hpp"
 #include "lib/util.hpp"
 
 #include "vault/gear/job.h"
-#include "vault/real-clock.hpp"
 #include "lib/time/timevalue.hpp"
 #include "steam/engine/node-builder.hpp"
 #include "steam/engine/render-invocation.hpp"
 #include "vault/out/diagnostic-output-slot.hpp"
-#include "vault/mem/naive-buffer-setup.hpp"
-//#include "steam/engine/mock-dispatcher.hpp"
 
 
 namespace steam {
 namespace engine{
 namespace test  {
   
-//  using util::isSameObject;
   using vault::out::Timings;
   using lib::par::ParamStore;
   
   using lib::time::FrameRate;
-  using lib::time::Duration;
-  using lib::time::Offset;
   using lib::time::FSecs;
   using lib::time::Time;
-  
-//  using steam::engine::test::MockJob;
-  
-  
-  namespace { // test fixture: scheduling a dummy job operation...
-    
-    
-    Time TEST_START_TIME (vault::RealClock::now());
-    const Duration TEST_FRAME_DURATION(FSecs(1,2));
-    
-    inline Offset
-    dummyFrameStart (uint frameNr)
-    {
-      return frameNr * TEST_FRAME_DURATION;
-    }
-  
-  } //(End) test fixture
-  
   
   
   
@@ -110,13 +85,15 @@ namespace test  {
           
           OutputCtx outputCtx{sink0, renderTimings, ParamMap{globalParams}};
           
-          RenderInvocation invoker;
-          
+          // setup all invocation parameters...
           lumiera_jobParameter param;
           param.nominalTime = _raw(Time{FSecs(5)});
           param.sourceParam = reinterpret_cast<size_t> (&exitNode);
           param.targetParam = reinterpret_cast<size_t> (&outputCtx);
           
+          
+          // JobFunctor to perform the render-invocation...
+          RenderInvocation invoker;
           invoker.invokeJobOperation (param);
           
           CHECK (not watch(oSlot).feed(0).frame(124).wasLocked());
@@ -170,23 +147,66 @@ namespace test  {
           
           OutputCtx outputCtx{sink0, renderTimings, ParamMap{globalParams}, spicyFlavour};
           
-          RenderInvocation invoker;
-          
           lumiera_jobParameter param;
           param.nominalTime = _raw(Time{FSecs(5)});
           param.sourceParam = reinterpret_cast<size_t> (&exitNode);
           param.targetParam = reinterpret_cast<size_t> (&outputCtx);
           
+          RenderInvocation invoker;
           invoker.invokeJobOperation (param);
           
           CHECK (randNum + spice == watch(oSlot).feed(0).frame(125).accessAs<int>());
         }
       
       
+      /** @test pass a dynamic parameter keyed by name-ID through the TurnoutSystem.
+       *      - this time, a parameter-functor is woven into the invocation
+       *      - this functor retrieves a dynamic par::Parameter via name-ID "dynPar"
+       *      - the actual parameter can be bound late and could vary for each invocation,
+       *        without having to adapt the node-pipeline
+       * @see NodeOpera_test::invokeParam() for a demonstration of the two ways
+       *      to pass parameters into the invocation (binding directly, and via TurnoutSystem)
+       */
       void
       invoke_withParameters()
         {
-          UNIMPLEMENTED ("demonstrate a realistic setup, including link to a parameter-network");
+          auto procFun = [](int param, int* outBuff){ *outBuff = param; };
+          auto paramFun = [](TurnoutSystem& tSys) { return tSys.param("dynPar").getVal<int>(); };
+          
+          // A Render Node using both procFun and paramFun...
+          ProcNode exitNode{prepareNode("Test")
+                              .preparePort()
+                                .invoke("fun()", procFun)
+                                .attachParamFun (paramFun)
+                                .completePort()
+                              .build()};
+          
+          // Note: the parameter config is dynamic — can change after the node is built
+          int randNum{rani(1000)};
+          
+          // expose a dynamic parameter under the expected name-ID "dynPar"
+          ParamStore globalParams;
+          globalParams.emplace ("dynPar", Parameter::forValue(randNum).build());
+          
+          vault::out::DiagnosticOutputSlot oSlot;
+          auto sink0 = * oSlot.getOpenedSinks();
+          Timings renderTimings{FrameRate::PAL};
+          
+          OutputCtx outputCtx{sink0, renderTimings, ParamMap{globalParams}};
+          
+          lumiera_jobParameter param;
+          param.nominalTime = _raw(Time{40,0});
+          param.sourceParam = reinterpret_cast<size_t> (&exitNode);
+          param.targetParam = reinterpret_cast<size_t> (&outputCtx);
+          
+          RenderInvocation invoker;
+          invoker.invokeJobOperation (param);
+          
+          CHECK (not watch(oSlot).feed(0).frame(0).wasLocked());
+          CHECK (    watch(oSlot).feed(0).frame(1).wasLocked());
+          CHECK (not watch(oSlot).feed(0).frame(2).wasLocked());
+          
+          CHECK (randNum == watch(oSlot).feed(0).frame(1).accessAs<int>());
         }
     };
   

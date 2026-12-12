@@ -31,21 +31,22 @@
 #include "lib/par/param-source.hpp"
 #include "lib/par/param-store.hpp"
 #include "lib/time/timequant.hpp"
-#include "lib/time/timecode.hpp"
 #include "lib/depend-inject.hpp"
+#include "lib/iter-explorer.hpp"
 #include "lib/thread.hpp"
-//#include "lib/symbol.hpp"
 #include "lib/util.hpp"
-#include "test/diagnostic-output.hpp"///////////////TODO
 
+#include <algorithm>
 #include <utility>
 
-//using std::string;
 using lib::Thread;
 using std::this_thread::yield;
 using std::this_thread::sleep_for;
 using std::chrono_literals::operator ""us;
 
+using lib::explore;
+using lib::eachNum;
+using util::isLimited;
 using lib::time::Time;
 using lib::time::QuTime;
 using lib::time::FrameNr;
@@ -58,10 +59,6 @@ using lib::par::ParamStore;
 using lib::par::ParamMap;
 using steam::asset::meta::TimeGrid;
 using vault::out::DiagnosticOutputSlot;
-//using lib::Symbol;
-//using util::isnil;
-//using util::isSameObject;
-using util::isLimited;
 using test::TestFrame;
 using test::testRand;
 namespace ont = test::ont;
@@ -112,15 +109,13 @@ namespace test  {
   
   /***************************************************************//**
    * @test check render node operation modes and collaboration.
-   * @todo 6/2026 this test shell demonstrate all relevant operation modes
-   *       of render nodes, at the level of an component-integration-test.
-   *       It is not clear yet what further operation modes this entails,
-   *       beyond (obviously) invoking a render job...       ////////////////////////////////////////////////TICKET #1367 : build a node invocation
-   * @todo 11/2026 this test seems roughly complete already, but could be
-   *       extended to demonstrate integration with the new parameter framework.  ///////////////////////////TICKET #1443 : »integration probe« to bind a dynamic parameter into the node invocation
    * @remark the purpose of this test is to accomplish component integration
    *       regarding relevant usages of the render node network, seen from the
    *       perspective of an (exit) render node that is used / invoked / pulled.
+   * @todo 12/2026 this test shall demonstrate all relevant operation modes
+   *       of render nodes, at the level of an component-integration-test.
+   *       It is not clear yet what further operation modes this entails,
+   *       beyond (obviously) invoking a render job...
    */
   class NodeOpera_test : public Test
     {
@@ -408,6 +403,17 @@ namespace test  {
        *        dynamically, with a random value, and connecting to automation.
        *      - notably the automation is evaluated with the nominal-time that
        *        is passed through the Render Node invocation.
+       *      - the other parameter is placed into a ParamStore, and can be
+       *        accessed with the key "globalParam"; it holds a random number
+       *      - the node can then be invoked, passing both a nominal-time,
+       *        and a ParamMap; so the "globalParam" is transported through
+       *        the `TurnoutSystem`, while the `localParam` is pulled from
+       *        the automation function (which in turn extracts the seconds
+       *        from the given nominal time.
+       *      - automation invocation is basically stateless (a function);
+       *        this is demonstrated by using steps ∈ {1 … 23}, but invoking
+       *        them in a randomly shuffled order; summing up all results pulled
+       *        from the node must yield the sum of all numbers + 23 · `randNum`.
        * @remark this is the [integration-probe] for the new design of
        *        parameters and parameter data-sources, developed in 2026.
        *        The point of this demonstration is to show how the explicit
@@ -420,49 +426,73 @@ namespace test  {
         {
           using Params = std::pair<int,uint>;
           
-          auto p1 = Parameter::forType<int>().build();
-          auto p2 = Parameter::forType<uint>().build();
+          // one Parameter object is located somewhere alongside the node
+          auto localParam = Parameter::forType<uint>().build();
           
           // use a »render function« that returns the sum of two parameters
           auto procFun = [](Params par, ulong* outBuff){ *outBuff = par.first + par.second; };
-          auto paramFun = [&](TurnoutSystem& tSys){ return Params{p1.getVal<int>(), p2.pullAt<uint> (tSys.nomTime())}; };
+          auto paramFun = [&](TurnoutSystem& tSys)
+                              { return Params{tSys.param("globalParam").getVal<int>()      // a "globalParam" accessed by name-ID
+                                             ,localParam.pullAt<uint> (tSys.nomTime())};   // the `localParam` is bound directly via closure
+                              };
           
+          // define the node,
+          // binding both procFun and paramFun...
           ProcNode node{prepareNode("Test")
                           .preparePort()
                             .invoke("fun()", procFun)
                             .attachParamFun (paramFun)
                             .completePort()
                           .build()};
-
+          
+          
           // NOTE: further parameter setup is dynamic (after the node was built)
           
           // The following demonstration uses a fake "automation" function
           auto autoFun = [](Time t){ return int(_raw(t) / Time::SCALE); };
                                   // this is a hack for the test, do not handle Time this way!
-          
+
+          // Connect the `localParam` to the autoFun
           auto paramSrc = wrapSource(autoFun).forType<uint>();
-          p2.connect(paramSrc);
+          localParam.connect(paramSrc);
           
+          // create named "globalParam" in a shared ParamStore
           int randNum{rani(1000)};
-          p1.setVal(randNum);
+          ParamStore globalParams;
+          globalParams.emplace ("globalParam", Parameter::forValue(randNum).build());
           
-          CHECK (randNum == p1.getVal<int>());
-          CHECK (    555 == p2.pullAt<int>(Time(0,555)));
+          CHECK (randNum == globalParams.get("globalParam").getVal<int>());
+          CHECK (    555 == localParam.pullAt<int>(Time(0,555)));
           
           BufferProvider& provider = EngineCtx::access().mem;
           BuffDescr buffDescr = provider.getDescriptor<ulong>();
           
-          BuffHandle buff = buffDescr.lockBuffer();
-          Time nomTime{0,55};
-          uint port{0};
+          auto invokeNode = [&](Time nomTime)
+                              {
+                                uint port{0};
+                                BuffHandle buff = buffDescr.lockBuffer();
+                                
+                                // Trigger Node invocation...
+                                buff = node.pull (port, buff, nomTime, ParamMap{globalParams});
+                                
+                                ulong res = buff.accessAs<ulong>();
+                                buff.release();
+                                return res;
+                              };
           
-          CHECK (0 == buff.accessAs<ulong>());
+          // invocation behaves as expected and yields the sum of both parameters
+          CHECK (randNum + 55u == invokeNode (Time{0,55}));
           
-          // Trigger Node invocation...
-          buff = node.pull (port, buff, nomTime, NOPARAM);
+          // generate random permutation of 1 … 23
+          auto steps = explore(eachNum(1,24)).effuse();
+          std::shuffle (steps.begin(), steps.end(), defaultGen.gen());
           
-          CHECK (randNum + 55u == buff.accessAs<ulong>());
-          buff.release();
+          int64_t checksum = explore(steps)
+                                .transform ([&](uint i){ return invokeNode (Time{0,i}); })
+                                .resultSum();
+          
+          // proof that all steps have been invoked and each evaluated the automation
+          CHECK (checksum == 23*randNum + util::gaussSum(23));
         }
     };
   

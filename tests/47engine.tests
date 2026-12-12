@@ -105,7 +105,7 @@ TEST "Render output configuration" OutputCtx_test <<END
 END
 
 
-PLANNED "Render Node network activation" RenderInterface_test <<END
+TEST "Render Node network activation" RenderInterface_test <<END
 END
 
 

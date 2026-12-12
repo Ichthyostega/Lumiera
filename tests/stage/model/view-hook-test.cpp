@@ -237,7 +237,7 @@ namespace test {
           CHECK (canvas.testContainsSequence (orderSequence()));
           
           // now lets assume the relevant order of the widgets has been altered
-          shuffle (orderIdx.begin(),orderIdx.end(), std::random_device());
+          shuffle (orderIdx.begin(),orderIdx.end(), defaultGen.gen());
           CHECK (not canvas.testContainsSequence (orderSequence()));
           
           // so we need to re-construct the canvas attachments in the new order

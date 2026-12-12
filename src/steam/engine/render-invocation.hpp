@@ -17,19 +17,13 @@
  ** The RenderInvocation is a JobFunctor implementation specialised to engaging
  ** the »Render Node Network«. As such this functor is universal, but will be
  ** instantiated for each segment of the low-level-Model.
- ** 
- ** @todo WIP-WIP-WIP 2026-12 finally about to connect the unfinished draft from 2009
- **       with the engine structures built bottom-up meanwhile    ///////////////////////////////////////////TICKET #905 : Work out what parameters are required to invoke the real code available now....
- ** @todo 2026-12 the structure is sufficiently defined on a conceptual level now
- **     - the sourceParam from the JobFunctor is just the entry point into the
- **       Render Node network (and this is what we call "exit node" henceforth)
- **     - all _moving parts_ are passed into the invocation as parameters
- **     - the invocation just needs to combine them to set off the actual pull()
- **     - NodeOpera_test already defines completely what has to happen for the invocation! 
- ** 
+ ** @todo 2026-12 the core of a render-invocation is defined now;
+ **       the purpose of some further structures need to be figured out yet,
+ **       notably the InvocationInstanceID or the JobKind
  ** @see engine::ProcNode
  ** @see turnout-system.hpp
- ** @see NodeBase_test
+ ** @see RenderInverface_test
+ ** @see NodeOpera_test
  **
  */
 
